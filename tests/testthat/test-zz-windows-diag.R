@@ -15,12 +15,12 @@ test_that("windows TLS diagnostics", {
 
   try_one <- function(label, host = "127.0.0.1", ...) {
     log <- character()
-    h <- curl::new_handle(verbose = TRUE, ...,
-      debugfunction = function(type, data) {
-        if (type %in% c(0L)) log <<- c(log, rawToChar(data))
-      })
     url <- sprintf("https://%s:%s/api/v1/namespaces/ns/pods/pod", host, port)
     r <- tryCatch({
+      h <- curl::new_handle(verbose = TRUE, ...,
+        debugfunction = function(type, data) {
+          if (type %in% c(0L)) log <<- c(log, rawToChar(data))
+        })
       res <- curl::curl_fetch_memory(url, handle = h)
       paste("OK", res$status_code)
     }, error = function(e) paste("ERR", conditionMessage(e)))
@@ -38,6 +38,8 @@ test_that("windows TLS diagnostics", {
     try_one("cainfo_blob", cainfo_blob = charToRaw(blob)),
     try_one("cainfo_blob best_effort", cainfo_blob = charToRaw(blob),
             ssl_options = 8L),
+    try_one("cainfo native_ca", cainfo = ca, ssl_options = 16L),
+    try_one("capath dir", capath = dirname(ca)),
     try_one("no verify", ssl_verifypeer = 0L, ssl_verifyhost = 0L))
 
   # OpenSSL backend in a fresh process (the backend is fixed at curl load).
