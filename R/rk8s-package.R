@@ -1,16 +1,27 @@
-#' rk8s: Kubernetes client for R
+#' rk8s: a client for the Kubernetes API
 #'
-#' rk8s ports the Kubernetes Python client and Go client-go to R. The package
-#' layout mirrors the Python client:
+#' rk8s talks to a Kubernetes cluster from R. It has three layers:
 #'
-#' * A hand-written runtime in `R/` - [Configuration], [ApiClient],
-#'   [load_kube_config()], [load_incluster_config()], [Watch], [DynamicClient],
-#'   [create_from_yaml()].
-#' * Typed API and model classes under `R/gen/`, code-generated from the
-#'   Kubernetes OpenAPI specification by the generator in `tools/gen/`.
+#' * Verbs on a [kube()] session for everyday work: [kube_get()],
+#'   [kube_apply()], [kube_create()], [kube_patch()], [kube_delete()],
+#'   [kube_scale()], [kube_logs()], [kube_watch()], [kube_exec()] and
+#'   [kube_port_forward()]. They take manifests as YAML or R lists, and
+#'   resolve resource names (custom resources included) through API
+#'   discovery; see [kube_resources()].
+#' * Building blocks for controllers: [Watch], [Informer], [WorkQueue],
+#'   [run_as_leader()], and a [Manager] that runs reconcile functions.
+#'   [use_operator()] writes an operator project to start from.
+#' * Typed API classes (`CoreV1Api`, ...) and model classes (`V1Pod`, ...)
+#'   generated from the Kubernetes 1.31 OpenAPI specification, with method
+#'   names matching the official Python client. Newer API groups are
+#'   reachable through the verbs and [DynamicClient].
 #'
-#' Do not hand-edit files under `R/gen/`; regenerate via
-#' `Rscript tools/gen/generate.R`.
+#' Connection settings come from a kubeconfig ([load_kube_config()]) or the
+#' in-cluster ServiceAccount ([load_incluster_config()]). Errors are classed
+#' conditions; see [rk8s-conditions].
+#'
+#' The generated files (`R/gen_*.R`) are written by `tools/gen/generate.R`
+#' in the source repository; edit the generator, not those files.
 #'
 #' @keywords internal
 "_PACKAGE"

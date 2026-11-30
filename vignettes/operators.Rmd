@@ -53,6 +53,11 @@ site-operator/
   deploy/deployment.yaml  how it runs in the cluster
 ```
 
+The plural resource name is worked out from `kind` (`Site` becomes
+`sites`, `Policy` becomes `policies`); pass `plural =` for irregular
+words. The Dockerfile installs rk8s together with `callr` (for leader
+election), `nanonext` and `mirai` (for parallel reconciles).
+
 The generated controller keeps, for each `Site`, a ConfigMap holding the
 site's spec. That's not useful on its own, but it exercises every part
 of the machinery, and you replace it with your own logic.
@@ -71,14 +76,13 @@ k <- if (nzchar(Sys.getenv("KUBERNETES_SERVICE_HOST"))) {
 }
 
 reconcile <- function(req, k) {
+  message("reconcile ", req$key)
   obj <- tryCatch(
     kube_get(k, "example.com/v1:Site", req$name, namespace = req$namespace),
-    rk8s_api_error = function(e) {
-      if (e$exception$status == 404L) NULL else stop(e)
-    })
+    rk8s_not_found = function(e) NULL)
   if (is.null(obj)) return(NULL)
 
-  spec <- as.character(jsonlite::toJSON(obj$spec, auto_unbox = TRUE))
+  spec <- as.character(jsonlite::toJSON(obj$spec, auto_unbox = TRUE, null = "null"))
   config <- list(
     apiVersion = "v1", kind = "ConfigMap",
     metadata = list(name = paste0(req$name, "-spec")),
@@ -97,19 +101,33 @@ mgr$controller("example.com/v1:Site", owns = "configmaps", reconcile = reconcile
 mgr$run(leader_election = "site-operator", health_port = 8081L)
 ```
 
+The generated file also catches Ctrl-C around `mgr$run()`, so the
+operator exits with a message instead of "Execution halted".
+
 Going through it:
 
 * `req` has the object's `namespace` and `name` (and `key`, the two
   joined with a slash). If the object is gone, there's usually nothing to
-  do; see [Cleaning up](#cleaning-up) for when there is.
+  do; see [Cleaning up](#cleaning-up) for when there is. The handler
+  catches only `rk8s_not_found`: any other error, such as a 403 from a
+  missing permission, propagates, so the reconcile fails, is logged and
+  retried. `kube_get(..., missing_ok = TRUE)` does the same in one call.
+* `reconcile` must take `req`, or `req` and `k`; `controller()` checks
+  this up front.
 * `kube_apply()` does a server-side apply, so applying the same
   ConfigMap again changes nothing. Write the reconcile as "this is what
   should exist" and apply it every time, rather than checking first.
+* `kube_apply(force = TRUE)` takes over any field another field manager
+  set on the ConfigMap, for example after someone edited it with
+  `kubectl edit`. Without `force`, that apply would fail with an
+  `rk8s_conflict` error. An operator usually wants its own values to win.
 * `set_owner()` marks the ConfigMap as belonging to the `Site`. Two
   things follow. Kubernetes deletes the ConfigMap when the `Site` is
   deleted. And because the controller `owns = "configmaps"`, any change
   to that ConfigMap, including someone editing it by hand, reconciles the
-  `Site`, which puts the ConfigMap back.
+  `Site`, which puts the ConfigMap back. Owner references can't cross
+  namespaces, so `set_owner()` gives the ConfigMap the `Site`'s namespace
+  and refuses an object in a different one.
 * `kube_patch_status()` writes to the object's status, which is how an
   operator reports back. `observedGeneration` is the common convention
   for "I have seen this version of the spec".
@@ -124,6 +142,13 @@ The return value controls what happens next:
 | `requeue()` | Not ready yet; try again soon, backing off each time |
 | `requeue_after(300)` | Look again in five minutes (for things outside the cluster) |
 | an error | Logged and retried with backoff |
+
+Anything else is treated as `NULL`, with a warning. So is returning
+`requeue` without calling it, except that it counts as `requeue()`.
+
+`mgr$controller()` watches the resource in every namespace by default,
+since the RBAC that `use_operator()` writes is a ClusterRole. Pass
+`namespace = k$namespace` to watch only the session's namespace.
 
 ## Running it locally
 
@@ -160,10 +185,14 @@ You can also drive the manager step by step from an R session, which is
 handy for debugging a reconcile:
 
 ```{r}
-mgr$start()
+mgr$start()    # optional: step() starts the manager if needed
 mgr$step(1)    # one pass: handle what has changed, run reconciles
 mgr$close()
+mgr            # controllers and their state
 ```
+
+After `close()`, `start()` or `run()` can be called again; every object
+in the cache is queued for a fresh reconcile.
 
 ## Deploying it
 
@@ -190,22 +219,29 @@ shows up as a 403 in the operator's log.
 
 Run more than one replica (`replicas = 2` in `use_operator()`, or edit
 the Deployment) and only one does any work. `leader_election` makes the
-replicas compete for a Lease, and only the holder reconciles. If the
-leader stops renewing, another takes over within the lease duration
-(15 seconds by default). In a kind cluster, killing the leader pod moved
-the work to the standby in about 16 seconds.
+replicas compete for a Lease, and only the holder reconciles. The leader
+renews the Lease every 2 seconds. A standby tries to take it every 2
+seconds too, and succeeds once the Lease has gone unrenewed for the
+lease duration (15 seconds by default). So if the leader crashes, the
+standby takes over 15 to 17 seconds later. When `mgr$run()` returns
+normally (after `stop_seconds`, `mgr$stop()` or Ctrl-C), the leader
+releases the Lease and the standby takes over at its next attempt.
 
 `health_port` serves two endpoints that the generated Deployment probes:
 
-* `/healthz` answers while the manager's loop is running. If a reconcile
-  hangs, nothing answers, and Kubernetes restarts the pod.
+* `/healthz` answers while the manager's loop is running. With the
+  default `workers = 1`, reconciles run in that loop, so if one hangs,
+  nothing answers and Kubernetes restarts the pod. With `workers > 1` the
+  loop keeps answering while a worker hangs; that object just stays in
+  progress.
 * `/readyz` answers once the manager is running, or standing by for the
   lease.
 
 The Dockerfile starts R through `tini`. Without it R would be process 1
 in the container, and process 1 ignores `SIGTERM`, so every pod deletion
-would wait out the full 30-second grace period before the standby could
-take over.
+would wait out the full 30-second grace period before R stopped. With
+`tini`, R stops as soon as the pod is deleted, and the standby takes over
+one lease duration later.
 
 ## Cleaning up {#cleaning-up}
 
@@ -216,11 +252,8 @@ until your operator removes the finalizer:
 
 ```{r}
 reconcile <- function(req, k) {
-  site <- tryCatch(
-    kube_get(k, "example.com/v1:Site", req$name, namespace = req$namespace),
-    rk8s_api_error = function(e) {
-      if (e$exception$status == 404L) NULL else stop(e)
-    })
+  site <- kube_get(k, "example.com/v1:Site", req$name,
+                   namespace = req$namespace, missing_ok = TRUE)
   if (is.null(site)) return(NULL)
 
   if (is_deleting(site)) {
@@ -262,16 +295,27 @@ mgr$controller("example.com/v1:Site", owns = "configmaps",
 ```
 
 The reconciles then run in four background R processes (this needs the
-`mirai` package), while the manager keeps handling events and health
-checks. One `Site` is still never reconciled twice at the same time; a
+`mirai` package, which the scaffolded Dockerfile installs), while the
+manager keeps handling events and health checks. One `Site` is still never reconciled twice at the same time; a
 change that arrives while it is being reconciled leads to one more
 reconcile afterwards.
 
 Each worker is a separate R process with its own session, built from the
-manager's connection settings. Packages you attached with `library()`
+manager's connection settings. It uses the manager's library paths, so it
+finds the same installed packages. Packages you attached with `library()`
 are attached there too, and so are the helper functions and values the
-reconcile uses from your script. What workers don't share is state:
-assigning to a variable with `<<-` inside a reconcile changes the
-worker's copy, not the manager's. Keep anything that must be shared in
-the cluster, where it belongs anyway, for example in the object's status.
+reconcile uses from your script. If the workers haven't all started
+within 60 seconds, `mgr$start()` (and so `mgr$run()`) fails with an
+error.
+
+Messages, warnings and printed output from a reconcile in a worker are
+collected and shown by the manager when that reconcile finishes, each
+line prefixed with the controller and the object's key. They arrive
+together at the end, not as the reconcile runs.
+
+What workers don't share is state: assigning to a variable with `<<-`
+inside a reconcile changes the worker's copy, not the manager's, and
+`controller()` warns when it sees `<<-` in a reconcile with
+`workers > 1`. Keep anything that must be shared in the cluster, where
+it belongs anyway, for example in the object's status.
 

@@ -33,8 +33,7 @@ body {
     border-bottom: 1px solid $ink;
   }
   .navbar-brand {
-    font-family: "Cormorant Garamond", serif;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -59,12 +58,15 @@ main { padding-top: 1.5rem; }
 
 // ---- lettering -----------------------------------------------------------
 
+// One serif family throughout; headings use its display optical size, which
+// has tighter spacing and more contrast than the text size.
 h1, h2, h3, h4 {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 700;
+  font-weight: 600;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 48;
   color: $ink;
 }
-h1 { letter-spacing: 0.02em; }
+h1 { letter-spacing: -0.005em; }
 h2 {
   border-bottom: 1px solid $ink;
   padding-bottom: 0.2rem;
@@ -147,6 +149,13 @@ aside h2 { border-bottom-color: $rule; font-size: 1.15rem; }
 .template-reference-index {
   h2 { font-size: 1.6rem; }
   dl dt { font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; }
+}
+
+// Argument names on reference pages are identifiers: set them in mono.
+.template-reference-topic dl > dt {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 footer {
