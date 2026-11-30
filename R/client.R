@@ -192,8 +192,10 @@ ApiClient <- R6::R6Class(
       }
       if (!is.null(cfg$ssl_ca_cert)) opts$cainfo <- cfg$ssl_ca_cert
       cc <- cfg$client_cert()
-      if (!is.null(cc$cert_file))    opts$sslcert <- cc$cert_file
-      if (!is.null(cc$key_file))     opts$sslkey  <- cc$key_file
+      opts <- c(opts, client_cert_options(cc$cert_file, cc$key_file))
+      if (curl_uses_schannel() && isTRUE(cfg$verify_ssl)) {
+        opts$ssl_options <- CURLSSLOPT_REVOKE_BEST_EFFORT
+      }
       if (!is.null(cfg$proxy))       opts$proxy   <- cfg$proxy
       if (!is.null(connect_to))      opts$connect_to <- connect_to
       if (length(opts) > 0) req <- do.call(httr2::req_options, c(list(req), opts))
@@ -323,4 +325,59 @@ connection_stop <- function(host, curl_msg, timed_out = FALSE, req = NULL) {
     "rk8s_connection_error",
     host = host, curl_message = curl_msg, timed_out = timed_out
   )
+}
+
+# ---- Schannel (curl's TLS backend on Windows) --------------------------------
+
+# Schannel differs from OpenSSL in two ways that matter for Kubernetes:
+# it reads client certificates only as PKCS#12, and it fails a handshake when
+# it cannot check revocation, which is always the case for cluster
+# certificates (they carry no CRL or OCSP endpoints). kubectl does no
+# revocation checks, so on Schannel rk8s checks revocation on a best-effort
+# basis only: a certificate that is known to be revoked is still refused.
+CURLSSLOPT_REVOKE_BEST_EFFORT <- 8L
+
+curl_uses_schannel <- function(ssl_version = curl::curl_version()$ssl_version) {
+  # Multi-SSL builds list inactive backends in parentheses.
+  grepl("schannel", gsub("\\([^)]*\\)", "", ssl_version), ignore.case = TRUE)
+}
+
+client_cert_options <- function(cert_file, key_file,
+                                schannel = curl_uses_schannel()) {
+  if (is.null(cert_file)) return(list())
+  if (!schannel) return(drop_nulls(list(sslcert = cert_file, sslkey = key_file)))
+  list(sslcert = pem_to_p12(cert_file, key_file %||% cert_file),
+       sslcerttype = "P12")
+}
+
+# Converts a PEM certificate (plus any chain after it) and key to a PKCS#12
+# file with an empty password. Cached per input file contents, so a rotated
+# exec-plugin credential gets a fresh file.
+p12_cache <- new.env(parent = emptyenv())
+
+pem_to_p12 <- function(cert_file, key_file) {
+  stamp <- unname(tools::md5sum(c(cert_file, key_file)))
+  if (anyNA(stamp)) {
+    rk8s_abort(paste0("cannot read client certificate ", cert_file,
+                      " or key ", key_file, "."), "rk8s_config_error")
+  }
+  id <- paste(stamp, collapse = ":")
+  hit <- p12_cache[[id]]
+  if (!is.null(hit) && file.exists(hit)) return(hit)
+  out <- tryCatch({
+    certs <- openssl::read_cert_bundle(cert_file)
+    key <- openssl::read_key(key_file, password = "")
+    path <- tempfile("rk8s-client-", fileext = ".p12")
+    openssl::write_p12(key = key, cert = certs[[1]],
+                       ca = if (length(certs) > 1) certs[-1],
+                       password = "", path = path)
+    Sys.chmod(path, "0600")
+    path
+  }, error = function(e) {
+    rk8s_abort(paste0("cannot convert client certificate ", cert_file,
+                      " to PKCS#12 for Schannel: ", conditionMessage(e)),
+               "rk8s_config_error")
+  })
+  assign(id, out, envir = p12_cache)
+  out
 }

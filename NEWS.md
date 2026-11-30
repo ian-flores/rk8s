@@ -53,6 +53,16 @@
   its owner, or is cluster-scoped with a namespaced owner. Kubernetes
   would have garbage-collected such an object.
 
+## Windows
+
+* Client-certificate auth now works on Windows, where curl uses Schannel:
+  PEM certificates and keys from the kubeconfig (or an exec plugin) are
+  converted to a temporary PKCS#12 file, the only format Schannel reads.
+* On Schannel, certificate revocation is checked on a best-effort basis.
+  Cluster certificates have no CRL or OCSP endpoints, so a strict check fails
+  every handshake against a cluster with its own CA; kubectl does no
+  revocation checks at all.
+
 ## Errors
 
 * Errors are classed conditions that inherit from `rk8s_error`. HTTP
