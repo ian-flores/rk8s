@@ -46,7 +46,8 @@ cfg$bearer_token()
 
 \item{\code{proxy}}{Optional proxy URL.}
 
-\item{\code{user_agent}}{User-Agent header.}
+\item{\code{user_agent}}{User-Agent header. Defaults to \code{"rk8s/<version>"}
+using the installed package version.}
 
 \item{\code{exec}}{Optional \code{list(command, args, env, apiVersion)} exec plugin.}
 
@@ -55,13 +56,22 @@ on each request to handle rotation - matches in-cluster behaviour).}
 
 \item{\code{context_name}}{Name of the kubeconfig context used, for reference.}
 
-\item{\code{timeout}}{Optional per-request timeout in seconds for ordinary
-(non-streaming) calls. Watches and log streams are not affected.}
+\item{\code{timeout}}{Total time limit in seconds for each ordinary
+(non-streaming) request; default 30. \code{NULL} or \code{Inf} means no limit.
+Watches, \code{kube_logs(follow = TRUE)}, exec, attach and port-forward
+are not affected. A request that times out raises
+\code{rk8s_connection_error} and is not retried.}
 
-\item{\code{max_retries}}{How many times ordinary requests are retried on
-HTTP 429 (any method, honouring \code{Retry-After}) and, for GET/HEAD, on
-500/502/503/504 or connection failures, with jittered exponential
-backoff. \code{0} disables retries.}
+\item{\code{connect_timeout}}{Time limit in seconds for establishing the
+connection of an ordinary request; default 5. \code{NULL} uses libcurl's
+default.}
+
+\item{\code{max_retries}}{How many times an ordinary request is retried, with
+jittered exponential backoff (honouring \code{Retry-After}). GET/HEAD are
+retried on 429, 500/502/503/504 and connection failures; PUT, DELETE
+and server-side apply PATCH on 429 and connection failures; POST and
+other PATCH requests are never retried. \code{0} disables retries. Default
+3. Set \code{options(rk8s.verbose = TRUE)} to log retries.}
 
 \item{\code{namespace}}{Default namespace from the kubeconfig context (or the
 in-cluster service account), or \code{NULL}.}
@@ -104,11 +114,15 @@ Construct a Configuration. All arguments are optional.
   key_file = NULL,
   verify_ssl = TRUE,
   proxy = NULL,
-  user_agent = "rk8s/0.2.0",
+  user_agent = NULL,
   exec = NULL,
   token_file = NULL,
   context_name = NULL,
-  timeout = NULL
+  timeout = 30,
+  connect_timeout = 5,
+  max_retries = 3L,
+  namespace = NULL,
+  tls_server_name = NULL
 )}\if{html}{\out{</div>}}
 }
 
@@ -117,7 +131,18 @@ Construct a Configuration. All arguments are optional.
 \describe{
 \item{\code{host, api_key, username, password, ssl_ca_cert, cert_file, key_file}}{See fields of the same name.}
 
-\item{\code{verify_ssl, proxy, user_agent, exec, token_file, context_name, timeout}}{Likewise.}
+\item{\code{verify_ssl, proxy, exec, token_file, context_name}}{Likewise.}
+
+\item{\code{user_agent}}{User-Agent header; \code{NULL} (default) uses
+\code{"rk8s/<installed version>"}.}
+
+\item{\code{timeout, connect_timeout, max_retries}}{Request timeouts (seconds)
+and retry count; see the fields of the same name.}
+
+\item{\code{namespace}}{Default namespace, or \code{NULL}.}
+
+\item{\code{tls_server_name}}{TLS server name (SNI / certificate check), or
+\code{NULL} to use the host from \code{host}.}
 }
 \if{html}{\out{</div>}}
 }

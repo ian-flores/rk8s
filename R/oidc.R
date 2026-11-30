@@ -28,7 +28,7 @@ oidc_id_token <- function(cfg) {
   if (!is.null(tok) && nzchar(tok) && !jwt_expired(tok)) return(tok)
 
   if (is.null(conf[["refresh-token"]]) || is.null(conf[["idp-issuer-url"]])) {
-    stop("OIDC id-token for kubeconfig user '", ap$user_name %||% "?",
+    oidc_stop("OIDC id-token for kubeconfig user '", ap$user_name %||% "?",
          "' is ", if (is.null(tok) || !nzchar(tok)) "missing" else "expired",
          " and there is no refresh-token/idp-issuer-url to renew it. ",
          "Log in again (or use an exec plugin such as kubelogin).",
@@ -59,7 +59,7 @@ oidc_refresh <- function(conf, base_dir) {
   disco <- httr2::resp_body_json(httr2::req_perform(with_ca(
     httr2::request(paste0(issuer, "/.well-known/openid-configuration")))))
   if (is.null(disco$token_endpoint)) {
-    stop("OIDC discovery for ", issuer, " returned no token_endpoint",
+    oidc_stop("OIDC discovery for ", issuer, " returned no token_endpoint",
          call. = FALSE)
   }
   form <- drop_nulls(list(
@@ -74,7 +74,7 @@ oidc_refresh <- function(conf, base_dir) {
   resp <- httr2::req_perform(req)
   body <- tryCatch(httr2::resp_body_json(resp), error = function(e) list())
   if (httr2::resp_status(resp) >= 400 || is.null(body$id_token)) {
-    stop("OIDC token refresh failed (HTTP ", httr2::resp_status(resp), "): ",
+    oidc_stop("OIDC token refresh failed (HTTP ", httr2::resp_status(resp), "): ",
          body$error_description %||% body$error %||% "no id_token in response",
          call. = FALSE)
   }
@@ -112,4 +112,8 @@ persist_oidc_tokens <- function(path, user_name, conf) {
   yaml::write_yaml(kc, tmp)
   Sys.chmod(tmp, "0600")
   file.rename(tmp, path)
+}
+
+oidc_stop <- function(..., call. = FALSE) {
+  rk8s_abort(paste0(...), "rk8s_config_error")
 }

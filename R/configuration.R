@@ -37,8 +37,9 @@ Configuration <- R6::R6Class(
     verify_ssl = TRUE,
     #' @field proxy Optional proxy URL.
     proxy = NULL,
-    #' @field user_agent User-Agent header.
-    user_agent = "rk8s/0.2.0",
+    #' @field user_agent User-Agent header. Defaults to `"rk8s/<version>"`
+    #'   using the installed package version.
+    user_agent = NULL,
     #' @field exec Optional `list(command, args, env, apiVersion)` exec plugin.
     exec = NULL,
     #' @field token_file Optional path to a file holding a bearer token (reread
@@ -46,13 +47,22 @@ Configuration <- R6::R6Class(
     token_file = NULL,
     #' @field context_name Name of the kubeconfig context used, for reference.
     context_name = NULL,
-    #' @field timeout Optional per-request timeout in seconds for ordinary
-    #'   (non-streaming) calls. Watches and log streams are not affected.
-    timeout = NULL,
-    #' @field max_retries How many times ordinary requests are retried on
-    #'   HTTP 429 (any method, honouring `Retry-After`) and, for GET/HEAD, on
-    #'   500/502/503/504 or connection failures, with jittered exponential
-    #'   backoff. `0` disables retries.
+    #' @field timeout Total time limit in seconds for each ordinary
+    #'   (non-streaming) request; default 30. `NULL` or `Inf` means no limit.
+    #'   Watches, `kube_logs(follow = TRUE)`, exec, attach and port-forward
+    #'   are not affected. A request that times out raises
+    #'   `rk8s_connection_error` and is not retried.
+    timeout = 30,
+    #' @field connect_timeout Time limit in seconds for establishing the
+    #'   connection of an ordinary request; default 5. `NULL` uses libcurl's
+    #'   default.
+    connect_timeout = 5,
+    #' @field max_retries How many times an ordinary request is retried, with
+    #'   jittered exponential backoff (honouring `Retry-After`). GET/HEAD are
+    #'   retried on 429, 500/502/503/504 and connection failures; PUT, DELETE
+    #'   and server-side apply PATCH on 429 and connection failures; POST and
+    #'   other PATCH requests are never retried. `0` disables retries. Default
+    #'   3. Set `options(rk8s.verbose = TRUE)` to log retries.
     max_retries = 3L,
     #' @field namespace Default namespace from the kubeconfig context (or the
     #'   in-cluster service account), or `NULL`.
@@ -71,14 +81,22 @@ Configuration <- R6::R6Class(
     #' @description Construct a Configuration. All arguments are optional.
     #' @param host,api_key,username,password,ssl_ca_cert,cert_file,key_file
     #'   See fields of the same name.
-    #' @param verify_ssl,proxy,user_agent,exec,token_file,context_name,timeout
+    #' @param verify_ssl,proxy,exec,token_file,context_name
     #'   Likewise.
+    #' @param user_agent User-Agent header; `NULL` (default) uses
+    #'   `"rk8s/<installed version>"`.
+    #' @param timeout,connect_timeout,max_retries Request timeouts (seconds)
+    #'   and retry count; see the fields of the same name.
+    #' @param namespace Default namespace, or `NULL`.
+    #' @param tls_server_name TLS server name (SNI / certificate check), or
+    #'   `NULL` to use the host from `host`.
     initialize = function(host = NULL, api_key = NULL, username = NULL,
                           password = NULL, ssl_ca_cert = NULL, cert_file = NULL,
                           key_file = NULL, verify_ssl = TRUE, proxy = NULL,
-                          user_agent = "rk8s/0.2.0", exec = NULL,
+                          user_agent = NULL, exec = NULL,
                           token_file = NULL, context_name = NULL,
-                          timeout = NULL) {
+                          timeout = 30, connect_timeout = 5, max_retries = 3L,
+                          namespace = NULL, tls_server_name = NULL) {
       self$host <- host
       self$api_key <- api_key %||% list()
       self$username <- username
@@ -88,11 +106,15 @@ Configuration <- R6::R6Class(
       self$key_file <- key_file
       self$verify_ssl <- isTRUE(verify_ssl)
       self$proxy <- proxy
-      self$user_agent <- user_agent
+      self$user_agent <- user_agent %||% default_user_agent()
       self$exec <- exec
       self$token_file <- token_file
       self$context_name <- context_name
       self$timeout <- timeout
+      self$connect_timeout <- connect_timeout
+      self$max_retries <- as.integer(max_retries %||% 0L)
+      self$namespace <- namespace
+      self$tls_server_name <- tls_server_name
     },
 
     #' @description Return the current bearer token, refreshing via the exec
@@ -139,6 +161,12 @@ Configuration <- R6::R6Class(
 
 `%||%` <- function(x, y) if (is.null(x)) y else x
 
+default_user_agent <- function() {
+  v <- tryCatch(as.character(utils::packageVersion("rk8s")),
+                error = function(e) NULL)
+  if (is.null(v)) "rk8s" else paste0("rk8s/", v)
+}
+
 # Plain-data snapshot of a Configuration, for recreating it in a child R
 # process (callr). Carries every auth mechanism -- client certs, token files
 # and exec plugins are re-evaluated in the child rather than frozen as a
@@ -151,15 +179,16 @@ config_to_list <- function(cfg) {
     verify_ssl = cfg$verify_ssl, proxy = cfg$proxy,
     user_agent = cfg$user_agent, exec = cfg$exec,
     token_file = cfg$token_file, context_name = cfg$context_name,
-    timeout = cfg$timeout, exec_cluster = cfg$exec_cluster,
+    timeout = cfg$timeout, connect_timeout = cfg$connect_timeout,
+    exec_cluster = cfg$exec_cluster,
     namespace = cfg$namespace, tls_server_name = cfg$tls_server_name,
     auth_provider = cfg$auth_provider, max_retries = cfg$max_retries
   )
 }
 
 config_from_list <- function(x) {
-  extra <- c("exec_cluster", "namespace", "tls_server_name", "auth_provider",
-             "max_retries")
+  extra <- c("exec_cluster", "auth_provider")
+  # do.call() passes explicit NULLs through (timeout = NULL stays "no limit").
   cfg <- do.call(Configuration$new, x[setdiff(names(x), extra)])
   for (f in extra) if (!is.null(x[[f]])) cfg[[f]] <- x[[f]]
   cfg

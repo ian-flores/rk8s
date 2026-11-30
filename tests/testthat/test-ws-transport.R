@@ -23,10 +23,36 @@ test_that("ws_plan builds the URL, auth and subprotocol headers", {
 })
 
 test_that("ws_plan falls back to the system CA bundle, or errors without one", {
-  local_mocked_bindings(system_ca_bundle = function() "/sys/bundle.pem")
+  local_mocked_bindings(system_ca_bundle = function(...) "/sys/bundle.pem")
   expect_equal(ws_plan(plan_cfg(), "/p")$ca, "/sys/bundle.pem")
-  local_mocked_bindings(system_ca_bundle = function() NULL)
-  expect_error(ws_plan(plan_cfg(), "/p"), "needs a CA certificate")
+  local_mocked_bindings(system_ca_bundle = function(...) NULL)
+  expect_error(ws_plan(plan_cfg(), "/p"), "needs a CA certificate",
+               class = "rk8s_config_error")
+})
+
+test_that("on Windows only a kubeconfig CA or SSL_CERT_FILE is used", {
+  withr::local_envvar(SSL_CERT_FILE = "", CURL_CA_BUNDLE = "")
+  expect_null(system_ca_bundle("windows"))
+  expect_error(ws_plan(plan_cfg(), "/p", os = "windows"),
+               "certificate-authority-data", class = "rk8s_config_error")
+  # a kubeconfig CA works as everywhere else
+  expect_equal(ws_plan(plan_cfg(ssl_ca_cert = "/ca.pem"), "/p",
+                       os = "windows")$ca, "/ca.pem")
+  # SSL_CERT_FILE is honoured
+  ca <- withr::local_tempfile(lines = "x")
+  withr::local_envvar(SSL_CERT_FILE = ca)
+  expect_equal(system_ca_bundle("windows"), ca)
+})
+
+test_that("a kubeconfig proxy-url is refused rather than silently ignored", {
+  cfg <- plan_cfg(ssl_ca_cert = "/ca.pem", proxy = "http://proxy:3128")
+  expect_error(ws_plan(cfg, "/p"), "proxy-url", class = "rk8s_config_error")
+})
+
+test_that("basic-auth users get a clear error instead of a 401", {
+  cfg <- plan_cfg(token = NULL, username = "admin", password = "pw",
+                  ssl_ca_cert = "/ca.pem")
+  expect_error(ws_plan(cfg, "/p"), "basic auth", class = "rk8s_config_error")
 })
 
 test_that("insecure-skip-tls-verify disables verification only when asked", {
@@ -38,7 +64,10 @@ test_that("insecure-skip-tls-verify disables verification only when asked", {
 test_that("client-cert-only users get an actionable error", {
   cfg <- plan_cfg(token = NULL, cert_file = "/c.pem", key_file = "/k.pem",
                   ssl_ca_cert = "/ca.pem")
-  expect_error(ws_plan(cfg, "/p"), "only has client-certificate auth")
+  expect_error(ws_plan(cfg, "/p"), "only has client-certificate auth",
+               class = "rk8s_config_error")
+  # and names the way out, with a copy-paste example
+  expect_error(ws_plan(cfg, "/p"), "kube_token\\(k, \"my-sa\"")
   # with a token as well, the token is used
   cfg$api_key <- list(authorization = "Bearer t")
   expect_equal(ws_plan(cfg, "/p")$headers[["Authorization"]], "Bearer t")
@@ -47,61 +76,14 @@ test_that("client-cert-only users get an actionable error", {
 test_that("tls-server-name is refused rather than silently ignored", {
   cfg <- plan_cfg(ssl_ca_cert = "/ca.pem")
   cfg$tls_server_name <- "kubernetes.internal"
-  expect_error(ws_plan(cfg, "/p"), "tls-server-name")
+  expect_error(ws_plan(cfg, "/p"), "tls-server-name",
+               class = "rk8s_config_error")
 })
 
 # ---- against a fake API server over real TLS --------------------------------
 
-# write_cert() makes 4096-bit RSA keys (seconds each), so reuse them.
-test_cert <- local({
-  cache <- list()
-  function(cn, slot = "a") {
-    key <- paste(cn, slot)
-    if (is.null(cache[[key]])) cache[[key]] <<- nanonext::write_cert(cn = cn)
-    cache[[key]]
-  }
-})
-
-# Starts fixtures/fake_kubelet.py with a fresh self-signed certificate for
-# `cn`. Returns the URL, the CA file a client should trust, and a reader for
-# the server's request log.
-local_fake_kubelet <- function(cn = "127.0.0.1", .env = parent.frame()) {
-  skip_on_cran()
-  skip_if_not_installed("nanonext", "1.10.3")
-  skip_if_not_installed("processx")
-  py <- Sys.which("python3")
-  skip_if(!nzchar(py), "python3 not available")
-
-  d <- withr::local_tempdir(.local_envir = .env)
-  cert <- test_cert(cn)
-  writeLines(cert$server[1], file.path(d, "cert.pem"))
-  writeLines(cert$server[2], file.path(d, "key.pem"))
-  portfile <- file.path(d, "port"); logfile <- file.path(d, "log")
-  file.create(logfile)
-  proc <- processx::process$new(
-    py, c(test_path("fixtures", "fake_kubelet.py"), file.path(d, "cert.pem"),
-          file.path(d, "key.pem"), portfile, logfile),
-    stdout = "|", stderr = "|")
-  withr::defer(proc$kill(), envir = .env)
-  # Generous: a cold Python start on a CI Windows runner has taken >10s.
-  deadline <- Sys.time() + 30
-  while (!file.exists(portfile)) {
-    if (!proc$is_alive()) stop("fake kubelet died: ", proc$read_all_error())
-    if (Sys.time() > deadline) stop("fake kubelet did not start")
-    Sys.sleep(0.05)
-  }
-  list(host = paste0("https://127.0.0.1:", readLines(portfile, warn = FALSE)),
-       ca = file.path(d, "cert.pem"),
-       log = function() readLines(logfile))
-}
-
-fake_client <- function(f, token = "good-token", ca = f$ca, verify = TRUE) {
-  ApiClient$new(Configuration$new(
-    host = f$host, api_key = list(authorization = paste("Bearer", token)),
-    ssl_ca_cert = ca, verify_ssl = verify))
-}
-
 test_that("pod_exec runs over verified TLS: stdout, stderr, stdin, exit code", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   cl <- fake_client(f)
 
@@ -123,6 +105,7 @@ test_that("pod_exec runs over verified TLS: stdout, stderr, stdin, exit code", {
 })
 
 test_that("stdin EOF needs v5; against a v4-only server the session is bounded", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   # v5 (preferred) closes stdin, so `cat` finishes.
   f <- local_fake_kubelet()
   r <- pod_exec(fake_client(f), "ns", "pod", "cat", stdin_data = "x", timeout = 10)
@@ -141,6 +124,7 @@ test_that("stdin EOF needs v5; against a v4-only server the session is bounded",
 })
 
 test_that("exec ends promptly however the server closes the connection", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   for (mode in c("abrupt", "graceful", "tcp")) {
     withr::local_envvar(FAKE_CLOSE_MODE = mode)
     f <- local_fake_kubelet()
@@ -155,19 +139,28 @@ test_that("an untrusted server certificate is refused before the token is sent",
   f <- local_fake_kubelet()
   other <- withr::local_tempfile(fileext = ".pem")
   writeLines(test_cert("127.0.0.1", slot = "other")$client[1], other)
-  expect_error(pod_exec(fake_client(f, ca = other), "ns", "pod", "ls"),
-               "could not open WebSocket.*Cryptographic error")
+  # The pod GET (curl) fails the TLS handshake before anything is sent.
+  expect_error(pod_exec(fake_client(f, ca = other), "ns", "pod", "ls"))
   Sys.sleep(0.2)
-  expect_false(any(grepl("^REQUEST", f$log())))
+  expect_false(any(grepl("^(REQUEST|HTTP)", f$log())))
+  # and the WebSocket dial on its own refuses it too, with the TLS hint
+  expect_error(ws_connect(fake_client(f, ca = other)$configuration,
+                          "/api/v1/namespaces/ns/pods/pod/exec", "command=ls"),
+               "could not open WebSocket.*Cryptographic error.*did not verify",
+               class = "rk8s_connection_error")
+  Sys.sleep(0.2)
+  expect_false(any(grepl("^(REQUEST|HTTP)", f$log())))
 })
 
 test_that("a certificate for another hostname is refused", {
   f <- local_fake_kubelet(cn = "kubernetes.invalid")
   # The CA is the server's own cert, so the chain verifies; only the name
   # (kubernetes.invalid vs 127.0.0.1) is wrong.
-  expect_error(pod_exec(fake_client(f), "ns", "pod", "ls"), "Cryptographic error")
+  expect_error(pod_exec(fake_client(f), "ns", "pod", "ls"))
+  expect_error(ws_connect(fake_client(f)$configuration, "/p"),
+               "Cryptographic error")
   Sys.sleep(0.2)
-  expect_false(any(grepl("^REQUEST", f$log())))
+  expect_false(any(grepl("^(REQUEST|HTTP)", f$log())))
 })
 
 test_that("insecure-skip-tls-verify still connects when explicitly set", {
@@ -177,14 +170,22 @@ test_that("insecure-skip-tls-verify still connects when explicitly set", {
   expect_equal(r$exit_code, 0L)
 })
 
-test_that("a rejected token surfaces as a connection error", {
+test_that("a rejected token surfaces as the API server's 401", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   expect_error(pod_exec(fake_client(f, token = "bad"), "ns", "pod", "ls"),
-               "could not open WebSocket")
-  expect_true(any(grepl("auth=Bearer bad", f$log())))
+               class = "rk8s_api_error")
+  expect_true(any(grepl("^HTTP GET .* auth=Bearer bad", f$log())))
+  # a refused upgrade on its own is a connection error without the TLS hint
+  e <- tryCatch(ws_connect(fake_client(f, token = "bad")$configuration,
+                           "/api/v1/namespaces/ns/pods/pod/exec"),
+                error = function(e) e)
+  expect_s3_class(e, "rk8s_connection_error")
+  expect_no_match(conditionMessage(e), "certificate|Cryptographic")
 })
 
 test_that("PodPortForwardSession round-trips bytes and swallows port headers", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   pf <- pod_port_forward_open(fake_client(f), "ns", "pod", ports = 8080)
   withr::defer(pf$close())
@@ -200,6 +201,7 @@ test_that("PodPortForwardSession round-trips bytes and swallows port headers", {
 })
 
 test_that("pod_port_forward bridges a local TCP port through the WebSocket", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   skip_if_not_installed("callr")
   # The bridge runs in a child process that loads the *installed* rk8s.

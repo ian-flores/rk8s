@@ -4,22 +4,33 @@
 \name{rk8s-package}
 \alias{rk8s}
 \alias{rk8s-package}
-\title{rk8s: Kubernetes client for R}
+\title{rk8s: a client for the Kubernetes API}
 \description{
-rk8s ports the Kubernetes Python client and Go client-go to R. The package
-layout mirrors the Python client:
+rk8s talks to a Kubernetes cluster from R. It has three layers:
 }
 \details{
 \itemize{
-\item A hand-written runtime in \verb{R/} - \link{Configuration}, \link{ApiClient},
-\code{\link[=load_kube_config]{load_kube_config()}}, \code{\link[=load_incluster_config]{load_incluster_config()}}, \link{Watch}, \link{DynamicClient},
-\code{\link[=create_from_yaml]{create_from_yaml()}}.
-\item Typed API and model classes under \verb{R/gen/}, code-generated from the
-Kubernetes OpenAPI specification by the generator in \verb{tools/gen/}.
+\item Verbs on a \code{\link[=kube]{kube()}} session for everyday work: \code{\link[=kube_get]{kube_get()}},
+\code{\link[=kube_apply]{kube_apply()}}, \code{\link[=kube_create]{kube_create()}}, \code{\link[=kube_patch]{kube_patch()}}, \code{\link[=kube_delete]{kube_delete()}},
+\code{\link[=kube_scale]{kube_scale()}}, \code{\link[=kube_logs]{kube_logs()}}, \code{\link[=kube_watch]{kube_watch()}}, \code{\link[=kube_exec]{kube_exec()}} and
+\code{\link[=kube_port_forward]{kube_port_forward()}}. They take manifests as YAML or R lists, and
+resolve resource names (custom resources included) through API
+discovery; see \code{\link[=kube_resources]{kube_resources()}}.
+\item Building blocks for controllers: \link{Watch}, \link{Informer}, \link{WorkQueue},
+\code{\link[=run_as_leader]{run_as_leader()}}, and a \link{Manager} that runs reconcile functions.
+\code{\link[=use_operator]{use_operator()}} writes an operator project to start from.
+\item Typed API classes (\code{CoreV1Api}, ...) and model classes (\code{V1Pod}, ...)
+generated from the Kubernetes 1.31 OpenAPI specification, with method
+names matching the official Python client. Newer API groups are
+reachable through the verbs and \link{DynamicClient}.
 }
 
-Do not hand-edit files under \verb{R/gen/}; regenerate via
-\verb{Rscript tools/gen/generate.R}.
+Connection settings come from a kubeconfig (\code{\link[=load_kube_config]{load_kube_config()}}) or the
+in-cluster ServiceAccount (\code{\link[=load_incluster_config]{load_incluster_config()}}). Errors are classed
+conditions; see \link{rk8s-conditions}.
+
+The generated files (\code{R/gen_*.R}) are written by \code{tools/gen/generate.R}
+in the source repository; edit the generator, not those files.
 }
 \seealso{
 Useful links:

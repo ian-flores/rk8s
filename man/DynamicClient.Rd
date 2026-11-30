@@ -14,7 +14,22 @@ Discovers the API surface at runtime (GVR -> REST path) via \verb{/api} and
 CustomResourceDefinitions. Mirrors \code{kubernetes.dynamic.DynamicClient} in the
 Python client and \code{dynamic.Interface} in client-go.
 
-Discovery is cached on first access.
+Discovery is cached on first access; call \verb{$invalidate_cache()} after
+installing a CRD.
+
+\verb{$resource()} returns a \code{DynamicResource} with these methods:
+\itemize{
+\item \code{list(namespace = NULL, label_selector, field_selector, ..., page_size)}:
+every page of the collection, combined. \code{namespace = NULL} lists across
+all namespaces. Each item has \code{apiVersion} and \code{kind} filled in.
+\item \code{get(name, namespace)}, \code{create(body, namespace)},
+\code{replace(name, body, namespace)}, \code{patch(name, body, namespace, patch_type)}, \code{delete(name, namespace, body)}: single-object calls. On a
+namespaced resource a \code{NULL} namespace falls back to the resource's
+\code{default_namespace} field (set by \code{\link[=kube]{kube()}} sessions to the session
+namespace) and otherwise is an error.
+\item \code{watch(namespace = NULL, callback, ...)}: a \link{Watch}; \code{NULL} watches all
+namespaces.
+}
 }
 \examples{
 \dontrun{
@@ -28,6 +43,9 @@ pods$list(namespace = "kube-system")
 # CustomResource:
 foos <- dc$resource("example.com/v1", "Foo")
 foos$get("my-foo", namespace = "default")
+
+# By name, the way kubectl resolves them:
+dc$resolve("deploy")
 }
 }
 \section{Public fields}{
@@ -42,6 +60,8 @@ foos$get("my-foo", namespace = "default")
 \itemize{
 \item \href{#method-DynamicClient-new}{\code{DynamicClient$new()}}
 \item \href{#method-DynamicClient-resource}{\code{DynamicClient$resource()}}
+\item \href{#method-DynamicClient-api_resources}{\code{DynamicClient$api_resources()}}
+\item \href{#method-DynamicClient-resolve}{\code{DynamicClient$resolve()}}
 \item \href{#method-DynamicClient-invalidate_cache}{\code{DynamicClient$invalidate_cache()}}
 \item \href{#method-DynamicClient-clone}{\code{DynamicClient$clone()}}
 }
@@ -78,9 +98,59 @@ methods.
 \describe{
 \item{\code{api_version}}{E.g. "v1", "apps/v1", "example.com/v1".}
 
-\item{\code{kind}}{E.g. "Pod", "Deployment", "MyCustomResource".}
+\item{\code{kind}}{E.g. "Pod", "Deployment", "MyCustomResource". Matched
+exactly first, then case-insensitively against the kind and the
+plural name.}
 }
 \if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-DynamicClient-api_resources"></a>}}
+\if{latex}{\out{\hypertarget{method-DynamicClient-api_resources}{}}}
+\subsection{Method \code{api_resources()}}{
+Every resource the server offers, at each API group's
+preferred version (what \verb{kubectl api-resources} shows). Subresources
+such as \code{pods/log} are left out.
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{DynamicClient$api_resources(refresh = FALSE)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{refresh}}{If \code{TRUE}, re-run discovery instead of using the cache.}
+}
+\if{html}{\out{</div>}}
+}
+\subsection{Returns}{
+A list of entries with \code{name}, \code{singular_name}, \code{short_names},
+\code{kind}, \code{group}, \code{version}, \code{api_version}, \code{namespaced}, \code{verbs}.
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-DynamicClient-resolve"></a>}}
+\if{latex}{\out{\hypertarget{method-DynamicClient-resolve}{}}}
+\subsection{Method \code{resolve()}}{
+Resolve a name the way \code{kubectl} does: plural
+(\code{"deployments"}), singular (\code{"deployment"}), short name
+(\code{"deploy"}), kind (\code{"Deployment"}), or any of those qualified by
+group (\code{"deployments.apps"}). Matching is case-insensitive and uses
+discovery. Signals an \code{rk8s_unknown_resource} error with close
+matches when nothing matches.
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{DynamicClient$resolve(name)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{name}}{The name to resolve.}
+}
+\if{html}{\out{</div>}}
+}
+\subsection{Returns}{
+\code{list(apiVersion, kind)}.
 }
 }
 \if{html}{\out{<hr>}}

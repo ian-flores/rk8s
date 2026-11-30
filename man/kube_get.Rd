@@ -11,38 +11,55 @@ kube_get(
   namespace = k$namespace,
   label_selector = NULL,
   field_selector = NULL,
-  ...
+  ...,
+  missing_ok = FALSE
 )
 }
 \arguments{
 \item{k}{A \link{Kube} session.}
 
-\item{ref}{Resource ref - kind alias (\code{"pods"}), \code{"kind/name"}, or
-explicit \code{"apiVersion:Kind"} / \code{c(apiVersion, Kind)}.}
+\item{ref}{Resource reference: a resource name (\code{"pods"}, \code{"po"},
+\code{"deployments.apps"}, a CRD plural), \code{"kind/name"}, or explicit
+\code{"apiVersion:Kind"} / \code{"apiVersion:Kind/name"} / \code{c(apiVersion, Kind)}.
+See \code{\link[=kube]{kube()}}.}
 
 \item{name}{Optional resource name (overrides any name in \code{ref}).}
 
-\item{namespace}{Namespace (defaults to \code{k$namespace}).}
+\item{namespace}{Namespace (defaults to \code{k$namespace}). For a collection,
+\code{NULL} lists across all namespaces; for a single object, \code{NULL} uses
+\code{k$namespace}. Ignored for cluster-scoped resources.}
 
-\item{label_selector, field_selector}{Optional selectors for list calls.}
+\item{label_selector, field_selector}{Optional selectors for list calls:
+a string (\code{"app=web,tier!=db"}), a named character vector, or a named
+list (\code{list(app = "web")}, sent as \code{app=web}).}
 
 \item{...}{Extra query parameters passed through to the API.}
+
+\item{missing_ok}{If \code{TRUE}, fetching a single object that does not exist
+returns \code{NULL} instead of raising a not-found error.}
 }
 \value{
-A list (one object when fetching by name; a \verb{*List} envelope
-otherwise) carrying the server response. Wrap with \code{\link[=as.data.frame]{as.data.frame()}}
-or \code{tibble::as_tibble()} for tabular display.
+One object (class \code{rk8s_object}) when fetching by name; otherwise
+the \verb{*List} envelope (class \code{rk8s_list}) whose \code{items} each carry
+\code{apiVersion} and \code{kind}. Use \code{\link[=as.data.frame]{as.data.frame()}} on a list for a table
+(namespace, name, kind, age, status); for a tibble, call
+\code{tibble::as_tibble(as.data.frame(x))}.
 }
 \description{
 If \code{name} is given (or embedded in \code{ref} as \code{"kind/name"}), returns a
-single object. Otherwise lists the collection.
+single object. Otherwise lists the collection, fetching every page
+(\code{limit}/\code{continue}) so large collections come back whole; \code{\link[=kube_list]{kube_list()}}
+pages the same way.
 }
 \examples{
 \dontrun{
 k <- kube()
 kube_get(k, "pods", namespace = "default")
+kube_get(k, "pods", namespace = NULL)          # all namespaces
+kube_get(k, "pods", label_selector = list(app = "web"))
 kube_get(k, "pod", "nginx-abc", namespace = "default")
 kube_get(k, "deployment/nginx", namespace = "default")
-kube_get(k, "apps/v1:Deployment", namespace = "default")
+kube_get(k, "apps/v1:Deployment/nginx", namespace = "default")
+kube_get(k, "configmap/maybe", missing_ok = TRUE)   # NULL if absent
 }
 }

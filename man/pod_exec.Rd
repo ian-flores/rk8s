@@ -15,15 +15,18 @@ pod_exec(
 )
 }
 \arguments{
-\item{client}{An \link{ApiClient} (typically \code{kube()$client}).}
+\item{client}{An \link{ApiClient} (typically \code{kube()$client}) or a \code{Kube}
+session from \code{\link[=kube]{kube()}}.}
 
 \item{namespace}{Namespace of the pod.}
 
 \item{name}{Pod name.}
 
-\item{command}{Character vector: the command and its arguments.}
+\item{command}{Character vector: the command and its arguments, one
+element each (\code{c("ls", "-la")}, not \code{"ls -la"}). No shell is involved;
+use \code{c("sh", "-c", "...")} for shell syntax.}
 
-\item{container}{Optional container name (required if the pod has more
+\item{container}{Optional container name (see above for pods with more
 than one container).}
 
 \item{stdin_data}{Optional character or raw vector to send on stdin
@@ -34,17 +37,40 @@ exceed it are forcibly closed; \code{timed_out = TRUE} is set on the result.}
 }
 \value{
 A list with \code{stdout} (character), \code{stderr} (character),
-\code{exit_code} (integer or \code{NA}), and \code{timed_out} (logical).
+\code{exit_code} (integer, or \code{NA} if the session timed out or ended without
+a status), and \code{timed_out} (logical).
 }
 \description{
 Higher-level one-shot wrapper over \code{\link[=pod_exec_open]{pod_exec_open()}} for the common case:
 "run this and tell me what happened". Blocks until the remote command
-exits and the connection closes.
+exits and the connection closes. \code{\link[=kube_exec]{kube_exec()}} is the same call on a
+\code{Kube} session, with the namespace defaulting to the session's.
 }
+\details{
+A command that runs and exits non-zero is not an error: its exit code is
+returned. A command that cannot be started at all (for example, the
+executable does not exist in the container) raises an \code{rk8s_exec_error}
+carrying the kubelet's message (\verb{$status} holds the \code{metav1.Status}).
+}
+\section{Authentication}{
+
+Exec and port-forward use a WebSocket client (\code{nanonext}) that sends a
+bearer token, so not every kubeconfig user works:
+\itemize{
+\item works: \code{token}, \code{tokenFile}, exec plugins (EKS, GKE, AKS, ...), OIDC
+\code{auth-provider}, in-cluster ServiceAccount tokens, and sessions made
+with \code{\link[=kube_token]{kube_token()}};
+\item does not work: client certificates (the kind / minikube default; use
+\code{\link[=kube_token]{kube_token()}}), basic auth (\code{username}/\code{password}), a cluster
+\code{proxy-url}, and \code{tls-server-name}. These raise an \code{rk8s_config_error}
+before any connection is made.
+}
+}
+
 \examples{
 \dontrun{
 k <- kube()
-r <- pod_exec(k$client, "default", "nginx-abc", c("ls", "-la", "/"))
+r <- pod_exec(k, "default", "nginx-abc", c("ls", "-la", "/"))
 cat(r$stdout); message("exit ", r$exit_code)
 }
 }

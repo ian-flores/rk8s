@@ -1,15 +1,17 @@
 Package: rk8s
 Type: Package
-Title: Kubernetes Client for R
-Version: 0.2.1
+Title: Client for the 'Kubernetes' API
+Version: 0.2.1.9000
 Authors@R: person("Ian", "Flores Siaca", email = "iflores.siaca@gmail.com", role = c("aut", "cre"))
-Description: An R client for the Kubernetes API. Provides a high-level
-    verb-based interface (kube_get, kube_apply, kube_logs, kube_watch,
-    ...) and a typed/generated layer mirroring the Kubernetes Python
-    client and Go client-go: a hand-written runtime (configuration,
-    authentication, watch, informer, dynamic client, leader election,
-    pod exec/port-forward over WebSocket) plus typed API and model
-    classes code-generated from the Kubernetes OpenAPI specification.
+Description: A client for the 'Kubernetes' API
+    <https://kubernetes.io/docs/reference/kubernetes-api/>. Verbs such as
+    kube_get(), kube_apply(), kube_patch(), kube_logs(), kube_watch() and
+    kube_exec() work with plain R lists and YAML, and resolve resource
+    names, including custom resources, through API discovery. Typed API
+    and model classes are generated from the 'Kubernetes' 'OpenAPI'
+    specification. A toolkit for controllers and operators provides
+    watches, informer caches, work queues, leader election, a manager
+    that runs reconcile functions, and a project scaffold.
 License: Apache License (>= 2)
 URL: https://ian-flores.github.io/rk8s/, https://github.com/ian-flores/rk8s
 BugReports: https://github.com/ian-flores/rk8s/issues

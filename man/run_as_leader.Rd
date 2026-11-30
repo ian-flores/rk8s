@@ -20,7 +20,7 @@ run_as_leader(
 )
 }
 \arguments{
-\item{client}{An \link{ApiClient}.}
+\item{client}{An \link{ApiClient}, or a \link{Kube} session (its client is used).}
 
 \item{lease_name}{Name of the Lease object (created if missing).}
 
@@ -34,7 +34,8 @@ same holder and will never contest each other.}
 the lease, with a leader handle (see Details) as its only argument.}
 
 \item{on_stopped_leading}{Function called once, with no arguments, when
-this caller loses the lease (always paired with \code{on_started_leading}).}
+leadership ends for any reason: the callback returned or errored, or
+the lease was lost (always paired with \code{on_started_leading}).}
 
 \item{on_new_leader}{Optional \verb{function(identity)} called whenever the
 observed leader changes (including this caller becoming leader).}
@@ -55,9 +56,7 @@ successor does not have to wait for it to expire (default \code{TRUE}).}
 \item{on_wait}{Optional \verb{function(seconds)} called instead of
 \code{\link[=Sys.sleep]{Sys.sleep()}} between attempts while waiting for the lease. Use it to
 keep doing other work (such as answering health checks) on a standby
-replica; it may signal a condition to stop waiting.
-
-Requires \verb{lease_duration_seconds > renew_deadline_seconds > retry_period_seconds}, as in client-go.}
+replica; it may signal a condition to stop waiting.}
 }
 \value{
 Invisibly, \code{TRUE} once this caller has held and given up
@@ -90,6 +89,8 @@ Errors other than lost leadership are re-raised after this cleanup.
 
 A callback that takes no arguments is still supported, but it then has no
 way to learn that leadership was lost while it runs.
+
+The timings must satisfy \verb{lease_duration_seconds > renew_deadline_seconds > retry_period_seconds}, as in client-go.
 }
 \examples{
 \dontrun{

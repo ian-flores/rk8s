@@ -31,7 +31,10 @@ objects and the leader election Lease. Lowercase letters, digits and
 
 \item{version}{API version of the custom resource.}
 
-\item{plural}{Plural resource name (default: lowercase \code{kind} + "s").}
+\item{plural}{Plural resource name. The default is the lowercase \code{kind}
+made plural by the usual English rules: \code{"Policy"} becomes
+\code{"policies"}, \code{"Box"} \code{"boxes"}, \code{"Site"} \code{"sites"}. Pass it for
+irregular words.}
 
 \item{namespace}{Namespace to install the operator into.}
 
@@ -64,8 +67,11 @@ Files written (relative to \code{path}):
 \itemize{
 \item \code{operator.R}: the controller. It connects in-cluster when run in a pod
 and through your kubeconfig otherwise, so you can run it locally with
-\verb{Rscript operator.R} while developing.
-\item \code{Dockerfile}: builds the image on \code{rocker/r-ver}.
+\verb{Rscript operator.R} while developing. It logs one line per reconcile,
+and exits cleanly with a message when interrupted (Ctrl-C).
+\item \code{Dockerfile}: builds the image on \code{rocker/r-ver}, with rk8s and its
+optional dependencies for operators (\code{callr} for leader election,
+\code{mirai} for \code{workers > 1}).
 \item \code{deploy/crd.yaml}, \code{deploy/rbac.yaml}, \code{deploy/deployment.yaml}.
 }
 

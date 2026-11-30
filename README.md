@@ -13,15 +13,17 @@ kube_get(k, "pods")
 rk8s reads your kubeconfig the way kubectl does, so if `kubectl get pods`
 works, so does the code above.
 
-Most of the time you'll use a handful of verbs: `kube_get()`,
-`kube_apply()`, `kube_logs()`, `kube_scale()`, `kube_watch()` and
-`kube_delete()`. They take manifests as YAML or plain R lists. Behind them
-is a client generated from the Kubernetes OpenAPI spec (`CoreV1Api`,
-`V1Pod` and so on, 944 operations in all) for anything the verbs don't
-cover.
+Most of the time you'll use the verbs: `kube_get()`, `kube_apply()`,
+`kube_create()`, `kube_patch()`, `kube_delete()`, `kube_scale()`,
+`kube_logs()`, `kube_watch()`, `kube_exec()` and `kube_port_forward()`.
+They take manifests as YAML or plain R lists. Behind them is a client
+generated from the Kubernetes 1.31 OpenAPI spec (`CoreV1Api`, `V1Pod` and
+so on, 944 operations in all) for anything the verbs don't cover.
 
-There's also what you need to run a controller in R: watches, an
-informer cache, and leader election on a Lease.
+For controllers and operators there are watches, an informer cache,
+leader election on a Lease, and a `Manager` that runs your reconcile
+function for each changed object. `use_operator()` writes a project to
+start from.
 
 ## Installation
 
@@ -31,16 +33,24 @@ rk8s isn't on CRAN yet. Install it from GitHub:
 remotes::install_github("ian-flores/rk8s")
 ```
 
-For `pod_exec()` and `pod_port_forward()` you also need `nanonext`, and
-for leader election `callr`.
+Some features need packages that aren't installed with it:
+
+| Feature | Needs |
+|---|---|
+| `kube_exec()`, `pod_exec()` | `nanonext` |
+| `kube_port_forward()`, `pod_port_forward()` | `nanonext` and `callr` |
+| Leader election (`run_as_leader()`, `Manager$run(leader_election =)`) | `callr` |
+| Parallel reconciles (`Manager$controller(workers =)`) | `mirai` |
 
 ## Usage
 
 `kube()` uses `$KUBECONFIG` (or `~/.kube/config`) and the current context.
 Its `context`, `config_file` and `namespace` arguments change that.
+Printing the session shows which cluster, namespace and user it uses.
 
 ```r
 k <- kube()
+k
 
 kube_apply(k, "
   apiVersion: apps/v1
@@ -58,13 +68,16 @@ kube_apply(k, "
 kube_get(k, "deployment/nginx")
 as.data.frame(kube_get(k, "pods"))
 
-kube_scale(k, "deployment", "nginx", replicas = 5)
-cat(kube_logs(k, "nginx-abc", tail = 50))
+kube_scale(k, "deployment/nginx", 5)
+kube_patch(k, "deployment/nginx",
+           patch = list(metadata = list(labels = list(team = "web"))))
+cat(kube_logs(k, "deployment/nginx", tail = 50))
 kube_delete(k, "deployment/nginx")
 ```
 
 `kube_apply()` does a server-side apply, and also takes a file path or an
-R list:
+R list. `kube_create()` is a plain create that fails if the object
+exists.
 
 ```r
 kube_apply(k, "deployment.yaml")
@@ -75,10 +88,21 @@ kube_apply(k, list(
 ))
 ```
 
-You can name a resource as `"pods"`, `"pod"`, `"po"`,
-`"deployment/nginx"`, `"apps/v1:Deployment"` or
-`c("apps/v1", "Deployment")`. Custom resources work the same way; rk8s
-looks up where they live through API discovery.
+In a manifest built in R, a length-one vector is sent as a single value,
+not an array. Write fields that Kubernetes expects as arrays with
+`list()` or `I()`: `command = list("sh")`, `args = I("-c")`. YAML
+sequences are always arrays, so `command: ["sh"]` needs nothing special.
+
+You can name a resource the way kubectl does: `"pods"`, `"pod"`, `"po"`,
+`"Deployment"`, `"deployments.apps"`, or, for a custom resource, its
+plural, singular or short name (`"sites"`). Add `/name` for one object
+(`"deployment/nginx"`). The explicit forms `"apps/v1:Deployment"` and
+`c("apps/v1", "Deployment")` work too. Names rk8s doesn't know are looked
+up through API discovery; `kube_resources(k)` lists everything the
+cluster serves.
+
+The verbs use the session's namespace unless you pass `namespace`.
+`namespace = NULL` means all namespaces when listing or watching.
 
 ### Watching
 
@@ -89,13 +113,14 @@ kube_watch(k, "pods", timeout_seconds = 30, on_event = function(type, obj) {
 })
 ```
 
+An error in `on_event` ends the watch and is raised again; pass
+`on_error = "warn"` to turn it into a warning and keep going.
+
 For a controller you usually want an informer instead. It lists once,
 keeps a local copy up to date from a watch, and calls your handlers:
 
 ```r
-inf <- Informer$new(k$client,
-  resource_path = "/api/v1/namespaces/default/pods",
-  object_from_list = V1Pod$from_list)
+inf <- kube_informer(k, "deployments", namespace = "default")
 
 inf$add_event_handler(
   on_add    = function(obj) message("add: ", obj$metadata$name),
@@ -112,7 +137,7 @@ If you run several copies of a controller, only one should act at a
 time:
 
 ```r
-run_as_leader(k$client,
+run_as_leader(k,
   lease_name = "my-controller",
   lease_namespace = "kube-system",
   identity = paste0(Sys.info()[["nodename"]], "-", Sys.getpid()),
@@ -128,33 +153,83 @@ run_as_leader(k$client,
 
 A background process keeps renewing the lease. `leader$check()` throws as
 soon as the lease is lost, which ends your loop before another replica
-takes over, so call it often.
+takes over, so call it often. `Manager$run(leader_election =)` does this
+for you; see `vignette("operators")`.
 
 ### Exec and port-forward
 
 ```r
-r <- pod_exec(k$client, "default", "nginx-abc", c("ls", "/"))
+r <- kube_exec(k, "nginx-abc", c("ls", "/"))
 cat(r$stdout)
 r$exit_code
 
-fwd <- pod_port_forward(k$client, "default", "nginx-abc", remote_port = 80)
-httr2::req_perform(httr2::request(paste0("http://127.0.0.1:", fwd$port)))
+fwd <- kube_port_forward(k, "nginx-abc", "8080:80")
+httr2::req_perform(httr2::request("http://127.0.0.1:8080"))
 fwd$close()
 ```
 
-These run over a WebSocket, which has to authenticate with a token.
-The default users that kind, minikube and kubeadm create only have a
-client certificate, so with those you'll need a ServiceAccount token:
+The command is a vector of arguments, not a shell line: use
+`c("sh", "-c", "ls / | wc -l")` for shell syntax. A command that exits
+non-zero returns its exit code; one that can't be started raises an
+`rk8s_exec_error`.
+
+These run over a WebSocket, which can only send a bearer token. Which
+kubeconfig users work:
+
+| User authenticates with | Exec and port-forward |
+|---|---|
+| `token`, `tokenFile` | yes |
+| exec plugin (EKS, GKE, AKS and others) | yes |
+| `oidc` auth-provider | yes |
+| in-cluster ServiceAccount | yes |
+| client certificate (kind, minikube, kubeadm defaults) | no, use `kube_token()` |
+| basic auth | no, use `kube_token()` |
+
+A cluster with `proxy-url` or `tls-server-name` isn't supported for
+these either. Each unsupported case gives an `rk8s_config_error` before
+anything is sent.
+
+With a client-certificate user, mint a ServiceAccount token and use the
+session `kube_token()` returns:
 
 ```r
-# kubectl create serviceaccount rk8s-dev
-# kubectl create clusterrolebinding rk8s-dev --clusterrole=edit \
-#   --serviceaccount=default:rk8s-dev
-cfg <- load_kube_config()
-cfg$api_key <- list(authorization = paste(
-  "Bearer", system("kubectl create token rk8s-dev", intern = TRUE)))
-k <- kube(client = ApiClient$new(cfg))
+# once:
+#   kubectl create serviceaccount rk8s-dev
+#   kubectl create rolebinding rk8s-dev --clusterrole=edit \
+#     --serviceaccount=default:rk8s-dev
+kt <- kube_token(k, "rk8s-dev", namespace = "default")
+kube_exec(kt, "nginx-abc", c("nginx", "-v"))
 ```
+
+The token lasts an hour by default (`duration =` changes that, within
+what the API server allows) and isn't renewed; call `kube_token()` again
+when it expires.
+
+### Errors
+
+Errors from rk8s are conditions with classes you can catch by name. An
+HTTP error has a class for its status, such as `rk8s_not_found` (404),
+`rk8s_forbidden` (403), `rk8s_conflict` (409) or `rk8s_invalid` (422),
+plus `rk8s_http_<code>` and `rk8s_api_error`. Its fields include
+`status`, `reason`, `body` and `path`.
+
+```r
+pod <- tryCatch(kube_get(k, "pod/web"), rk8s_not_found = function(e) NULL)
+# the same thing:
+pod <- kube_get(k, "pod/web", missing_ok = TRUE)
+```
+
+Other failures have their own classes: `rk8s_connection_error` (the API
+server couldn't be reached or timed out), `rk8s_config_error` (a problem
+with the kubeconfig), `rk8s_unknown_resource` (a resource name nothing
+matches; the message suggests close ones) and `rk8s_exec_error`. All of
+them inherit from `rk8s_error`. `?"rk8s-conditions"` lists every class.
+
+Ordinary requests time out after 30 seconds (5 to connect) and are
+retried up to 3 times when that's safe: reads on 429, 5xx and dropped
+connections, and PUT, DELETE and server-side apply on 429 and dropped
+connections. POST is never retried. `kube(timeout =, max_retries =)`
+changes the limits, and `options(rk8s.verbose = TRUE)` logs each retry.
 
 ### The generated API
 
@@ -180,17 +255,38 @@ AppsV1Api$new(k$client)$create_namespaced_deployment(
   namespace = "default", body = dep)
 ```
 
+API groups added after Kubernetes 1.31 have no generated classes, but
+the verbs reach them through discovery, or with `"group/version:Kind"`.
+
 ## Authentication
 
 rk8s supports what's commonly found in kubeconfig files: tokens and token
 files, client certificates, basic auth, exec plugins (EKS, GKE,
 kubelogin and others), the `oidc` auth-provider, `proxy-url`,
 `tls-server-name`, `insecure-skip-tls-verify`, and a `KUBECONFIG` that
-lists several files. Inside a pod, use the ServiceAccount instead:
+lists several files. Exec and port-forward support fewer of these; see
+the table above. Inside a pod, use the ServiceAccount instead:
 
 ```r
 k <- kube(client = ApiClient$new(load_incluster_config()))
 ```
+
+## Troubleshooting
+
+* **`rk8s_unknown_resource` for a custom resource.** Check the CRD is
+  installed and `Established` (`kubectl get crd`), and that the name
+  appears in `kube_resources(k)`.
+* **`rk8s_forbidden` (403).** The user or ServiceAccount lacks RBAC for
+  that verb on that resource. The message names both; `kubectl auth
+  can-i <verb> <resource>` confirms it.
+* **Exec or port-forward fails with a client-certificate error.** Use
+  `kube_token()`, as shown above.
+* **A 500 mentioning `expected list` when applying from R.** A field that
+  should be an array was given as a length-one vector; wrap it in
+  `list()` or `I()`.
+* **A request times out.** The default limit is 30 seconds. Raise it with
+  `kube(timeout = 120)` for slow calls, and check the server address with
+  `print(k)`.
 
 ## Development
 

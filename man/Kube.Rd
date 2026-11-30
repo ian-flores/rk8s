@@ -10,7 +10,9 @@ kube(
   context = NULL,
   namespace = NULL,
   client = NULL,
-  field_manager = "rk8s"
+  field_manager = "rk8s",
+  timeout = NULL,
+  max_retries = NULL
 )
 }
 \arguments{
@@ -27,45 +29,71 @@ and \code{context} are ignored.}
 
 \item{field_manager}{Field manager used by \code{\link[=kube_apply]{kube_apply()}} (defaults to
 \code{"rk8s"}).}
+
+\item{timeout}{Total time limit in seconds for each ordinary
+(non-streaming) request, or \code{Inf} for none. \code{NULL} keeps the
+\link{Configuration} value (default 30). Watches, followed logs, exec and
+port-forward are not affected.}
+
+\item{max_retries}{Retries for transient failures (see
+\link{rk8s-conditions}). \code{NULL} keeps the \link{Configuration} value (default 3).}
 }
 \value{
-A \code{Kube} object.
+A \code{Kube} object. Printing it shows the context, server,
+namespace and user.
 }
 \description{
-Returns a \code{Kube} object - a thin wrapper over \link{ApiClient} and
-\link{DynamicClient} that lets you write idiomatic R against the cluster
-without touching the typed \verb{V1*} model classes:
+Returns a \code{Kube} object: a thin wrapper over \link{ApiClient} and
+\link{DynamicClient} for working with the cluster through plain R lists
+instead of the typed \verb{V1*} model classes:
 }
 \details{
 \preformatted{
 k <- kube()                                   # ~/.kube/config
 kube_get(k, "pods", namespace = "default")
 kube_apply(k, "deployment.yaml")
-kube_logs(k, "nginx-abc", namespace = "default")
+kube_logs(k, "deployment/nginx", namespace = "default")
 kube_delete(k, "deployment/nginx", namespace = "default")
-kube_scale(k, "deployment", "nginx", replicas = 5, namespace = "default")
+kube_scale(k, "deployment/nginx", 5, namespace = "default")
 kube_watch(k, "pods", on_event = function(type, obj)
              message(type, " ", obj$metadata$name))
 }
 
-This is the high-level surface most users want. The typed classes
-(\code{V1Pod}, \code{CoreV1Api}, ...) and the \link{DynamicClient} still work and are
-there when you need them - \code{Kube} is built on top of both.
+The typed classes (\code{V1Pod}, \code{CoreV1Api}, ...) and the \link{DynamicClient}
+remain available; \code{Kube} is built on both.
 
-Resource references can be:
+A resource reference (\code{ref}) can be:
 \itemize{
-\item a kind alias: \code{"pod"}, \code{"pods"}, \code{"po"}, \code{"deployment"}, \code{"deploy"},
-\code{"svc"}, ...
-\item \code{"kind/name"}: \code{"deployment/nginx"}
-\item an explicit \code{apiVersion+kind}: \code{"apps/v1:Deployment"}
-\item a \code{c(api_version, kind)} vector: \code{c("apps/v1", "Deployment")}
+\item a resource name as \code{kubectl} accepts it: plural (\code{"pods"}), singular
+(\code{"pod"}), short name (\code{"po"}, \code{"deploy"}), or kind (\code{"Deployment"}),
+optionally qualified by group (\code{"deployments.apps"}). Names not in the
+built-in table, including custom resources, are resolved through API
+discovery; see \code{\link[=kube_resources]{kube_resources()}}.
+\item any of those followed by \verb{/name}: \code{"deployment/nginx"}
+\item \code{"apiVersion:Kind"}, optionally with \verb{/name}: \code{"apps/v1:Deployment"},
+\code{"apps/v1:Deployment/nginx"}
+\item a \code{c(apiVersion, Kind)} vector: \code{c("apps/v1", "Deployment")}
 }
 
+An unknown name raises an \code{rk8s_unknown_resource} error listing close
+matches.
+
+Namespaces: verbs default to the session namespace (\code{k$namespace}).
+\code{namespace = NULL} means all namespaces for \code{\link[=kube_get]{kube_get()}} / \code{\link[=kube_list]{kube_list()}}
+collections and \code{\link[=kube_watch]{kube_watch()}}; single-object calls use \code{k$namespace}.
+
 Constructed via \code{\link[=kube]{kube()}}. Carries an \link{ApiClient}, a \link{DynamicClient},
-a default namespace, and a kind-to-resource alias table.
+a default namespace, and a table of built-in resource names.
 
 Usually you don't call \code{Kube} methods directly; use the \verb{kube_*} verbs
 which dispatch into here.
+}
+\examples{
+\dontrun{
+k <- kube()
+k
+kube_get(k, "pods")
+}
 }
 \section{Public fields}{
 \if{html}{\out{<div class="r6-fields">}}
@@ -77,6 +105,8 @@ which dispatch into here.
 \item{\code{namespace}}{Default namespace.}
 
 \item{\code{field_manager}}{Field manager used by \code{kube_apply()}.}
+
+\item{\code{user}}{Kubeconfig user name of the context, when known.}
 }
 \if{html}{\out{</div>}}
 }
@@ -86,6 +116,8 @@ which dispatch into here.
 \item \href{#method-Kube-new}{\code{Kube$new()}}
 \item \href{#method-Kube-resource}{\code{Kube$resource()}}
 \item \href{#method-Kube-resource_and_name}{\code{Kube$resource_and_name()}}
+\item \href{#method-Kube-format}{\code{Kube$format()}}
+\item \href{#method-Kube-print}{\code{Kube$print()}}
 \item \href{#method-Kube-clone}{\code{Kube$clone()}}
 }
 }
@@ -113,10 +145,8 @@ which dispatch into here.
 \if{html}{\out{<a id="method-Kube-resource"></a>}}
 \if{latex}{\out{\hypertarget{method-Kube-resource}{}}}
 \subsection{Method \code{resource()}}{
-Resolve a resource ref to a \code{DynamicResource}.
-Accepts: \code{"pod"}, \code{"pods"}, \code{"po"}, \code{"deployment/nginx"} (name is
-captured separately via \code{parse_ref}), \code{"apps/v1:Deployment"}, or
-a \code{c(api_version, kind)} vector.
+Resolve a resource reference to a \code{DynamicResource}
+whose single-object calls default to the session namespace.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{Kube$resource(ref)}\if{html}{\out{</div>}}
 }
@@ -124,7 +154,7 @@ a \code{c(api_version, kind)} vector.
 \subsection{Arguments}{
 \if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{ref}}{Resource reference.}
+\item{\code{ref}}{Resource reference (see \code{\link[=kube]{kube()}}).}
 }
 \if{html}{\out{</div>}}
 }
@@ -133,8 +163,8 @@ a \code{c(api_version, kind)} vector.
 \if{html}{\out{<a id="method-Kube-resource_and_name"></a>}}
 \if{latex}{\out{\hypertarget{method-Kube-resource_and_name}{}}}
 \subsection{Method \code{resource_and_name()}}{
-Parse \code{ref} and return both the resource and a name (if
-one was embedded as \code{"kind/name"}).
+Parse a resource reference and return both the resource
+and a name (if one was embedded as \code{"kind/name"}).
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{Kube$resource_and_name(ref)}\if{html}{\out{</div>}}
 }
@@ -142,7 +172,42 @@ one was embedded as \code{"kind/name"}).
 \subsection{Arguments}{
 \if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{ref}}{Resource reference.}
+\item{\code{ref}}{Resource reference (see \code{\link[=kube]{kube()}}).}
+}
+\if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-Kube-format"></a>}}
+\if{latex}{\out{\hypertarget{method-Kube-format}{}}}
+\subsection{Method \code{format()}}{
+One-line-per-field summary (context, server, namespace,
+user).
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{Kube$format(...)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{...}}{Ignored.}
+}
+\if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-Kube-print"></a>}}
+\if{latex}{\out{\hypertarget{method-Kube-print}{}}}
+\subsection{Method \code{print()}}{
+Print the summary from \verb{$format()}.
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{Kube$print(...)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{...}}{Ignored.}
 }
 \if{html}{\out{</div>}}
 }

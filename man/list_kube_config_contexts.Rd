@@ -11,9 +11,16 @@ list_kube_config_contexts(config_file = NULL)
 as described above) or \verb{~/.kube/config}.}
 }
 \value{
-A list with elements \code{contexts} (list of context entries) and
-\code{current_context} (name of the current context, or \code{NULL}).
+A data frame with one row per context and columns \code{name},
+\code{cluster}, \code{user}, \code{namespace} (character, \code{NA} when unset) and
+\code{current} (logical, \code{TRUE} for the kubeconfig's \code{current-context}).
 }
 \description{
 List contexts in a kubeconfig
+}
+\examples{
+\dontrun{
+ctx <- list_kube_config_contexts()
+ctx$name[ctx$current]
+}
 }

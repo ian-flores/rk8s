@@ -58,11 +58,13 @@ pascal <- function(s) {
 # Make a free-text OpenAPI description safe as Rd/roxygen body:
 # strip `[...]` bracket patterns (markdown link syntax that roxygen interprets
 # as cross-references to R objects), %-characters (start Rd comments), and
-# backticks near already-escaped content.
+# backticks near already-escaped content, and unbalanced-looking braces
+# (Go/JSON snippets such as {ObjectMeta, ListMeta}), which Rd reads as groups.
 sanitize_doc <- function(s) {
   s <- gsub("\\[([^]]*)\\]", "\\1", s)   # drop [...] (both markdown links
                                           # and Rd would misread those)
   s <- gsub("%", "percent", s, fixed = TRUE)  # % starts Rd comments
+  s <- gsub("([{}])", "\\\\\\1", s)            # { } -> \{ \}
   s
 }
 

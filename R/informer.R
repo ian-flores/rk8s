@@ -1,4 +1,4 @@
-#' Shared Informer - local cache of a resource, kept in sync via watch
+#' Informer: a local cache of a resource, kept in sync by a watch
 #'
 #' An `Informer` performs an initial list of a resource, then watches for
 #' subsequent changes and maintains a local cache keyed by
@@ -26,11 +26,18 @@
 #' * `$has_synced()` - `TRUE` once the initial list has been absorbed.
 #' * `$lister()` - return a [Lister] view over the current cache snapshot.
 #'
+#' An error in an event handler stops the informer and propagates out of
+#' `$run()` / `$poll()` (the default, `on_error = "stop"`); with
+#' `on_error = "warn"` it becomes a warning and the informer carries on.
+#'
+#' [kube_informer()] builds an informer from a resource reference such as
+#' `"pods"` or `"example.com/v1:Site"` instead of a path.
+#'
 #' @examples
 #' \dontrun{
-#' client <- new_client_from_config()
+#' k <- kube()
 #' inf <- Informer$new(
-#'   client,
+#'   k,
 #'   resource_path = "/api/v1/namespaces/default/pods",
 #'   object_from_list = V1Pod$from_list
 #' )
@@ -54,7 +61,7 @@
 Informer <- R6::R6Class(
   "Informer",
   public = list(
-    #' @field client The backing [ApiClient].
+    #' @field client The backing [ApiClient] (a [Kube] session's `client`).
     client = NULL,
     #' @field resource_path Path template (no `{namespace}`/`{name}` unresolved).
     resource_path = NULL,
@@ -65,14 +72,25 @@ Informer <- R6::R6Class(
     resource_version = NULL,
 
     #' @description Construct.
-    #' @param client An [ApiClient].
+    #' @param client An [ApiClient], or a [Kube] session (its client is
+    #'   used).
     #' @param resource_path Collection path, e.g.
     #'   "/api/v1/namespaces/default/pods" or "/api/v1/pods" for all-namespaces.
     #' @param query_params Extra query parameters (e.g. `list(labelSelector = ...)`).
     #' @param object_from_list Optional `from_list` constructor.
     #' @param page_size Items per list page (`limit`); `NULL` disables paging.
+    #' @param on_error What to do when an event handler signals an error:
+    #'   `"stop"` (default) propagates it; `"warn"` turns it into a warning
+    #'   and carries on.
     initialize = function(client, resource_path, query_params = list(),
-                          object_from_list = NULL, page_size = 500L) {
+                          object_from_list = NULL, page_size = 500L,
+                          on_error = c("stop", "warn")) {
+      if (inherits(client, "Kube")) client <- client$client
+      if (!inherits(client, "ApiClient")) {
+        stop("`client` must be an ApiClient or a Kube session from kube()",
+             call. = FALSE)
+      }
+      private$on_error <- match.arg(on_error)
       self$client <- client
       private$page_size <- page_size
       private$versions <- new.env(parent = emptyenv())
@@ -89,7 +107,11 @@ Informer <- R6::R6Class(
     #' @param on_add Function `function(obj)` called for each added object.
     #' @param on_update Function `function(old, new)`.
     #' @param on_delete Function `function(obj)`.
+    #'   Each is checked up front to take the right number of arguments.
     add_event_handler = function(on_add = NULL, on_update = NULL, on_delete = NULL) {
+      check_callback(on_add, 1L, "on_add", "function(obj)")
+      check_callback(on_update, 2L, "on_update", "function(old, new)")
+      check_callback(on_delete, 1L, "on_delete", "function(obj)")
       private$handlers[[length(private$handlers) + 1]] <- list(
         on_add = on_add, on_update = on_update, on_delete = on_delete
       )
@@ -215,9 +237,21 @@ Informer <- R6::R6Class(
       }
     },
 
+    on_error = "stop",
+
     fire = function(what, ...) {
       args <- list(...)
-      for (h in private$handlers) if (!is.null(h[[what]])) do.call(h[[what]], args)
+      for (h in private$handlers) {
+        if (is.null(h[[what]])) next
+        if (identical(private$on_error, "warn")) {
+          tryCatch(do.call(h[[what]], args), error = function(e) {
+            warning(sprintf("informer %s handler error: %s", what,
+                            conditionMessage(e)), call. = FALSE)
+          })
+        } else {
+          do.call(h[[what]], args)
+        }
+      }
     },
 
     list_all = function() {
@@ -300,6 +334,38 @@ Informer <- R6::R6Class(
     }
   )
 )
+#' Create an informer for a resource
+#'
+#' Builds an [Informer] from a resource reference, resolved through
+#' discovery the same way as [kube_get()], instead of a raw path.
+#'
+#' @param k A [Kube] session.
+#' @param ref Resource reference, e.g. `"pods"`, `"apps/v1:Deployment"` or
+#'   `"example.com/v1:Site"`.
+#' @param namespace Namespace to watch. `NULL` (the default) watches all
+#'   namespaces; it is ignored for cluster-scoped resources.
+#' @param label_selector Optional label selector, e.g. `"app=web"`.
+#' @param ... Passed to `Informer$new()` (`object_from_list`, `page_size`,
+#'   `on_error`).
+#' @return An [Informer] (not started).
+#' @examples
+#' \dontrun{
+#' k <- kube()
+#' inf <- kube_informer(k, "pods", namespace = "default")
+#' inf$add_event_handler(on_add = function(obj) message("add ", obj$metadata$name))
+#' inf$run(stop_seconds = 10)
+#' }
+#' @export
+kube_informer <- function(k, ref, namespace = NULL, label_selector = NULL, ...) {
+  if (!inherits(k, "Kube")) {
+    stop("`k` must be a Kube session from kube()", call. = FALSE)
+  }
+  info <- k$resource_and_name(ref)$resource$info
+  Informer$new(k$client, collection_path(info, namespace),
+               query_params = drop_nulls(list(labelSelector = label_selector)),
+               ...)
+}
+
 #' Read-only indexed view over an Informer's cache
 #'
 #' A `Lister` is a cheap read-only wrapper over the cache an [Informer]

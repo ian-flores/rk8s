@@ -44,6 +44,7 @@ recording_api <- function(.env = parent.frame()) {
     out <- httr2::resp_body_json(httr2::req_perform(
       httr2::request(paste0(base, "/log"))))
     lapply(out, function(e) {
+      e$raw <- e$body
       e$body <- if (nzchar(e$body)) jsonlite::fromJSON(e$body, simplifyVector = FALSE)
       e
     })
@@ -129,4 +130,49 @@ test_that("kube_event() creates an Event about the object", {
   expect_equal(ev[c("reason", "message", "type")],
                list(reason = "Created", message = "made a ConfigMap", type = "Normal"))
   expect_error(kube_event(api$k, greeting(), "X", "y", type = "Bad"))
+})
+
+test_that("set_owner() refuses owners in another namespace or over cluster-scoped objects", {
+  cm <- list(apiVersion = "v1", kind = "ConfigMap",
+             metadata = list(name = "c", namespace = "other"))
+  expect_error(set_owner(cm, greeting()),
+               "Greeting \"hello\" in namespace \"web\" cannot own an object in namespace \"other\"")
+  # Same namespace is fine; a missing namespace is filled in.
+  cm$metadata$namespace <- "web"
+  expect_equal(set_owner(cm, greeting())$metadata$namespace, "web")
+
+  role <- list(apiVersion = "rbac.authorization.k8s.io/v1", kind = "ClusterRole",
+               metadata = list(name = "r"))
+  expect_error(set_owner(role, greeting()), "cannot own a cluster-scoped object")
+  expect_error(set_owner(cm["metadata"], greeting(), cluster_scoped = TRUE),
+               "cluster-scoped")
+  # A cluster-scoped owner may own anything, and namespaces are left alone.
+  node_owner <- list(apiVersion = "v1", kind = "Node",
+                     metadata = list(name = "n1", uid = "uid-n"))
+  expect_equal(set_owner(cm, node_owner)$metadata$namespace, "web")
+  expect_null(set_owner(role, node_owner)$metadata$namespace)
+})
+
+test_that("kube_patch_status() removes only the fields set to NULL", {
+  api <- recording_api()
+  kube_patch_status(api$k, greeting(), list(ready = NULL, phase = "Done"))
+  st <- list(ready = TRUE)
+  st$ready <- NULL                      # leaves list(): must not wipe status
+  kube_patch_status(api$k, greeting(), st)
+  log <- api$log()
+  expect_equal(log[[1]]$raw, '{"status":{"ready":null,"phase":"Done"}}')
+  expect_equal(log[[2]]$raw, '{"status":{}}')
+  expect_error(kube_patch_status(api$k, greeting(), NULL), "named list")
+  expect_error(kube_patch_status(api$k, greeting(), list(TRUE)), "must be named")
+})
+
+test_that("kube_event() validates type", {
+  api <- recording_api()
+  expect_error(kube_event(api$k, greeting(), "X", "y", type = "Bad"),
+               "`type` must be \"Normal\" or \"Warning\", not \"Bad\"")
+  node <- list(apiVersion = "v1", kind = "Node", metadata = list(name = "n1"))
+  kube_event(api$k, node, "Checked", "ok")
+  e <- api$log()[[1]]
+  expect_equal(e$path, "/api/v1/namespaces/default/events")
+  expect_equal(e$body$type, "Normal")
 })

@@ -15,55 +15,76 @@
 
 #' Open a port-forward session to a pod
 #'
-#' Establishes a WebSocket to `/api/v1/namespaces/{ns}/pods/{name}/portforward`
-#' and returns a [PodPortForwardSession]. Unlike `kubectl port-forward`, this
-#' does **not** stand up a local TCP listener; instead it exposes a programmatic
-#' `write(port, bytes)` / `on_data(port, fn)` API. That's the direct mapping
-#' of the websocket protocol and matches the Python client's `PortForward`.
+#' Checks that the pod exists and is running (one `GET` through the
+#' [ApiClient], so a missing pod raises the API server's 404), then opens a
+#' WebSocket to `/api/v1/namespaces/{ns}/pods/{name}/portforward` and returns
+#' a [PodPortForwardSession]. Unlike `kubectl port-forward`, this does
+#' **not** stand up a local TCP listener (see [pod_port_forward()] for that);
+#' instead it exposes a programmatic `write(port, bytes)` /
+#' `on_data(port, fn)` API, the direct mapping of the WebSocket protocol.
 #'
-#' Requires the `nanonext` package. TLS verification and authentication work
-#' as described for [pod_exec_open()].
+#' Requires the `nanonext` package. TLS verification works as described for
+#' [pod_exec_open()]; see [pod_exec()] for which authentication methods work.
 #'
-#' @param client An [ApiClient].
+#' @param client An [ApiClient] or a `Kube` session from [kube()].
 #' @param namespace,name Pod coordinates.
 #' @param ports Integer vector of remote ports to forward (e.g. `c(80, 443)`).
 #' @return A [PodPortForwardSession].
 #' @examples
 #' \dontrun{
 #' k <- kube()
-#' pf <- pod_port_forward_open(k$client, "default", "nginx-abc", ports = 80)
+#' pf <- pod_port_forward_open(k, "default", "nginx-abc", ports = 80)
 #' pf$on_data(80, function(b) cat(rawToChar(b)))
+#' pf$on_error(function(port, msg) message("port ", port, ": ", msg))
 #' pf$write(80, charToRaw("GET / HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n"))
 #' pf$wait(timeout = 5)
 #' pf$close()
 #' }
 #' @export
 pod_port_forward_open <- function(client, namespace, name, ports) {
-  PodPortForwardSession$new(client, namespace, name, as.integer(ports))
+  PodPortForwardSession$new(client, namespace, name, ports)
 }
 
 #' Forward a pod port to a local TCP listener (kubectl-style)
 #'
-#' Stands up a local TCP server bound to `127.0.0.1` and bridges every
-#' accepted connection to a port on a pod via a [PodPortForwardSession]
-#' running in a `callr` child process. Returns immediately; the bridge
-#' lives until you call `$close()`.
+#' Stands up a local TCP server bound to `127.0.0.1` in a `callr` child
+#' process and bridges every accepted connection to a port on a pod. Each
+#' local connection gets its own port-forward WebSocket, so one failed
+#' upstream connection (pod restarting, remote port closed, token rejected)
+#' only drops that local connection: the failure is written to the bridge's
+#' log (`$log()`) and the bridge keeps accepting. Connections are served one
+#' at a time. Returns once the listener is up; the bridge lives until you
+#' call `$close()` (or the bridge object is garbage collected, or R exits).
+#' [kube_port_forward()] is the same call on a `Kube` session.
 #'
-#' Equivalent to `kubectl port-forward pod/<name> <local>:<remote>`.
+#' Before starting the child, the pod is fetched (a missing pod raises the
+#' API server's 404, a forbidden one its 403) and, when the cluster allows
+#' it, a `SelfSubjectAccessReview` checks that you may `create`
+#' `pods/portforward`.
 #'
-#' @param client An [ApiClient].
+#' @section Credentials in the child process:
+#' The child receives a snapshot of the current bearer token. If the
+#' kubeconfig user gets its token from an exec plugin, a token file or an
+#' OIDC auth-provider, the child re-evaluates it for every new local
+#' connection (falling back to the snapshot if that fails), so long-lived
+#' bridges survive token rotation. A static token, or a session from
+#' [kube_token()], is used as is and stops working when it expires.
+#'
+#' @param client An [ApiClient] or a `Kube` session from [kube()].
 #' @param namespace,name Pod coordinates.
 #' @param remote_port Pod-side port to connect to.
 #' @param local_port Local port to bind. `0` (default) picks a random
 #'   ephemeral port; the chosen port is exposed as `$port` on the result.
 #' @return A `PortForwardBridge` with fields `port` (the local port),
-#'   `process` (the `callr` background handle), and a `$close()` method.
+#'   `remote_port`, `process` (the `callr` background handle) and
+#'   `log_path`, and methods `$log(n = 20)` (last lines of the child's log)
+#'   and `$close()` (stops the child; returns invisibly).
 #' @examples
 #' \dontrun{
 #' k <- kube()
-#' fwd <- pod_port_forward(k$client, "default", "nginx-abc", remote_port = 80)
-#' Sys.sleep(0.5)
+#' fwd <- pod_port_forward(k, "default", "nginx-abc", remote_port = 80)
 #' httr2::request(paste0("http://127.0.0.1:", fwd$port)) |> httr2::req_perform()
+#' fwd$log()
 #' fwd$close()
 #' }
 #' @export
@@ -75,73 +96,131 @@ pod_port_forward <- function(client, namespace, name, remote_port,
   if (!requireNamespace("callr", quietly = TRUE)) {
     stop("pod_port_forward() requires the `callr` package.", call. = FALSE)
   }
-  # Fail here, with the real reason, rather than in the child.
-  invisible(ws_plan(client$configuration, "/"))
+  client <- as_api_client(client)
+  check_pod_coords(namespace, name)
+  remote_port <- check_ports(remote_port, one = TRUE)
+  local_port <- check_ports(local_port, one = TRUE, zero_ok = TRUE)
+  cfg <- client$configuration
+
+  # Fail here, with the real reason, rather than in the child: configuration
+  # problems (no network), then the pod, then RBAC on the subresource.
+  invisible(ws_plan(cfg, "/"))
+  check_pod_ready(client, namespace, name, what = "port-forward")
+  check_subresource_access(client, namespace, name, "portforward")
 
   # Reserve a free port in this process before handing off, so we can return
   # it to the caller synchronously. We close it right before the child binds
   # - small window of TOCTOU which is acceptable for ephemeral dev use.
-  port <- if (identical(local_port, 0L) || identical(local_port, 0))
-    pick_free_port() else as.integer(local_port)
-
-  # Capture all the bits the child needs to recreate an ApiClient. We
-  # explicitly forward materialised PEM paths and the bearer token, since
-  # exec-plugin tokens are derived in this process and not portable.
-  cfg <- client$configuration
-  cc <- cfg$client_cert()
-  child_cfg <- list(
-    host = cfg$host,
-    token = cfg$bearer_token(),
-    ssl_ca_cert = cfg$ssl_ca_cert,
-    cert_file = cc$cert_file,
-    key_file = cc$key_file,
-    verify_ssl = cfg$verify_ssl
-  )
+  port <- if (local_port == 0L) pick_free_port() else local_port
+  if (local_port != 0L) {
+    fd <- tryCatch(suppressWarnings(serverSocket(port)),
+                   error = function(e) NULL)
+    if (is.null(fd)) {
+      stop("local port ", port, " is already in use; pick another ",
+           "`local_port`, or 0 for a random one.", call. = FALSE)
+    }
+    close.connection(fd)
+  }
 
   log_path <- tempfile("rk8s-pf-", fileext = ".log")
   proc <- callr::r_bg(
     func = .pod_port_forward_child,
-    args = list(child_cfg = child_cfg, namespace = namespace, name = name,
-                remote_port = as.integer(remote_port), local_port = port),
+    args = list(cfg_list = config_to_list(cfg), token = cfg$bearer_token(),
+                namespace = namespace, name = name,
+                remote_port = remote_port, local_port = port),
     supervise = TRUE,
     stdout = log_path,
     stderr = "2>&1"
   )
+  stop_child <- function() {
+    if (inherits(proc, "process") && proc$is_alive()) {
+      tryCatch(proc$kill(), error = function(e) NULL)
+    }
+    invisible(NULL)
+  }
+  # A bridge that is dropped without $close() stops its child when the
+  # bridge is garbage collected (or when R exits).
+  guard <- new.env(parent = emptyenv())
+  reg.finalizer(guard, function(e) stop_child(), onexit = TRUE)
 
   bridge <- structure(
     list(
       port = port,
-      remote_port = as.integer(remote_port),
+      remote_port = remote_port,
       process = proc,
       log_path = log_path,
-      close = function() {
-        if (inherits(proc, "process") && proc$is_alive()) {
-          tryCatch(proc$kill(), error = function(e) NULL)
-        }
-      }
+      log = function(n = 20) log_tail(log_path, n),
+      close = stop_child,
+      .guard = guard
     ),
     class = "PortForwardBridge"
   )
 
-  # Wait briefly for the listener to come up so the caller can immediately
-  # connect. Bail out fast if the child died (e.g. token expired, pod gone).
-  deadline <- Sys.time() + 5
+  # Wait for the child to report its listener (a line in its log; probing
+  # the port would count as a client and open a pod connection), so the
+  # caller can connect immediately. Bail out fast if the child died.
+  deadline <- Sys.time() + 10
   repeat {
-    if (port_is_open(port)) break
+    if (any(grepl(" listening on 127.0.0.1:", log_tail(log_path, 50),
+                  fixed = TRUE))) break
     if (!proc$is_alive()) {
-      err <- tryCatch(proc$read_error(), error = function(e) "")
-      out <- tryCatch(proc$read_output(), error = function(e) "")
-      stop("port-forward child exited before binding: ",
-           paste(c(err, out), collapse = "\n"), call. = FALSE)
+      stop("port-forward child exited before binding 127.0.0.1:", port,
+           ". Last lines of its log (", log_path, "):\n",
+           paste(log_tail(log_path, 20), collapse = "\n"), call. = FALSE)
     }
     if (Sys.time() > deadline) {
-      proc$kill()
+      stop_child()
       stop("Timed out waiting for local port-forward listener on ", port,
-           call. = FALSE)
+           ". Last lines of its log (", log_path, "):\n",
+           paste(log_tail(log_path, 20), collapse = "\n"), call. = FALSE)
     }
     Sys.sleep(0.05)
   }
   bridge
+}
+
+#' Forward a pod port to a local port (session verb)
+#'
+#' The `Kube`-session form of [pod_port_forward()], with the namespace
+#' defaulting to the session's. `ports` takes one mapping, either a remote
+#' port (`80`, bound to a random local port) or a kubectl-style
+#' `"LOCAL:REMOTE"` string (`"8080:80"`). Call it again for more ports.
+#'
+#' @param k A `Kube` session from [kube()] or [kube_token()].
+#' @param pod Pod name.
+#' @param ports A remote port number, or a `"LOCAL:REMOTE"` string.
+#' @param namespace Namespace of the pod (default: the session's).
+#' @param ... Passed to [pod_port_forward()] (e.g. `local_port`).
+#' @inherit pod_port_forward return
+#' @inheritSection pod_port_forward Credentials in the child process
+#' @examples
+#' \dontrun{
+#' k <- kube()
+#' fwd <- kube_port_forward(k, "nginx-abc", "8080:80")
+#' readLines(url("http://127.0.0.1:8080/"))
+#' fwd$close()
+#' }
+#' @export
+kube_port_forward <- function(k, pod, ports, namespace = k$namespace, ...) {
+  if (!inherits(k, "Kube")) {
+    stop("`k` must be a Kube session from kube().", call. = FALSE)
+  }
+  if (missing(ports) || length(ports) != 1L) {
+    stop("`ports` must be one port mapping: a remote port (80) or ",
+         "\"LOCAL:REMOTE\" (\"8080:80\"). Call kube_port_forward() once per ",
+         "port.", call. = FALSE)
+  }
+  if (is.character(ports) && grepl(":", ports, fixed = TRUE)) {
+    parts <- strsplit(ports, ":", fixed = TRUE)[[1]]
+    if (length(parts) != 2L) {
+      stop("`ports` must look like \"8080:80\", not \"", ports, "\".",
+           call. = FALSE)
+    }
+    local <- if (nzchar(parts[1])) parts[1] else 0L
+    return(pod_port_forward(k, namespace, pod, remote_port = parts[2],
+                            local_port = local, ...))
+  }
+  pod_port_forward(k, namespace, pod, remote_port = ports, ...)
 }
 
 #' @export
@@ -149,13 +228,68 @@ print.PortForwardBridge <- function(x, ...) {
   alive <- inherits(x$process, "process") && x$process$is_alive()
   cat(sprintf("<PortForwardBridge> 127.0.0.1:%d -> pod:%d (%s)\n",
               x$port, x$remote_port, if (alive) "running" else "stopped"))
+  cat("  log:", x$log_path, "\n")
   invisible(x)
 }
 
+# Validate port numbers: integers in 1..65535 (0 too when `zero_ok`).
+check_ports <- function(ports, one = FALSE, zero_ok = FALSE) {
+  arg <- deparse(substitute(ports))
+  p <- suppressWarnings(as.integer(ports))
+  lo <- if (zero_ok) 0L else 1L
+  if (length(p) == 0L || anyNA(p) || any(p < lo | p > 65535L) ||
+        (is.numeric(ports) && any(p != ports)) || (one && length(p) != 1L)) {
+    stop("`", arg, "` must be ", if (one) "a port number" else "port numbers",
+         " between ", lo, " and 65535, not ",
+         paste(format(ports), collapse = ", "), ".", call. = FALSE)
+  }
+  p
+}
+
+# Best-effort RBAC check with a SelfSubjectAccessReview (allowed for every
+# authenticated user by default). Only a definite "denied" is an error; if
+# the review itself fails, the port-forward is attempted anyway.
+check_subresource_access <- function(client, namespace, name, subresource) {
+  res <- tryCatch(
+    client$call_api(
+      "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews",
+      method = "POST",
+      body = list(
+        apiVersion = "authorization.k8s.io/v1",
+        kind = "SelfSubjectAccessReview",
+        spec = list(resourceAttributes = list(
+          namespace = namespace, verb = "create", resource = "pods",
+          subresource = subresource, name = name)))),
+    error = function(e) NULL)
+  if (!is.null(res) && identical(res$status$allowed, FALSE)) {
+    msg <- sprintf(
+      "pods \"%s\" is forbidden: cannot create resource \"pods/%s\" in namespace \"%s\"%s",
+      name, subresource, namespace,
+      if (!is.null(res$status$reason)) paste0(" (", res$status$reason, ")")
+      else "")
+    body <- as.character(jsonlite::toJSON(list(
+      kind = "Status", apiVersion = "v1", status = "Failure", message = msg,
+      reason = "Forbidden", code = 403L), auto_unbox = TRUE))
+    stream_abort(c("rk8s_http_403", "rk8s_forbidden", "rk8s_api_error"),
+      "Kubernetes API error (403 Forbidden): ", msg,
+      .fields = list(status = 403L, reason = "Forbidden", body = body,
+                     path = sprintf("/api/v1/namespaces/%s/pods/%s/%s",
+                                    namespace, name, subresource),
+                     exception = ApiException$new(status = 403L,
+                                                  reason = "Forbidden",
+                                                  body = body)))
+  }
+  invisible(TRUE)
+}
+
+log_tail <- function(path, n = 20) {
+  lines <- tryCatch(readLines(path, warn = FALSE), error = function(e) character())
+  if (!length(lines)) return("(log is empty)")
+  utils::tail(lines, n)
+}
+
 # Pick an ephemeral port that's currently free on 127.0.0.1. Tries a few
-# random picks before falling back to letting the OS allocate (which we then
-# read back). On systems where serverSocket(0) doesn't expose the chosen port,
-# we just retry with random picks.
+# random picks before giving up.
 pick_free_port <- function(retries = 50) {
   for (i in seq_len(retries)) {
     p <- sample(49152:65535, 1)
@@ -168,53 +302,54 @@ pick_free_port <- function(retries = 50) {
   stop("Could not allocate a local port for port-forward", call. = FALSE)
 }
 
-# Connect-test a local port - TRUE once the child's listener is up.
-port_is_open <- function(port) {
-  conn <- tryCatch(
-    suppressWarnings(socketConnection(host = "127.0.0.1", port = port,
-                                        blocking = TRUE, timeout = 1,
-                                        open = "r+")),
-    error = function(e) NULL
-  )
-  if (is.null(conn)) return(FALSE)
-  close(conn)
-  TRUE
+# Runs in the callr child process. callr ships only this function's body
+# (rk8s's private bindings are not in scope), so it just hands over to the
+# real loop. `getFromNamespace` is the CRAN-friendly way to reach an
+# unexported binding (`:::` in package code triggers a check note).
+.pod_port_forward_child <- function(cfg_list, token, namespace, name,
+                                      remote_port, local_port) {
+  loop <- utils::getFromNamespace("pf_child_loop", "rk8s")
+  loop(cfg_list, token, namespace, name, remote_port, local_port)
 }
 
-# Runs in the callr child process. Opens a websocket port-forward to the pod,
-# binds a local TCP listener, and bridges accepted connections.
-.pod_port_forward_child <- function(child_cfg, namespace, name,
-                                      remote_port, local_port) {
-  cfg <- rk8s::Configuration$new(
-    host = child_cfg$host,
-    api_key = if (!is.null(child_cfg$token))
-      list(authorization = paste("Bearer", child_cfg$token)) else list(),
-    ssl_ca_cert = child_cfg$ssl_ca_cert,
-    cert_file = child_cfg$cert_file,
-    key_file = child_cfg$key_file,
-    verify_ssl = isTRUE(child_cfg$verify_ssl)
-  )
-  client <- rk8s::ApiClient$new(cfg)
-  session <- rk8s::pod_port_forward_open(client, namespace, name,
-                                           ports = remote_port)
+pf_log <- function(...) {
+  message(format(Sys.time(), "%Y-%m-%d %H:%M:%OS3"), " ", ...)
+}
 
-  # pod_port_forward_open() returns only once the WebSocket is open (or
-  # errors), so the listener never accepts clients for a half-open session.
+# Binds the local listener and, for each accepted connection, opens a fresh
+# port-forward WebSocket and bridges the two until both sides go quiet. A
+# failed upstream is logged and only that local connection is dropped.
+pf_child_loop <- function(cfg_list, token, namespace, name, remote_port,
+                          local_port) {
+  base <- config_from_list(cfg_list)
+  refreshable <- !is.null(base$exec) || !is.null(base$token_file) ||
+    !is.null(base$auth_provider)
+  conn_client <- function() {
+    tok <- token
+    if (refreshable) {
+      tok <- tryCatch(base$bearer_token(), error = function(e) {
+        pf_log("token refresh failed (", conditionMessage(e),
+               "); using the token snapshot")
+        token
+      }) %||% token
+    }
+    cfg <- Configuration$new(
+      host = base$host,
+      api_key = if (!is.null(tok)) list(authorization = paste("Bearer", tok))
+                else list(),
+      ssl_ca_cert = base$ssl_ca_cert,
+      verify_ssl = isTRUE(base$verify_ssl))
+    ApiClient$new(cfg)
+  }
+
   server <- serverSocket(local_port)
-  on.exit({
-    try(close.connection(server), silent = TRUE)
-    try(session$close(), silent = TRUE)
-  }, add = TRUE)
+  on.exit(try(close.connection(server), silent = TRUE), add = TRUE)
+  pf_log("listening on 127.0.0.1:", local_port, " -> pod ", namespace, "/",
+         name, ":", remote_port)
 
-  # Single-connection-at-a-time bridge. K8s portforward channels are 1:1
-  # with requested ports, not 1:1 with TCP connections, so multiplexing
-  # parallel client connections over a single websocket isn't supported by
-  # the protocol. For dev workflows that's fine; match kubectl's default.
+  n <- 0L
   repeat {
-    # Pump the websocket while we wait for clients.
-    session$pump(0.05)
-    if (session$is_closed()) stop("port-forward WebSocket closed", call. = FALSE)
-    ready <- tryCatch(socketSelect(list(server), timeout = 0.25),
+    ready <- tryCatch(socketSelect(list(server), timeout = 1),
                        error = function(e) NULL)
     if (is.null(ready) || !isOpen(server)) break
     if (!isTRUE(ready[[1]])) next
@@ -229,23 +364,33 @@ port_is_open <- function(port) {
       error = function(e) NULL
     )
     if (is.null(local)) next
-    # Resolve the internal helper at call time. `getFromNamespace` is the
-    # CRAN-blessed way to reach a package's unexported binding; using `:::`
-    # in package code triggers a check warning. callr ships this function
-    # body into a fresh R process where rk8s is reachable but its private
-    # bindings aren't injected.
-    bridge_one <- utils::getFromNamespace("bridge_one", "rk8s")
-    bridge_one(session, remote_port, local)
+    n <- n + 1L
+    session <- tryCatch(
+      PodPortForwardSession$new(conn_client(), namespace, name, remote_port,
+                                check_pod = FALSE),
+      error = function(e) {
+        pf_log("connection ", n, ": could not open the upstream stream: ",
+               conditionMessage(e))
+        NULL
+      })
+    if (is.null(session)) {
+      try(close.connection(local), silent = TRUE)
+      next
+    }
+    tryCatch(bridge_one(session, remote_port, local), error = function(e) {
+      pf_log("connection ", n, ": ", conditionMessage(e))
+    })
+    err <- session$errors[[1]]
+    if (!is.na(err)) pf_log("connection ", n, ": pod reported: ", err)
+    try(session$close(), silent = TRUE)
   }
 }
 
 bridge_one <- function(session, remote_port, local) {
   on.exit(try(close.connection(local), silent = TRUE), add = TRUE)
 
-  # Per-connection inbox for pod->local bytes. Closures around `inbox`
-  # outlive bridge_one across the websocket's onMessage callback, but only
-  # the *current* on_data handler points to this inbox (each new connection
-  # rebinds it).
+  # Per-connection inbox for pod->local bytes, filled by the session's
+  # on_data callback while pump() runs.
   inbox <- new.env(parent = emptyenv())
   inbox$buf <- list()
   session$on_data(remote_port, function(b) {
@@ -265,6 +410,8 @@ bridge_one <- function(session, remote_port, local) {
   while (TRUE) {
     session$pump(0.02)
     if (session$is_closed()) return()
+    # The pod side refused or dropped the connection (error channel).
+    if (!is.na(session$errors[[1]])) return()
 
     if (length(inbox$buf) > 0) {
       for (chunk in inbox$buf) {
@@ -313,19 +460,31 @@ PodPortForwardSession <- R6::R6Class(
     #'   error channels. `errors[[as.character(port)]]` is `NA` until set.
     errors = NULL,
 
-    #' @description Construct.
-    #' @param client An [ApiClient].
+    #' @description Construct. Usually you call [pod_port_forward_open()].
+    #' @param client An [ApiClient] or a `Kube` session.
     #' @param namespace,name,ports See [pod_port_forward_open()].
-    initialize = function(client, namespace, name, ports) {
+    #' @param check_pod Fetch the pod first so a missing or stopped pod
+    #'   raises a clear error (default `TRUE`).
+    initialize = function(client, namespace, name, ports, check_pod = TRUE) {
+      client <- as_api_client(client)
+      check_pod_coords(namespace, name)
+      ports <- check_ports(ports)
       self$ports <- ports
-      self$errors <- setNames(as.list(rep(NA_character_, length(ports))),
-                                as.character(ports))
+      self$errors <- stats::setNames(
+        as.list(rep(NA_character_, length(ports))), as.character(ports))
       private$client <- client
       private$cb <- list()
       private$first_seen <- rep(FALSE, 2L * length(ports))
       private$closed <- FALSE
-      private$ws <- private$open(namespace, name, ports)
+      private$reported <- character()
+      private$ws <- private$open(namespace, name, ports, check_pod)
     },
+
+    #' @description Register a callback fired when the kubelet reports an
+    #'   error for a port (for example, nothing listens on the remote port).
+    #'   Without one, `wait()` turns unreported errors into a warning.
+    #' @param fn `function(port, message)`.
+    on_error = function(fn) { private$cb_error <- fn; invisible(self) },
 
     #' @description Register a per-port data callback.
     #' @param port Remote port (must have been requested at open time).
@@ -345,6 +504,10 @@ PodPortForwardSession <- R6::R6Class(
     write = function(port, data) {
       idx <- match(as.integer(port), self$ports)
       if (is.na(idx)) stop("Port ", port, " was not requested.", call. = FALSE)
+      err <- self$errors[[idx]]
+      if (!is.na(err)) {
+        stop("port-forward to port ", port, " failed: ", err, call. = FALSE)
+      }
       if (is.character(data)) data <- charToRaw(paste(data, collapse = ""))
       ch <- as.raw(2L * (idx - 1L))     # data channel
       private$ws$send(c(ch, data))
@@ -379,7 +542,9 @@ PodPortForwardSession <- R6::R6Class(
     },
 
     #' @description Block until the WebSocket closes or `timeout` elapses,
-    #'   dispatching frames in the meantime.
+    #'   dispatching frames in the meantime. Errors the kubelet reported for
+    #'   a port, and not handled by an `on_error()` callback, are raised as a
+    #'   warning so a dead port does not fail silently.
     #' @param timeout Seconds.
     #' @return `TRUE` if the session ended naturally; `FALSE` on timeout.
     wait = function(timeout = 60) {
@@ -388,6 +553,13 @@ PodPortForwardSession <- R6::R6Class(
         left <- as.numeric(difftime(deadline, Sys.time(), units = "secs"))
         if (left <= 0) break
         self$pump(min(0.1, left))
+      }
+      errs <- unlist(self$errors)
+      errs <- errs[!is.na(errs) & !names(errs) %in% private$reported]
+      if (length(errs) && is.null(private$cb_error)) {
+        private$reported <- c(private$reported, names(errs))
+        warning(paste0("port-forward to port ", names(errs), " failed: ", errs,
+                       collapse = "\n"), call. = FALSE)
       }
       isTRUE(private$closed)
     }
@@ -400,12 +572,18 @@ PodPortForwardSession <- R6::R6Class(
     first_seen = NULL,    # logical[2*nports]; TRUE once the leading 2-byte
                           # port-number frame has been consumed.
     closed = FALSE,
+    cb_error = NULL,
+    reported = NULL,      # ports whose error wait() has already warned about
 
-    open = function(namespace, name, ports) {
-      ws_connect(private$client$configuration,
-                 sprintf("/api/v1/namespaces/%s/pods/%s/portforward",
-                         namespace, name),
-                 sprintf("ports=%d", ports))
+    open = function(namespace, name, ports, check_pod) {
+      cfg <- private$client$configuration
+      path <- sprintf("/api/v1/namespaces/%s/pods/%s/portforward",
+                      namespace, name)
+      ws_plan(cfg, path)
+      if (isTRUE(check_pod)) {
+        check_pod_ready(private$client, namespace, name, what = "port-forward")
+      }
+      ws_connect(cfg, path, sprintf("ports=%d", ports))
     },
 
     handle_frame = function(data) {
@@ -433,7 +611,9 @@ PodPortForwardSession <- R6::R6Class(
         if (!is.null(cb)) cb(payload)
       } else {
         # Error channel: one-shot string (typically "unable to do port forwarding")
-        self$errors[[key]] <- rawToChar(payload)
+        msg <- rawToChar(payload)
+        self$errors[[key]] <- msg
+        cb <- private$cb_error; if (!is.null(cb)) cb(port, msg)
       }
     }
   )

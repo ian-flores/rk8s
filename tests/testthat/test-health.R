@@ -47,7 +47,10 @@ test_that("a manager is ready once started, and probes are answered from step()"
   port <- pick_free_port()
   mgr$serve_health(port)
   withr::defer(mgr$close())
-  expect_equal(probe(port, "/readyz", function() mgr$step(0))[["/readyz"]]$status, 503L)
+  # Before start(): answered, but not ready. (step() would start the
+  # manager, so turn only the probe responder here.)
+  poll_health <- mgr$.__enclos_env__$private$poll_health
+  expect_equal(probe(port, "/readyz", function() poll_health())[["/readyz"]]$status, 503L)
   mgr$start()
   r <- probe(port, c("/readyz", "/healthz"), function() mgr$step(0.05))
   expect_equal(r[["/readyz"]]$status, 200L)

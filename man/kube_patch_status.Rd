@@ -20,7 +20,9 @@ The updated object.
 \description{
 Sends a JSON merge patch of \code{list(status = status)} to the object's
 \verb{/status} subresource. Only the fields you pass change; set a field to
-\code{NA} to remove it. Custom resources need \code{subresources: {status: {}}} in
+\code{NULL} (as in \code{list(ready = NULL)}) or \code{NA} to remove it; the other
+fields are kept. An empty \code{status} (\code{list()}) is sent as \code{{}} and
+changes nothing. Custom resources need \code{subresources: {status: {}}} in
 their CRD for this endpoint to exist; without it, status is part of the
 main object and is written with \code{\link[=kube_apply]{kube_apply()}}.
 }

@@ -4,21 +4,30 @@
 #' controller watches a primary resource (and optionally the resources it
 #' creates), turns every change into a key on a [WorkQueue], and calls your
 #' `reconcile` function with that key. This is the same model as
-#' controller-runtime in Go and kopf in Python, in one loop instead of
-#' threads.
+#' controller-runtime in Go and kopf in Python. The manager's loop handles
+#' watch events and runs reconciles; with `workers > 1` the reconciles run
+#' in background R processes while the loop carries on.
 #'
 #' `reconcile(req)` or `reconcile(req, k)` receives `req`, a list with
 #' `key`, `namespace` and `name`, and (if it takes a second argument) the
 #' [Kube] session. It should read the current state, make the cluster match
 #' what the object asks for, and return:
 #'
-#' * `NULL` (or anything else): done until the next change.
+#' * `NULL`: done until the next change.
 #' * [requeue()]: try again soon, with per-key exponential backoff.
 #' * [requeue_after()]`(seconds)`: look again after a delay (e.g. to poll
 #'   something outside the cluster).
 #'
-#' An error is logged with [message()] and retried with backoff; it does not
-#' stop the manager.
+#' Anything else is treated as `NULL`, with a warning (once per controller)
+#' naming what was returned. Returning the function `requeue` itself,
+#' rather than calling it, is treated as `requeue()`, also with a warning.
+#' `controller()` checks that `reconcile` takes one argument (`req`), two
+#' (`req, k`) or `...`.
+#'
+#' An error is logged with [message()], including the attempt number and
+#' the delay before the next try, and retried with backoff; it does not stop
+#' the manager. Warnings raised by a reconcile are re-signalled with a
+#' `"[<controller>] <key>: "` prefix.
 #'
 #' By default reconciles run one at a time in the manager's process, so a
 #' slow one delays the rest. With `workers = n`, up to `n` run at once in
@@ -27,9 +36,15 @@
 #' to the workers together with the functions and values it refers to from
 #' the global environment (helpers defined in your script), but workers do
 #' not share variables with the manager: assigning with `<<-` inside a
-#' reconcile changes the worker's copy only. Packages attached in the
-#' manager's session (with `library()`) are attached in the workers too.
-#' Workers need rk8s installed.
+#' reconcile changes the worker's copy only (`controller()` warns when it
+#' sees `<<-` in a reconcile with `workers > 1`). Workers use the manager's
+#' library paths ([.libPaths()]), and packages attached in the manager's
+#' session (with `library()`) are attached in the workers too. Workers need
+#' rk8s and `mirai` installed. Messages, warnings and printed output from a
+#' reconcile in a worker are collected and replayed by the manager when the
+#' reconcile finishes, prefixed with `"[<controller>] <key>: "`. If the
+#' workers have not all started within 60 seconds, `start()` (and so
+#' `run()`) fails with an error.
 #'
 #' Changes to owned resources (`owns`) reconcile their owner: the object
 #' named by an `ownerReferences` entry with `controller: true` whose kind
@@ -43,9 +58,11 @@
 #'   "example.com/v1:Site",
 #'   owns = "apps/v1:Deployment",
 #'   reconcile = function(req, k) {
-#'     site <- tryCatch(kube_get(k, "example.com/v1:Site", req$name,
-#'                               namespace = req$namespace),
-#'                      rk8s_api_error = function(e) NULL)
+#'     site <- tryCatch(
+#'       kube_get(k, "example.com/v1:Site", req$name, namespace = req$namespace),
+#'       rk8s_api_error = function(e) {
+#'         if (e$exception$status == 404L) NULL else stop(e)   # only "not found"
+#'       })
 #'     if (is.null(site)) return(NULL)        # deleted; owned objects are GC'd
 #'     # ... kube_apply() the Deployment it needs ...
 #'     requeue_after(300)
@@ -77,8 +94,11 @@ Manager <- R6::R6Class(
     #' @param reconcile `function(req)` or `function(req, k)`; see Details.
     #' @param owns Resources this controller creates (refs). Changes to them
     #'   reconcile their owner.
-    #' @param namespace Watch only this namespace; `NULL` watches all
-    #'   namespaces (for namespaced resources).
+    #' @param namespace Watch only this namespace. The default, `NULL`,
+    #'   watches all namespaces (for namespaced resources), not the session's
+    #'   namespace: operators usually work cluster-wide, and the RBAC that
+    #'   [use_operator()] writes is a ClusterRole. Pass `k$namespace` to
+    #'   watch only the session's namespace.
     #' @param label_selector Optional label selector for the primary resource.
     #' @param resync_seconds If set, requeue every primary object this often,
     #'   even without changes.
@@ -89,7 +109,9 @@ Manager <- R6::R6Class(
     #'   one, reconciles run in background R processes (via the `mirai`
     #'   package) while the loop keeps handling events; one object is still
     #'   never reconciled twice at the same time. See Details.
-    #' @return The controller, invisibly.
+    #' @return The controller, invisibly. It is an error to pass a
+    #'   `reconcile` that is not `function(req)`, `function(req, k)` or a
+    #'   function taking `...`.
     controller = function(ref, reconcile, owns = character(), namespace = NULL,
                           label_selector = NULL, resync_seconds = NULL,
                           name = NULL, base_delay = 0.25, max_delay = 300,
@@ -108,9 +130,14 @@ Manager <- R6::R6Class(
     controllers = function() private$ctls,
 
     #' @description List every watched resource and open the watches.
-    #'   `run()` does this for you; call it yourself to drive `step()`.
+    #'   `run()` does this for you; call it yourself to drive `step()`
+    #'   (`step()` calls it if you have not). Every object already in the
+    #'   caches is queued for a reconcile, so a manager can be started again
+    #'   after `close()`. With `workers > 1`, it waits up to 60 seconds for
+    #'   the workers to start and errors if they do not.
     start = function() {
       for (ctl in private$ctls) ctl$start()
+      private$started <- TRUE
       private$state <- "running"
       invisible(self)
     },
@@ -118,9 +145,12 @@ Manager <- R6::R6Class(
     #' @description Answer Kubernetes probes on `port`: `GET /healthz`
     #'   returns 200 whenever the loop is turning, and `GET /readyz` returns
     #'   200 once the manager is running or standing by for the leader lease
-    #'   (503 before). Requests are answered between reconciles, so a
-    #'   reconcile that hangs makes the liveness probe fail. `run()` calls
-    #'   this for you when given `health_port`.
+    #'   (503 before). Requests are answered by the manager's loop. With
+    #'   `workers = 1` that loop runs the reconciles too, so a reconcile
+    #'   that hangs makes the liveness probe fail and the pod is restarted;
+    #'   with `workers > 1` the loop keeps answering while a worker hangs
+    #'   (that key just stays in flight). `run()` calls this for you when
+    #'   given `health_port`.
     #' @param port TCP port to listen on (all interfaces).
     serve_health = function(port) {
       if (!is.null(private$health)) private$health$close()
@@ -130,10 +160,11 @@ Manager <- R6::R6Class(
 
     #' @description One pass of the loop: handle watch events, then run the
     #'   reconciles that are ready. Waits up to `max_wait` seconds if there is
-    #'   nothing to do.
+    #'   nothing to do. Calls `start()` first if the manager is not started.
     #' @param max_wait Seconds to wait for work.
     #' @return The number of reconciles run, invisibly.
     step = function(max_wait = 0) {
+      if (!private$started) self$start()
       deadline <- as.numeric(Sys.time()) + max_wait
       n <- 0L
       repeat {
@@ -231,9 +262,23 @@ Manager <- R6::R6Class(
       invisible(self)
     },
 
-    #' @description Close every watch.
+    #' @description Close every watch (and stop any workers). The caches
+    #'   are kept; `start()` or `run()` can be called again.
     close = function() {
       for (ctl in private$ctls) ctl$close()
+      private$started <- FALSE
+      invisible(self)
+    },
+
+    #' @description Print a summary of the manager and its controllers.
+    #' @param ... Unused.
+    print = function(...) {
+      cat(sprintf("<rk8s Manager> %s, %d controller%s\n", private$state,
+                  length(private$ctls), if (length(private$ctls) == 1L) "" else "s"))
+      for (ctl in private$ctls) {
+        cat(sprintf("  %s (%s:%s) queued: %d\n", ctl$name, ctl$api_version,
+                    ctl$kind, ctl$queue$len()))
+      }
       invisible(self)
     }
   ),
@@ -242,6 +287,7 @@ Manager <- R6::R6Class(
     ctls = NULL,
     poll_interval = 0.05,
     stopping = FALSE,
+    started = FALSE,
     check = NULL,      # leader$check while running under leader election
     health = NULL,     # HealthServer, if serving probes
     state = "new",     # new, starting, standby, running, stopped
@@ -264,16 +310,33 @@ Manager <- R6::R6Class(
 #' * `requeue_after(seconds)`: reconcile it again after `seconds`, without
 #'   backoff (for periodic checks).
 #'
-#' @param seconds Delay before the next reconcile.
-#' @return A reconcile result.
+#' @param seconds Delay before the next reconcile: one non-negative number.
+#' @param x A reconcile result (for `print()`).
+#' @param ... Unused.
+#' @return A reconcile result, an object of class `rk8s_requeue`.
+#' @examples
+#' requeue()
+#' requeue_after(30)
 #' @export
 requeue <- function() structure(list(after = NULL), class = "rk8s_requeue")
 
 #' @rdname requeue
 #' @export
 requeue_after <- function(seconds) {
-  stopifnot(is.numeric(seconds), length(seconds) == 1, seconds >= 0)
+  if (!is.numeric(seconds) || length(seconds) != 1L || is.na(seconds) ||
+      seconds < 0) {
+    stop("requeue_after(): `seconds` must be one non-negative number, not ",
+         paste(deparse(seconds), collapse = " "), call. = FALSE)
+  }
   structure(list(after = as.numeric(seconds)), class = "rk8s_requeue")
+}
+
+#' @rdname requeue
+#' @export
+print.rk8s_requeue <- function(x, ...) {
+  if (is.null(x$after)) cat("<rk8s reconcile result> requeue with backoff\n")
+  else cat(sprintf("<rk8s reconcile result> requeue after %gs\n", x$after))
+  invisible(x)
 }
 
 # One primary resource, its owned resources, a work queue and a reconcile
@@ -291,6 +354,7 @@ Controller <- R6::R6Class(
                           resync_seconds = NULL, name = NULL,
                           base_delay = 0.25, max_delay = 300, workers = 1L) {
       private$k <- k
+      private$wants_kube <- check_reconcile(reconcile)
       private$reconcile <- reconcile
       private$workers <- max(1L, as.integer(workers))
       if (private$workers > 1L && !requireNamespace("mirai", quietly = TRUE)) {
@@ -298,15 +362,19 @@ Controller <- R6::R6Class(
              "install.packages(\"mirai\")", call. = FALSE)
       }
       private$inflight <- list()
-      private$wants_kube <- {
-        f <- names(formals(reconcile))
-        length(f) >= 2 || "..." %in% f
-      }
       info <- k$resource_and_name(ref)$resource$info
       self$api_version <- info$api_version
       self$kind <- info$kind
       self$name <- name %||% info$kind
+      if (private$workers > 1L && uses_superassignment(reconcile)) {
+        warning(sprintf(paste0(
+          "[%s] reconcile uses `<<-`, but with workers > 1 it runs in other R ",
+          "processes: the assignment changes the worker's copy, not the ",
+          "manager's variable"), self$name), call. = FALSE)
+      }
       self$queue <- WorkQueue$new(base_delay = base_delay, max_delay = max_delay)
+      private$base_delay <- base_delay
+      private$max_delay <- max_delay
       private$resync_seconds <- resync_seconds
       private$last_resync <- as.numeric(Sys.time())
 
@@ -341,6 +409,13 @@ Controller <- R6::R6Class(
       private$primary$start()
       for (inf in private$owned) inf$start()
       if (private$workers > 1L && is.null(private$profile)) private$start_pool()
+      # On a first start the initial list has queued everything already (the
+      # queue ignores duplicates). After close() and start() the informer
+      # resumes from its cache without re-listing, so queue it all again.
+      for (obj in private$primary$list()) {
+        key <- object_key(obj)
+        if (!is.na(key)) self$queue$add(key)
+      }
       invisible(self)
     },
 
@@ -405,6 +480,9 @@ Controller <- R6::R6Class(
 
     workers = 1L,
     startup_timeout = 60L,
+    warned_result = FALSE,
+    base_delay = 0.25,
+    max_delay = 300,
     profile = NULL,     # mirai compute profile while the pool is up
     inflight = NULL,    # key -> mirai
 
@@ -419,9 +497,17 @@ Controller <- R6::R6Class(
 
     reconcile_one = function(key) {
       req <- private$request_for(key)
+      prefix <- sprintf("[%s] %s: ", self$name, key)
       result <- tryCatch(
-        if (private$wants_kube) private$reconcile(req, private$k)
-        else private$reconcile(req),
+        withCallingHandlers(
+          if (private$wants_kube) private$reconcile(req, private$k)
+          else private$reconcile(req),
+          warning = function(w) {
+            # Re-signal with the controller and key instead of
+            # "In private$reconcile(req)".
+            warning(paste0(prefix, conditionMessage(w)), call. = FALSE)
+            invokeRestart("muffleWarning")
+          }),
         rk8s_leadership_lost = function(e) stop(e),
         error = function(e) reconcile_failure(conditionMessage(e)))
       private$apply_result(key, result)
@@ -429,10 +515,14 @@ Controller <- R6::R6Class(
 
     # Decide what happens to `key` after a reconcile returned `result`.
     apply_result = function(key, result) {
+      result <- private$check_result(result)
       if (inherits(result, "rk8s_reconcile_error")) {
-        message(sprintf("[%s] reconcile %s failed: %s", self$name, key,
-                        result$message))
+        failures <- self$queue$num_requeues(key)
+        delay <- min(private$base_delay * 2^failures, private$max_delay)
         self$queue$add_rate_limited(key)
+        message(sprintf("[%s] reconcile %s failed (attempt %d, retrying in %s): %s",
+                        self$name, key, failures + 1L, format_delay(delay),
+                        result$message))
       } else if (inherits(result, "rk8s_requeue")) {
         if (is.null(result$after)) {
           self$queue$add_rate_limited(key)
@@ -445,6 +535,27 @@ Controller <- R6::R6Class(
       }
     },
 
+    # Turn an unexpected reconcile result into NULL (or, for the function
+    # `requeue` itself, into requeue()), warning once per controller.
+    check_result = function(result) {
+      if (is.null(result) || inherits(result, "rk8s_requeue") ||
+          inherits(result, "rk8s_reconcile_error")) {
+        return(result)
+      }
+      bare_requeue <- is_requeue_function(result)
+      if (!private$warned_result) {
+        private$warned_result <- TRUE
+        what <- if (bare_requeue) "the function `requeue` (not `requeue()`)"
+                else describe_value(result)
+        warning(sprintf(paste0(
+          "[%s] reconcile returned %s; expected NULL, requeue() or ",
+          "requeue_after(seconds). Treating it as %s (warning once per ",
+          "controller)"), self$name, what,
+          if (bare_requeue) "requeue()" else "NULL"), call. = FALSE)
+      }
+      if (bare_requeue) requeue() else NULL
+    },
+
     # Collect finished reconciles, then hand ready keys to idle workers.
     process_async = function(check, should_stop) {
       n <- 0L
@@ -455,6 +566,9 @@ Controller <- R6::R6Class(
         result <- if (mirai::is_error_value(out)) {
           reconcile_failure(if (mirai::is_mirai_error(out)) conditionMessage(out)
                             else paste("worker failed:", format(out)))
+        } else if (inherits(out, "rk8s_worker_result")) {
+          replay_worker_log(out$log, sprintf("[%s] %s: ", self$name, key))
+          out$result
         } else out
         private$inflight[[key]] <- NULL
         private$apply_result(key, result)
@@ -481,13 +595,26 @@ Controller <- R6::R6Class(
                         paste(sample(c(letters, 0:9), 8, TRUE), collapse = ""))
       mirai::daemons(private$workers, .compute = profile)
       private$profile <- profile
+      # Set the library paths before anything loads rk8s, so a worker
+      # finds the same packages (rk8s included) as the manager.
       setup <- mirai::everywhere(
-        utils::getFromNamespace("worker_setup", "rk8s")(
-          cfg, namespace, field_manager, fn, wants_kube, pkgs),
-        .args = list(cfg = config_to_list(private$k$client$configuration),
+        {
+          .libPaths(lib_paths)
+          utils::getFromNamespace("worker_setup", "rk8s")(
+            cfg, namespace, field_manager, fn, wants_kube, pkgs)
+        },
+        .args = list(lib_paths = .libPaths(),
+                     cfg = config_to_list(private$k$client$configuration),
                      namespace = private$k$namespace,
                      field_manager = private$k$field_manager,
-                     fn = bundle_function(private$reconcile),
+                     # Serialized here, quietly: a reconcile whose
+                     # enclosures include an attached package environment
+                     # (as in testthat) makes serialize() warn that the
+                     # package "may not be available when loading". The
+                     # worker attaches the same packages before it
+                     # unserializes the function.
+                     fn = suppressWarnings(
+                       serialize(bundle_function(private$reconcile), NULL)),
                      wants_kube = private$wants_kube,
                      pkgs = .packages()),
         .compute = profile)
@@ -498,9 +625,11 @@ Controller <- R6::R6Class(
       results <- as.list(setup)
       while (any(vapply(results, mirai::unresolved, logical(1)))) {
         if (as.numeric(Sys.time()) >= deadline) {
-          message(sprintf("[%s] reconcile workers still starting after %ds; continuing",
-                          self$name, private$startup_timeout))
-          return(invisible())
+          private$stop_pool()
+          stop(sprintf(paste0(
+            "[%s] reconcile workers did not start within %ds; check that ",
+            "rk8s and mirai are installed where the workers can load them"),
+            self$name, private$startup_timeout), call. = FALSE)
         }
         Sys.sleep(0.05)
       }
@@ -545,13 +674,117 @@ worker_setup <- function(cfg, namespace, field_manager, fn, wants_kube,
     suppressPackageStartupMessages(
       try(library(p, character.only = TRUE), silent = TRUE))
   }
+  if (is.raw(fn)) fn <- unserialize(fn)
   k <- kube(client = ApiClient$new(config_from_list(cfg)),
             namespace = namespace, field_manager = field_manager)
   worker_state$run <- function(req) {
-    tryCatch(if (wants_kube) fn(req, k) else fn(req),
-             error = function(e) reconcile_failure(conditionMessage(e)))
+    captured(tryCatch(if (wants_kube) fn(req, k) else fn(req),
+                      error = function(e) reconcile_failure(conditionMessage(e))))
   }
   invisible(TRUE)
+}
+
+# Evaluate `expr`, collecting the messages, warnings and printed output it
+# produces (in order) instead of letting them go to the worker's console,
+# which nobody sees. Returns an rk8s_worker_result for replay_worker_log().
+captured <- function(expr) {
+  log <- list()
+  lines <- character()
+  taken <- 0L
+  tc <- textConnection("lines", "w", local = TRUE)
+  sink(tc)
+  sunk <- TRUE
+  on.exit(if (sunk) { sink(); close(tc) }, add = TRUE)
+  take_output <- function() {
+    out <- textConnectionValue(tc)
+    if (length(out) > taken) {
+      log[[length(log) + 1L]] <<- list(type = "output",
+                                       text = out[(taken + 1L):length(out)])
+      taken <<- length(out)
+    }
+  }
+  result <- withCallingHandlers(
+    expr,
+    message = function(m) {
+      take_output()
+      log[[length(log) + 1L]] <<- list(type = "message",
+                                       text = sub("\n$", "", conditionMessage(m)))
+      invokeRestart("muffleMessage")
+    },
+    warning = function(w) {
+      take_output()
+      log[[length(log) + 1L]] <<- list(type = "warning", text = conditionMessage(w))
+      invokeRestart("muffleWarning")
+    })
+  sink()
+  close(tc)          # flushes an incomplete last line into `lines`
+  sunk <- FALSE
+  if (length(lines) > taken) {
+    log[[length(log) + 1L]] <- list(type = "output",
+                                    text = lines[(taken + 1L):length(lines)])
+  }
+  structure(list(result = result, log = log), class = "rk8s_worker_result")
+}
+
+# Re-emit what captured() collected in a worker, in the manager.
+replay_worker_log <- function(log, prefix) {
+  for (e in log) {
+    switch(e$type,
+      message = message(prefix, e$text),
+      warning = warning(paste0(prefix, e$text), call. = FALSE),
+      output = cat(paste0(prefix, e$text, "\n"), sep = ""))
+  }
+  invisible()
+}
+
+# Check a reconcile function's arguments. Returns whether it takes the
+# session as its second argument.
+check_reconcile <- function(fn) {
+  if (!is.function(fn)) {
+    stop("`reconcile` must be a function(req) or function(req, k), not ",
+         describe_value(fn), call. = FALSE)
+  }
+  f <- formals(fn)
+  if ("..." %in% names(f)) return(TRUE)
+  required <- vapply(f, function(x) identical(x, quote(expr = )), logical(1))
+  if (length(f) < 1L || sum(required) > 2L) {
+    stop(sprintf(paste0(
+      "`reconcile` must be function(req) or function(req, k), but it takes ",
+      "%s. It is called with the request (and the Kube session if it has a ",
+      "second argument)."),
+      if (length(f)) paste0("(", paste(names(f), collapse = ", "), ")")
+      else "no arguments"), call. = FALSE)
+  }
+  length(f) >= 2L
+}
+
+# Is `x` the function requeue itself (returned instead of requeue())?
+is_requeue_function <- function(x) {
+  is.function(x) && identical(body(x), body(requeue)) &&
+    identical(formals(x), formals(requeue))
+}
+
+# A short description of a value for messages.
+describe_value <- function(x) {
+  if (is.function(x)) return("a function")
+  cls <- paste(class(x), collapse = "/")
+  txt <- tryCatch(paste(utils::capture.output(utils::str(x, max.level = 1,
+                                                          give.attr = FALSE)),
+                        collapse = " "),
+                  error = function(e) "")
+  txt <- gsub("\\s+", " ", txt)
+  if (nchar(txt) > 60) txt <- paste0(substr(txt, 1, 57), "...")
+  sprintf("an object of class %s (%s)", cls, trimws(txt))
+}
+
+# Does a function (body) assign with `<<-`?
+uses_superassignment <- function(fn) {
+  "<<-" %in% all.names(body(fn))
+}
+
+format_delay <- function(seconds) {
+  if (!is.finite(seconds)) return("never")
+  if (seconds < 1) sprintf("%.2gs", seconds) else sprintf("%.3gs", seconds)
 }
 
 worker_run <- function(req) worker_state$run(req)

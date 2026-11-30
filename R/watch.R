@@ -59,7 +59,8 @@ Watch <- R6::R6Class(
     #' @param query_params Additional query parameters (label selectors etc.).
     #'   `watch=true` is added automatically.
     #' @param callback Function `function(type, object)` invoked for each event.
-    #'   Return `FALSE` to stop the stream.
+    #'   Return `FALSE` to stop the stream. It is checked up front: it must
+    #'   take two arguments (or `...`).
     #' @param timeout_seconds Total wall-clock budget for the whole call. The
     #'   stream reconnects after normal server hang-ups while time remains and
     #'   returns once it is spent, even if no events arrive. `NULL` (default)
@@ -69,10 +70,16 @@ Watch <- R6::R6Class(
     #'   410 Gone so the caller can re-list (this is what [Informer] does). If
     #'   `FALSE` (default), restart the watch without a resourceVersion, which
     #'   replays the current state as `ADDED` events but cannot report objects
-    #'   deleted while the watch was disconnected.
+    #'   deleted while the watch was disconnected; a message says so when it
+    #'   happens.
+    #' @param on_error What to do when `callback` signals an error:
+    #'   `"stop"` (the default) closes the watch and re-raises the error;
+    #'   `"warn"` turns it into a warning and keeps watching.
     stream = function(client, resource_path, query_params = list(), callback,
                       timeout_seconds = NULL, resource_version = NULL,
-                      return_on_gone = FALSE) {
+                      return_on_gone = FALSE, on_error = c("stop", "warn")) {
+      on_error <- match.arg(on_error)
+      check_callback(callback, 2L, "callback", "function(type, object)")
       self$open(client, resource_path, query_params = query_params,
                 resource_version = resource_version,
                 timeout_seconds = timeout_seconds,
@@ -80,10 +87,15 @@ Watch <- R6::R6Class(
       on.exit(if (self$is_open()) private$finish("stop"), add = TRUE)
       while (self$is_open()) {
         for (e in self$poll(0.2)) {
-          keep <- tryCatch(callback(e$type, e$object), error = function(err) {
-            warning("watch callback error: ", conditionMessage(err))
-            TRUE
-          })
+          keep <- if (identical(on_error, "stop")) {
+            callback(e$type, e$object)
+          } else {
+            tryCatch(callback(e$type, e$object), error = function(err) {
+              warning("watch callback error: ", conditionMessage(err),
+                      call. = FALSE)
+              TRUE
+            })
+          }
           if (isFALSE(keep) || self$stop_requested) {
             # Resume from the last event actually delivered, not from the
             # end of the batch.
@@ -309,6 +321,12 @@ Watch <- R6::R6Class(
       private$disconnect()
       if (private$return_on_gone) return(private$finish("gone"))
       # Restart from "now"; the server replays current state as ADDED.
+      message(sprintf(paste0(
+        "watch on %s: resourceVersion %s is too old (410 Gone); restarting ",
+        "from the current state. Objects are re-sent as ADDED, and objects ",
+        "deleted in the meantime are not reported (use an Informer, or ",
+        "return_on_gone = TRUE and re-list, to see them)"),
+        private$path, self$resource_version %||% "?"))
       self$resource_version <- NULL
       private$connect()
     },
@@ -353,3 +371,24 @@ Watch <- R6::R6Class(
     }
   )
 )
+
+# Check a user callback up front: a function that can be called with
+# `nargs` positional arguments.
+check_callback <- function(fn, nargs, what, shape) {
+  if (is.null(fn)) return(invisible())
+  ok <- is.function(fn) && {
+    f <- formals(fn)
+    if (is.primitive(fn)) TRUE
+    else if ("..." %in% names(f)) TRUE
+    else {
+      required <- sum(vapply(f, function(x) identical(x, quote(expr = )), logical(1)))
+      length(f) >= nargs && required <= nargs
+    }
+  }
+  if (!ok) {
+    got <- if (!is.function(fn)) paste("a", class(fn)[1])
+           else paste0("function(", paste(names(formals(fn)), collapse = ", "), ")")
+    stop(sprintf("`%s` must be %s, not %s", what, shape, got), call. = FALSE)
+  }
+  invisible()
+}

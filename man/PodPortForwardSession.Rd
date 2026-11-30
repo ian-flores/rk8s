@@ -26,6 +26,7 @@ error channels. \code{errors[[as.character(port)]]} is \code{NA} until set.}
 \subsection{Public methods}{
 \itemize{
 \item \href{#method-PodPortForwardSession-new}{\code{PodPortForwardSession$new()}}
+\item \href{#method-PodPortForwardSession-on_error}{\code{PodPortForwardSession$on_error()}}
 \item \href{#method-PodPortForwardSession-on_data}{\code{PodPortForwardSession$on_data()}}
 \item \href{#method-PodPortForwardSession-write}{\code{PodPortForwardSession$write()}}
 \item \href{#method-PodPortForwardSession-close}{\code{PodPortForwardSession$close()}}
@@ -39,17 +40,39 @@ error channels. \code{errors[[as.character(port)]]} is \code{NA} until set.}
 \if{html}{\out{<a id="method-PodPortForwardSession-new"></a>}}
 \if{latex}{\out{\hypertarget{method-PodPortForwardSession-new}{}}}
 \subsection{Method \code{new()}}{
-Construct.
+Construct. Usually you call \code{\link[=pod_port_forward_open]{pod_port_forward_open()}}.
 \subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{PodPortForwardSession$new(client, namespace, name, ports)}\if{html}{\out{</div>}}
+\if{html}{\out{<div class="r">}}\preformatted{PodPortForwardSession$new(client, namespace, name, ports, check_pod = TRUE)}\if{html}{\out{</div>}}
 }
 
 \subsection{Arguments}{
 \if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{client}}{An \link{ApiClient}.}
+\item{\code{client}}{An \link{ApiClient} or a \code{Kube} session.}
 
 \item{\code{namespace, name, ports}}{See \code{\link[=pod_port_forward_open]{pod_port_forward_open()}}.}
+
+\item{\code{check_pod}}{Fetch the pod first so a missing or stopped pod
+raises a clear error (default \code{TRUE}).}
+}
+\if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-PodPortForwardSession-on_error"></a>}}
+\if{latex}{\out{\hypertarget{method-PodPortForwardSession-on_error}{}}}
+\subsection{Method \code{on_error()}}{
+Register a callback fired when the kubelet reports an
+error for a port (for example, nothing listens on the remote port).
+Without one, \code{wait()} turns unreported errors into a warning.
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{PodPortForwardSession$on_error(fn)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{fn}}{\verb{function(port, message)}.}
 }
 \if{html}{\out{</div>}}
 }
@@ -138,7 +161,9 @@ the \code{on_data()} callbacks.
 \if{latex}{\out{\hypertarget{method-PodPortForwardSession-wait}{}}}
 \subsection{Method \code{wait()}}{
 Block until the WebSocket closes or \code{timeout} elapses,
-dispatching frames in the meantime.
+dispatching frames in the meantime. Errors the kubelet reported for
+a port, and not handled by an \code{on_error()} callback, are raised as a
+warning so a dead port does not fail silently.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{PodPortForwardSession$wait(timeout = 60)}\if{html}{\out{</div>}}
 }

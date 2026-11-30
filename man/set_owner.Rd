@@ -4,7 +4,13 @@
 \alias{set_owner}
 \title{Make one object the controller owner of another}
 \usage{
-set_owner(obj, owner, controller = TRUE, block_owner_deletion = TRUE)
+set_owner(
+  obj,
+  owner,
+  controller = TRUE,
+  block_owner_deletion = TRUE,
+  cluster_scoped = NULL
+)
 }
 \arguments{
 \item{obj}{The object to own (a manifest list).}
@@ -17,6 +23,11 @@ be).}
 
 \item{block_owner_deletion}{With foreground deletion, keep the owner
 until this object is gone.}
+
+\item{cluster_scoped}{Is \code{obj} of a cluster-scoped kind? \code{NULL} (the
+default) decides from \code{obj$kind} for built-in kinds and assumes
+namespaced otherwise. A cluster-scoped \code{obj} is not given the owner's
+namespace, and a namespaced owner is refused.}
 }
 \value{
 \code{obj} with the owner reference added (an existing reference to
@@ -30,7 +41,13 @@ whenever \code{obj} changes. Use it on objects before you \code{\link[=kube_appl
 }
 \details{
 Owner references cannot cross namespaces, so if \code{obj} has no namespace
-it gets the owner's.
+it gets the owner's. It is an error for \code{obj} to be in a different
+namespace from \code{owner}, or for a namespaced \code{owner} to own a
+cluster-scoped \code{obj} (built-in cluster-scoped kinds such as Namespace or
+ClusterRole are recognised; for other kinds, such as a cluster-scoped
+custom resource, pass \code{cluster_scoped = TRUE}):
+Kubernetes would treat the owner as missing and garbage-collect \code{obj}.
+A cluster-scoped owner may own objects in any namespace.
 }
 \examples{
 owner <- list(apiVersion = "example.com/v1", kind = "Site",

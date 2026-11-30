@@ -29,7 +29,7 @@ exec_plugin_credentials <- function(spec, cluster = NULL) {
     key_file = write_secret_pem(st$clientKeyData, "exec-client.key")
   )
   if (is.null(creds$token) && (is.null(creds$cert_file) || is.null(creds$key_file))) {
-    stop("exec plugin '", spec$command, "' returned neither a token nor a ",
+    exec_stop("exec plugin '", spec$command, "' returned neither a token nor a ",
          "client certificate/key pair", call. = FALSE)
   }
   old <- .rk8s_exec_cache[[key]]
@@ -53,7 +53,7 @@ exec_cache_clear <- function(spec = NULL, cluster = NULL) {
 }
 
 exec_plugin_run <- function(spec, cluster = NULL) {
-  cmd <- spec$command %||% stop("exec plugin: `command` is required", call. = FALSE)
+  cmd <- spec$command %||% exec_stop("exec plugin: `command` is required", call. = FALSE)
   args <- as.character(unlist(spec$args %||% character()))
   api_version <- spec$apiVersion %||% "client.authentication.k8s.io/v1"
 
@@ -74,7 +74,7 @@ exec_plugin_run <- function(spec, cluster = NULL) {
   on.exit(restore(), add = TRUE)
 
   if (!nzchar(Sys.which(cmd)) && !file.exists(cmd)) {
-    stop(exec_failure_message(spec, sprintf("command '%s' not found", cmd)),
+    exec_stop(exec_failure_message(spec, sprintf("command '%s' not found", cmd)),
          call. = FALSE)
   }
 
@@ -85,19 +85,19 @@ exec_plugin_run <- function(spec, cluster = NULL) {
   status <- attr(out, "status") %||% 0L
   err <- if (file.exists(err_file)) readLines(err_file, warn = FALSE) else character()
   if (status != 0) {
-    stop(exec_failure_message(spec, sprintf("exited with status %d", status), err),
+    exec_stop(exec_failure_message(spec, sprintf("exited with status %d", status), err),
          call. = FALSE)
   }
 
   creds <- tryCatch(
     jsonlite::fromJSON(paste(out, collapse = "\n"), simplifyVector = FALSE),
     error = function(e) {
-      stop(exec_failure_message(spec, "did not print a valid ExecCredential JSON",
+      exec_stop(exec_failure_message(spec, "did not print a valid ExecCredential JSON",
                                 c(utils::head(out, 5), err)), call. = FALSE)
     }
   )
   if (!identical(creds$kind, "ExecCredential")) {
-    stop(exec_failure_message(spec, sprintf("returned kind '%s', expected ExecCredential",
+    exec_stop(exec_failure_message(spec, sprintf("returned kind '%s', expected ExecCredential",
                                             creds$kind %||% "")), call. = FALSE)
   }
   creds
@@ -174,4 +174,8 @@ local_env_vars <- function(vars) {
     }
     invisible()
   }
+}
+
+exec_stop <- function(..., call. = FALSE) {
+  rk8s_abort(paste0(...), "rk8s_exec_error")
 }

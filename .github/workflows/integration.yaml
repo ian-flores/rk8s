@@ -35,8 +35,8 @@ jobs:
             any::testthat
             any::withr
             any::callr
-            any::websocket
-            any::later
+            any::nanonext
+            any::mirai
           needs: check
 
       - name: Install rk8s

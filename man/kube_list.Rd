@@ -16,19 +16,32 @@ kube_list(
 \arguments{
 \item{k}{A \link{Kube} session.}
 
-\item{ref}{Resource ref - kind alias (\code{"pods"}), \code{"kind/name"}, or
-explicit \code{"apiVersion:Kind"} / \code{c(apiVersion, Kind)}.}
+\item{ref}{Resource reference: a resource name (\code{"pods"}, \code{"po"},
+\code{"deployments.apps"}, a CRD plural), \code{"kind/name"}, or explicit
+\code{"apiVersion:Kind"} / \code{"apiVersion:Kind/name"} / \code{c(apiVersion, Kind)}.
+See \code{\link[=kube]{kube()}}.}
 
-\item{namespace}{Namespace (defaults to \code{k$namespace}).}
+\item{namespace}{Namespace (defaults to \code{k$namespace}); \code{NULL} lists
+across all namespaces.}
 
-\item{label_selector, field_selector}{Optional selectors for list calls.}
+\item{label_selector, field_selector}{Optional selectors for list calls:
+a string (\code{"app=web,tier!=db"}), a named character vector, or a named
+list (\code{list(app = "web")}, sent as \code{app=web}).}
 
 \item{...}{Extra query parameters passed through to the API.}
 }
 \value{
-A \verb{*List} envelope.
+The \verb{*List} envelope (class \code{rk8s_list}); each item carries
+\code{apiVersion} and \code{kind}.
 }
 \description{
 Convenience wrapper over \code{\link[=kube_get]{kube_get()}} that ignores any embedded name in
-\code{ref}.
+\code{ref}. Like \code{\link[=kube_get]{kube_get()}}, it fetches every page of the collection.
+}
+\examples{
+\dontrun{
+k <- kube()
+kube_list(k, "deployments")
+as.data.frame(kube_list(k, "pods", namespace = NULL))
+}
 }

@@ -13,22 +13,31 @@ A \code{Manager} runs one or more controllers in a single R process. Each
 controller watches a primary resource (and optionally the resources it
 creates), turns every change into a key on a \link{WorkQueue}, and calls your
 \code{reconcile} function with that key. This is the same model as
-controller-runtime in Go and kopf in Python, in one loop instead of
-threads.
+controller-runtime in Go and kopf in Python. The manager's loop handles
+watch events and runs reconciles; with \code{workers > 1} the reconciles run
+in background R processes while the loop carries on.
 
 \code{reconcile(req)} or \code{reconcile(req, k)} receives \code{req}, a list with
 \code{key}, \code{namespace} and \code{name}, and (if it takes a second argument) the
 \link{Kube} session. It should read the current state, make the cluster match
 what the object asks for, and return:
 \itemize{
-\item \code{NULL} (or anything else): done until the next change.
+\item \code{NULL}: done until the next change.
 \item \code{\link[=requeue]{requeue()}}: try again soon, with per-key exponential backoff.
 \item \code{\link[=requeue_after]{requeue_after()}}\code{(seconds)}: look again after a delay (e.g. to poll
 something outside the cluster).
 }
 
-An error is logged with \code{\link[=message]{message()}} and retried with backoff; it does not
-stop the manager.
+Anything else is treated as \code{NULL}, with a warning (once per controller)
+naming what was returned. Returning the function \code{requeue} itself,
+rather than calling it, is treated as \code{requeue()}, also with a warning.
+\code{controller()} checks that \code{reconcile} takes one argument (\code{req}), two
+(\verb{req, k}) or \code{...}.
+
+An error is logged with \code{\link[=message]{message()}}, including the attempt number and
+the delay before the next try, and retried with backoff; it does not stop
+the manager. Warnings raised by a reconcile are re-signalled with a
+\code{"[<controller>] <key>: "} prefix.
 
 By default reconciles run one at a time in the manager's process, so a
 slow one delays the rest. With \code{workers = n}, up to \code{n} run at once in
@@ -37,9 +46,15 @@ from the manager's connection settings. The reconcile function is sent
 to the workers together with the functions and values it refers to from
 the global environment (helpers defined in your script), but workers do
 not share variables with the manager: assigning with \verb{<<-} inside a
-reconcile changes the worker's copy only. Load any packages a reconcile
-needs inside it or call them with \code{pkg::fn()}. Workers need rk8s
-installed.
+reconcile changes the worker's copy only (\code{controller()} warns when it
+sees \verb{<<-} in a reconcile with \code{workers > 1}). Workers use the manager's
+library paths (\code{\link[=.libPaths]{.libPaths()}}), and packages attached in the manager's
+session (with \code{library()}) are attached in the workers too. Workers need
+rk8s and \code{mirai} installed. Messages, warnings and printed output from a
+reconcile in a worker are collected and replayed by the manager when the
+reconcile finishes, prefixed with \code{"[<controller>] <key>: "}. If the
+workers have not all started within 60 seconds, \code{start()} (and so
+\code{run()}) fails with an error.
 
 Changes to owned resources (\code{owns}) reconcile their owner: the object
 named by an \code{ownerReferences} entry with \code{controller: true} whose kind
@@ -53,9 +68,11 @@ mgr$controller(
   "example.com/v1:Site",
   owns = "apps/v1:Deployment",
   reconcile = function(req, k) {
-    site <- tryCatch(kube_get(k, "example.com/v1:Site", req$name,
-                              namespace = req$namespace),
-                     rk8s_api_error = function(e) NULL)
+    site <- tryCatch(
+      kube_get(k, "example.com/v1:Site", req$name, namespace = req$namespace),
+      rk8s_api_error = function(e) {
+        if (e$exception$status == 404L) NULL else stop(e)   # only "not found"
+      })
     if (is.null(site)) return(NULL)        # deleted; owned objects are GC'd
     # ... kube_apply() the Deployment it needs ...
     requeue_after(300)
@@ -83,6 +100,7 @@ mgr$run(leader_election = "site-operator")
 \item \href{#method-Manager-run}{\code{Manager$run()}}
 \item \href{#method-Manager-stop}{\code{Manager$stop()}}
 \item \href{#method-Manager-close}{\code{Manager$close()}}
+\item \href{#method-Manager-print}{\code{Manager$print()}}
 \item \href{#method-Manager-clone}{\code{Manager$clone()}}
 }
 }
@@ -136,8 +154,11 @@ Add a controller.
 \item{\code{owns}}{Resources this controller creates (refs). Changes to them
 reconcile their owner.}
 
-\item{\code{namespace}}{Watch only this namespace; \code{NULL} watches all
-namespaces (for namespaced resources).}
+\item{\code{namespace}}{Watch only this namespace. The default, \code{NULL},
+watches all namespaces (for namespaced resources), not the session's
+namespace: operators usually work cluster-wide, and the RBAC that
+\code{\link[=use_operator]{use_operator()}} writes is a ClusterRole. Pass \code{k$namespace} to
+watch only the session's namespace.}
 
 \item{\code{label_selector}}{Optional label selector for the primary resource.}
 
@@ -157,7 +178,9 @@ never reconciled twice at the same time. See Details.}
 \if{html}{\out{</div>}}
 }
 \subsection{Returns}{
-The controller, invisibly.
+The controller, invisibly. It is an error to pass a
+\code{reconcile} that is not \verb{function(req)}, \verb{function(req, k)} or a
+function taking \code{...}.
 }
 }
 \if{html}{\out{<hr>}}
@@ -175,7 +198,11 @@ The controllers added so far.
 \if{latex}{\out{\hypertarget{method-Manager-start}{}}}
 \subsection{Method \code{start()}}{
 List every watched resource and open the watches.
-\code{run()} does this for you; call it yourself to drive \code{step()}.
+\code{run()} does this for you; call it yourself to drive \code{step()}
+(\code{step()} calls it if you have not). Every object already in the
+caches is queued for a reconcile, so a manager can be started again
+after \code{close()}. With \code{workers > 1}, it waits up to 60 seconds for
+the workers to start and errors if they do not.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{Manager$start()}\if{html}{\out{</div>}}
 }
@@ -188,9 +215,12 @@ List every watched resource and open the watches.
 Answer Kubernetes probes on \code{port}: \code{GET /healthz}
 returns 200 whenever the loop is turning, and \code{GET /readyz} returns
 200 once the manager is running or standing by for the leader lease
-(503 before). Requests are answered between reconciles, so a
-reconcile that hangs makes the liveness probe fail. \code{run()} calls
-this for you when given \code{health_port}.
+(503 before). Requests are answered by the manager's loop. With
+\code{workers = 1} that loop runs the reconciles too, so a reconcile
+that hangs makes the liveness probe fail and the pod is restarted;
+with \code{workers > 1} the loop keeps answering while a worker hangs
+(that key just stays in flight). \code{run()} calls this for you when
+given \code{health_port}.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{Manager$serve_health(port)}\if{html}{\out{</div>}}
 }
@@ -209,7 +239,7 @@ this for you when given \code{health_port}.
 \subsection{Method \code{step()}}{
 One pass of the loop: handle watch events, then run the
 reconciles that are ready. Waits up to \code{max_wait} seconds if there is
-nothing to do.
+nothing to do. Calls \code{start()} first if the manager is not started.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{Manager$step(max_wait = 0)}\if{html}{\out{</div>}}
 }
@@ -277,11 +307,29 @@ Make \code{run()} return after the current reconcile.
 \if{html}{\out{<a id="method-Manager-close"></a>}}
 \if{latex}{\out{\hypertarget{method-Manager-close}{}}}
 \subsection{Method \code{close()}}{
-Close every watch.
+Close every watch (and stop any workers). The caches
+are kept; \code{start()} or \code{run()} can be called again.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{Manager$close()}\if{html}{\out{</div>}}
 }
 
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-Manager-print"></a>}}
+\if{latex}{\out{\hypertarget{method-Manager-print}{}}}
+\subsection{Method \code{print()}}{
+Print a summary of the manager and its controllers.
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{Manager$print(...)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{...}}{Unused.}
+}
+\if{html}{\out{</div>}}
+}
 }
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Manager-clone"></a>}}

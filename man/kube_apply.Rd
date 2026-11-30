@@ -21,16 +21,32 @@ kube_apply(
 
 \item{field_manager}{Field manager (defaults to \code{k$field_manager}).}
 
-\item{force}{Resolve conflicts by overwriting other field managers.}
+\item{force}{If \code{TRUE}, take ownership of fields another field manager
+owns (server-side apply \code{force}) instead of failing with a 409
+conflict. Your values win; the other manager loses those fields.}
 }
 \value{
-Invisibly, a list of server responses (one per document).
+Invisibly, the server's version of the object (class
+\code{rk8s_object}), or a list of them when the manifest has several
+documents.
 }
 \description{
 Accepts a YAML/JSON file path, a YAML/JSON string, an R \code{list}, or a
 generated model (e.g. \code{V1Deployment}). Sends a PATCH with
-\code{Content-Type: application/apply-patch+yaml}, which is k8s
+\code{Content-Type: application/apply-patch+yaml}, which is Kubernetes
 "server-side apply". Multi-document YAML is supported.
+}
+\details{
+YAML sequences always stay arrays, so \verb{command: ["sh"]} works. In a
+manifest built in R, a length-one vector is sent as a scalar: write
+fields that Kubernetes expects as arrays with \code{list()} or \code{I()}, e.g.
+\code{command = list("sh")} or \code{command = I("sh")}. Vectors of length two or
+more are always sent as arrays.
+
+For a \code{v1} ConfigMap or Secret, every \code{data} and \code{stringData} value is
+converted to a string before sending (\code{TRUE} -> \code{"true"}, \code{3} -> \code{"3"};
+YAML 1.1 \code{yes}/\code{no} read as logicals become \code{"true"}/\code{"false"}). An \code{NA}
+value is an error naming the key.
 }
 \examples{
 \dontrun{
@@ -39,7 +55,7 @@ kube_apply(k, "deployment.yaml")
 kube_apply(k, list(
   apiVersion = "v1", kind = "ConfigMap",
   metadata = list(name = "demo"),
-  data = list(hello = "world")
+  data = list(hello = "world", enabled = TRUE)
 ))
 }
 }
