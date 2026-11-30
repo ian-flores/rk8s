@@ -83,7 +83,6 @@ test_that("tls-server-name is refused rather than silently ignored", {
 # ---- against a fake API server over real TLS --------------------------------
 
 test_that("pod_exec runs over verified TLS: stdout, stderr, stdin, exit code", {
-  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   cl <- fake_client(f)
 
@@ -105,7 +104,6 @@ test_that("pod_exec runs over verified TLS: stdout, stderr, stdin, exit code", {
 })
 
 test_that("stdin EOF needs v5; against a v4-only server the session is bounded", {
-  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   # v5 (preferred) closes stdin, so `cat` finishes.
   f <- local_fake_kubelet()
   r <- pod_exec(fake_client(f), "ns", "pod", "cat", stdin_data = "x", timeout = 10)
@@ -124,7 +122,6 @@ test_that("stdin EOF needs v5; against a v4-only server the session is bounded",
 })
 
 test_that("exec ends promptly however the server closes the connection", {
-  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   for (mode in c("abrupt", "graceful", "tcp")) {
     withr::local_envvar(FAKE_CLOSE_MODE = mode)
     f <- local_fake_kubelet()
@@ -137,8 +134,7 @@ test_that("exec ends promptly however the server closes the connection", {
 
 test_that("an untrusted server certificate is refused before the token is sent", {
   f <- local_fake_kubelet()
-  other <- withr::local_tempfile(fileext = ".pem")
-  writeLines(test_cert("127.0.0.1", slot = "other")$client[1], other)
+  other <- pki("other-ca")
   # The pod GET (curl) fails the TLS handshake before anything is sent.
   expect_error(pod_exec(fake_client(f, ca = other), "ns", "pod", "ls"))
   Sys.sleep(0.2)
@@ -154,7 +150,7 @@ test_that("an untrusted server certificate is refused before the token is sent",
 
 test_that("a certificate for another hostname is refused", {
   f <- local_fake_kubelet(cn = "kubernetes.invalid")
-  # The CA is the server's own cert, so the chain verifies; only the name
+  # The chain verifies against the test CA; only the name
   # (kubernetes.invalid vs 127.0.0.1) is wrong.
   expect_error(pod_exec(fake_client(f), "ns", "pod", "ls"))
   expect_error(ws_connect(fake_client(f)$configuration, "/p"),
@@ -171,7 +167,6 @@ test_that("insecure-skip-tls-verify still connects when explicitly set", {
 })
 
 test_that("a rejected token surfaces as the API server's 401", {
-  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   expect_error(pod_exec(fake_client(f, token = "bad"), "ns", "pod", "ls"),
                class = "rk8s_api_error")
@@ -185,7 +180,6 @@ test_that("a rejected token surfaces as the API server's 401", {
 })
 
 test_that("PodPortForwardSession round-trips bytes and swallows port headers", {
-  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   pf <- pod_port_forward_open(fake_client(f), "ns", "pod", ports = 8080)
   withr::defer(pf$close())
@@ -201,7 +195,6 @@ test_that("PodPortForwardSession round-trips bytes and swallows port headers", {
 })
 
 test_that("pod_port_forward bridges a local TCP port through the WebSocket", {
-  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   skip_if_not_installed("callr")
   # The bridge runs in a child process that loads the *installed* rk8s.

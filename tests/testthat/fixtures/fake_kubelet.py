@@ -22,6 +22,9 @@
 # Port-forward: remote port 9999 reports "connection refused" on the error
 # channel; while the file named by FAKE_PF_FAIL_FILE exists, port-forward
 # upgrades are answered with 500.
+# FAKE_CLIENT_CA: a CA file; when set, the TLS handshake requires a client
+# certificate signed by it, logs "CLIENT cn=<subject CN>", and accepts that
+# certificate in place of the bearer token on plain HTTP requests.
 import json, os, socket, ssl, struct, sys, threading, base64, hashlib
 from urllib.parse import urlsplit, parse_qs
 
@@ -177,7 +180,7 @@ def plain_http(c, sock, method, path, h):
                 "spec": req.get("spec", {}),
                 "status": {"token": "good-token",
                            "expirationTimestamp": "2030-01-01T00:00:00Z"}})
-        if h.get("authorization") != TOKEN:
+        if h.get("authorization") != TOKEN and not sock.getpeercert():
             return http_reply(sock, 401, "Unauthorized",
                               status(401, "Unauthorized", "Unauthorized"))
         if res == "pods" and len(parts) == 6 and method == "GET":
@@ -206,6 +209,11 @@ def handle(raw):
     except Exception as e:
         log("TLS-FAIL %s" % type(e).__name__)
         return
+    peer = sock.getpeercert()
+    if peer:
+        cn = [v for rdn in peer.get("subject", ()) for k, v in rdn
+              if k == "commonName"]
+        log("CLIENT cn=%s" % (cn[0] if cn else "-"))
     c = Conn(sock)
     try:
         path, h, method = c.read_headers()
@@ -244,6 +252,9 @@ def handle(raw):
 
 ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 ctx.load_cert_chain(CERT, KEY)
+if os.environ.get("FAKE_CLIENT_CA"):
+    ctx.verify_mode = ssl.CERT_REQUIRED
+    ctx.load_verify_locations(os.environ["FAKE_CLIENT_CA"])
 srv = socket.socket()
 srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 srv.bind(("127.0.0.1", 0))
