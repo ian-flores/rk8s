@@ -88,7 +88,8 @@ Stream events to a callback.
   callback,
   timeout_seconds = NULL,
   resource_version = NULL,
-  return_on_gone = FALSE
+  return_on_gone = FALSE,
+  on_error = c("stop", "warn")
 )}\if{html}{\out{</div>}}
 }
 
@@ -104,7 +105,8 @@ parameters already substituted (e.g. "/api/v1/namespaces/default/pods").}
 \code{watch=true} is added automatically.}
 
 \item{\code{callback}}{Function \verb{function(type, object)} invoked for each event.
-Return \code{FALSE} to stop the stream.}
+Return \code{FALSE} to stop the stream. It is checked up front: it must
+take two arguments (or \code{...}).}
 
 \item{\code{timeout_seconds}}{Total wall-clock budget for the whole call. The
 stream reconnects after normal server hang-ups while time remains and
@@ -117,7 +119,12 @@ watches until the callback returns \code{FALSE} or \verb{$stop()} is called.}
 410 Gone so the caller can re-list (this is what \link{Informer} does). If
 \code{FALSE} (default), restart the watch without a resourceVersion, which
 replays the current state as \code{ADDED} events but cannot report objects
-deleted while the watch was disconnected.}
+deleted while the watch was disconnected; a message says so when it
+happens.}
+
+\item{\code{on_error}}{What to do when \code{callback} signals an error:
+\code{"stop"} (the default) closes the watch and re-raises the error;
+\code{"warn"} turns it into a warning and keeps watching.}
 }
 \if{html}{\out{</div>}}
 }

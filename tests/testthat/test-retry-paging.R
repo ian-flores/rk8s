@@ -48,13 +48,14 @@ local_flaky <- function(.env = parent.frame()) {
          httr2::request(paste0(base, "/hits")))))
 }
 
-test_that("429 is retried for any method, honouring Retry-After", {
+test_that("429 is retried for GET, honouring Retry-After, but not for POST", {
   f <- local_flaky()
   client <- ApiClient$new(Configuration$new(host = f$base))
   expect_true(client$call_api("/throttled")$ok)
-  expect_true(client$call_api("/throttled-post", "POST", body = list(a = 1))$created)
+  expect_error(client$call_api("/throttled-post", "POST", body = list(a = 1)),
+               class = "rk8s_too_many_requests")
   expect_equal(f$hits()$throttled, 3L)
-  expect_equal(f$hits()$`throttled-post`, 2L)
+  expect_equal(f$hits()$`throttled-post`, 1L)
 })
 
 test_that("5xx is retried for GET but not for POST", {

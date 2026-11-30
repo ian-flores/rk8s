@@ -168,3 +168,59 @@ test_that("start() waits for workers and reports a broken worker setup", {
   expect_equal(ctl$busy(), 0)
 })
 
+
+test_that("messages, warnings and output from a worker reach the manager", {
+  skip_without_workers()
+  f <- local_fake_api(pods = "a")
+  mgr <- Manager$new(kube(client = f$client, namespace = "default"))
+  mgr$controller("pods", namespace = "default", workers = 2,
+                 reconcile = function(req) {
+                   message("hello from ", req$name)
+                   cat("printed line\n")
+                   warning("watch out")
+                   NULL
+                 })
+  mgr$start()
+  withr::defer(mgr$close())
+  msgs <- character(); warns <- character()
+  out <- utils::capture.output(withCallingHandlers(
+    run_until(mgr, function() length(msgs) >= 1 && length(warns) >= 1),
+    message = function(m) {
+      msgs <<- c(msgs, conditionMessage(m)); invokeRestart("muffleMessage")
+    },
+    warning = function(w) {
+      warns <<- c(warns, conditionMessage(w)); invokeRestart("muffleWarning")
+    }))
+  expect_equal(msgs, "[Pod] default/a: hello from a\n")
+  expect_equal(warns, "[Pod] default/a: watch out")
+  expect_true("[Pod] default/a: printed line" %in% out)
+})
+
+test_that("workers get the manager's library paths", {
+  skip_without_workers()
+  extra <- withr::local_tempdir()
+  withr::local_libpaths(extra, action = "prefix")
+  f <- local_fake_api(pods = "a")
+  log <- withr::local_tempfile()
+  mgr <- Manager$new(kube(client = f$client, namespace = "default"))
+  mgr$controller("pods", namespace = "default", workers = 2,
+                 reconcile = function(req) {
+                   writeLines(.libPaths(), log)
+                   NULL
+                 })
+  mgr$start()
+  withr::defer(mgr$close())
+  expect_true(run_until(mgr, function() file.exists(log)))
+  expect_equal(normalizePath(readLines(log)[1]), normalizePath(extra))
+})
+
+test_that("start() errors when workers do not start in time", {
+  skip_without_workers()
+  f <- local_fake_api(pods = "a")
+  mgr <- Manager$new(kube(client = f$client, namespace = "default"))
+  ctl <- mgr$controller("pods", namespace = "default", workers = 2,
+                        reconcile = function(req) NULL)
+  ctl$.__enclos_env__$private$startup_timeout <- 0
+  expect_error(mgr$start(), "did not start within 0s")
+  mgr$close()
+})

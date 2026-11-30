@@ -3,17 +3,24 @@
 \name{requeue}
 \alias{requeue}
 \alias{requeue_after}
+\alias{print.rk8s_requeue}
 \title{Reconcile results}
 \usage{
 requeue()
 
 requeue_after(seconds)
+
+\method{print}{rk8s_requeue}(x, ...)
 }
 \arguments{
-\item{seconds}{Delay before the next reconcile.}
+\item{seconds}{Delay before the next reconcile: one non-negative number.}
+
+\item{x}{A reconcile result (for \code{print()}).}
+
+\item{...}{Unused.}
 }
 \value{
-A reconcile result.
+A reconcile result, an object of class \code{rk8s_requeue}.
 }
 \description{
 Return one of these from a \link{Manager} reconcile function. Returning \code{NULL}
@@ -26,4 +33,8 @@ exponential backoff (for "not ready yet, try again").
 \item \code{requeue_after(seconds)}: reconcile it again after \code{seconds}, without
 backoff (for periodic checks).
 }
+}
+\examples{
+requeue()
+requeue_after(30)
 }

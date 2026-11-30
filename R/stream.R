@@ -15,23 +15,33 @@
 
 #' Open an interactive exec session on a pod
 #'
-#' Establishes a WebSocket to `/api/v1/namespaces/{ns}/pods/{name}/exec` using
-#' the `v4.channel.k8s.io` subprotocol and returns a [PodExecSession] you can
-#' write to / read from.
+#' Checks that the pod exists (one `GET` through the [ApiClient], so a missing
+#' pod raises the API server's 404 and missing permissions its 403), then
+#' opens a WebSocket to `/api/v1/namespaces/{ns}/pods/{name}/exec` and returns
+#' a [PodExecSession] you can write to and read from.
+#'
+#' The `v5.channel.k8s.io` subprotocol (Kubernetes 1.29+) is offered first,
+#' with `v4.channel.k8s.io` as a fallback; only v5 can signal end of input,
+#' which `close_stdin()` needs.
 #'
 #' Requires the `nanonext` package (a Suggests dependency). The API server's
 #' certificate is verified against the kubeconfig CA (or the system CA bundle)
 #' and its hostname is checked, unless the kubeconfig sets
-#' `insecure-skip-tls-verify`. Authentication is a bearer token sent in the
-#' `Authorization` header (token, token file, exec plugin or OIDC users);
-#' users with only a client certificate get an error explaining the
-#' alternatives, because the WebSocket client cannot present one.
+#' `insecure-skip-tls-verify`. See [pod_exec()] for which authentication
+#' methods work.
 #'
-#' @param client An [ApiClient] (typically `kube()$client`).
+#' If the pod has several containers and `container` is `NULL`, the container
+#' named by the `kubectl.kubernetes.io/default-container` annotation is used;
+#' without one, an `rk8s_exec_error` lists the container names.
+#'
+#' @param client An [ApiClient] (typically `kube()$client`) or a `Kube`
+#'   session from [kube()].
 #' @param namespace Namespace of the pod.
 #' @param name Pod name.
-#' @param command Character vector: the command and its arguments.
-#' @param container Optional container name (required if the pod has more
+#' @param command Character vector: the command and its arguments, one
+#'   element each (`c("ls", "-la")`, not `"ls -la"`). No shell is involved;
+#'   use `c("sh", "-c", "...")` for shell syntax.
+#' @param container Optional container name (see above for pods with more
 #'   than one container).
 #' @param stdin,stdout,stderr Logical; which streams to enable (default
 #'   stdout+stderr only).
@@ -41,10 +51,10 @@
 #' @examples
 #' \dontrun{
 #' k <- kube()
-#' s <- pod_exec_open(k$client, "default", "nginx-abc", c("/bin/sh"),
-#'                     stdin = TRUE)
+#' s <- pod_exec_open(k, "default", "nginx-abc", c("/bin/sh"), stdin = TRUE)
 #' s$on_stdout(function(b) cat(rawToChar(b)))
 #' s$write_stdin("ls -la\n")
+#' s$wait(timeout = 2)   # dispatch the output before closing
 #' s$close()
 #' }
 #' @export
@@ -59,7 +69,24 @@ pod_exec_open <- function(client, namespace, name, command,
 #'
 #' Higher-level one-shot wrapper over [pod_exec_open()] for the common case:
 #' "run this and tell me what happened". Blocks until the remote command
-#' exits and the connection closes.
+#' exits and the connection closes. [kube_exec()] is the same call on a
+#' `Kube` session, with the namespace defaulting to the session's.
+#'
+#' A command that runs and exits non-zero is not an error: its exit code is
+#' returned. A command that cannot be started at all (for example, the
+#' executable does not exist in the container) raises an `rk8s_exec_error`
+#' carrying the kubelet's message (`$status` holds the `metav1.Status`).
+#'
+#' @section Authentication:
+#' Exec and port-forward use a WebSocket client (`nanonext`) that sends a
+#' bearer token, so not every kubeconfig user works:
+#' * works: `token`, `tokenFile`, exec plugins (EKS, GKE, AKS, ...), OIDC
+#'   `auth-provider`, in-cluster ServiceAccount tokens, and sessions made
+#'   with [kube_token()];
+#' * does not work: client certificates (the kind / minikube default; use
+#'   [kube_token()]), basic auth (`username`/`password`), a cluster
+#'   `proxy-url`, and `tls-server-name`. These raise an `rk8s_config_error`
+#'   before any connection is made.
 #'
 #' @inheritParams pod_exec_open
 #' @param stdin_data Optional character or raw vector to send on stdin
@@ -67,11 +94,12 @@ pod_exec_open <- function(client, namespace, name, command,
 #' @param timeout Wall-clock cap in seconds (default 60). Sessions that
 #'   exceed it are forcibly closed; `timed_out = TRUE` is set on the result.
 #' @return A list with `stdout` (character), `stderr` (character),
-#'   `exit_code` (integer or `NA`), and `timed_out` (logical).
+#'   `exit_code` (integer, or `NA` if the session timed out or ended without
+#'   a status), and `timed_out` (logical).
 #' @examples
 #' \dontrun{
 #' k <- kube()
-#' r <- pod_exec(k$client, "default", "nginx-abc", c("ls", "-la", "/"))
+#' r <- pod_exec(k, "default", "nginx-abc", c("ls", "-la", "/"))
 #' cat(r$stdout); message("exit ", r$exit_code)
 #' }
 #' @export
@@ -89,19 +117,130 @@ pod_exec <- function(client, namespace, name, command, container = NULL,
   }
   timed_out <- !s$wait(timeout)
   if (timed_out) s$close()
-  list(
-    stdout = paste(vapply(out_buf, rawToChar, character(1)), collapse = ""),
-    stderr = paste(vapply(err_buf, rawToChar, character(1)), collapse = ""),
+  collect <- function(buf) paste(vapply(buf, rawToChar, character(1)),
+                                 collapse = "")
+  res <- list(
+    stdout = collect(out_buf),
+    stderr = collect(err_buf),
     exit_code = s$exit_code,
     timed_out = timed_out
   )
+  st <- s$error
+  if (!is.null(st) && identical(st$status, "Failure") && is.na(s$exit_code)) {
+    stream_abort("rk8s_exec_error",
+      "exec of ", paste(command, collapse = " "), " in pod ", namespace, "/",
+      name, " failed: ", st$message %||% st$reason %||% "unknown error",
+      if (nzchar(res$stderr)) paste0("\nstderr: ", res$stderr),
+      .fields = list(status = st, stdout = res$stdout, stderr = res$stderr))
+  }
+  res
+}
+
+#' Run a command in a pod (session verb)
+#'
+#' The `Kube`-session form of [pod_exec()]: `kube_exec(k, pod, command)`
+#' runs `command` in `pod` in the session's default namespace. See
+#' [pod_exec()] for the return value, errors and which authentication
+#' methods work (client-certificate users: see [kube_token()]).
+#'
+#' @param k A `Kube` session from [kube()] or [kube_token()].
+#' @param pod Pod name.
+#' @param command Character vector: the command and its arguments.
+#' @param namespace Namespace of the pod (default: the session's).
+#' @param ... Passed to [pod_exec()]: `container`, `stdin_data`, `timeout`.
+#' @inherit pod_exec return
+#' @inheritSection pod_exec Authentication
+#' @examples
+#' \dontrun{
+#' k <- kube()
+#' r <- kube_exec(k, "nginx-abc", c("nginx", "-v"))
+#' r$stderr
+#' }
+#' @export
+kube_exec <- function(k, pod, command, namespace = k$namespace, ...) {
+  if (!inherits(k, "Kube")) {
+    stop("`k` must be a Kube session from kube().", call. = FALSE)
+  }
+  pod_exec(k, namespace, pod, command, ...)
+}
+
+# ---- shared by exec and port-forward ----------------------------------------
+
+# Accept an ApiClient or a Kube session.
+as_api_client <- function(x) {
+  if (inherits(x, "Kube")) return(x$client)
+  if (inherits(x, "ApiClient")) return(x)
+  stop("`client` must be an ApiClient or a Kube session from kube(), not ",
+       class(x)[1], ".", call. = FALSE)
+}
+
+check_pod_coords <- function(namespace, name) {
+  ok <- function(x) is.character(x) && length(x) == 1L && !is.na(x) && nzchar(x)
+  if (!ok(namespace)) {
+    stop("`namespace` must be a single non-empty string.", call. = FALSE)
+  }
+  if (!ok(name)) stop("`name` must be a single non-empty string (the pod).",
+                      call. = FALSE)
+}
+
+check_exec_command <- function(command) {
+  if (missing(command) || is.null(command) || !is.character(command) ||
+        length(command) == 0L || anyNA(command)) {
+    stop("`command` must be a character vector such as c(\"ls\", \"-la\").",
+         call. = FALSE)
+  }
+  if (length(command) == 1L && grepl(" ", command, fixed = TRUE)) {
+    warning("`command` is a single string containing spaces, so it is run ",
+            "as one executable named \"", command, "\". Pass a character ",
+            "vector: c('", paste(strsplit(command, " +")[[1]],
+                                  collapse = "', '"),
+            "'), or c('sh', '-c', '", command, "') for shell syntax.",
+            call. = FALSE)
+  }
+  invisible(command)
+}
+
+# GET the pod (one ordinary request, so a missing pod or missing permission
+# raises the API server's own 404 / 403) and check that it can be exec'd
+# into / forwarded to. Returns the container to use (or NULL).
+check_pod_ready <- function(client, namespace, name, container = NULL,
+                            what = "exec") {
+  pod <- client$call_api(
+    "/api/v1/namespaces/{namespace}/pods/{name}",
+    path_params = list(namespace = namespace, name = name))
+  phase <- pod$status$phase %||% "Unknown"
+  if (phase %in% c("Succeeded", "Failed", "Pending")) {
+    stream_abort("rk8s_exec_error",
+      "pod ", namespace, "/", name, " is ", phase, "; ", what,
+      " needs a running container.",
+      .fields = list(phase = phase))
+  }
+  names <- vapply(pod$spec$containers %||% list(),
+                  function(c) c$name %||% "", character(1))
+  if (identical(what, "exec") && length(names)) {
+    if (!is.null(container)) {
+      if (!container %in% names) {
+        stream_abort("rk8s_exec_error",
+          "pod ", namespace, "/", name, " has no container \"", container,
+          "\"; containers: ", paste(names, collapse = ", "), ".")
+      }
+    } else if (length(names) > 1L) {
+      dflt <- pod$metadata$annotations[["kubectl.kubernetes.io/default-container"]]
+      if (!is.null(dflt) && dflt %in% names) return(dflt)
+      stream_abort("rk8s_exec_error",
+        "pod ", namespace, "/", name, " has ", length(names),
+        " containers; choose one with container = (",
+        paste0("\"", names, "\"", collapse = ", "), ").")
+    }
+  }
+  container
 }
 
 #' Pod exec session
 #'
 #' Returned by [pod_exec_open()]. Carries an open WebSocket; demuxes the
-#' v4.channel.k8s.io subprotocol; routes server-to-client frames to user
-#' callbacks; sends client-to-server frames via `write_stdin()`/`resize()`.
+#' v5.channel.k8s.io (or v4 fallback) subprotocol; routes server-to-client
+#' frames to user callbacks; sends client-to-server frames via `write_stdin()`/`resize()`.
 #' Incoming frames are dispatched while `wait()` or `pump()` runs.
 #'
 #' @export
@@ -116,11 +255,14 @@ PodExecSession <- R6::R6Class(
     error = NULL,
 
     #' @description Construct. Usually you call [pod_exec_open()] instead.
-    #' @param client An [ApiClient].
+    #' @param client An [ApiClient] or a `Kube` session.
     #' @param namespace,name,command,container,stdin,stdout,stderr,tty
     #'   See [pod_exec_open()].
     initialize = function(client, namespace, name, command, container,
                           stdin, stdout, stderr, tty) {
+      client <- as_api_client(client)
+      check_pod_coords(namespace, name)
+      check_exec_command(command)
       private$client <- client
       private$callbacks <- list()
       private$closed <- FALSE
@@ -232,6 +374,12 @@ PodExecSession <- R6::R6Class(
 
     open = function(namespace, name, command, container, stdin, stdout,
                     stderr, tty) {
+      cfg <- private$client$configuration
+      path <- sprintf("/api/v1/namespaces/%s/pods/%s/exec", namespace, name)
+      protocol <- "v5.channel.k8s.io, v4.channel.k8s.io"
+      # Configuration problems first (no network), then the pod, then dial.
+      ws_plan(cfg, path, protocol = protocol)
+      container <- check_pod_ready(private$client, namespace, name, container)
       enc <- function(x) utils::URLencode(x, reserved = TRUE)
       query <- c(
         sprintf("command=%s", vapply(command, enc, character(1))),
@@ -241,9 +389,7 @@ PodExecSession <- R6::R6Class(
         sprintf("stderr=%s", tolower(as.character(isTRUE(stderr)))),
         sprintf("tty=%s",    tolower(as.character(isTRUE(tty))))
       )
-      ws_connect(private$client$configuration,
-                 sprintf("/api/v1/namespaces/%s/pods/%s/exec", namespace, name),
-                 query, protocol = "v5.channel.k8s.io, v4.channel.k8s.io")
+      ws_connect(cfg, path, query, protocol = protocol)
     },
 
     # Mark closed (once), close the transport, fire the close callback.

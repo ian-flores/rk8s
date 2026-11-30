@@ -24,7 +24,9 @@
 #'   kubeconfig file that defined the user (like the Python client). The
 #'   default `FALSE` never modifies kubeconfig files.
 #'
-#' @return A [Configuration].
+#' @return A [Configuration]. Problems with the kubeconfig (missing file,
+#'   malformed YAML, unknown context, missing cluster or user entry) raise an
+#'   `rk8s_config_error` condition; see [rk8s-conditions].
 #' @examples
 #' \dontrun{
 #' cfg <- load_kube_config()                        # ~/.kube/config
@@ -43,14 +45,29 @@ load_kube_config <- function(config_file = NULL, context = NULL,
 #' List contexts in a kubeconfig
 #'
 #' @inheritParams load_kube_config
-#' @return A list with elements `contexts` (list of context entries) and
-#'   `current_context` (name of the current context, or `NULL`).
+#' @return A data frame with one row per context and columns `name`,
+#'   `cluster`, `user`, `namespace` (character, `NA` when unset) and
+#'   `current` (logical, `TRUE` for the kubeconfig's `current-context`).
+#' @examples
+#' \dontrun{
+#' ctx <- list_kube_config_contexts()
+#' ctx$name[ctx$current]
+#' }
 #' @export
 list_kube_config_contexts <- function(config_file = NULL) {
   kc <- read_kubeconfig(resolve_kubeconfig_paths(config_file))
-  list(
-    contexts = lapply(kc$contexts %||% list(), strip_origin),
-    current_context = kc$`current-context`
+  ctxs <- kc$contexts %||% list()
+  field <- function(f) vapply(ctxs, function(x) {
+    v <- if (identical(f, "name")) x$name else x$context[[f]]
+    if (is.null(v) || !length(v)) NA_character_ else as.character(v[[1]])
+  }, character(1))
+  name <- field("name")
+  cur <- kc$`current-context`
+  data.frame(
+    name = name, cluster = field("cluster"), user = field("user"),
+    namespace = field("namespace"),
+    current = !is.na(name) & !is.null(cur) & name %in% cur,
+    stringsAsFactors = FALSE
   )
 }
 
@@ -86,13 +103,15 @@ load_incluster_config <- function() {
   host <- Sys.getenv("KUBERNETES_SERVICE_HOST", unset = "")
   port <- Sys.getenv("KUBERNETES_SERVICE_PORT", unset = "")
   if (!nzchar(host) || !nzchar(port)) {
-    stop("Not running in-cluster: KUBERNETES_SERVICE_HOST / _SERVICE_PORT not set")
+    config_error("Not running in-cluster: KUBERNETES_SERVICE_HOST / ",
+                 "KUBERNETES_SERVICE_PORT are not set.")
   }
   sa_dir <- "/var/run/secrets/kubernetes.io/serviceaccount"
   token_file <- file.path(sa_dir, "token")
   ca_file <- file.path(sa_dir, "ca.crt")
   if (!file.exists(token_file) || !file.exists(ca_file)) {
-    stop("In-cluster service account token or CA missing at ", sa_dir)
+    config_error("In-cluster service account token or CA missing at ", sa_dir,
+                 file = sa_dir)
   }
   cfg <- Configuration$new(
     host = sprintf("https://%s", if (grepl(":", host, fixed = TRUE))
@@ -112,18 +131,32 @@ load_incluster_config <- function() {
 # ---- internal ----------------------------------------------------------------
 
 resolve_kubeconfig_paths <- function(config_file) {
-  if (!is.null(config_file)) return(normalizePath(config_file, mustWork = TRUE))
+  if (!is.null(config_file)) {
+    config_file <- path.expand(config_file)
+    if (!file.exists(config_file)) {
+      config_error(sprintf("kubeconfig file '%s' does not exist.", config_file),
+                   file = config_file)
+    }
+    return(normalizePath(config_file))
+  }
   env <- Sys.getenv("KUBECONFIG", unset = "")
   if (nzchar(env)) {
     paths <- strsplit(env, .Platform$path.sep, fixed = TRUE)[[1]]
     paths <- path.expand(paths[nzchar(paths)])
     paths <- unique(paths[file.exists(paths)])
     if (!length(paths)) {
-      stop("None of the files in KUBECONFIG exist: ", env, call. = FALSE)
+      config_error("None of the files in KUBECONFIG exist: ", env)
     }
     return(normalizePath(paths))
   }
-  normalizePath("~/.kube/config", mustWork = TRUE)
+  default <- path.expand("~/.kube/config")
+  if (!file.exists(default)) {
+    config_error(sprintf(paste0(
+      "No kubeconfig found: '%s' does not exist and KUBECONFIG is not set. ",
+      "Pass `config_file`, set KUBECONFIG, or use load_incluster_config() ",
+      "inside a cluster."), default), file = default)
+  }
+  normalizePath(default)
 }
 
 # Read and merge one or more kubeconfig files (client-go semantics: first
@@ -134,7 +167,15 @@ read_kubeconfig <- function(paths) {
   merged <- list(clusters = list(), users = list(), contexts = list(),
                  `current-context` = NULL)
   for (p in paths) {
-    kc <- yaml::read_yaml(p) %||% list()
+    kc <- tryCatch(yaml::read_yaml(p), error = function(e) {
+      config_error(sprintf("Could not parse kubeconfig '%s': %s", p,
+                           conditionMessage(e)), file = p)
+    }) %||% list()
+    if (!is.list(kc) || (length(kc) && is.null(names(kc)))) {
+      config_error(sprintf(paste0(
+        "kubeconfig '%s' is not a YAML mapping (expected keys such as ",
+        "clusters, users, contexts)."), p), file = p)
+    }
     for (sect in c("clusters", "users", "contexts")) {
       have <- vapply(merged[[sect]], function(x) x$name %||% "", character(1))
       for (item in kc[[sect]] %||% list()) {
@@ -165,21 +206,49 @@ exec_extension_config <- function(extensions) {
 load_kube_config_from_dict <- function(kc, context = NULL, base_dir = getwd(),
                                        persist_config = FALSE) {
   if (is.null(kc$contexts) || length(kc$contexts) == 0) {
-    stop("kubeconfig has no contexts")
+    config_error("kubeconfig has no contexts.")
   }
+  available <- vapply(kc$contexts, function(x) x$name %||% "", character(1))
+  avail_txt <- paste0("Available contexts: ",
+                      paste0("'", available, "'", collapse = ", "), ".")
   ctx_name <- context %||% kc$`current-context`
   if (is.null(ctx_name) || !nzchar(ctx_name)) {
-    stop("No context specified and kubeconfig has no current-context")
+    config_error("No context specified and the kubeconfig has no ",
+                 "current-context. Pass `context`. ", avail_txt)
   }
   ctx <- find_named(kc$contexts, ctx_name, "context")
-  if (is.null(ctx)) stop(sprintf("Context '%s' not found in kubeconfig", ctx_name))
-
-  cluster <- find_named(kc$clusters, ctx$context[["cluster"]], "cluster")
-  if (is.null(cluster)) {
-    stop(sprintf("Cluster '%s' not found in kubeconfig", ctx$context[["cluster"]]))
+  if (is.null(ctx)) {
+    config_error(sprintf("Context '%s' not found in kubeconfig. %s",
+                         ctx_name, avail_txt))
   }
-  user <- if (!is.null(ctx$context[["user"]]))
-    find_named(kc$users, ctx$context[["user"]], "user") else NULL
+  origin <- ctx$.origin
+
+  cl_name <- ctx$context[["cluster"]]
+  if (is.null(cl_name) || !nzchar(cl_name)) {
+    config_error(sprintf("Context '%s' does not name a cluster.", ctx_name),
+                 file = origin)
+  }
+  cluster <- find_named(kc$clusters, cl_name, "cluster")
+  if (is.null(cluster)) {
+    config_error(sprintf(
+      "Cluster '%s' (used by context '%s') not found in kubeconfig.",
+      cl_name, ctx_name), file = origin)
+  }
+  if (is.null(cluster$cluster[["server"]]) ||
+      !nzchar(cluster$cluster[["server"]])) {
+    config_error(sprintf("Cluster '%s' in kubeconfig has no server.", cl_name),
+                 file = cluster$.origin %||% origin)
+  }
+  user_name <- ctx$context[["user"]]
+  user <- NULL
+  if (!is.null(user_name) && nzchar(user_name)) {
+    user <- find_named(kc$users, user_name, "user")
+    if (is.null(user)) {
+      config_error(sprintf(
+        "User '%s' (used by context '%s') not found in kubeconfig.",
+        user_name, ctx_name), file = origin)
+    }
+  }
 
   cl <- cluster$cluster
   usr <- if (!is.null(user)) user$user else list()
@@ -247,11 +316,11 @@ load_kube_config_from_dict <- function(kc, context = NULL, base_dir = getwd(),
   if (!is.null(usr[["auth-provider"]])) {
     ap <- usr[["auth-provider"]]
     if (!identical(ap$name, "oidc")) {
-      stop(sprintf(paste0(
+      config_error(sprintf(paste0(
         "kubeconfig user '%s' uses the '%s' auth-provider, which Kubernetes ",
         "removed in v1.26. Switch to its exec credential plugin (e.g. ",
         "gke-gcloud-auth-plugin for GKE, kubelogin for AKS)."),
-        user$name, ap$name), call. = FALSE)
+        user$name, ap$name), file = user$.origin)
     }
     cfg$auth_provider <- list(
       name = "oidc", config = ap$config %||% list(), user_name = user$name,

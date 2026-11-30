@@ -1,9 +1,10 @@
 # A minimal HTTP responder for Kubernetes liveness and readiness probes,
 # serviced from the Manager's loop (no threads, no extra packages).
 #
-#   GET /healthz -> 200 "ok" whenever the loop is turning. If a reconcile
-#                   hangs, nobody answers, the probe times out, and the
-#                   kubelet restarts the pod.
+#   GET /healthz -> 200 "ok" whenever the loop is turning. With workers = 1
+#                   a hung reconcile stops the loop, nobody answers, the
+#                   probe times out, and the kubelet restarts the pod. With
+#                   workers > 1 the loop keeps answering while a worker hangs.
 #   GET /readyz  -> 200 "ok" once the manager is running (or standing by
 #                   for the leader lease), 503 "not ready" before that.
 #   anything else -> 404.

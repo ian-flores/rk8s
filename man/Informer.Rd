@@ -2,11 +2,11 @@
 % Please edit documentation in R/informer.R
 \name{Informer}
 \alias{Informer}
-\title{Shared Informer - local cache of a resource, kept in sync via watch}
+\title{Informer: a local cache of a resource, kept in sync by a watch}
 \description{
-Shared Informer - local cache of a resource, kept in sync via watch
+Informer: a local cache of a resource, kept in sync by a watch
 
-Shared Informer - local cache of a resource, kept in sync via watch
+Informer: a local cache of a resource, kept in sync by a watch
 }
 \details{
 An \code{Informer} performs an initial list of a resource, then watches for
@@ -36,12 +36,19 @@ fire \code{on_delete}, new ones \code{on_add}, and changed ones (different
 \item \verb{$has_synced()} - \code{TRUE} once the initial list has been absorbed.
 \item \verb{$lister()} - return a \link{Lister} view over the current cache snapshot.
 }
+
+An error in an event handler stops the informer and propagates out of
+\verb{$run()} / \verb{$poll()} (the default, \code{on_error = "stop"}); with
+\code{on_error = "warn"} it becomes a warning and the informer carries on.
+
+\code{\link[=kube_informer]{kube_informer()}} builds an informer from a resource reference such as
+\code{"pods"} or \code{"example.com/v1:Site"} instead of a path.
 }
 \examples{
 \dontrun{
-client <- new_client_from_config()
+k <- kube()
 inf <- Informer$new(
-  client,
+  k,
   resource_path = "/api/v1/namespaces/default/pods",
   object_from_list = V1Pod$from_list
 )
@@ -65,7 +72,7 @@ pods$list()
 \section{Public fields}{
 \if{html}{\out{<div class="r6-fields">}}
 \describe{
-\item{\code{client}}{The backing \link{ApiClient}.}
+\item{\code{client}}{The backing \link{ApiClient} (a \link{Kube} session's \code{client}).}
 
 \item{\code{resource_path}}{Path template (no \code{{namespace}}/\code{{name}} unresolved).}
 
@@ -103,14 +110,16 @@ Construct.
   resource_path,
   query_params = list(),
   object_from_list = NULL,
-  page_size = 500L
+  page_size = 500L,
+  on_error = c("stop", "warn")
 )}\if{html}{\out{</div>}}
 }
 
 \subsection{Arguments}{
 \if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{client}}{An \link{ApiClient}.}
+\item{\code{client}}{An \link{ApiClient}, or a \link{Kube} session (its client is
+used).}
 
 \item{\code{resource_path}}{Collection path, e.g.
 "/api/v1/namespaces/default/pods" or "/api/v1/pods" for all-namespaces.}
@@ -120,6 +129,10 @@ Construct.
 \item{\code{object_from_list}}{Optional \code{from_list} constructor.}
 
 \item{\code{page_size}}{Items per list page (\code{limit}); \code{NULL} disables paging.}
+
+\item{\code{on_error}}{What to do when an event handler signals an error:
+\code{"stop"} (default) propagates it; \code{"warn"} turns it into a warning
+and carries on.}
 }
 \if{html}{\out{</div>}}
 }
@@ -140,7 +153,8 @@ Register event handlers.
 
 \item{\code{on_update}}{Function \verb{function(old, new)}.}
 
-\item{\code{on_delete}}{Function \verb{function(obj)}.}
+\item{\code{on_delete}}{Function \verb{function(obj)}.
+Each is checked up front to take the right number of arguments.}
 }
 \if{html}{\out{</div>}}
 }

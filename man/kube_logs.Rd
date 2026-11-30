@@ -2,7 +2,7 @@
 % Please edit documentation in R/kube_verbs.R
 \name{kube_logs}
 \alias{kube_logs}
-\title{Stream pod logs}
+\title{Pod logs}
 \usage{
 kube_logs(
   k,
@@ -12,13 +12,18 @@ kube_logs(
   tail = NULL,
   follow = FALSE,
   previous = FALSE,
-  since_seconds = NULL
+  since_seconds = NULL,
+  on_line = NULL
 )
 }
 \arguments{
 \item{k}{A \link{Kube} session.}
 
-\item{pod}{Pod name.}
+\item{pod}{A pod name (\code{"web-7d9f-abc"}), a pod reference (\code{"pod/web-7d9f-abc"}),
+or a workload reference (\code{"deployment/web"}, \code{"statefulset/db"},
+\code{"job/batch-1"}, ...). For a workload, its label selector picks the
+pod: the first ready pod, else the first one listed; a message says
+which.}
 
 \item{namespace}{Namespace.}
 
@@ -31,17 +36,26 @@ kube_logs(
 \item{previous}{If \code{TRUE}, fetch logs from a previously-terminated container.}
 
 \item{since_seconds}{Only return logs newer than this many seconds.}
+
+\item{on_line}{With \code{follow = TRUE}, a callback \verb{function(line)} called
+for each complete log line instead of printing it; return \code{FALSE} to
+stop following. \code{NULL} (default) writes the stream to the console.}
 }
 \value{
-A character string with the log content (or invisible NULL when
-\code{follow=TRUE}, with content emitted via \code{cat()}).
+Without \code{follow}, the log text as one character string. With
+\code{follow = TRUE}, invisible \code{NULL} once the stream ends.
 }
 \description{
-Stream pod logs
+Pod logs
 }
 \examples{
 \dontrun{
 k <- kube()
 cat(kube_logs(k, "nginx-abc", namespace = "default", tail = 50))
+cat(kube_logs(k, "deployment/web", tail = 20))
+kube_logs(k, "deployment/web", follow = TRUE, on_line = function(line) {
+  message(line)
+  !grepl("ready", line)
+})
 }
 }

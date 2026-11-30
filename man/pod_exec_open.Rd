@@ -17,15 +17,18 @@ pod_exec_open(
 )
 }
 \arguments{
-\item{client}{An \link{ApiClient} (typically \code{kube()$client}).}
+\item{client}{An \link{ApiClient} (typically \code{kube()$client}) or a \code{Kube}
+session from \code{\link[=kube]{kube()}}.}
 
 \item{namespace}{Namespace of the pod.}
 
 \item{name}{Pod name.}
 
-\item{command}{Character vector: the command and its arguments.}
+\item{command}{Character vector: the command and its arguments, one
+element each (\code{c("ls", "-la")}, not \code{"ls -la"}). No shell is involved;
+use \code{c("sh", "-c", "...")} for shell syntax.}
 
-\item{container}{Optional container name (required if the pod has more
+\item{container}{Optional container name (see above for pods with more
 than one container).}
 
 \item{stdin, stdout, stderr}{Logical; which streams to enable (default
@@ -38,26 +41,33 @@ terminal resize events).}
 A \link{PodExecSession}.
 }
 \description{
-Establishes a WebSocket to \verb{/api/v1/namespaces/\{ns\}/pods/\{name\}/exec} using
-the \code{v4.channel.k8s.io} subprotocol and returns a \link{PodExecSession} you can
-write to / read from.
+Checks that the pod exists (one \code{GET} through the \link{ApiClient}, so a missing
+pod raises the API server's 404 and missing permissions its 403), then
+opens a WebSocket to \verb{/api/v1/namespaces/\{ns\}/pods/\{name\}/exec} and returns
+a \link{PodExecSession} you can write to and read from.
 }
 \details{
+The \code{v5.channel.k8s.io} subprotocol (Kubernetes 1.29+) is offered first,
+with \code{v4.channel.k8s.io} as a fallback; only v5 can signal end of input,
+which \code{close_stdin()} needs.
+
 Requires the \code{nanonext} package (a Suggests dependency). The API server's
 certificate is verified against the kubeconfig CA (or the system CA bundle)
 and its hostname is checked, unless the kubeconfig sets
-\code{insecure-skip-tls-verify}. Authentication is a bearer token sent in the
-\code{Authorization} header (token, token file, exec plugin or OIDC users);
-users with only a client certificate get an error explaining the
-alternatives, because the WebSocket client cannot present one.
+\code{insecure-skip-tls-verify}. See \code{\link[=pod_exec]{pod_exec()}} for which authentication
+methods work.
+
+If the pod has several containers and \code{container} is \code{NULL}, the container
+named by the \code{kubectl.kubernetes.io/default-container} annotation is used;
+without one, an \code{rk8s_exec_error} lists the container names.
 }
 \examples{
 \dontrun{
 k <- kube()
-s <- pod_exec_open(k$client, "default", "nginx-abc", c("/bin/sh"),
-                    stdin = TRUE)
+s <- pod_exec_open(k, "default", "nginx-abc", c("/bin/sh"), stdin = TRUE)
 s$on_stdout(function(b) cat(rawToChar(b)))
 s$write_stdin("ls -la\n")
+s$wait(timeout = 2)   # dispatch the output before closing
 s$close()
 }
 }

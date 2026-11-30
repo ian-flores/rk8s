@@ -26,7 +26,10 @@
 #' A callback that takes no arguments is still supported, but it then has no
 #' way to learn that leadership was lost while it runs.
 #'
-#' @param client An [ApiClient].
+#' The timings must satisfy `lease_duration_seconds >
+#' renew_deadline_seconds > retry_period_seconds`, as in client-go.
+#'
+#' @param client An [ApiClient], or a [Kube] session (its client is used).
 #' @param lease_name Name of the Lease object (created if missing).
 #' @param lease_namespace Namespace of the Lease.
 #' @param identity Unique identifier for this caller (hostname + PID is a
@@ -35,7 +38,8 @@
 #' @param on_started_leading Function called once when this caller acquires
 #'   the lease, with a leader handle (see Details) as its only argument.
 #' @param on_stopped_leading Function called once, with no arguments, when
-#'   this caller loses the lease (always paired with `on_started_leading`).
+#'   leadership ends for any reason: the callback returned or errored, or
+#'   the lease was lost (always paired with `on_started_leading`).
 #' @param on_new_leader Optional `function(identity)` called whenever the
 #'   observed leader changes (including this caller becoming leader).
 #' @param lease_duration_seconds How long a successful acquire is valid
@@ -51,9 +55,6 @@
 #'   [Sys.sleep()] between attempts while waiting for the lease. Use it to
 #'   keep doing other work (such as answering health checks) on a standby
 #'   replica; it may signal a condition to stop waiting.
-#'
-#' Requires `lease_duration_seconds > renew_deadline_seconds >
-#' retry_period_seconds`, as in client-go.
 #'
 #' @return Invisibly, `TRUE` once this caller has held and given up
 #'   leadership.
@@ -85,6 +86,7 @@ run_as_leader <- function(client, lease_name, lease_namespace, identity,
                            retry_period_seconds = 2,
                            release_on_exit = TRUE,
                            on_wait = NULL) {
+  if (inherits(client, "Kube")) client <- client$client
   stopifnot(is.function(on_started_leading))
   wait <- on_wait %||% Sys.sleep
   if (!(lease_duration_seconds > renew_deadline_seconds &&

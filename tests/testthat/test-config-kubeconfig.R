@@ -29,8 +29,9 @@ users:
   expect_equal(cfg2$context_name, "prod")
 
   ctxs <- list_kube_config_contexts(path)
-  expect_equal(ctxs$current_context, "dev")
-  expect_length(ctxs$contexts, 2)
+  expect_s3_class(ctxs, "data.frame")
+  expect_equal(nrow(ctxs), 2L)
+  expect_equal(ctxs$name[ctxs$current], "dev")
 })
 
 test_that("load_kube_config materializes inline base64 CA/cert/key to temp files", {

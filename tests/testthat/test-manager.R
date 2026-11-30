@@ -200,3 +200,146 @@ test_that("run(leader_election =) reconciles only while holding the lease", {
   st <- f$state()
   expect_null(st$lease$spec$holderIdentity)       # released on exit
 })
+
+test_that("controller() checks the reconcile's arguments", {
+  f <- local_fake_api()
+  mgr <- fake_manager(f)
+  expect_error(mgr$controller("pods", reconcile = function() NULL),
+               "function\\(req\\) or function\\(req, k\\).*no arguments")
+  expect_error(mgr$controller("pods", reconcile = function(a, b, c) NULL),
+               "takes \\(a, b, c\\)")
+  expect_error(mgr$controller("pods", reconcile = "f"), "must be a function")
+  expect_silent(mgr$controller("pods", reconcile = function(req) NULL))
+  expect_silent(mgr$controller("pods", reconcile = function(req, k) NULL))
+  expect_silent(mgr$controller("pods", reconcile = function(...) NULL))
+  expect_silent(mgr$controller("pods", reconcile = function(req, k, x = 1) NULL))
+})
+
+test_that("an unexpected reconcile result warns once; bare `requeue` requeues", {
+  f <- local_fake_api(pods = c("a", "b"))
+  mgr <- fake_manager(f)
+  n <- 0
+  mgr$controller("pods", namespace = "default", reconcile = function(req) {
+    n <<- n + 1
+    list(requeue = TRUE)
+  })
+  mgr$start()
+  withr::defer(mgr$close())
+  warns <- character()
+  withCallingHandlers(
+    step_until(mgr, function() n >= 2),
+    warning = function(w) {
+      warns <<- c(warns, conditionMessage(w)); invokeRestart("muffleWarning")
+    })
+  expect_length(warns, 1)
+  expect_match(warns, "\\[Pod\\] reconcile returned an object of class list")
+  expect_match(warns, "Treating it as NULL")
+
+  f2 <- local_fake_api(pods = "a")
+  mgr2 <- fake_manager(f2)
+  m <- 0
+  mgr2$controller("pods", namespace = "default", reconcile = function(req) {
+    m <<- m + 1
+    if (m < 3) requeue else NULL
+  })
+  mgr2$start()
+  withr::defer(mgr2$close())
+  expect_warning(step_until(mgr2, function() m >= 3),
+                 "the function `requeue` \\(not `requeue\\(\\)`\\).*as requeue\\(\\)")
+  expect_equal(m, 3)
+})
+
+test_that("warnings from a reconcile name the controller and key", {
+  f <- local_fake_api(pods = "a")
+  mgr <- fake_manager(f)
+  done <- FALSE
+  mgr$controller("pods", namespace = "default", reconcile = function(req) {
+    done <<- TRUE
+    warning("careful")
+    NULL
+  })
+  mgr$start()
+  withr::defer(mgr$close())
+  w <- NULL
+  withCallingHandlers(step_until(mgr, function() done),
+                      warning = function(x) { w <<- x; invokeRestart("muffleWarning") })
+  expect_equal(conditionMessage(w), "[Pod] default/a: careful")
+  expect_null(conditionCall(w))
+})
+
+test_that("failure messages give the attempt number and the next delay", {
+  f <- local_fake_api(pods = "a")
+  mgr <- fake_manager(f)
+  n <- 0
+  mgr$controller("pods", namespace = "default", base_delay = 0.1,
+                 reconcile = function(req) {
+                   n <<- n + 1
+                   if (n < 3) stop("not yet") else NULL
+                 })
+  mgr$start()
+  withr::defer(mgr$close())
+  msgs <- character()
+  withCallingHandlers(
+    step_until(mgr, function() n >= 3),
+    message = function(m) {
+      msgs <<- c(msgs, conditionMessage(m)); invokeRestart("muffleMessage")
+    })
+  expect_match(msgs[1], "\\[Pod\\] reconcile default/a failed \\(attempt 1, retrying in 0.1s\\): not yet")
+  expect_match(msgs[2], "attempt 2, retrying in 0.2s")
+})
+
+test_that("a manager can be started again after close()", {
+  f <- local_fake_api(pods = c("a", "b"))
+  mgr <- fake_manager(f)
+  calls <- character()
+  mgr$controller("pods", namespace = "default", reconcile = function(req) {
+    calls <<- c(calls, req$key)
+    NULL
+  })
+  mgr$run(stop_seconds = 1)
+  expect_setequal(calls, c("default/a", "default/b"))
+  calls <- character()
+  mgr$run(stop_seconds = 1)
+  expect_setequal(calls, c("default/a", "default/b"))
+})
+
+test_that("step() before start() starts the manager", {
+  f <- local_fake_api(pods = "a")
+  mgr <- fake_manager(f)
+  calls <- character()
+  mgr$controller("pods", namespace = "default",
+                 reconcile = function(req) { calls <<- c(calls, req$key); NULL })
+  withr::defer(mgr$close())
+  expect_true(step_until(mgr, function() length(calls) >= 1))
+  expect_equal(calls, "default/a")
+})
+
+test_that("requeue results validate and print", {
+  expect_error(requeue_after("30"),
+               "`seconds` must be one non-negative number, not \"30\"")
+  expect_error(requeue_after(-1), "non-negative")
+  expect_error(requeue_after(c(1, 2)), "one non-negative")
+  expect_output(print(requeue_after(30)), "requeue after 30s")
+  expect_output(print(requeue()), "requeue with backoff")
+})
+
+test_that("print(mgr) summarises the controllers", {
+  f <- local_fake_api()
+  mgr <- fake_manager(f)
+  mgr$controller("pods", reconcile = function(req) NULL)
+  expect_output(print(mgr), "<rk8s Manager> new, 1 controller")
+  expect_output(print(mgr), "Pod \\(v1:Pod\\) queued: 0")
+})
+
+test_that("controller() warns about <<- when reconciles run in workers", {
+  skip_if_not_installed("mirai")
+  f <- local_fake_api()
+  mgr <- fake_manager(f)
+  count <- 0
+  expect_warning(
+    mgr$controller("pods", workers = 2,
+                   reconcile = function(req) { count <<- count + 1; NULL }),
+    "uses `<<-`.*worker's copy")
+  expect_silent(mgr$controller("pods", workers = 2,
+                               reconcile = function(req) NULL))
+})

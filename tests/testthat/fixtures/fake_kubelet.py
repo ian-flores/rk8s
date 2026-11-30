@@ -3,9 +3,25 @@
 #
 # usage: python3 fake_kubelet.py CERT KEY PORTFILE LOGFILE
 #
-# Every request that completes the TLS handshake is logged as
+# Every WebSocket upgrade that completes the TLS handshake is logged as
 #   REQUEST <path> auth=<Authorization> proto=<Sec-WebSocket-Protocol>
+# and every plain HTTP request as
+#   HTTP <method> <path> auth=<Authorization>
 # so tests can assert that nothing reached an untrusted server.
+#
+# Plain HTTP endpoints (namespace "ns" only; anything else is a 404):
+#   GET  /api/v1/namespaces/ns/pods/<name>   a Running pod with container
+#        "main"; special names: missing (404), forbidden (403), multi (two
+#        containers), done (phase Succeeded)
+#   POST /api/v1/namespaces/ns/serviceaccounts/<sa>/token   TokenRequest;
+#        accepted with any credentials, returns token "good-token"
+#   POST /apis/authorization.k8s.io/v1/selfsubjectaccessreviews   allowed,
+#        unless FAKE_SSAR_DENY is set
+# Exec: command "nosuchcmd" ends with a Failure status without an ExitCode
+# cause (what the kubelet sends when the executable does not exist).
+# Port-forward: remote port 9999 reports "connection refused" on the error
+# channel; while the file named by FAKE_PF_FAIL_FILE exists, port-forward
+# upgrades are answered with 500.
 import json, os, socket, ssl, struct, sys, threading, base64, hashlib
 from urllib.parse import urlsplit, parse_qs
 
@@ -44,7 +60,8 @@ class Conn:
         for l in lines[1:]:
             k, _, v = l.partition(":")
             hdrs[k.strip().lower()] = v.strip()
-        return lines[0].split(" ")[1], hdrs
+        req = lines[0].split(" ")
+        return req[1], hdrs, req[0]
     def send_frame(self, payload, opcode=2):
         n = len(payload)
         if n < 126:
@@ -96,7 +113,12 @@ def exec_session(c, q, proto):
                 continue
             if data[:1] == b"\x00" and len(data) > 1:
                 c.send_frame(b"\x01" + data[1:])
-    if cmd[:1] == ["false"]:
+    if cmd[:1] == ["nosuchcmd"]:
+        st = {"kind": "Status", "status": "Failure", "reason": "InternalError",
+              "message": "failed to exec in container: exec: \"nosuchcmd\": "
+                         "executable file not found in $PATH: unknown",
+              "details": {"causes": [{"message": "executable file not found"}]}}
+    elif cmd[:1] == ["false"]:
         st = {"kind": "Status", "status": "Failure", "reason": "NonZeroExitCode",
               "details": {"causes": [{"reason": "ExitCode", "message": "1"}]}}
     else:
@@ -109,6 +131,9 @@ def portforward_session(c, q):
     le = struct.pack("<H", port)
     c.send_frame(b"\x00" + le)
     c.send_frame(b"\x01" + le)
+    if port == 9999:
+        c.send_frame(b"\x01" + b"error forwarding port 9999 to pod: "
+                     b"connect: connection refused")
     while True:
         op, data = c.recv_frame()
         if op == 8:
@@ -116,6 +141,64 @@ def portforward_session(c, q):
         if op == 2 and data[:1] == b"\x00":
             c.send_frame(b"\x00" + data[1:].upper())
     c.close()
+
+def http_reply(sock, code, reason, obj):
+    body = json.dumps(obj).encode()
+    sock.sendall(("HTTP/1.1 %d %s\r\nContent-Type: application/json\r\n"
+                  "Content-Length: %d\r\nConnection: close\r\n\r\n"
+                  % (code, reason, len(body))).encode() + body)
+    sock.close()
+
+def status(code, reason, msg):
+    return {"kind": "Status", "apiVersion": "v1", "status": "Failure",
+            "message": msg, "reason": reason, "code": code}
+
+def plain_http(c, sock, method, path, h):
+    u = urlsplit(path)
+    parts = u.path.strip("/").split("/")
+    log("HTTP %s %s auth=%s" % (method, u.path, h.get("authorization", "-")))
+    body = c.read(int(h.get("content-length", "0") or 0))
+    if u.path == "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews":
+        req = json.loads(body or b"{}")
+        allowed = os.environ.get("FAKE_SSAR_DENY") is None
+        req["status"] = {"allowed": allowed}
+        if not allowed:
+            req["status"]["reason"] = "no RBAC policy matched"
+        return http_reply(sock, 201, "Created", req)
+    # api v1 namespaces <ns> <res> <name> [sub]
+    if len(parts) >= 6 and parts[:3] == ["api", "v1", "namespaces"]:
+        ns, res, name = parts[3], parts[4], parts[5]
+        if res == "serviceaccounts" and parts[6:] == ["token"] and method == "POST":
+            req = json.loads(body or b"{}")
+            exp = req.get("spec", {}).get("expirationSeconds", 3600)
+            log("TOKENREQUEST sa=%s/%s exp=%s" % (ns, name, exp))
+            return http_reply(sock, 201, "Created", {
+                "apiVersion": "authentication.k8s.io/v1", "kind": "TokenRequest",
+                "spec": req.get("spec", {}),
+                "status": {"token": "good-token",
+                           "expirationTimestamp": "2030-01-01T00:00:00Z"}})
+        if h.get("authorization") != TOKEN:
+            return http_reply(sock, 401, "Unauthorized",
+                              status(401, "Unauthorized", "Unauthorized"))
+        if res == "pods" and len(parts) == 6 and method == "GET":
+            if ns != "ns" or name == "missing":
+                return http_reply(sock, 404, "Not Found", status(
+                    404, "NotFound", 'pods "%s" not found' % name))
+            if name == "forbidden":
+                return http_reply(sock, 403, "Forbidden", status(
+                    403, "Forbidden", 'pods "forbidden" is forbidden: User '
+                    '"system:serviceaccount:ns:x" cannot get resource "pods"'))
+            ctrs = [{"name": "main"}]
+            if name == "multi":
+                ctrs = [{"name": "app"}, {"name": "sidecar"}]
+            phase = "Succeeded" if name == "done" else "Running"
+            return http_reply(sock, 200, "OK", {
+                "apiVersion": "v1", "kind": "Pod",
+                "metadata": {"name": name, "namespace": ns},
+                "spec": {"containers": ctrs}, "status": {"phase": phase}})
+    return http_reply(sock, 404, "Not Found",
+                      status(404, "NotFound", "the server could not find the "
+                             "requested resource"))
 
 def handle(raw):
     try:
@@ -125,7 +208,9 @@ def handle(raw):
         return
     c = Conn(sock)
     try:
-        path, h = c.read_headers()
+        path, h, method = c.read_headers()
+        if h.get("upgrade", "").lower() != "websocket":
+            return plain_http(c, sock, method, path, h)
         log("REQUEST %s auth=%s proto=%s" % (urlsplit(path).path,
             h.get("authorization", "-"), h.get("sec-websocket-protocol", "-")))
         if h.get("authorization") != TOKEN:
@@ -133,6 +218,11 @@ def handle(raw):
             return sock.close()
         offered = [p.strip() for p in h.get("sec-websocket-protocol", "").split(",")]
         chosen = next((p for p in SUPPORTED if p in offered), None)
+        fail = os.environ.get("FAKE_PF_FAIL_FILE")
+        if fail and os.path.exists(fail) and "/portforward" in path:
+            sock.sendall(b"HTTP/1.1 500 Internal Server Error\r\n"
+                         b"Content-Length: 0\r\n\r\n")
+            return sock.close()
         if chosen is None:
             sock.sendall(b"HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\n\r\n")
             return sock.close()

@@ -7,7 +7,7 @@
 pod_port_forward(client, namespace, name, remote_port, local_port = 0)
 }
 \arguments{
-\item{client}{An \link{ApiClient}.}
+\item{client}{An \link{ApiClient} or a \code{Kube} session from \code{\link[=kube]{kube()}}.}
 
 \item{namespace, name}{Pod coordinates.}
 
@@ -18,23 +18,43 @@ ephemeral port; the chosen port is exposed as \verb{$port} on the result.}
 }
 \value{
 A \code{PortForwardBridge} with fields \code{port} (the local port),
-\code{process} (the \code{callr} background handle), and a \verb{$close()} method.
+\code{remote_port}, \code{process} (the \code{callr} background handle) and
+\code{log_path}, and methods \verb{$log(n = 20)} (last lines of the child's log)
+and \verb{$close()} (stops the child; returns invisibly).
 }
 \description{
-Stands up a local TCP server bound to \verb{127.0.0.1} and bridges every
-accepted connection to a port on a pod via a \link{PodPortForwardSession}
-running in a \code{callr} child process. Returns immediately; the bridge
-lives until you call \verb{$close()}.
+Stands up a local TCP server bound to \verb{127.0.0.1} in a \code{callr} child
+process and bridges every accepted connection to a port on a pod. Each
+local connection gets its own port-forward WebSocket, so one failed
+upstream connection (pod restarting, remote port closed, token rejected)
+only drops that local connection: the failure is written to the bridge's
+log (\verb{$log()}) and the bridge keeps accepting. Connections are served one
+at a time. Returns once the listener is up; the bridge lives until you
+call \verb{$close()} (or the bridge object is garbage collected, or R exits).
+\code{\link[=kube_port_forward]{kube_port_forward()}} is the same call on a \code{Kube} session.
 }
 \details{
-Equivalent to \verb{kubectl port-forward pod/<name> <local>:<remote>}.
+Before starting the child, the pod is fetched (a missing pod raises the
+API server's 404, a forbidden one its 403) and, when the cluster allows
+it, a \code{SelfSubjectAccessReview} checks that you may \code{create}
+\code{pods/portforward}.
 }
+\section{Credentials in the child process}{
+
+The child receives a snapshot of the current bearer token. If the
+kubeconfig user gets its token from an exec plugin, a token file or an
+OIDC auth-provider, the child re-evaluates it for every new local
+connection (falling back to the snapshot if that fails), so long-lived
+bridges survive token rotation. A static token, or a session from
+\code{\link[=kube_token]{kube_token()}}, is used as is and stops working when it expires.
+}
+
 \examples{
 \dontrun{
 k <- kube()
-fwd <- pod_port_forward(k$client, "default", "nginx-abc", remote_port = 80)
-Sys.sleep(0.5)
+fwd <- pod_port_forward(k, "default", "nginx-abc", remote_port = 80)
 httr2::request(paste0("http://127.0.0.1:", fwd$port)) |> httr2::req_perform()
+fwd$log()
 fwd$close()
 }
 }

@@ -91,3 +91,36 @@ test_that("cache is populated even when no on_add handler is registered", {
   inf$run(stop_seconds = 0.5)
   expect_setequal(names(inf$list()), c("default/a", "default/b"))
 })
+
+test_that("handlers are checked up front and their errors propagate", {
+  f <- local_fake_api(pods = "a")
+  inf <- Informer$new(f$client, pods_path)
+  expect_error(inf$add_event_handler(on_add = function() NULL),
+               "`on_add` must be function\\(obj\\)")
+  expect_error(inf$add_event_handler(on_update = function(x) NULL),
+               "`on_update` must be function\\(old, new\\)")
+  expect_error(inf$add_event_handler(on_delete = 1), "not a numeric")
+  inf$add_event_handler(on_add = function(obj) stop("handler broke"))
+  expect_error(inf$run(stop_seconds = 2), "handler broke")
+
+  quiet <- Informer$new(f$client, pods_path, on_error = "warn")
+  quiet$add_event_handler(on_add = function(obj) stop("handler broke"))
+  expect_warning(quiet$run(stop_seconds = 0.5), "on_add handler error: handler broke")
+  expect_named(quiet$list(), "default/a")
+})
+
+test_that("kube_informer() builds an informer from a ref; Informer takes a Kube", {
+  f <- local_fake_api(pods = c("a", "b"))
+  k <- kube(client = f$client, namespace = "default")
+  inf <- kube_informer(k, "pods", namespace = "default")
+  expect_equal(inf$resource_path, "/api/v1/namespaces/default/pods")
+  log <- recorder(inf)
+  inf$run(stop_seconds = 1)
+  expect_equal(log(), c("add a", "add b"))
+  expect_equal(kube_informer(k, "pods")$resource_path, "/api/v1/pods")
+
+  via_kube <- Informer$new(k, pods_path)
+  expect_identical(via_kube$client, f$client)
+  expect_error(Informer$new(list(), pods_path), "ApiClient or a Kube")
+  expect_error(kube_informer(f$client, "pods"), "Kube session")
+})

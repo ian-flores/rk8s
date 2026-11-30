@@ -12,38 +12,48 @@ kube_watch(
   label_selector = NULL,
   field_selector = NULL,
   resource_version = NULL,
-  timeout_seconds = NULL
+  timeout_seconds = NULL,
+  on_error = c("stop", "warn")
 )
 }
 \arguments{
 \item{k}{A \link{Kube} session.}
 
-\item{ref}{Resource ref.}
+\item{ref}{Resource reference.}
 
 \item{on_event}{Callback \verb{function(type, object)}. Return \code{FALSE} to stop.}
 
-\item{namespace}{Namespace (\code{NULL} for all-namespaces watch on namespaced
-resources, or for cluster-scoped resources).}
+\item{namespace}{Namespace (defaults to \code{k$namespace}). \code{NULL} watches all
+namespaces; ignored for cluster-scoped resources.}
 
-\item{label_selector, field_selector}{Optional selectors.}
+\item{label_selector, field_selector}{Optional selectors (string, named
+character vector, or named list).}
 
 \item{resource_version}{Starting resourceVersion.}
 
 \item{timeout_seconds}{Wall-clock cap.}
+
+\item{on_error}{\code{"stop"} (default): an error in \code{on_event} ends the watch
+and is re-raised. \code{"warn"}: it is reported as a warning and the watch
+continues.}
 }
 \value{
-Invisibly, the underlying \link{Watch} object (so callers can \verb{$stop()}).
+Invisibly, the finished \link{Watch} object, to inspect \code{end_reason}
+(why it stopped) and \code{resource_version} (the last one seen, for
+resuming).
 }
 \description{
-Watch a resource
+Blocks, calling \code{on_event} for each change, until the callback returns
+\code{FALSE}, \code{timeout_seconds} elapses, or the connection ends for good.
 }
 \examples{
 \dontrun{
 k <- kube()
-kube_watch(k, "pods",
-           on_event = function(type, obj) {
-             message(type, " ", obj$metadata$name); TRUE
-           },
-           timeout_seconds = 30)
+w <- kube_watch(k, "pods",
+                on_event = function(type, obj) {
+                  message(type, " ", obj$metadata$name); TRUE
+                },
+                timeout_seconds = 30)
+w$end_reason
 }
 }

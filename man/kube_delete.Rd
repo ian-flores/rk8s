@@ -16,21 +16,37 @@ kube_delete(
 \arguments{
 \item{k}{A \link{Kube} session.}
 
-\item{ref}{Resource ref - kind alias (\code{"pods"}), \code{"kind/name"}, or
-explicit \code{"apiVersion:Kind"} / \code{c(apiVersion, Kind)}.}
+\item{ref}{Resource reference: a resource name (\code{"pods"}, \code{"po"},
+\code{"deployments.apps"}, a CRD plural), \code{"kind/name"}, or explicit
+\code{"apiVersion:Kind"} / \code{"apiVersion:Kind/name"} / \code{c(apiVersion, Kind)}.
+See \code{\link[=kube]{kube()}}.}
 
 \item{name}{Optional resource name (overrides any name in \code{ref}).}
 
-\item{namespace}{Namespace (defaults to \code{k$namespace}).}
+\item{namespace}{Namespace (defaults to \code{k$namespace}). For a collection,
+\code{NULL} lists across all namespaces; for a single object, \code{NULL} uses
+\code{k$namespace}. Ignored for cluster-scoped resources.}
 
-\item{grace_period}{Optional override for the default termination grace.}
+\item{grace_period}{Optional override for the default termination grace,
+in seconds.}
 
-\item{propagation_policy}{"Orphan", "Background", or "Foreground" (the
-default).}
+\item{propagation_policy}{How dependents are deleted: \code{"Orphan"},
+\code{"Background"}, or \code{"Foreground"}. \code{NULL} (the default) uses the server
+default for the resource (\code{"Background"} for most kinds).}
 }
 \value{
-The server response.
+Invisibly, an \code{rk8s_object}: the object (still present, with
+\code{metadata$deletionTimestamp} set, when finalizers or foreground
+deletion delay removal) or the server's \code{Status} (\code{kind = "Status"})
+when it was removed at once.
 }
 \description{
 Delete a resource
+}
+\examples{
+\dontrun{
+k <- kube()
+kube_delete(k, "deployment/nginx")
+kube_delete(k, "job", "batch-1", propagation_policy = "Foreground")
+}
 }

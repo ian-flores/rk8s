@@ -17,7 +17,9 @@ kubeconfig file that defined the user (like the Python client). The
 default \code{FALSE} never modifies kubeconfig files.}
 }
 \value{
-A \link{Configuration}.
+A \link{Configuration}. Problems with the kubeconfig (missing file,
+malformed YAML, unknown context, missing cluster or user entry) raise an
+\code{rk8s_config_error} condition; see \link{rk8s-conditions}.
 }
 \description{
 Mirrors \code{kubernetes.config.load_kube_config()} from the Python client.

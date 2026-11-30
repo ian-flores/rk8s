@@ -10,8 +10,8 @@ Pod exec session
 }
 \details{
 Returned by \code{\link[=pod_exec_open]{pod_exec_open()}}. Carries an open WebSocket; demuxes the
-v4.channel.k8s.io subprotocol; routes server-to-client frames to user
-callbacks; sends client-to-server frames via \code{write_stdin()}/\code{resize()}.
+v5.channel.k8s.io (or v4 fallback) subprotocol; routes server-to-client
+frames to user callbacks; sends client-to-server frames via \code{write_stdin()}/\code{resize()}.
 Incoming frames are dispatched while \code{wait()} or \code{pump()} runs.
 }
 \section{Public fields}{
@@ -64,7 +64,7 @@ Construct. Usually you call \code{\link[=pod_exec_open]{pod_exec_open()}} instea
 \subsection{Arguments}{
 \if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{client}}{An \link{ApiClient}.}
+\item{\code{client}}{An \link{ApiClient} or a \code{Kube} session.}
 
 \item{\code{namespace, name, command, container, stdin, stdout, stderr, tty}}{See \code{\link[=pod_exec_open]{pod_exec_open()}}.}
 }

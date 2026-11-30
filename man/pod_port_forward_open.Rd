@@ -7,7 +7,7 @@
 pod_port_forward_open(client, namespace, name, ports)
 }
 \arguments{
-\item{client}{An \link{ApiClient}.}
+\item{client}{An \link{ApiClient} or a \code{Kube} session from \code{\link[=kube]{kube()}}.}
 
 \item{namespace, name}{Pod coordinates.}
 
@@ -17,21 +17,24 @@ pod_port_forward_open(client, namespace, name, ports)
 A \link{PodPortForwardSession}.
 }
 \description{
-Establishes a WebSocket to \verb{/api/v1/namespaces/\{ns\}/pods/\{name\}/portforward}
-and returns a \link{PodPortForwardSession}. Unlike \verb{kubectl port-forward}, this
-does \strong{not} stand up a local TCP listener; instead it exposes a programmatic
-\code{write(port, bytes)} / \code{on_data(port, fn)} API. That's the direct mapping
-of the websocket protocol and matches the Python client's \code{PortForward}.
+Checks that the pod exists and is running (one \code{GET} through the
+\link{ApiClient}, so a missing pod raises the API server's 404), then opens a
+WebSocket to \verb{/api/v1/namespaces/\{ns\}/pods/\{name\}/portforward} and returns
+a \link{PodPortForwardSession}. Unlike \verb{kubectl port-forward}, this does
+\strong{not} stand up a local TCP listener (see \code{\link[=pod_port_forward]{pod_port_forward()}} for that);
+instead it exposes a programmatic \code{write(port, bytes)} /
+\code{on_data(port, fn)} API, the direct mapping of the WebSocket protocol.
 }
 \details{
-Requires the \code{nanonext} package. TLS verification and authentication work
-as described for \code{\link[=pod_exec_open]{pod_exec_open()}}.
+Requires the \code{nanonext} package. TLS verification works as described for
+\code{\link[=pod_exec_open]{pod_exec_open()}}; see \code{\link[=pod_exec]{pod_exec()}} for which authentication methods work.
 }
 \examples{
 \dontrun{
 k <- kube()
-pf <- pod_port_forward_open(k$client, "default", "nginx-abc", ports = 80)
+pf <- pod_port_forward_open(k, "default", "nginx-abc", ports = 80)
 pf$on_data(80, function(b) cat(rawToChar(b)))
+pf$on_error(function(port, msg) message("port ", port, ": ", msg))
 pf$write(80, charToRaw("GET / HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n"))
 pf$wait(timeout = 5)
 pf$close()

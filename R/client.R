@@ -63,28 +63,9 @@ ApiClient <- R6::R6Class(
       if (isTRUE(stream)) {
         return(req)
       }
-      idempotent <- toupper(method) %in% c("GET", "HEAD")
-      perform <- function(req) {
-        cfg <- self$configuration
-        if (!is.null(cfg$timeout)) req <- httr2::req_timeout(req, cfg$timeout)
-        retries <- as.integer(cfg$max_retries %||% 0L)
-        if (retries > 0) {
-          # 429 means the server did not process the request, so any method
-          # may be retried; 5xx and connection failures only for reads.
-          req <- httr2::req_retry(
-            req,
-            max_tries = retries + 1L,
-            retry_on_failure = idempotent,
-            is_transient = function(resp) {
-              st <- httr2::resp_status(resp)
-              st == 429 || (idempotent && st %in% c(500, 502, 503, 504))
-            },
-            backoff = function(i) min(30, 0.25 * 2^i) * stats::runif(1, 0.5, 1)
-          )
-        }
-        httr2::req_perform(req)
-      }
-      resp <- perform(req)
+      method <- toupper(method)
+      policy <- retry_policy(method, content_type)
+      resp <- private$perform(req, policy)
       if (httr2::resp_status(resp) == 401 && !is.null(self$configuration$exec)) {
         # Cached exec credentials may have been revoked or rotated early:
         # run the plugin again and retry once, as client-go does.
@@ -93,9 +74,9 @@ ApiClient <- R6::R6Class(
           resource_path, method, path_params, query_params,
           header_params, body, content_type, accept
         )
-        resp <- perform(req)
+        resp <- private$perform(req, policy)
       }
-      if (httr2::resp_status(resp) >= 400) api_stop(resp)
+      if (httr2::resp_status(resp) >= 400) api_stop(resp, method = method)
       private$deserialize(resp, response_type)
     },
 
@@ -115,10 +96,55 @@ ApiClient <- R6::R6Class(
   ),
 
   private = list(
+    # Perform an ordinary (non-streaming) request with the configured
+    # timeouts and the retry policy from retry_policy().
+    perform = function(req, policy) {
+      cfg <- self$configuration
+      timeout <- cfg$timeout
+      if (!is.null(timeout) && is.finite(timeout)) {
+        req <- httr2::req_timeout(req, timeout)
+      }
+      ct <- cfg$connect_timeout
+      if (!is.null(ct) && is.finite(ct)) {
+        req <- httr2::req_options(req, connecttimeout_ms = max(1, round(ct * 1000)))
+      }
+      retries <- max(0L, as.integer(cfg$max_retries %||% 0L))
+      attempt <- 0L
+      repeat {
+        attempt <- attempt + 1L
+        out <- tryCatch(httr2::req_perform(req),
+                        httr2_failure = function(e) e,
+                        curl_error = function(e) e)
+        if (inherits(out, "httr2_response")) {
+          st <- httr2::resp_status(out)
+          if (attempt <= retries && st %in% policy$statuses) {
+            delay <- retry_after(out) %||% retry_backoff(attempt)
+            log_retry(req, attempt, retries, delay, sprintf("HTTP %d", st))
+            Sys.sleep(delay)
+            next
+          }
+          return(out)
+        }
+        curl_msg <- curl_message(out)
+        timed_out <- is_timeout(out, curl_msg)
+        if (attempt <= retries && policy$on_failure && !timed_out &&
+            !is_tls_failure(curl_msg)) {
+          delay <- retry_backoff(attempt)
+          log_retry(req, attempt, retries, delay, curl_msg)
+          Sys.sleep(delay)
+          next
+        }
+        connection_stop(cfg$host, curl_msg, timed_out, req)
+      }
+    },
+
     build_request = function(resource_path, method, path_params, query_params,
                              header_params, body, content_type, accept) {
       cfg <- self$configuration
-      if (is.null(cfg$host)) stop("Configuration$host is not set")
+      if (is.null(cfg$host) || !nzchar(cfg$host)) {
+        config_error("Configuration$host is not set: load a kubeconfig with ",
+                     "load_kube_config() or set `host`.")
+      }
 
       host <- sub("/$", "", cfg$host)
       connect_to <- NULL
@@ -183,6 +209,10 @@ ApiClient <- R6::R6Class(
         if (is.character(body) || is.raw(body)) {
           req <- httr2::req_body_raw(req, body, type = content_type)
         } else {
+          # auto_unbox: a length-1 atomic vector becomes a JSON scalar. Lists
+          # (and I()-wrapped vectors) always become arrays, so manifests keep
+          # one-element arrays by using list()/I() (YAML sequences are read
+          # as lists; see yaml_load_k8s()).
           json <- jsonlite::toJSON(body, auto_unbox = TRUE, null = "null",
                                     na = "null", digits = NA)
           req <- httr2::req_body_raw(req, as.character(json), type = content_type)
@@ -223,3 +253,74 @@ ApiClient <- R6::R6Class(
 )
 
 drop_nulls <- function(x) x[!vapply(x, is.null, logical(1))]
+
+# Which outcomes may be retried for a request. A 429 means the server did not
+# act on the request, but a POST (or a non-apply PATCH) that is retried after
+# a dropped connection, or behind a proxy that answers 429 itself, could be
+# applied twice, so only requests that are safe to repeat are retried.
+# 5xx is retried only for reads: a write may have been applied.
+retry_policy <- function(method, content_type = NULL) {
+  method <- toupper(method)
+  read <- method %in% c("GET", "HEAD")
+  apply_patch <- identical(method, "PATCH") &&
+    grepl("apply-patch", content_type %||% "", fixed = TRUE)
+  safe <- read || method %in% c("PUT", "DELETE") || apply_patch
+  list(
+    statuses = as.integer(c(if (safe) 429L, if (read) c(500L, 502L, 503L, 504L))),
+    on_failure = safe
+  )
+}
+
+retry_backoff <- function(attempt) {
+  min(30, 0.25 * 2^attempt) * stats::runif(1, 0.5, 1)
+}
+
+# Seconds from a numeric Retry-After header (capped at 60), or NULL.
+retry_after <- function(resp) {
+  h <- httr2::resp_header(resp, "Retry-After")
+  if (is.null(h)) return(NULL)
+  v <- suppressWarnings(as.numeric(h))
+  if (is.na(v) || v < 0) return(NULL)
+  min(v, 60)
+}
+
+log_retry <- function(req, attempt, retries, delay, reason) {
+  if (!isTRUE(getOption("rk8s.verbose", FALSE))) return(invisible())
+  path <- tryCatch(httr2::url_parse(req$url)$path, error = function(e) req$url)
+  message(sprintf("rk8s: retry %d/%d for %s %s in %.2fs (%s)",
+                  attempt, retries, req$method %||% "GET", path, delay, reason))
+  invisible()
+}
+
+curl_message <- function(e) {
+  msgs <- character()
+  while (!is.null(e)) {
+    m <- tryCatch(conditionMessage(e), error = function(x) "")
+    if (nzchar(m)) msgs <- c(msgs, m)
+    e <- e$parent
+  }
+  # httr2 wraps the libcurl error; the innermost message is the useful one.
+  if (length(msgs)) msgs[length(msgs)] else "unknown error"
+}
+
+is_timeout <- function(e, msg) {
+  while (!is.null(e)) {
+    if (inherits(e, "curl_error_operation_timedout")) return(TRUE)
+    e <- e$parent
+  }
+  grepl("timed? ?out|Timeout was reached", msg, ignore.case = TRUE)
+}
+
+# Certificate and TLS handshake failures don't go away on retry.
+is_tls_failure <- function(msg) {
+  grepl("SSL|TLS|certificate|cert |handshake", msg %||% "", ignore.case = TRUE)
+}
+
+connection_stop <- function(host, curl_msg, timed_out = FALSE, req = NULL) {
+  what <- if (timed_out) "Timed out talking to" else "Could not connect to"
+  rk8s_abort(
+    sprintf("%s the Kubernetes API server at %s: %s", what, host, curl_msg),
+    "rk8s_connection_error",
+    host = host, curl_message = curl_msg, timed_out = timed_out
+  )
+}

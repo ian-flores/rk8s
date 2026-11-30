@@ -13,8 +13,11 @@
 #'
 #' * `operator.R`: the controller. It connects in-cluster when run in a pod
 #'   and through your kubeconfig otherwise, so you can run it locally with
-#'   `Rscript operator.R` while developing.
-#' * `Dockerfile`: builds the image on `rocker/r-ver`.
+#'   `Rscript operator.R` while developing. It logs one line per reconcile,
+#'   and exits cleanly with a message when interrupted (Ctrl-C).
+#' * `Dockerfile`: builds the image on `rocker/r-ver`, with rk8s and its
+#'   optional dependencies for operators (`callr` for leader election,
+#'   `mirai` for `workers > 1`).
 #' * `deploy/crd.yaml`, `deploy/rbac.yaml`, `deploy/deployment.yaml`.
 #'
 #' Then:
@@ -33,7 +36,10 @@
 #' @param group API group of the custom resource, e.g. `"example.com"`.
 #' @param kind Kind of the custom resource, e.g. `"Site"`.
 #' @param version API version of the custom resource.
-#' @param plural Plural resource name (default: lowercase `kind` + "s").
+#' @param plural Plural resource name. The default is the lowercase `kind`
+#'   made plural by the usual English rules: `"Policy"` becomes
+#'   `"policies"`, `"Box"` `"boxes"`, `"Site"` `"sites"`. Pass it for
+#'   irregular words.
 #' @param namespace Namespace to install the operator into.
 #' @param image Image name for the Deployment (default `"<name>:dev"`).
 #' @param replicas Number of operator replicas; with more than one, leader
@@ -63,7 +69,10 @@ use_operator <- function(path, name, group, kind, version = "v1",
   if (!grepl("^[A-Z][A-Za-z0-9]*$", kind)) {
     stop("`kind` must be CamelCase, e.g. \"Site\"", call. = FALSE)
   }
-  plural <- plural %||% paste0(tolower(kind), "s")
+  plural <- plural %||% pluralize(tolower(kind))
+  if (!grepl(dns_label, plural)) {
+    stop("`plural` must be lowercase letters, digits and '-'", call. = FALSE)
+  }
   image <- image %||% paste0(name, ":dev")
   local_tarball <- !identical(rk8s_source, "github")
   if (local_tarball && !file.exists(rk8s_source)) {
@@ -85,8 +94,9 @@ use_operator <- function(path, name, group, kind, version = "v1",
   )
   targets <- file.path(path, names(files))
   if (!overwrite && any(file.exists(targets))) {
-    stop("These files already exist (use overwrite = TRUE): ",
-         paste(targets[file.exists(targets)], collapse = ", "), call. = FALSE)
+    stop(sprintf("These files already exist in %s (use overwrite = TRUE): %s",
+                 path, paste(names(files)[file.exists(targets)], collapse = ", ")),
+         call. = FALSE)
   }
   dir.create(file.path(path, "deploy"), recursive = TRUE, showWarnings = FALSE)
   for (i in seq_along(files)) {
@@ -98,6 +108,14 @@ use_operator <- function(path, name, group, kind, version = "v1",
     targets <- c(targets, dest)
   }
   invisible(targets)
+}
+
+# English plural of a lowercase word: policy -> policies, box -> boxes,
+# match -> matches, site -> sites.
+pluralize <- function(word) {
+  if (grepl("[^aeiou]y$", word)) return(sub("y$", "ies", word))
+  if (grepl("(s|x|z|ch|sh)$", word)) return(paste0(word, "es"))
+  paste0(word, "s")
 }
 
 # Replace {{var}} placeholders.
@@ -125,11 +143,9 @@ k <- if (nzchar(Sys.getenv("KUBERNETES_SERVICE_HOST"))) {
 }
 
 reconcile <- function(req, k) {
-  obj <- tryCatch(
-    kube_get(k, "{{ref}}", req$name, namespace = req$namespace),
-    rk8s_api_error = function(e) {
-      if (e$exception$status == 404L) NULL else stop(e)
-    })
+  message(format(Sys.time(), "%Y-%m-%d %H:%M:%S"), " reconcile ", req$key)
+  obj <- kube_get(k, "{{ref}}", req$name, namespace = req$namespace,
+                  missing_ok = TRUE)
   # Deleted: the ConfigMap is garbage-collected through its owner reference.
   if (is.null(obj)) return(NULL)
 
@@ -150,14 +166,21 @@ reconcile <- function(req, k) {
 mgr <- Manager$new(k)
 mgr$controller("{{ref}}", owns = "configmaps", reconcile = reconcile)
 message("{{name}} starting")
-mgr$run(leader_election = "{{name}}", health_port = 8081L)
+# Ctrl-C (SIGINT) ends run(), which closes the watches and releases the
+# lease; exit with a message instead of "Execution halted".
+tryCatch(
+  mgr$run(leader_election = "{{name}}", health_port = 8081L),
+  interrupt = function(e) {
+    message("{{name}} interrupted; exiting")
+    quit(save = "no", status = 0)
+  })
 '
 
 template_dockerfile_github <- '# Build: docker build -t {{image}} .
 FROM rocker/r-ver:4.5.2
 RUN apt-get update && apt-get install -y --no-install-recommends tini \\
  && rm -rf /var/lib/apt/lists/*
-RUN install2.r --error --skipinstalled remotes nanonext callr \\
+RUN install2.r --error --skipinstalled remotes nanonext callr mirai \\
  && Rscript -e \'remotes::install_github("ian-flores/rk8s", upgrade = "never")\'
 COPY operator.R /app/operator.R
 USER 65534
@@ -174,7 +197,7 @@ FROM rocker/r-ver:4.5.2
 RUN apt-get update && apt-get install -y --no-install-recommends tini \\
  && rm -rf /var/lib/apt/lists/*
 RUN install2.r --error --skipinstalled R6 curl httr2 jsonlite yaml openssl \\
-      base64enc nanonext callr
+      base64enc nanonext callr mirai codetools
 COPY rk8s.tar.gz /tmp/rk8s.tar.gz
 RUN R CMD INSTALL /tmp/rk8s.tar.gz && rm /tmp/rk8s.tar.gz
 COPY operator.R /app/operator.R

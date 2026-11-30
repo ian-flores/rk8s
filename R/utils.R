@@ -47,14 +47,14 @@ drop_nulls_deep <- function(x) {
 create_from_yaml <- function(client, yaml_file = NULL, yaml_string = NULL,
                               namespace = "default") {
   if (is.null(yaml_file) == is.null(yaml_string)) {
-    stop("Provide exactly one of `yaml_file` or `yaml_string`")
+    stop("Provide exactly one of `yaml_file` or `yaml_string`", call. = FALSE)
   }
   text <- if (!is.null(yaml_file)) paste(readLines(yaml_file, warn = FALSE),
                                           collapse = "\n") else yaml_string
   # yaml::yaml.load_all isn't exported; split the multi-doc stream ourselves
   # at top-level `---` separators (per YAML 1.2 document stream).
   parts <- split_yaml_docs(text)
-  docs <- lapply(parts, function(p) if (nzchar(trimws(p))) yaml::yaml.load(p) else NULL)
+  docs <- lapply(parts, function(p) if (nzchar(trimws(p))) yaml_load_k8s(p) else NULL)
   docs <- Filter(Negate(is.null), docs)
   dyn <- DynamicClient$new(client)
   lapply(docs, function(doc) {

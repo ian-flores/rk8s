@@ -34,6 +34,12 @@ Creates a core/v1 Event, which \verb{kubectl describe} and
 \verb{kubectl get events} show next to the object. Use it to say what the
 controller did or why it could not.
 }
+\details{
+The Event is created in \code{obj}'s namespace. Events about a cluster-scoped
+object (one without \code{metadata$namespace}, such as a Node) are created in
+the \code{"default"} namespace, as client-go does; \code{involvedObject} still
+names the object, so \verb{kubectl describe} shows them.
+}
 \examples{
 \dontrun{
 kube_event(k, site, "Deployed", "Deployment blog is ready")

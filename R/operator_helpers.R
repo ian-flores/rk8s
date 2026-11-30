@@ -5,7 +5,9 @@
 #'
 #' Sends a JSON merge patch of `list(status = status)` to the object's
 #' `/status` subresource. Only the fields you pass change; set a field to
-#' `NA` to remove it. Custom resources need `subresources: {status: {}}` in
+#' `NULL` (as in `list(ready = NULL)`) or `NA` to remove it; the other
+#' fields are kept. An empty `status` (`list()`) is sent as `{}` and
+#' changes nothing. Custom resources need `subresources: {status: {}}` in
 #' their CRD for this endpoint to exist; without it, status is part of the
 #' main object and is written with [kube_apply()].
 #'
@@ -21,6 +23,17 @@
 #' }
 #' @export
 kube_patch_status <- function(k, obj, status) {
+  if (is.null(status) || !is.list(status)) {
+    stop("kube_patch_status(): `status` must be a named list of fields, ",
+         "e.g. list(ready = TRUE)", call. = FALSE)
+  }
+  # An empty list() serializes as a JSON array, and a merge patch of
+  # {"status": []} replaces the whole status. Send {} instead.
+  if (length(status) == 0L) status <- structure(list(), names = character())
+  if (is.null(names(status)) || any(!nzchar(names(status)))) {
+    stop("kube_patch_status(): every element of `status` must be named",
+         call. = FALSE)
+  }
   k$client$call_api(
     resource_path = paste0(object_item_path(k, obj), "/status"),
     method = "PATCH",
@@ -38,7 +51,13 @@ kube_patch_status <- function(k, obj, status) {
 #' whenever `obj` changes. Use it on objects before you [kube_apply()] them.
 #'
 #' Owner references cannot cross namespaces, so if `obj` has no namespace
-#' it gets the owner's.
+#' it gets the owner's. It is an error for `obj` to be in a different
+#' namespace from `owner`, or for a namespaced `owner` to own a
+#' cluster-scoped `obj` (built-in cluster-scoped kinds such as Namespace or
+#' ClusterRole are recognised; for other kinds, such as a cluster-scoped
+#' custom resource, pass `cluster_scoped = TRUE`):
+#' Kubernetes would treat the owner as missing and garbage-collect `obj`.
+#' A cluster-scoped owner may own objects in any namespace.
 #'
 #' @param obj The object to own (a manifest list).
 #' @param owner The owning object, as returned by [kube_get()]; it needs
@@ -47,6 +66,10 @@ kube_patch_status <- function(k, obj, status) {
 #'   be).
 #' @param block_owner_deletion With foreground deletion, keep the owner
 #'   until this object is gone.
+#' @param cluster_scoped Is `obj` of a cluster-scoped kind? `NULL` (the
+#'   default) decides from `obj$kind` for built-in kinds and assumes
+#'   namespaced otherwise. A cluster-scoped `obj` is not given the owner's
+#'   namespace, and a namespaced owner is refused.
 #' @return `obj` with the owner reference added (an existing reference to
 #'   the same owner is replaced).
 #' @examples
@@ -56,7 +79,9 @@ kube_patch_status <- function(k, obj, status) {
 #'            metadata = list(name = "blog-config"))
 #' set_owner(cm, owner)$metadata$ownerReferences
 #' @export
-set_owner <- function(obj, owner, controller = TRUE, block_owner_deletion = TRUE) {
+set_owner <- function(obj, owner, controller = TRUE, block_owner_deletion = TRUE,
+                      cluster_scoped = NULL) {
+  cluster_scoped <- cluster_scoped %||% isTRUE(obj$kind %in% CLUSTER_SCOPED_KINDS)
   uid <- owner$metadata$uid
   if (is.null(uid) || !nzchar(uid)) {
     stop("set_owner(): `owner` has no metadata$uid; pass the object as ",
@@ -73,13 +98,37 @@ set_owner <- function(obj, owner, controller = TRUE, block_owner_deletion = TRUE
     stop("set_owner(): `obj` already has a different controller owner",
          call. = FALSE)
   }
-  obj$metadata$ownerReferences <- c(refs, list(ref))
   owner_ns <- owner$metadata$namespace
-  if (is.null(obj$metadata$namespace) && !is.null(owner_ns)) {
+  if (!is.null(owner_ns) && !nzchar(owner_ns)) owner_ns <- NULL
+  obj_ns <- obj$metadata$namespace
+  if (!is.null(obj_ns) && !nzchar(obj_ns)) obj_ns <- NULL
+  if (!is.null(owner_ns)) {
+    if (isTRUE(cluster_scoped) || !is.null(obj_ns) && !identical(obj_ns, owner_ns)) {
+      what <- if (isTRUE(cluster_scoped)) "a cluster-scoped object"
+              else sprintf("an object in namespace \"%s\"", obj_ns)
+      stop(sprintf(paste0(
+        "set_owner(): %s \"%s\" in namespace \"%s\" cannot own %s; owner ",
+        "references cannot cross namespaces, and Kubernetes would ",
+        "garbage-collect it"), owner$kind %||% "owner",
+        owner$metadata$name %||% "?", owner_ns, what), call. = FALSE)
+    }
+  }
+  obj$metadata$ownerReferences <- c(refs, list(ref))
+  if (is.null(obj_ns) && !is.null(owner_ns)) {
     obj$metadata$namespace <- owner_ns
   }
   obj
 }
+
+# Built-in kinds that are not namespaced.
+CLUSTER_SCOPED_KINDS <- c(
+  "Namespace", "Node", "PersistentVolume", "ClusterRole", "ClusterRoleBinding",
+  "StorageClass", "CSIDriver", "CSINode", "VolumeAttachment",
+  "CustomResourceDefinition", "APIService", "PriorityClass", "RuntimeClass",
+  "IngressClass", "MutatingWebhookConfiguration",
+  "ValidatingWebhookConfiguration", "ValidatingAdmissionPolicy",
+  "ValidatingAdmissionPolicyBinding", "CertificateSigningRequest",
+  "FlowSchema", "PriorityLevelConfiguration")
 
 #' Finalizers
 #'
@@ -153,6 +202,11 @@ set_finalizers <- function(k, obj, finalizers) {
 #' `kubectl get events` show next to the object. Use it to say what the
 #' controller did or why it could not.
 #'
+#' The Event is created in `obj`'s namespace. Events about a cluster-scoped
+#' object (one without `metadata$namespace`, such as a Node) are created in
+#' the `"default"` namespace, as client-go does; `involvedObject` still
+#' names the object, so `kubectl describe` shows them.
+#'
 #' @param k A [Kube] session.
 #' @param obj The object the event is about, as returned by [kube_get()].
 #' @param reason A short CamelCase reason, e.g. `"Created"`, `"Failed"`.
@@ -169,7 +223,12 @@ set_finalizers <- function(k, obj, finalizers) {
 #' @export
 kube_event <- function(k, obj, reason, message, type = c("Normal", "Warning"),
                        component = k$field_manager %||% "rk8s") {
-  type <- match.arg(type)
+  if (missing(type)) type <- "Normal"
+  if (!is.character(type) || length(type) != 1L ||
+      !type %in% c("Normal", "Warning")) {
+    stop("kube_event(): `type` must be \"Normal\" or \"Warning\", not ",
+         paste(deparse(type), collapse = " "), call. = FALSE)
+  }
   meta <- obj$metadata
   ns <- meta$namespace %||% "default"
   now <- format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")

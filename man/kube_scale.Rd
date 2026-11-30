@@ -2,25 +2,35 @@
 % Please edit documentation in R/kube_verbs.R
 \name{kube_scale}
 \alias{kube_scale}
-\title{Scale a workload (Deployment, StatefulSet, ReplicaSet, ReplicationController)}
+\title{Scale a workload}
 \usage{
-kube_scale(k, ref, name = NULL, replicas, namespace = k$namespace)
+kube_scale(k, ref, replicas, name = NULL, namespace = k$namespace)
 }
 \arguments{
 \item{k}{A \link{Kube} session.}
 
-\item{ref}{Resource ref - kind alias (\code{"pods"}), \code{"kind/name"}, or
-explicit \code{"apiVersion:Kind"} / \code{c(apiVersion, Kind)}.}
-
-\item{name}{Optional resource name (overrides any name in \code{ref}).}
+\item{ref}{Resource reference; may embed the name (\code{"deployment/web"}).}
 
 \item{replicas}{New replica count.}
 
-\item{namespace}{Namespace (defaults to \code{k$namespace}).}
+\item{name}{Resource name, when not embedded in \code{ref}.}
+
+\item{namespace}{Namespace (defaults to \code{k$namespace}). For a collection,
+\code{NULL} lists across all namespaces; for a single object, \code{NULL} uses
+\code{k$namespace}. Ignored for cluster-scoped resources.}
 }
 \value{
-The updated \code{Scale} subresource response.
+Invisibly, the updated \code{Scale} object (class \code{rk8s_object}).
 }
 \description{
-Scale a workload (Deployment, StatefulSet, ReplicaSet, ReplicationController)
+Sets \code{spec.replicas} through the \code{scale} subresource, which Deployments,
+StatefulSets, ReplicaSets, ReplicationControllers and CRDs with a scale
+subresource provide.
+}
+\examples{
+\dontrun{
+k <- kube()
+kube_scale(k, "deployment/web", 3)
+kube_scale(k, "statefulset", replicas = 0, name = "db")
+}
 }

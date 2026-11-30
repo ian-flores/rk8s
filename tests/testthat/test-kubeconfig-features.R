@@ -44,9 +44,9 @@ users:
   expect_null(cfg_b$namespace)
 
   ctx <- list_kube_config_contexts()
-  expect_equal(ctx$current_context, "from-a")
-  expect_setequal(vapply(ctx$contexts, `[[`, "", "name"), c("from-a", "from-b"))
-  expect_null(ctx$contexts[[1]]$.origin)
+  expect_equal(ctx$name[ctx$current], "from-a")
+  expect_setequal(ctx$name, c("from-a", "from-b"))
+  expect_named(ctx, c("name", "cluster", "user", "namespace", "current"))
 })
 
 test_that("KUBECONFIG pointing only at missing files is a clear error", {
