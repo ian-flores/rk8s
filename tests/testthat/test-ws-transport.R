@@ -83,6 +83,7 @@ test_that("tls-server-name is refused rather than silently ignored", {
 # ---- against a fake API server over real TLS --------------------------------
 
 test_that("pod_exec runs over verified TLS: stdout, stderr, stdin, exit code", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   cl <- fake_client(f)
 
@@ -104,6 +105,7 @@ test_that("pod_exec runs over verified TLS: stdout, stderr, stdin, exit code", {
 })
 
 test_that("stdin EOF needs v5; against a v4-only server the session is bounded", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   # v5 (preferred) closes stdin, so `cat` finishes.
   f <- local_fake_kubelet()
   r <- pod_exec(fake_client(f), "ns", "pod", "cat", stdin_data = "x", timeout = 10)
@@ -122,6 +124,7 @@ test_that("stdin EOF needs v5; against a v4-only server the session is bounded",
 })
 
 test_that("exec ends promptly however the server closes the connection", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   for (mode in c("abrupt", "graceful", "tcp")) {
     withr::local_envvar(FAKE_CLOSE_MODE = mode)
     f <- local_fake_kubelet()
@@ -168,6 +171,7 @@ test_that("insecure-skip-tls-verify still connects when explicitly set", {
 })
 
 test_that("a rejected token surfaces as the API server's 401", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   expect_error(pod_exec(fake_client(f, token = "bad"), "ns", "pod", "ls"),
                class = "rk8s_api_error")
@@ -181,6 +185,7 @@ test_that("a rejected token surfaces as the API server's 401", {
 })
 
 test_that("PodPortForwardSession round-trips bytes and swallows port headers", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   pf <- pod_port_forward_open(fake_client(f), "ns", "pod", ports = 8080)
   withr::defer(pf$close())
@@ -196,6 +201,7 @@ test_that("PodPortForwardSession round-trips bytes and swallows port headers", {
 })
 
 test_that("pod_port_forward bridges a local TCP port through the WebSocket", {
+  skip_if_curl_schannel()  # the pre-flight pod GET goes through curl
   f <- local_fake_kubelet()
   skip_if_not_installed("callr")
   # The bridge runs in a child process that loads the *installed* rk8s.
