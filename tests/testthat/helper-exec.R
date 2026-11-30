@@ -46,6 +46,13 @@ local_fake_kubelet <- function(cn = "127.0.0.1", .env = parent.frame()) {
        dir = d, log = function() readLines(logfile))
 }
 
+skip_if_curl_schannel <- function() {
+  # Multi-SSL builds list inactive backends in parentheses; check the active one.
+  ssl <- gsub("\\([^)]*\\)", "", curl::curl_version()$ssl_version)
+  skip_if(grepl("schannel", ssl, ignore.case = TRUE),
+          "curl uses Schannel, which rejects the fixture's self-signed cert")
+}
+
 fake_client <- function(f, token = "good-token", ca = f$ca, verify = TRUE) {
   ApiClient$new(Configuration$new(
     host = f$host, api_key = list(authorization = paste("Bearer", token)),

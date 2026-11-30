@@ -26,6 +26,14 @@ test_that("exec validates its arguments before touching the network", {
   expect_error(kube_token(k, "sa", duration = 60), "at least 600")
 })
 
+# ---- against the fake API server --------------------------------------------
+
+# The checks below also talk HTTPS through curl. Schannel (curl's TLS backend
+# on Windows) rejects the fixture's self-signed leaf certificate, so skip the
+# rest of the file there. The wss paths are covered on Windows by
+# test-ws-transport.R, which uses nanonext's TLS.
+skip_if_curl_schannel()
+
 test_that("a one-string command with spaces warns with the fix", {
   f <- local_fake_kubelet()
   expect_warning(r <- pod_exec(fake_client(f), "ns", "pod", "ls -la"),
