@@ -9,7 +9,7 @@ V1ListMeta
 V1ListMeta
 }
 \details{
-ListMeta describes metadata that synthetic resources must have, including lists and various status objects. A resource may have only one of {ObjectMeta, ListMeta}.
+ListMeta describes metadata that synthetic resources must have, including lists and various status objects. A resource may have only one of \{ObjectMeta, ListMeta\}.
 }
 \section{Methods}{
 \subsection{Public methods}{

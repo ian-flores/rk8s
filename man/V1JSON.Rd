@@ -9,7 +9,7 @@ V1JSON
 V1JSON
 }
 \details{
-JSON represents any valid JSON value. These types are supported: bool, int64, float64, string, interface{}, mapstringinterface{} and nil.
+JSON represents any valid JSON value. These types are supported: bool, int64, float64, string, interface\{\}, mapstringinterface\{\} and nil.
 }
 \section{Public fields}{
 \if{html}{\out{<div class="r6-fields">}}
