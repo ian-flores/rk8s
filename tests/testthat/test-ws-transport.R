@@ -133,6 +133,9 @@ test_that("exec ends promptly however the server closes the connection", {
 })
 
 test_that("an untrusted server certificate is refused before the token is sent", {
+  # Schannel ignores the configured CA and trusts the Windows store, where CI
+  # installs the test CA; the hint for that case is in test-client-tls.R.
+  skip_if(curl_uses_schannel(), "Schannel ignores the configured CA")
   f <- local_fake_kubelet()
   other <- pki("other-ca")
   # The pod GET (curl) fails the TLS handshake before anything is sent.

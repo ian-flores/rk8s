@@ -318,10 +318,13 @@ is_tls_failure <- function(msg) {
   grepl("SSL|TLS|certificate|cert |handshake", msg %||% "", ignore.case = TRUE)
 }
 
-connection_stop <- function(host, curl_msg, timed_out = FALSE, req = NULL) {
+connection_stop <- function(host, curl_msg, timed_out = FALSE, req = NULL,
+                            schannel = curl_uses_schannel()) {
   what <- if (timed_out) "Timed out talking to" else "Could not connect to"
+  hint <- if (schannel && is_schannel_untrusted(curl_msg)) schannel_ca_hint()
   rk8s_abort(
-    sprintf("%s the Kubernetes API server at %s: %s", what, host, curl_msg),
+    paste0(sprintf("%s the Kubernetes API server at %s: %s", what, host,
+                   curl_msg), hint),
     "rk8s_connection_error",
     host = host, curl_message = curl_msg, timed_out = timed_out
   )
@@ -329,17 +332,36 @@ connection_stop <- function(host, curl_msg, timed_out = FALSE, req = NULL) {
 
 # ---- Schannel (curl's TLS backend on Windows) --------------------------------
 
-# Schannel differs from OpenSSL in two ways that matter for Kubernetes:
-# it reads client certificates only as PKCS#12, and it fails a handshake when
-# it cannot check revocation, which is always the case for cluster
-# certificates (they carry no CRL or OCSP endpoints). kubectl does no
-# revocation checks, so on Schannel rk8s checks revocation on a best-effort
-# basis only: a certificate that is known to be revoked is still refused.
+# Schannel differs from OpenSSL in three ways that matter for Kubernetes.
+# It ignores CURLOPT_CAINFO and trusts only the Windows certificate store, so
+# a cluster CA from the kubeconfig is not used: connections fail with
+# SEC_E_UNTRUSTED_ROOT unless the CA is in the store or curl uses OpenSSL
+# (CURL_SSL_BACKEND=openssl, read when curl loads, so it cannot be switched
+# from here); connection errors then say so. It reads client certificates
+# only as PKCS#12. And it fails a handshake when it cannot check revocation,
+# which is always the case for cluster certificates (they carry no CRL or
+# OCSP endpoints). kubectl does no revocation checks, so on Schannel rk8s
+# checks revocation on a best-effort basis only: a certificate that is known
+# to be revoked is still refused.
 CURLSSLOPT_REVOKE_BEST_EFFORT <- 8L
 
 curl_uses_schannel <- function(ssl_version = curl::curl_version()$ssl_version) {
   # Multi-SSL builds list inactive backends in parentheses.
   grepl("schannel", gsub("\\([^)]*\\)", "", ssl_version), ignore.case = TRUE)
+}
+
+is_schannel_untrusted <- function(msg) {
+  grepl("SEC_E_UNTRUSTED_ROOT|CERT_E_UNTRUSTEDROOT|issued by an authority that is not trusted",
+        msg %||% "")
+}
+
+schannel_ca_hint <- function() {
+  paste0(
+    "\ncurl is using Windows' Schannel TLS, which ignores the cluster CA ",
+    "from the kubeconfig and trusts only the Windows certificate store. ",
+    "Either add CURL_SSL_BACKEND=openssl to your .Renviron (for example with ",
+    "usethis::edit_r_environ()) and restart R, or import the cluster CA ",
+    "into the Windows certificate store.")
 }
 
 client_cert_options <- function(cert_file, key_file,

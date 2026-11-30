@@ -55,6 +55,13 @@
 
 ## Windows
 
+* On Windows, R's curl uses Schannel, which ignores the cluster CA from the
+  kubeconfig and trusts only the Windows certificate store, so clusters with
+  their own CA (kind, minikube, most self-managed clusters) were refused with
+  "issued by an authority that is not trusted". rk8s cannot switch curl's TLS
+  backend once curl is loaded, so the connection error now explains the two
+  fixes: set `CURL_SSL_BACKEND=openssl` in `.Renviron`, or import the CA into
+  the Windows store. CI now runs on Windows with both backends.
 * Client-certificate auth now works on Windows, where curl uses Schannel:
   PEM certificates and keys from the kubeconfig (or an exec plugin) are
   converted to a temporary PKCS#12 file, the only format Schannel reads.
