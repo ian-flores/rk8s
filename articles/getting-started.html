@@ -12,12 +12,12 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Source_Serif_4-0.5.0/font.css" rel="stylesheet">
-<link href="../deps/IBM_Plex_Mono-0.5.0/font.css" rel="stylesheet">
-<link href="../deps/Cormorant_Garamond-0.5.0/font.css" rel="stylesheet">
-<link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting started with rk8s">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rk8s</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,6 +92,7 @@ apply section, a Deployment called <code>nginx</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ian-flores.github.io/rk8s/">rk8s</a></span><span class="op">)</span></span>
 <span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/Kube.html">kube</a></span><span class="op">(</span><span class="op">)</span>                                   <span class="co"># $KUBECONFIG or ~/.kube/config</span></span>
+<span><span class="va">k</span>                                             <span class="co"># context, server, namespace, user</span></span>
 <span><span class="co"># k &lt;- kube(context = "my-dev")</span></span>
 <span><span class="co"># k &lt;- kube(config_file = "~/configs/prod.yaml")</span></span>
 <span><span class="co"># k &lt;- kube(namespace = "my-app")             # override the context namespace</span></span></code></pre></div>
@@ -109,43 +110,69 @@ it appears in). Exec plugins work too: EKS’s
 <code>gke-gcloud-auth-plugin</code>, AKS’s <code>kubelogin</code> and
 any OIDC helper. So does the older <code>oidc</code> auth-provider,
 including refreshing its token. Clusters can set <code>proxy-url</code>,
-<code>tls-server-name</code> and
-<code>insecure-skip-tls-verify</code>.</p>
-<p>If the API server throttles you (429), the request is retried
-whatever its method. Server errors (500 to 504) and dropped connections
-are retried only for reads, since retrying a write could apply it twice.
-<code>Configuration$max_retries</code> sets the limit; the default is
-3.</p>
+<code>tls-server-name</code> and <code>insecure-skip-tls-verify</code>.
+Exec and port-forward support fewer of these; see <a href="#exec-and-port-forward">Exec and port-forward</a>.
+<code><a href="../reference/list_kube_config_contexts.html">list_kube_config_contexts()</a></code> returns the contexts as a data
+frame.</p>
+<p>Each ordinary request has a 30-second time limit, 5 seconds of it for
+connecting. Watches, followed logs, exec and port-forward have none.
+Requests are retried up to 3 times when that is safe: reads on 429, on
+server errors (500 to 504) and on dropped connections; PUT, DELETE and
+server-side apply on 429 and dropped connections. POST and other patches
+are never retried, since a retry could apply them twice. Change the
+limits with <code><a href="../reference/Kube.html">kube()</a></code>, and turn on
+<code>options(rk8s.verbose = TRUE)</code> to see each retry:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/Kube.html">kube</a></span><span class="op">(</span>timeout <span class="op">=</span> <span class="fl">120</span>, max_retries <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="the-verbs">The verbs<a class="anchor" aria-label="anchor" href="#the-verbs"></a>
 </h2>
 <p>You can refer to a resource type in several ways:</p>
 <ul>
-<li>by kind or alias: <code>"pod"</code>, <code>"pods"</code>,
-<code>"po"</code>, <code>"deploy"</code>, <code>"svc"</code>,
-<code>"ing"</code>, <code>"crd"</code> and so on</li>
+<li>by name, the way kubectl takes it: plural (<code>"pods"</code>),
+singular (<code>"pod"</code>), short name (<code>"po"</code>,
+<code>"deploy"</code>, <code>"svc"</code>), kind
+(<code>"Deployment"</code>), or qualified by group
+(<code>"deployments.apps"</code>)</li>
 <li>with a name attached: <code>"deployment/nginx"</code>
 </li>
-<li>by API version and kind: <code>"apps/v1:Deployment"</code>
-</li>
+<li>by API version and kind: <code>"apps/v1:Deployment"</code>, or
+<code>"apps/v1:Deployment/nginx"</code> with a name</li>
 <li>as a vector: <code>c("apps/v1", "Deployment")</code>
 </li>
 </ul>
+<p>Names rk8s doesn’t know, custom resources included, are looked up
+through API discovery. <code><a href="../reference/kube_resources.html">kube_resources()</a></code> shows what the
+cluster serves, like <code>kubectl api-resources</code>. A typo raises
+an <code>rk8s_unknown_resource</code> error that suggests close
+matches.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kube_resources.html">kube_resources</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span></span>
+<span><span class="va">r</span><span class="op">[</span><span class="va">r</span><span class="op">$</span><span class="va">group</span> <span class="op">==</span> <span class="st">"apps"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"short_names"</span>, <span class="st">"kind"</span>, <span class="st">"namespaced"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<p>The verbs work in the session’s namespace (<code>k$namespace</code>)
+unless you pass <code>namespace</code>. When listing or watching,
+<code>namespace = NULL</code> means all namespaces.</p>
 <div class="section level3">
 <h3 id="getting-and-listing">Getting and listing<a class="anchor" aria-label="anchor" href="#getting-and-listing"></a>
 </h3>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"pods"</span>, namespace <span class="op">=</span> <span class="st">"default"</span><span class="op">)</span>              <span class="co"># list</span></span>
 <span><span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"pod"</span>, <span class="st">"nginx-abc"</span><span class="op">)</span>                          <span class="co"># single</span></span>
 <span><span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"deployment/nginx"</span><span class="op">)</span>                          <span class="co"># alt syntax</span></span>
 <span><span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"pods"</span>, label_selector <span class="op">=</span> <span class="st">"app=nginx"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"apps/v1:Deployment"</span>, <span class="st">"nginx"</span><span class="op">)</span>               <span class="co"># explicit GVK</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"apps/v1:Deployment"</span>, <span class="st">"nginx"</span><span class="op">)</span>               <span class="co"># explicit version</span></span>
+<span><span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"pods"</span>, namespace <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span>                    <span class="co"># all namespaces</span></span>
+<span><span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"configmap/maybe"</span>, missing_ok <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>        <span class="co"># NULL if absent</span></span></code></pre></div>
 <p>You get back an <code>rk8s_object</code> for a single resource and an
 <code>rk8s_list</code> for a collection. <code><a href="../reference/kube_list.html">kube_list()</a></code> always
-returns a list, and pages through large collections for you. To look at
-a list as a table, use <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code>:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+returns a list, even when the reference names one object. Both fetch
+every page of a large collection. Each item in a list has its
+<code>kind</code> and <code>apiVersion</code> filled in, so you can pass
+it straight to functions such as <code><a href="../reference/kube_patch_status.html">kube_patch_status()</a></code>.
+Printing an object leaves out <code>metadata$managedFields</code>. To
+look at a list as a table, use <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code>:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pods</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"pods"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">pods</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     namespace                    name kind     age   status</span></span>
@@ -160,11 +187,11 @@ a list as a table, use <code><a href="https://rdrr.io/r/base/as.data.frame.html"
 YAML or JSON string, an R list, or one of the generated model objects. A
 YAML string can hold several documents, and each goes to the right
 endpoint:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># From a file</span></span>
 <span><span class="fu"><a href="../reference/kube_apply.html">kube_apply</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"deployment.yaml"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># From an R list (the most natural form for programmatic generation)</span></span>
+<span><span class="co"># From an R list</span></span>
 <span><span class="fu"><a href="../reference/kube_apply.html">kube_apply</a></span><span class="op">(</span><span class="va">k</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  apiVersion <span class="op">=</span> <span class="st">"v1"</span>, kind <span class="op">=</span> <span class="st">"ConfigMap"</span>,</span>
 <span>  metadata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"demo"</span><span class="op">)</span>,</span>
@@ -186,20 +213,70 @@ endpoint:</p>
 <span><span class="st">  ports: [{port: 80, targetPort: 8080}]</span></span>
 <span><span class="st">"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Force-take ownership of conflicting fields (server-side apply force):</span></span>
+<span><span class="co"># Take ownership of fields another manager set (server-side apply force):</span></span>
 <span><span class="fu"><a href="../reference/kube_apply.html">kube_apply</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"deployment.yaml"</span>, force <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>Changes are recorded under the field manager <code>"rk8s"</code>
-unless you pass <code>field_manager</code>.</p>
+unless you pass <code>field_manager</code>. If another field manager
+(often <code>kubectl</code> or a controller) owns a field you set, the
+apply fails with an <code>rk8s_conflict</code> error;
+<code>force = TRUE</code> takes the field over.</p>
+<p>In a manifest built in R, a length-one vector is sent as a single
+value. Fields that Kubernetes expects to be arrays need
+<code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code> or <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code>:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/kube_apply.html">kube_apply</a></span><span class="op">(</span><span class="va">k</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  apiVersion <span class="op">=</span> <span class="st">"v1"</span>, kind <span class="op">=</span> <span class="st">"Pod"</span>,</span>
+<span>  metadata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"sleeper"</span><span class="op">)</span>,</span>
+<span>  spec <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>containers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    name <span class="op">=</span> <span class="st">"main"</span>, image <span class="op">=</span> <span class="st">"busybox"</span>,</span>
+<span>    command <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"sleep"</span><span class="op">)</span>, args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I</a></span><span class="op">(</span><span class="st">"3600"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>YAML sequences are always arrays, so <code>command: ["sleep"]</code>
+needs nothing special. ConfigMap and Secret <code>data</code> values are
+converted to strings before sending (<code>TRUE</code> becomes
+<code>"true"</code>), and an <code>NA</code> value is an error.</p>
+</div>
+<div class="section level3">
+<h3 id="creating-and-patching">Creating and patching<a class="anchor" aria-label="anchor" href="#creating-and-patching"></a>
+</h3>
+<p><code><a href="../reference/kube_create.html">kube_create()</a></code> is a plain create: it fails with an
+<code>rk8s_conflict</code> error if the object already exists.
+<code><a href="../reference/kube_patch.html">kube_patch()</a></code> changes part of an object without sending all
+of it:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/kube_create.html">kube_create</a></span><span class="op">(</span><span class="va">k</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  apiVersion <span class="op">=</span> <span class="st">"v1"</span>, kind <span class="op">=</span> <span class="st">"ConfigMap"</span>,</span>
+<span>  metadata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"settings"</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"fast"</span><span class="op">)</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># JSON merge patch (the default)</span></span>
+<span><span class="fu"><a href="../reference/kube_patch.html">kube_patch</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"configmap/settings"</span>, patch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"slow"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Strategic merge patch, for built-in kinds</span></span>
+<span><span class="fu"><a href="../reference/kube_patch.html">kube_patch</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"deployment/nginx"</span>, type <span class="op">=</span> <span class="st">"strategic"</span>, patch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  spec <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>template <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>spec <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>containers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"nginx"</span>, image <span class="op">=</span> <span class="st">"nginx:1.27"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># JSON patch (RFC 6902)</span></span>
+<span><span class="fu"><a href="../reference/kube_patch.html">kube_patch</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"deployment/nginx"</span>, type <span class="op">=</span> <span class="st">"json"</span>,</span>
+<span>           patch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>op <span class="op">=</span> <span class="st">"replace"</span>, path <span class="op">=</span> <span class="st">"/spec/replicas"</span>, value <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="scaling-logs-watching-and-deleting">Scaling, logs, watching and deleting<a class="anchor" aria-label="anchor" href="#scaling-logs-watching-and-deleting"></a>
 </h3>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/kube_scale.html">kube_scale</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"deployment"</span>, <span class="st">"nginx"</span>, replicas <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/kube_scale.html">kube_scale</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"statefulset/postgres"</span>, replicas <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/kube_scale.html">kube_scale</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"deployment/nginx"</span>, <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/kube_scale.html">kube_scale</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"statefulset"</span>, replicas <span class="op">=</span> <span class="fl">3</span>, name <span class="op">=</span> <span class="st">"postgres"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="../reference/kube_logs.html">kube_logs</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"nginx-abc"</span>, tail <span class="op">=</span> <span class="fl">50</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="../reference/kube_logs.html">kube_logs</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"deployment/nginx"</span>, tail <span class="op">=</span> <span class="fl">50</span><span class="op">)</span><span class="op">)</span>   <span class="co"># picks one of its pods</span></span>
 <span><span class="fu"><a href="../reference/kube_logs.html">kube_logs</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"nginx-abc"</span>, container <span class="op">=</span> <span class="st">"sidecar"</span>, follow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/kube_logs.html">kube_logs</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"deployment/nginx"</span>, follow <span class="op">=</span> <span class="cn">TRUE</span>, on_line <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">line</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="va">line</span><span class="op">)</span></span>
+<span>  <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"shutting down"</span>, <span class="va">line</span><span class="op">)</span>   <span class="co"># FALSE stops following</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kube_watch.html">kube_watch</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"pods"</span>,</span>
 <span>  on_event <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">type</span>, <span class="va">obj</span><span class="op">)</span> <span class="op">{</span></span>
@@ -214,26 +291,31 @@ unless you pass <code>field_manager</code>.</p>
 <span><span class="fu"><a href="../reference/kube_delete.html">kube_delete</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"deployment/nginx"</span>, grace_period <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
 <p><code>timeout_seconds</code> is measured on the clock. The API server
 ends watches on its own schedule; rk8s reconnects when that happens and
-returns once your time is up.</p>
+returns once your time is up. An error inside <code>on_event</code> ends
+the watch and is raised again; pass <code>on_error = "warn"</code> to
+report it as a warning and carry on.</p>
 </div>
 <div class="section level3">
 <h3 id="custom-resources">Custom resources<a class="anchor" aria-label="anchor" href="#custom-resources"></a>
 </h3>
-<p>Custom resources need no setup. rk8s finds them through API
-discovery, so the verbs take any <code>apiVersion</code> and
-<code>kind</code> the cluster knows about. A small reconcile loop over a
-made-up <code>Foo</code> resource looks like this:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">foos</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kube_list.html">kube_list</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"example.com/v1:Foo"</span>, namespace <span class="op">=</span> <span class="st">"default"</span><span class="op">)</span></span>
+<p>Custom resources need no setup. Once the CRD is installed, the verbs
+take its plural, singular or short name, or
+<code>"group/version:Kind"</code>. A small loop over a made-up
+<code>Foo</code> resource looks like this:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">foos</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kube_list.html">kube_list</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"foos"</span>, namespace <span class="op">=</span> <span class="st">"default"</span><span class="op">)</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">f</span> <span class="kw">in</span> <span class="va">foos</span><span class="op">$</span><span class="va">items</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">f</span><span class="op">$</span><span class="va">status</span><span class="op">$</span><span class="va">ready</span><span class="op">)</span> <span class="op">||</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="va">f</span><span class="op">$</span><span class="va">status</span><span class="op">$</span><span class="va">ready</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="fu"><a href="../reference/kube_apply.html">kube_apply</a></span><span class="op">(</span><span class="va">k</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      apiVersion <span class="op">=</span> <span class="st">"example.com/v1"</span>, kind <span class="op">=</span> <span class="st">"Foo"</span>,</span>
-<span>      metadata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="va">f</span><span class="op">$</span><span class="va">metadata</span><span class="op">$</span><span class="va">name</span><span class="op">)</span>,</span>
-<span>      status <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>ready <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span>    <span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="va">f</span><span class="op">$</span><span class="va">status</span><span class="op">$</span><span class="va">ready</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/kube_patch_status.html">kube_patch_status</a></span><span class="op">(</span><span class="va">k</span>, <span class="va">f</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>ready <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span><span class="op">}</span></span></code></pre></div>
+<p><code><a href="../reference/kube_patch_status.html">kube_patch_status()</a></code> writes to the <code>/status</code>
+subresource, which a CRD has when it declares
+<code>subresources: {status: {}}</code>. With that subresource, the
+server ignores <code>status</code> in an apply or patch of the main
+object, so <code><a href="../reference/kube_apply.html">kube_apply()</a></code> can’t set it. Without it, status is
+an ordinary field and <code><a href="../reference/kube_apply.html">kube_apply()</a></code> is how you write it. For
+a full controller, see <code><a href="../articles/operators.html">vignette("operators")</a></code>.</p>
 </div>
 </div>
 <div class="section level2">
@@ -245,12 +327,8 @@ handlers as things change. If the watch falls too far behind, the API
 server answers 410 Gone; the informer then lists again, works out what
 changed while it was away, and fires <code>on_delete</code> for anything
 that disappeared.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">inf</span> <span class="op">&lt;-</span> <span class="va"><a href="../reference/Informer.html">Informer</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span></span>
-<span>  <span class="va">k</span><span class="op">$</span><span class="va">client</span>,</span>
-<span>  resource_path <span class="op">=</span> <span class="st">"/api/v1/namespaces/default/pods"</span>,</span>
-<span>  object_from_list <span class="op">=</span> <span class="va">V1Pod</span><span class="op">$</span><span class="va">from_list</span></span>
-<span><span class="op">)</span></span>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">inf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kube_informer.html">kube_informer</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"pods"</span>, namespace <span class="op">=</span> <span class="st">"default"</span><span class="op">)</span></span>
 <span><span class="va">inf</span><span class="op">$</span><span class="fu">add_event_handler</span><span class="op">(</span></span>
 <span>  on_add    <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">obj</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"add: "</span>, <span class="va">obj</span><span class="op">$</span><span class="va">metadata</span><span class="op">$</span><span class="va">name</span><span class="op">)</span>,</span>
 <span>  on_update <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">old</span>, <span class="va">new</span><span class="op">)</span> <span class="op">{</span></span>
@@ -265,53 +343,121 @@ that disappeared.</p>
 <span><span class="va">pods</span> <span class="op">&lt;-</span> <span class="va">inf</span><span class="op">$</span><span class="fu">lister</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">pods</span><span class="op">$</span><span class="fu">get</span><span class="op">(</span><span class="st">"nginx-abc"</span>, namespace <span class="op">=</span> <span class="st">"default"</span><span class="op">)</span>   <span class="co"># cache lookup, no API call</span></span>
 <span><span class="va">pods</span><span class="op">$</span><span class="fu">list</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>An error in a handler stops the informer and is raised from
+<code>$run()</code>; <code>kube_informer(..., on_error = "warn")</code>
+turns it into a warning instead. <code>Informer$new()</code> takes a raw
+collection path if you need one.</p>
 </div>
 <div class="section level2">
 <h2 id="exec-and-port-forward">Exec and port-forward<a class="anchor" aria-label="anchor" href="#exec-and-port-forward"></a>
 </h2>
-<p><code><a href="../reference/pod_exec.html">pod_exec()</a></code> runs a command and gives you its output and
+<p><code><a href="../reference/kube_exec.html">kube_exec()</a></code> runs a command and gives you its output and
 exit code:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pod_exec.html">pod_exec</a></span><span class="op">(</span><span class="va">k</span><span class="op">$</span><span class="va">client</span>, <span class="st">"default"</span>, <span class="st">"nginx-abc"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ls"</span>, <span class="st">"-la"</span>, <span class="st">"/"</span><span class="op">)</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kube_exec.html">kube_exec</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"nginx-abc"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ls"</span>, <span class="st">"-la"</span>, <span class="st">"/"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">stdout</span><span class="op">)</span></span>
 <span><span class="va">r</span><span class="op">$</span><span class="va">exit_code</span></span>
 <span></span>
 <span><span class="co"># With stdin</span></span>
-<span><span class="fu"><a href="../reference/pod_exec.html">pod_exec</a></span><span class="op">(</span><span class="va">k</span><span class="op">$</span><span class="va">client</span>, <span class="st">"default"</span>, <span class="st">"nginx-abc"</span>, <span class="st">"cat"</span>, stdin_data <span class="op">=</span> <span class="st">"hi\n"</span><span class="op">)</span><span class="op">$</span><span class="va">stdout</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/kube_exec.html">kube_exec</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"nginx-abc"</span>, <span class="st">"cat"</span>, stdin_data <span class="op">=</span> <span class="st">"hi\n"</span><span class="op">)</span><span class="op">$</span><span class="va">stdout</span></span>
+<span></span>
+<span><span class="co"># Shell syntax needs a shell</span></span>
+<span><span class="fu"><a href="../reference/kube_exec.html">kube_exec</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"nginx-abc"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sh"</span>, <span class="st">"-c"</span>, <span class="st">"ls / | wc -l"</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">stdout</span></span></code></pre></div>
+<p>The command is a vector of arguments, one element each. A command
+that runs and exits non-zero is not an error; you get its exit code. A
+command that can’t be started (say, the executable isn’t in the image)
+raises an <code>rk8s_exec_error</code>, and a missing pod raises
+<code>rk8s_not_found</code> before any WebSocket is opened. In a pod
+with several containers, pass <code>container</code> unless the pod
+names a default one.</p>
 <p>For something interactive, <code><a href="../reference/pod_exec_open.html">pod_exec_open()</a></code> returns a
 <code>PodExecSession</code> you can write to with
 <code>write_stdin()</code> and read from with <code>on_stdout()</code>.
 Output only arrives while <code>wait()</code> or <code>pump()</code> is
 running.</p>
-<p><code><a href="../reference/pod_port_forward.html">pod_port_forward()</a></code> works like
+<p><code><a href="../reference/kube_port_forward.html">kube_port_forward()</a></code> works like
 <code>kubectl port-forward</code>:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fwd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pod_port_forward.html">pod_port_forward</a></span><span class="op">(</span><span class="va">k</span><span class="op">$</span><span class="va">client</span>, <span class="st">"default"</span>, <span class="st">"nginx-abc"</span>, remote_port <span class="op">=</span> <span class="fl">80</span><span class="op">)</span></span>
-<span><span class="fu">httr2</span><span class="fu">::</span><span class="fu"><a href="https://httr2.r-lib.org/reference/request.html" class="external-link">request</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"http://127.0.0.1:"</span>, <span class="va">fwd</span><span class="op">$</span><span class="va">port</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">httr2</span><span class="fu">::</span><span class="fu"><a href="https://httr2.r-lib.org/reference/req_perform.html" class="external-link">req_perform</a></span><span class="op">(</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fwd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kube_port_forward.html">kube_port_forward</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"nginx-abc"</span>, <span class="st">"8080:80"</span><span class="op">)</span>   <span class="co"># or just 80 for a random local port</span></span>
+<span><span class="fu">httr2</span><span class="fu">::</span><span class="fu"><a href="https://httr2.r-lib.org/reference/request.html" class="external-link">request</a></span><span class="op">(</span><span class="st">"http://127.0.0.1:8080"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">httr2</span><span class="fu">::</span><span class="fu"><a href="https://httr2.r-lib.org/reference/req_perform.html" class="external-link">req_perform</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">fwd</span><span class="op">$</span><span class="fu">log</span><span class="op">(</span><span class="op">)</span>     <span class="co"># what the bridge has logged</span></span>
 <span><span class="va">fwd</span><span class="op">$</span><span class="fu">close</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>Both need the <code>nanonext</code> package. They check the API
-server’s certificate against the CA in your kubeconfig (or the system’s,
-if the kubeconfig has none), and they log in with a token. Kind,
-minikube and kubeadm give their default user a client certificate and no
-token, so with those you’ll get an error until you use a token
-instead:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># kubectl create serviceaccount rk8s-dev</span></span>
-<span><span class="co"># kubectl create clusterrolebinding rk8s-dev --clusterrole=edit \</span></span>
-<span><span class="co">#   --serviceaccount=default:rk8s-dev</span></span>
-<span><span class="va">cfg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_kube_config.html">load_kube_config</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">cfg</span><span class="op">$</span><span class="va">api_key</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>authorization <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span></span>
-<span>  <span class="st">"Bearer"</span>, <span class="fu"><a href="https://rdrr.io/r/base/system.html" class="external-link">system</a></span><span class="op">(</span><span class="st">"kubectl create token rk8s-dev"</span>, intern <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/Kube.html">kube</a></span><span class="op">(</span>client <span class="op">=</span> <span class="va"><a href="../reference/ApiClient.html">ApiClient</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">cfg</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>The bridge runs in a background R process (via <code>callr</code>).
+Each local connection opens its own WebSocket to the pod, so one that
+fails, for instance while the pod restarts, is logged and the bridge
+keeps accepting.</p>
+<p><code><a href="../reference/kube_exec.html">kube_exec()</a></code> and <code><a href="../reference/kube_port_forward.html">kube_port_forward()</a></code> are the
+session forms of <code><a href="../reference/pod_exec.html">pod_exec()</a></code> and
+<code><a href="../reference/pod_port_forward.html">pod_port_forward()</a></code>, which take the namespace and pod name
+as separate arguments. All of them need the <code>nanonext</code>
+package. They check the API server’s certificate against the CA in your
+kubeconfig (or the system’s, if the kubeconfig has none), and they log
+in with a bearer token. Which kubeconfig users work:</p>
+<table class="table">
+<thead><tr class="header">
+<th>User authenticates with</th>
+<th>Exec and port-forward</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code>token</code>, <code>tokenFile</code>
+</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td>exec plugin (EKS, GKE, AKS and others)</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td>
+<code>oidc</code> auth-provider</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td>in-cluster ServiceAccount</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td>client certificate</td>
+<td>no, use <code><a href="../reference/kube_token.html">kube_token()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td>basic auth</td>
+<td>no, use <code><a href="../reference/kube_token.html">kube_token()</a></code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>A cluster <code>proxy-url</code> or <code>tls-server-name</code>
+isn’t supported for them either. These cases raise an
+<code>rk8s_config_error</code> before anything is sent.</p>
+<p>Kind, minikube and kubeadm give their default user a client
+certificate. With those, mint a token for a ServiceAccount and use the
+session <code><a href="../reference/kube_token.html">kube_token()</a></code> returns:</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># once:</span></span>
+<span><span class="co">#   kubectl create serviceaccount rk8s-dev</span></span>
+<span><span class="co">#   kubectl create rolebinding rk8s-dev --clusterrole=edit \</span></span>
+<span><span class="co">#     --serviceaccount=default:rk8s-dev</span></span>
+<span><span class="va">kt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kube_token.html">kube_token</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"rk8s-dev"</span>, namespace <span class="op">=</span> <span class="st">"default"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/kube_exec.html">kube_exec</a></span><span class="op">(</span><span class="va">kt</span>, <span class="st">"nginx-abc"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nginx"</span>, <span class="st">"-v"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="../reference/kube_token.html">kube_token()</a></code> uses the TokenRequest API, the same call as
+<code>kubectl create token</code>. The token lasts an hour unless you
+pass <code>duration</code> (in seconds; the API server may cap it) and
+is not renewed, so call <code><a href="../reference/kube_token.html">kube_token()</a></code> again when it runs
+out. A port-forward bridge started from such a session stops working at
+that point too.</p>
 </div>
 <div class="section level2">
 <h2 id="leader-election">Leader election<a class="anchor" aria-label="anchor" href="#leader-election"></a>
 </h2>
 <p>When you run more than one replica of a controller, you want only one
 of them doing the work:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/run_as_leader.html">run_as_leader</a></span><span class="op">(</span></span>
-<span>  <span class="va">k</span><span class="op">$</span><span class="va">client</span>,</span>
+<span>  <span class="va">k</span>,</span>
 <span>  lease_name <span class="op">=</span> <span class="st">"my-controller"</span>,</span>
 <span>  lease_namespace <span class="op">=</span> <span class="st">"kube-system"</span>,</span>
 <span>  identity <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Sys.info.html" class="external-link">Sys.info</a></span><span class="op">(</span><span class="op">)</span><span class="op">[[</span><span class="st">"nodename"</span><span class="op">]</span><span class="op">]</span>, <span class="st">"-"</span>, <span class="fu"><a href="https://rdrr.io/r/base/Sys.getpid.html" class="external-link">Sys.getpid</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -340,17 +486,115 @@ or <code>FALSE</code>.</p>
 <div class="section level2">
 <h2 id="errors">Errors<a class="anchor" aria-label="anchor" href="#errors"></a>
 </h2>
-<p>When the API server returns an error, rk8s signals an
-<code>rk8s_api_error</code> condition. Its <code>exception</code> field
-is an <code>ApiException</code> holding the HTTP status, reason, headers
-and the parsed <code>Status</code> object.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">pod</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"pod"</span>, <span class="st">"nope"</span><span class="op">)</span>,</span>
-<span>  rk8s_api_error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="kw">if</span> <span class="op">(</span><span class="va">e</span><span class="op">$</span><span class="va">exception</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="fl">404L</span><span class="op">)</span> <span class="cn">NULL</span> <span class="kw">else</span> <span class="kw"><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop</a></span><span class="op">(</span><span class="va">e</span><span class="op">)</span></span>
-<span>  <span class="op">}</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<p>Every error rk8s raises is a condition that inherits from
+<code>rk8s_error</code>, with a more specific class you can catch by
+name. When the API server returns an error, the class says which:</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Class</th>
+<th>Status</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>rk8s_unauthorized</code></td>
+<td>401</td>
+</tr>
+<tr class="even">
+<td><code>rk8s_forbidden</code></td>
+<td>403</td>
+</tr>
+<tr class="odd">
+<td><code>rk8s_not_found</code></td>
+<td>404</td>
+</tr>
+<tr class="even">
+<td><code>rk8s_conflict</code></td>
+<td>409 (already exists, stale <code>resourceVersion</code>, apply
+conflict)</td>
+</tr>
+<tr class="odd">
+<td><code>rk8s_gone</code></td>
+<td>410 (expired <code>resourceVersion</code>)</td>
+</tr>
+<tr class="even">
+<td><code>rk8s_invalid</code></td>
+<td>422 (validation failed)</td>
+</tr>
+<tr class="odd">
+<td><code>rk8s_too_many_requests</code></td>
+<td>429</td>
+</tr>
+<tr class="even">
+<td><code>rk8s_server_error</code></td>
+<td>5xx</td>
+</tr>
+</tbody>
+</table>
+<p>Each also has the class <code>rk8s_http_&lt;code&gt;</code> (for
+example <code>rk8s_http_404</code>) and <code>rk8s_api_error</code>. The
+condition carries <code>status</code>, <code>reason</code> (such as
+<code>"NotFound"</code>), <code>body</code> (the parsed
+<code>Status</code>) and <code>path</code>.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pod</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"pod"</span>, <span class="st">"nope"</span><span class="op">)</span>, rk8s_not_found <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">e</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="fu"><a href="../reference/kube_get.html">kube_get</a></span><span class="op">(</span><span class="va">k</span>, <span class="st">"pod"</span>, <span class="st">"nope"</span><span class="op">)</span>, rk8s_api_error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="va">e</span><span class="op">)</span></span>
+<span><span class="va">e</span><span class="op">$</span><span class="va">status</span>; <span class="va">e</span><span class="op">$</span><span class="va">reason</span>; <span class="va">e</span><span class="op">$</span><span class="va">path</span></span></code></pre></div>
+<p>Catch the specific class rather than <code>rk8s_api_error</code>, so
+a 403 from a missing permission isn’t mistaken for “not there”.</p>
+<p>Failures that aren’t HTTP errors have classes too:</p>
+<ul>
+<li>
+<code>rk8s_connection_error</code>: the API server couldn’t be
+reached, or the request timed out. Fields <code>host</code> and
+<code>curl_message</code>.</li>
+<li>
+<code>rk8s_config_error</code>: the kubeconfig is missing,
+malformed, or names a context that doesn’t exist (the message lists the
+ones that do).</li>
+<li>
+<code>rk8s_unknown_resource</code>: no resource matches the name;
+<code>suggestions</code> holds close matches.</li>
+<li>
+<code>rk8s_namespace_required</code>: a single-object call on a
+namespaced resource had no namespace to use.</li>
+<li>
+<code>rk8s_exec_error</code>: an exec credential plugin failed, or a
+command run with <code><a href="../reference/kube_exec.html">kube_exec()</a></code> couldn’t be started.</li>
+</ul>
+<p>Errors from invalid arguments are ordinary R errors.
+<code><a href="../reference/rk8s-conditions.html">?"rk8s-conditions"</a></code> documents every class and field.</p>
+</div>
+<div class="section level2">
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" aria-label="anchor" href="#troubleshooting"></a>
+</h2>
+<ul>
+<li>
+<strong>A custom resource isn’t found.</strong> Check that its CRD
+is installed and <code>Established</code> (<code>kubectl get crd</code>)
+and that it shows up in <code>kube_resources(k)</code>. rk8s re-runs
+discovery once when a name isn’t found, so a CRD installed during the
+session is picked up.</li>
+<li>
+<strong>403 Forbidden.</strong> The server’s message names the user
+and the verb and resource it was refused.
+<code>kubectl auth can-i</code> checks the same thing.</li>
+<li>
+<strong>Exec or port-forward refuses a client certificate.</strong>
+Use <code><a href="../reference/kube_token.html">kube_token()</a></code>.</li>
+<li>
+<strong>The server rejects an array field (“expected
+list”).</strong> A length-one vector in an R manifest went out as a
+single value; wrap it in <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code> or <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code>.</li>
+<li>
+<strong>Requests hang, then fail after 30 seconds.</strong> The
+server address is unreachable from here. <code>print(k)</code> shows
+which one the session uses.</li>
+</ul>
 </div>
 <div class="section level2">
 <h2 id="the-generated-api">The generated API<a class="anchor" aria-label="anchor" href="#the-generated-api"></a>
@@ -359,7 +603,7 @@ and the parsed <code>Status</code> object.</p>
 generated classes, one per API group and version, with methods named
 after the official Python client’s. They all take the session’s
 <code>ApiClient</code>:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Typed:</span></span>
 <span><span class="va">core</span> <span class="op">&lt;-</span> <span class="va"><a href="../reference/CoreV1Api.html">CoreV1Api</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">k</span><span class="op">$</span><span class="va">client</span><span class="op">)</span></span>
 <span><span class="va">pods</span> <span class="op">&lt;-</span> <span class="va">V1PodList</span><span class="op">$</span><span class="fu">from_list</span><span class="op">(</span><span class="va">core</span><span class="op">$</span><span class="fu">list_pod_for_all_namespaces</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -384,10 +628,10 @@ after the official Python client’s. They all take the session’s
 <p>The generated code comes from the OpenAPI spec in
 <code>tools/gen/spec/</code>. To move to another release, download its
 spec and run the generator:</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-L</span> <span class="at">-o</span> tools/gen/spec/swagger.json <span class="dt">\</span></span>
-<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.31/api/openapi-spec/swagger.json</span>
-<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="ex">Rscript</span> tools/gen/generate.R tools/gen/spec/swagger.json R</span>
-<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="ex">R</span> CMD build .</span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-L</span> <span class="at">-o</span> tools/gen/spec/swagger.json <span class="dt">\</span></span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>  https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.31/api/openapi-spec/swagger.json</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="ex">Rscript</span> tools/gen/generate.R tools/gen/spec/swagger.json R</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a><span class="ex">R</span> CMD build .</span></code></pre></div>
 <p>It writes about 700 R files of R6 classes and updates the generated
 part of NAMESPACE (the lines between the sentinel comments).</p>
 </div>

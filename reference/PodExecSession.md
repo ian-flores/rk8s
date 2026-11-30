@@ -8,10 +8,10 @@ Pod exec session
 
 Returned by
 [`pod_exec_open()`](https://ian-flores.github.io/rk8s/reference/pod_exec_open.md).
-Carries an open WebSocket; demuxes the v4.channel.k8s.io subprotocol;
-routes server-to-client frames to user callbacks; sends client-to-server
-frames via `write_stdin()`/`resize()`. Incoming frames are dispatched
-while `wait()` or `pump()` runs.
+Carries an open WebSocket; demuxes the v5.channel.k8s.io (or v4
+fallback) subprotocol; routes server-to-client frames to user callbacks;
+sends client-to-server frames via `write_stdin()`/`resize()`. Incoming
+frames are dispatched while `wait()` or `pump()` runs.
 
 ## Public fields
 
@@ -79,7 +79,8 @@ instead.
 - `client`:
 
   An
-  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md).
+  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md)
+  or a `Kube` session.
 
 - `namespace, name, command, container, stdin, stdout, stderr, tty`:
 

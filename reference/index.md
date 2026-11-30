@@ -1,5 +1,11 @@
 # Package index
 
+## Overview
+
+- [`rk8s`](https://ian-flores.github.io/rk8s/reference/rk8s-package.md)
+  [`rk8s-package`](https://ian-flores.github.io/rk8s/reference/rk8s-package.md)
+  : rk8s: a client for the Kubernetes API
+
 ## Sessions and verbs
 
 Start with
@@ -12,17 +18,45 @@ verbs cover everyday work without touching the generated classes.
   : Get one or many Kubernetes resources
 - [`kube_list()`](https://ian-flores.github.io/rk8s/reference/kube_list.md)
   : List a resource (always; never returns a single object)
+- [`kube_resources()`](https://ian-flores.github.io/rk8s/reference/kube_resources.md)
+  : List the resources the cluster serves
 - [`kube_apply()`](https://ian-flores.github.io/rk8s/reference/kube_apply.md)
   : Server-side apply a manifest
+- [`kube_create()`](https://ian-flores.github.io/rk8s/reference/kube_create.md)
+  : Create a resource
+- [`kube_patch()`](https://ian-flores.github.io/rk8s/reference/kube_patch.md)
+  : Patch a resource
 - [`kube_delete()`](https://ian-flores.github.io/rk8s/reference/kube_delete.md)
   : Delete a resource
 - [`kube_scale()`](https://ian-flores.github.io/rk8s/reference/kube_scale.md)
-  : Scale a workload (Deployment, StatefulSet, ReplicaSet,
-  ReplicationController)
+  : Scale a workload
 - [`kube_logs()`](https://ian-flores.github.io/rk8s/reference/kube_logs.md)
-  : Stream pod logs
+  : Pod logs
 - [`kube_watch()`](https://ian-flores.github.io/rk8s/reference/kube_watch.md)
   : Watch a resource
+
+## Errors
+
+Condition classes, retries and timeouts.
+
+- [`rk8s-conditions`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_error`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_api_error`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_not_found`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_forbidden`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_unauthorized`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_conflict`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_gone`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_invalid`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_too_many_requests`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_server_error`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_connection_error`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_config_error`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_exec_error`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  [`rk8s_unknown_resource`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+  : Conditions raised by rk8s
+- [`ApiException`](https://ian-flores.github.io/rk8s/reference/ApiException.md)
+  : Kubernetes API exception
 
 ## Connecting and authenticating
 
@@ -34,12 +68,43 @@ verbs cover everyday work without touching the generated classes.
   : List contexts in a kubeconfig
 - [`new_client_from_config()`](https://ian-flores.github.io/rk8s/reference/new_client_from_config.md)
   : Shorthand for loading config + constructing an ApiClient.
+- [`kube_token()`](https://ian-flores.github.io/rk8s/reference/kube_token.md)
+  : A session that authenticates with a ServiceAccount token
 - [`Configuration`](https://ian-flores.github.io/rk8s/reference/Configuration.md)
   : Kubernetes client configuration
 - [`ApiClient`](https://ian-flores.github.io/rk8s/reference/ApiClient.md)
   : Kubernetes API client
-- [`ApiException`](https://ian-flores.github.io/rk8s/reference/ApiException.md)
-  : Kubernetes API exception
+
+## Exec and port-forward
+
+WebSocket sessions to pods. They need the `nanonext` package
+([`pod_port_forward()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward.md)
+and
+[`kube_port_forward()`](https://ian-flores.github.io/rk8s/reference/kube_port_forward.md)
+also need `callr`) and authenticate with a bearer token: token, token
+file, exec plugin, OIDC or in-cluster ServiceAccount. Client-certificate
+and basic-auth users can get a token session from
+[`kube_token()`](https://ian-flores.github.io/rk8s/reference/kube_token.md);
+a cluster `proxy-url` or `tls-server-name` is not supported. The API
+server’s certificate is always verified unless the kubeconfig says
+`insecure-skip-tls-verify`.
+
+- [`kube_exec()`](https://ian-flores.github.io/rk8s/reference/kube_exec.md)
+  : Run a command in a pod (session verb)
+- [`kube_port_forward()`](https://ian-flores.github.io/rk8s/reference/kube_port_forward.md)
+  : Forward a pod port to a local port (session verb)
+- [`pod_exec()`](https://ian-flores.github.io/rk8s/reference/pod_exec.md)
+  : Run a command in a pod, capture stdout/stderr/exit code
+- [`pod_exec_open()`](https://ian-flores.github.io/rk8s/reference/pod_exec_open.md)
+  : Open an interactive exec session on a pod
+- [`PodExecSession`](https://ian-flores.github.io/rk8s/reference/PodExecSession.md)
+  : Pod exec session
+- [`pod_port_forward()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward.md)
+  : Forward a pod port to a local TCP listener (kubectl-style)
+- [`pod_port_forward_open()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward_open.md)
+  : Open a port-forward session to a pod
+- [`PodPortForwardSession`](https://ian-flores.github.io/rk8s/reference/PodPortForwardSession.md)
+  : Pod port-forward session
 
 ## Watches and caches
 
@@ -47,8 +112,10 @@ Building blocks for controllers.
 
 - [`Watch`](https://ian-flores.github.io/rk8s/reference/Watch.md) :
   Watch a Kubernetes list endpoint
+- [`kube_informer()`](https://ian-flores.github.io/rk8s/reference/kube_informer.md)
+  : Create an informer for a resource
 - [`Informer`](https://ian-flores.github.io/rk8s/reference/Informer.md)
-  : Shared Informer - local cache of a resource, kept in sync via watch
+  : Informer: a local cache of a resource, kept in sync by a watch
 - [`Lister`](https://ian-flores.github.io/rk8s/reference/Lister.md) :
   Read-only indexed view over an Informer's cache
 - [`WorkQueue`](https://ian-flores.github.io/rk8s/reference/WorkQueue.md)
@@ -59,12 +126,14 @@ Building blocks for controllers.
 ## Controllers and operators
 
 Run reconcile loops in R: informers feed a work queue, and your
-reconcile function makes the cluster match each object.
+reconcile function makes the cluster match each object. Leader election
+needs `callr`; parallel reconciles (`workers`) need `mirai`.
 
 - [`Manager`](https://ian-flores.github.io/rk8s/reference/Manager.md) :
   Run controllers: informers, a work queue and a reconcile function
 - [`requeue()`](https://ian-flores.github.io/rk8s/reference/requeue.md)
   [`requeue_after()`](https://ian-flores.github.io/rk8s/reference/requeue.md)
+  [`print(`*`<rk8s_requeue>`*`)`](https://ian-flores.github.io/rk8s/reference/requeue.md)
   : Reconcile results
 - [`kube_patch_status()`](https://ian-flores.github.io/rk8s/reference/kube_patch_status.md)
   : Update an object's status
@@ -80,25 +149,6 @@ reconcile function makes the cluster match each object.
 - [`use_operator()`](https://ian-flores.github.io/rk8s/reference/use_operator.md)
   : Create the files for an operator written in R
 
-## Exec and port-forward
-
-WebSocket sessions to pods. Need the `nanonext` package and a bearer
-token; the API server’s certificate is always verified unless the
-kubeconfig says `insecure-skip-tls-verify`.
-
-- [`pod_exec()`](https://ian-flores.github.io/rk8s/reference/pod_exec.md)
-  : Run a command in a pod, capture stdout/stderr/exit code
-- [`pod_exec_open()`](https://ian-flores.github.io/rk8s/reference/pod_exec_open.md)
-  : Open an interactive exec session on a pod
-- [`PodExecSession`](https://ian-flores.github.io/rk8s/reference/PodExecSession.md)
-  : Pod exec session
-- [`pod_port_forward()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward.md)
-  : Forward a pod port to a local TCP listener (kubectl-style)
-- [`pod_port_forward_open()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward_open.md)
-  : Open a port-forward session to a pod
-- [`PodPortForwardSession`](https://ian-flores.github.io/rk8s/reference/PodPortForwardSession.md)
-  : Pod port-forward session
-
 ## Custom resources and discovery
 
 - [`DynamicClient`](https://ian-flores.github.io/rk8s/reference/DynamicClient.md)
@@ -107,9 +157,6 @@ kubeconfig says `insecure-skip-tls-verify`.
   : Create one or more Kubernetes resources from a YAML manifest
 - [`parse_quantity()`](https://ian-flores.github.io/rk8s/reference/parse_quantity.md)
   : Parse a Kubernetes resource quantity
-- [`rk8s`](https://ian-flores.github.io/rk8s/reference/rk8s-package.md)
-  [`rk8s-package`](https://ian-flores.github.io/rk8s/reference/rk8s-package.md)
-  : rk8s: Kubernetes client for R
 
 ## Typed API classes
 

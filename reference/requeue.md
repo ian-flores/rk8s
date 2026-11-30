@@ -11,17 +11,29 @@ state.
 requeue()
 
 requeue_after(seconds)
+
+# S3 method for class 'rk8s_requeue'
+print(x, ...)
 ```
 
 ## Arguments
 
 - seconds:
 
-  Delay before the next reconcile.
+  Delay before the next reconcile: one non-negative number.
+
+- x:
+
+  A reconcile result (for
+  [`print()`](https://rdrr.io/r/base/print.html)).
+
+- ...:
+
+  Unused.
 
 ## Value
 
-A reconcile result.
+A reconcile result, an object of class `rk8s_requeue`.
 
 ## Details
 
@@ -30,3 +42,12 @@ A reconcile result.
 
 - `requeue_after(seconds)`: reconcile it again after `seconds`, without
   backoff (for periodic checks).
+
+## Examples
+
+``` r
+requeue()
+#> <rk8s reconcile result> requeue with backoff
+requeue_after(30)
+#> <rk8s reconcile result> requeue after 30s
+```

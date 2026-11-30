@@ -12,7 +12,13 @@ them.
 ## Usage
 
 ``` r
-set_owner(obj, owner, controller = TRUE, block_owner_deletion = TRUE)
+set_owner(
+  obj,
+  owner,
+  controller = TRUE,
+  block_owner_deletion = TRUE,
+  cluster_scoped = NULL
+)
 ```
 
 ## Arguments
@@ -35,6 +41,13 @@ set_owner(obj, owner, controller = TRUE, block_owner_deletion = TRUE)
 
   With foreground deletion, keep the owner until this object is gone.
 
+- cluster_scoped:
+
+  Is `obj` of a cluster-scoped kind? `NULL` (the default) decides from
+  `obj$kind` for built-in kinds and assumes namespaced otherwise. A
+  cluster-scoped `obj` is not given the owner's namespace, and a
+  namespaced owner is refused.
+
 ## Value
 
 `obj` with the owner reference added (an existing reference to the same
@@ -43,7 +56,13 @@ owner is replaced).
 ## Details
 
 Owner references cannot cross namespaces, so if `obj` has no namespace
-it gets the owner's.
+it gets the owner's. It is an error for `obj` to be in a different
+namespace from `owner`, or for a namespaced `owner` to own a
+cluster-scoped `obj` (built-in cluster-scoped kinds such as Namespace or
+ClusterRole are recognised; for other kinds, such as a cluster-scoped
+custom resource, pass `cluster_scoped = TRUE`): Kubernetes would treat
+the owner as missing and garbage-collect `obj`. A cluster-scoped owner
+may own objects in any namespace.
 
 ## Examples
 

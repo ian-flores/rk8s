@@ -56,7 +56,8 @@ Mirrors `kubernetes.client.Configuration` from the Python client and the
 
 - `user_agent`:
 
-  User-Agent header.
+  User-Agent header. Defaults to `"rk8s/<version>"` using the installed
+  package version.
 
 - `exec`:
 
@@ -73,15 +74,25 @@ Mirrors `kubernetes.client.Configuration` from the Python client and the
 
 - `timeout`:
 
-  Optional per-request timeout in seconds for ordinary (non-streaming)
-  calls. Watches and log streams are not affected.
+  Total time limit in seconds for each ordinary (non-streaming) request;
+  default 30. `NULL` or `Inf` means no limit. Watches,
+  `kube_logs(follow = TRUE)`, exec, attach and port-forward are not
+  affected. A request that times out raises `rk8s_connection_error` and
+  is not retried.
+
+- `connect_timeout`:
+
+  Time limit in seconds for establishing the connection of an ordinary
+  request; default 5. `NULL` uses libcurl's default.
 
 - `max_retries`:
 
-  How many times ordinary requests are retried on HTTP 429 (any method,
-  honouring `Retry-After`) and, for GET/HEAD, on 500/502/503/504 or
-  connection failures, with jittered exponential backoff. `0` disables
-  retries.
+  How many times an ordinary request is retried, with jittered
+  exponential backoff (honouring `Retry-After`). GET/HEAD are retried on
+  429, 500/502/503/504 and connection failures; PUT, DELETE and
+  server-side apply PATCH on 429 and connection failures; POST and other
+  PATCH requests are never retried. `0` disables retries. Default 3. Set
+  `options(rk8s.verbose = TRUE)` to log retries.
 
 - `namespace`:
 
@@ -136,11 +147,15 @@ Construct a Configuration. All arguments are optional.
       key_file = NULL,
       verify_ssl = TRUE,
       proxy = NULL,
-      user_agent = "rk8s/0.2.0",
+      user_agent = NULL,
       exec = NULL,
       token_file = NULL,
       context_name = NULL,
-      timeout = NULL
+      timeout = 30,
+      connect_timeout = 5,
+      max_retries = 3L,
+      namespace = NULL,
+      tls_server_name = NULL
     )
 
 #### Arguments
@@ -149,9 +164,27 @@ Construct a Configuration. All arguments are optional.
 
   See fields of the same name.
 
-- `verify_ssl, proxy, user_agent, exec, token_file, context_name, timeout`:
+- `verify_ssl, proxy, exec, token_file, context_name`:
 
   Likewise.
+
+- `user_agent`:
+
+  User-Agent header; `NULL` (default) uses `"rk8s/<installed version>"`.
+
+- `timeout, connect_timeout, max_retries`:
+
+  Request timeouts (seconds) and retry count; see the fields of the same
+  name.
+
+- `namespace`:
+
+  Default namespace, or `NULL`.
+
+- `tls_server_name`:
+
+  TLS server name (SNI / certificate check), or `NULL` to use the host
+  from `host`.
 
 ------------------------------------------------------------------------
 

@@ -48,7 +48,9 @@ use_operator(
 
 - plural:
 
-  Plural resource name (default: lowercase `kind` + "s").
+  Plural resource name. The default is the lowercase `kind` made plural
+  by the usual English rules: `"Policy"` becomes `"policies"`, `"Box"`
+  `"boxes"`, `"Site"` `"sites"`. Pass it for irregular words.
 
 - namespace:
 
@@ -89,9 +91,12 @@ Files written (relative to `path`):
 
 - `operator.R`: the controller. It connects in-cluster when run in a pod
   and through your kubeconfig otherwise, so you can run it locally with
-  `Rscript operator.R` while developing.
+  `Rscript operator.R` while developing. It logs one line per reconcile,
+  and exits cleanly with a message when interrupted (Ctrl-C).
 
-- `Dockerfile`: builds the image on `rocker/r-ver`.
+- `Dockerfile`: builds the image on `rocker/r-ver`, with rk8s and its
+  optional dependencies for operators (`callr` for leader election,
+  `mirai` for `workers > 1`).
 
 - `deploy/crd.yaml`, `deploy/rbac.yaml`, `deploy/deployment.yaml`.
 

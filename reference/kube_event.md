@@ -48,6 +48,13 @@ kube_event(
 
 The created Event.
 
+## Details
+
+The Event is created in `obj`'s namespace. Events about a cluster-scoped
+object (one without `metadata$namespace`, such as a Node) are created in
+the `"default"` namespace, as client-go does; `involvedObject` still
+names the object, so `kubectl describe` shows them.
+
 ## Examples
 
 ``` r

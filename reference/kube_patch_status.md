@@ -2,9 +2,13 @@
 
 Sends a JSON merge patch of `list(status = status)` to the object's
 `/status` subresource. Only the fields you pass change; set a field to
-`NA` to remove it. Custom resources need `subresources: {status: {}}` in
-their CRD for this endpoint to exist; without it, status is part of the
-main object and is written with
+`NULL` (as in `list(ready = NULL)`) or `NA` to remove it; the other
+fields are kept. An empty `status`
+([`list()`](https://rdrr.io/r/base/list.html)) is sent as
+[`{}`](https://rdrr.io/r/base/Paren.html) and changes nothing. Custom
+resources need `subresources: {status: {}}` in their CRD for this
+endpoint to exist; without it, status is part of the main object and is
+written with
 [`kube_apply()`](https://ian-flores.github.io/rk8s/reference/kube_apply.md).
 
 ## Usage

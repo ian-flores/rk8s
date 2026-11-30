@@ -1,24 +1,53 @@
-# rk8s: Kubernetes client for R
+# rk8s: a client for the Kubernetes API
 
-rk8s ports the Kubernetes Python client and Go client-go to R. The
-package layout mirrors the Python client:
+rk8s talks to a Kubernetes cluster from R. It has three layers:
 
 ## Details
 
-- A hand-written runtime in `R/` -
-  [Configuration](https://ian-flores.github.io/rk8s/reference/Configuration.md),
-  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md),
-  [`load_kube_config()`](https://ian-flores.github.io/rk8s/reference/load_kube_config.md),
-  [`load_incluster_config()`](https://ian-flores.github.io/rk8s/reference/load_incluster_config.md),
+- Verbs on a
+  [`kube()`](https://ian-flores.github.io/rk8s/reference/Kube.md)
+  session for everyday work:
+  [`kube_get()`](https://ian-flores.github.io/rk8s/reference/kube_get.md),
+  [`kube_apply()`](https://ian-flores.github.io/rk8s/reference/kube_apply.md),
+  [`kube_create()`](https://ian-flores.github.io/rk8s/reference/kube_create.md),
+  [`kube_patch()`](https://ian-flores.github.io/rk8s/reference/kube_patch.md),
+  [`kube_delete()`](https://ian-flores.github.io/rk8s/reference/kube_delete.md),
+  [`kube_scale()`](https://ian-flores.github.io/rk8s/reference/kube_scale.md),
+  [`kube_logs()`](https://ian-flores.github.io/rk8s/reference/kube_logs.md),
+  [`kube_watch()`](https://ian-flores.github.io/rk8s/reference/kube_watch.md),
+  [`kube_exec()`](https://ian-flores.github.io/rk8s/reference/kube_exec.md)
+  and
+  [`kube_port_forward()`](https://ian-flores.github.io/rk8s/reference/kube_port_forward.md).
+  They take manifests as YAML or R lists, and resolve resource names
+  (custom resources included) through API discovery; see
+  [`kube_resources()`](https://ian-flores.github.io/rk8s/reference/kube_resources.md).
+
+- Building blocks for controllers:
   [Watch](https://ian-flores.github.io/rk8s/reference/Watch.md),
-  [DynamicClient](https://ian-flores.github.io/rk8s/reference/DynamicClient.md),
-  [`create_from_yaml()`](https://ian-flores.github.io/rk8s/reference/create_from_yaml.md).
+  [Informer](https://ian-flores.github.io/rk8s/reference/Informer.md),
+  [WorkQueue](https://ian-flores.github.io/rk8s/reference/WorkQueue.md),
+  [`run_as_leader()`](https://ian-flores.github.io/rk8s/reference/run_as_leader.md),
+  and a
+  [Manager](https://ian-flores.github.io/rk8s/reference/Manager.md) that
+  runs reconcile functions.
+  [`use_operator()`](https://ian-flores.github.io/rk8s/reference/use_operator.md)
+  writes an operator project to start from.
 
-- Typed API and model classes under `R/gen/`, code-generated from the
-  Kubernetes OpenAPI specification by the generator in `tools/gen/`.
+- Typed API classes (`CoreV1Api`, ...) and model classes (`V1Pod`, ...)
+  generated from the Kubernetes 1.31 OpenAPI specification, with method
+  names matching the official Python client. Newer API groups are
+  reachable through the verbs and
+  [DynamicClient](https://ian-flores.github.io/rk8s/reference/DynamicClient.md).
 
-Do not hand-edit files under `R/gen/`; regenerate via
-`Rscript tools/gen/generate.R`.
+Connection settings come from a kubeconfig
+([`load_kube_config()`](https://ian-flores.github.io/rk8s/reference/load_kube_config.md))
+or the in-cluster ServiceAccount
+([`load_incluster_config()`](https://ian-flores.github.io/rk8s/reference/load_incluster_config.md)).
+Errors are classed conditions; see
+[rk8s-conditions](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md).
+
+The generated files (`R/gen_*.R`) are written by `tools/gen/generate.R`
+in the source repository; edit the generator, not those files.
 
 ## See also
 

@@ -28,6 +28,8 @@ per-port data channels.
 
 - [`PodPortForwardSession$new()`](#method-PodPortForwardSession-new)
 
+- [`PodPortForwardSession$on_error()`](#method-PodPortForwardSession-on_error)
+
 - [`PodPortForwardSession$on_data()`](#method-PodPortForwardSession-on_data)
 
 - [`PodPortForwardSession$write()`](#method-PodPortForwardSession-write)
@@ -46,23 +48,48 @@ per-port data channels.
 
 ### Method `new()`
 
-Construct.
+Construct. Usually you call
+[`pod_port_forward_open()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward_open.md).
 
 #### Usage
 
-    PodPortForwardSession$new(client, namespace, name, ports)
+    PodPortForwardSession$new(client, namespace, name, ports, check_pod = TRUE)
 
 #### Arguments
 
 - `client`:
 
   An
-  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md).
+  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md)
+  or a `Kube` session.
 
 - `namespace, name, ports`:
 
   See
   [`pod_port_forward_open()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward_open.md).
+
+- `check_pod`:
+
+  Fetch the pod first so a missing or stopped pod raises a clear error
+  (default `TRUE`).
+
+------------------------------------------------------------------------
+
+### Method `on_error()`
+
+Register a callback fired when the kubelet reports an error for a port
+(for example, nothing listens on the remote port). Without one, `wait()`
+turns unreported errors into a warning.
+
+#### Usage
+
+    PodPortForwardSession$on_error(fn)
+
+#### Arguments
+
+- `fn`:
+
+  `function(port, message)`.
 
 ------------------------------------------------------------------------
 
@@ -150,7 +177,9 @@ callbacks.
 ### Method `wait()`
 
 Block until the WebSocket closes or `timeout` elapses, dispatching
-frames in the meantime.
+frames in the meantime. Errors the kubelet reported for a port, and not
+handled by an `on_error()` callback, are raised as a warning so a dead
+port does not fail silently.
 
 #### Usage
 

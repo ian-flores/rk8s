@@ -23,8 +23,11 @@ kube_delete(
 
 - ref:
 
-  Resource ref - kind alias (`"pods"`), `"kind/name"`, or explicit
-  `"apiVersion:Kind"` / `c(apiVersion, Kind)`.
+  Resource reference: a resource name (`"pods"`, `"po"`,
+  `"deployments.apps"`, a CRD plural), `"kind/name"`, or explicit
+  `"apiVersion:Kind"` / `"apiVersion:Kind/name"` /
+  `c(apiVersion, Kind)`. See
+  [`kube()`](https://ian-flores.github.io/rk8s/reference/Kube.md).
 
 - name:
 
@@ -32,16 +35,33 @@ kube_delete(
 
 - namespace:
 
-  Namespace (defaults to `k$namespace`).
+  Namespace (defaults to `k$namespace`). For a collection, `NULL` lists
+  across all namespaces; for a single object, `NULL` uses `k$namespace`.
+  Ignored for cluster-scoped resources.
 
 - grace_period:
 
-  Optional override for the default termination grace.
+  Optional override for the default termination grace, in seconds.
 
 - propagation_policy:
 
-  "Orphan", "Background", or "Foreground" (the default).
+  How dependents are deleted: `"Orphan"`, `"Background"`, or
+  `"Foreground"`. `NULL` (the default) uses the server default for the
+  resource (`"Background"` for most kinds).
 
 ## Value
 
-The server response.
+Invisibly, an `rk8s_object`: the object (still present, with
+`metadata$deletionTimestamp` set, when finalizers or foreground deletion
+delay removal) or the server's `Status` (`kind = "Status"`) when it was
+removed at once.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+k <- kube()
+kube_delete(k, "deployment/nginx")
+kube_delete(k, "job", "batch-1", propagation_policy = "Foreground")
+} # }
+```

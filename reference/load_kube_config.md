@@ -31,6 +31,10 @@ load_kube_config(config_file = NULL, context = NULL, persist_config = FALSE)
 
 A
 [Configuration](https://ian-flores.github.io/rk8s/reference/Configuration.md).
+Problems with the kubeconfig (missing file, malformed YAML, unknown
+context, missing cluster or user entry) raise an `rk8s_config_error`
+condition; see
+[rk8s-conditions](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md).
 
 ## Details
 

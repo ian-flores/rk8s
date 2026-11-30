@@ -17,5 +17,15 @@ list_kube_config_contexts(config_file = NULL)
 
 ## Value
 
-A list with elements `contexts` (list of context entries) and
-`current_context` (name of the current context, or `NULL`).
+A data frame with one row per context and columns `name`, `cluster`,
+`user`, `namespace` (character, `NA` when unset) and `current` (logical,
+`TRUE` for the kubeconfig's `current-context`).
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+ctx <- list_kube_config_contexts()
+ctx$name[ctx$current]
+} # }
+```

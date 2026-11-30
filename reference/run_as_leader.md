@@ -29,7 +29,9 @@ run_as_leader(
 - client:
 
   An
-  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md).
+  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md),
+  or a [Kube](https://ian-flores.github.io/rk8s/reference/Kube.md)
+  session (its client is used).
 
 - lease_name:
 
@@ -52,8 +54,9 @@ run_as_leader(
 
 - on_stopped_leading:
 
-  Function called once, with no arguments, when this caller loses the
-  lease (always paired with `on_started_leading`).
+  Function called once, with no arguments, when leadership ends for any
+  reason: the callback returned or errored, or the lease was lost
+  (always paired with `on_started_leading`).
 
 - on_new_leader:
 
@@ -87,10 +90,6 @@ run_as_leader(
   (such as answering health checks) on a standby replica; it may signal
   a condition to stop waiting.
 
-  Requires
-  `lease_duration_seconds > renew_deadline_seconds > retry_period_seconds`,
-  as in client-go.
-
 ## Value
 
 Invisibly, `TRUE` once this caller has held and given up leadership.
@@ -119,6 +118,10 @@ re-raised after this cleanup.
 
 A callback that takes no arguments is still supported, but it then has
 no way to learn that leadership was lost while it runs.
+
+The timings must satisfy
+`lease_duration_seconds > renew_deadline_seconds > retry_period_seconds`,
+as in client-go.
 
 ## Examples
 

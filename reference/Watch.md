@@ -74,7 +74,8 @@ Stream events to a callback.
       callback,
       timeout_seconds = NULL,
       resource_version = NULL,
-      return_on_gone = FALSE
+      return_on_gone = FALSE,
+      on_error = c("stop", "warn")
     )
 
 #### Arguments
@@ -97,7 +98,8 @@ Stream events to a callback.
 - `callback`:
 
   Function `function(type, object)` invoked for each event. Return
-  `FALSE` to stop the stream.
+  `FALSE` to stop the stream. It is checked up front: it must take two
+  arguments (or `...`).
 
 - `timeout_seconds`:
 
@@ -117,7 +119,14 @@ Stream events to a callback.
   [Informer](https://ian-flores.github.io/rk8s/reference/Informer.md)
   does). If `FALSE` (default), restart the watch without a
   resourceVersion, which replays the current state as `ADDED` events but
-  cannot report objects deleted while the watch was disconnected.
+  cannot report objects deleted while the watch was disconnected; a
+  message says so when it happens.
+
+- `on_error`:
+
+  What to do when `callback` signals an error: `"stop"` (the default)
+  closes the watch and re-raises the error; `"warn"` turns it into a
+  warning and keeps watching.
 
 ------------------------------------------------------------------------
 

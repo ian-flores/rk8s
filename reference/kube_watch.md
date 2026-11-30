@@ -1,6 +1,7 @@
 # Watch a resource
 
-Watch a resource
+Blocks, calling `on_event` for each change, until the callback returns
+`FALSE`, `timeout_seconds` elapses, or the connection ends for good.
 
 ## Usage
 
@@ -13,7 +14,8 @@ kube_watch(
   label_selector = NULL,
   field_selector = NULL,
   resource_version = NULL,
-  timeout_seconds = NULL
+  timeout_seconds = NULL,
+  on_error = c("stop", "warn")
 )
 ```
 
@@ -25,7 +27,7 @@ kube_watch(
 
 - ref:
 
-  Resource ref.
+  Resource reference.
 
 - on_event:
 
@@ -33,12 +35,12 @@ kube_watch(
 
 - namespace:
 
-  Namespace (`NULL` for all-namespaces watch on namespaced resources, or
-  for cluster-scoped resources).
+  Namespace (defaults to `k$namespace`). `NULL` watches all namespaces;
+  ignored for cluster-scoped resources.
 
 - label_selector, field_selector:
 
-  Optional selectors.
+  Optional selectors (string, named character vector, or named list).
 
 - resource_version:
 
@@ -48,21 +50,29 @@ kube_watch(
 
   Wall-clock cap.
 
+- on_error:
+
+  `"stop"` (default): an error in `on_event` ends the watch and is
+  re-raised. `"warn"`: it is reported as a warning and the watch
+  continues.
+
 ## Value
 
-Invisibly, the underlying
-[Watch](https://ian-flores.github.io/rk8s/reference/Watch.md) object (so
-callers can `$stop()`).
+Invisibly, the finished
+[Watch](https://ian-flores.github.io/rk8s/reference/Watch.md) object, to
+inspect `end_reason` (why it stopped) and `resource_version` (the last
+one seen, for resuming).
 
 ## Examples
 
 ``` r
 if (FALSE) { # \dontrun{
 k <- kube()
-kube_watch(k, "pods",
-           on_event = function(type, obj) {
-             message(type, " ", obj$metadata$name); TRUE
-           },
-           timeout_seconds = 30)
+w <- kube_watch(k, "pods",
+                on_event = function(type, obj) {
+                  message(type, " ", obj$metadata$name); TRUE
+                },
+                timeout_seconds = 30)
+w$end_reason
 } # }
 ```

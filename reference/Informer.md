@@ -1,8 +1,8 @@
-# Shared Informer - local cache of a resource, kept in sync via watch
+# Informer: a local cache of a resource, kept in sync by a watch
 
-Shared Informer - local cache of a resource, kept in sync via watch
+Informer: a local cache of a resource, kept in sync by a watch
 
-Shared Informer - local cache of a resource, kept in sync via watch
+Informer: a local cache of a resource, kept in sync by a watch
 
 ## Details
 
@@ -43,12 +43,22 @@ Lifecycle:
   [Lister](https://ian-flores.github.io/rk8s/reference/Lister.md) view
   over the current cache snapshot.
 
+An error in an event handler stops the informer and propagates out of
+`$run()` / `$poll()` (the default, `on_error = "stop"`); with
+`on_error = "warn"` it becomes a warning and the informer carries on.
+
+[`kube_informer()`](https://ian-flores.github.io/rk8s/reference/kube_informer.md)
+builds an informer from a resource reference such as `"pods"` or
+`"example.com/v1:Site"` instead of a path.
+
 ## Public fields
 
 - `client`:
 
   The backing
-  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md).
+  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md)
+  (a [Kube](https://ian-flores.github.io/rk8s/reference/Kube.md)
+  session's `client`).
 
 - `resource_path`:
 
@@ -102,7 +112,8 @@ Construct.
       resource_path,
       query_params = list(),
       object_from_list = NULL,
-      page_size = 500L
+      page_size = 500L,
+      on_error = c("stop", "warn")
     )
 
 #### Arguments
@@ -110,7 +121,9 @@ Construct.
 - `client`:
 
   An
-  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md).
+  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md),
+  or a [Kube](https://ian-flores.github.io/rk8s/reference/Kube.md)
+  session (its client is used).
 
 - `resource_path`:
 
@@ -128,6 +141,11 @@ Construct.
 - `page_size`:
 
   Items per list page (`limit`); `NULL` disables paging.
+
+- `on_error`:
+
+  What to do when an event handler signals an error: `"stop"` (default)
+  propagates it; `"warn"` turns it into a warning and carries on.
 
 ------------------------------------------------------------------------
 
@@ -151,7 +169,8 @@ Register event handlers.
 
 - `on_delete`:
 
-  Function `function(obj)`.
+  Function `function(obj)`. Each is checked up front to take the right
+  number of arguments.
 
 ------------------------------------------------------------------------
 
@@ -276,9 +295,9 @@ The objects of this class are cloneable with this method.
 
 ``` r
 if (FALSE) { # \dontrun{
-client <- new_client_from_config()
+k <- kube()
 inf <- Informer$new(
-  client,
+  k,
   resource_path = "/api/v1/namespaces/default/pods",
   object_from_list = V1Pod$from_list
 )

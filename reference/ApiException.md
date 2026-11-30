@@ -6,13 +6,16 @@ Kubernetes API exception
 
 ## Details
 
-Condition raised for non-2xx responses from the Kubernetes API. Carries
+Object describing a non-2xx response from the Kubernetes API. Carries
 the HTTP status code, reason phrase, response headers, and parsed body
 (a `metav1.Status` object when the server returned one).
 
-Typed API methods raise `rk8s_api_error` conditions whose `$exception`
-field is an `ApiException`. Catch with
-[`tryCatch()`](https://rdrr.io/r/base/conditions.html).
+API calls (typed methods and `kube_*` verbs) raise `rk8s_api_error`
+conditions with a more specific class per status (`rk8s_not_found`,
+`rk8s_conflict`, ...); the condition's `$exception` field is an
+`ApiException`. See
+[rk8s-conditions](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)
+for every class and its fields.
 
 ## Public fields
 
@@ -112,8 +115,9 @@ if (FALSE) { # \dontrun{
 tryCatch(
   CoreV1Api$new(new_client_from_config())$read_namespaced_pod(
     name = "does-not-exist", namespace = "default"),
+  rk8s_not_found = function(e) NULL,
   rk8s_api_error = function(e) {
-    message("API error: ", e$exception$status, " ", e$exception$reason)
+    message("API error: ", e$status, " ", e$reason)
   }
 )
 } # }

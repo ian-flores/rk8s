@@ -7,7 +7,7 @@ V1JSON
 ## Details
 
 JSON represents any valid JSON value. These types are supported: bool,
-int64, float64, string, interface, mapstringinterface and nil.
+int64, float64, string, interface{}, mapstringinterface{} and nil.
 
 ## Public fields
 

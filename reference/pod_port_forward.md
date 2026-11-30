@@ -1,10 +1,16 @@
 # Forward a pod port to a local TCP listener (kubectl-style)
 
-Stands up a local TCP server bound to `127.0.0.1` and bridges every
-accepted connection to a port on a pod via a
-[PodPortForwardSession](https://ian-flores.github.io/rk8s/reference/PodPortForwardSession.md)
-running in a `callr` child process. Returns immediately; the bridge
-lives until you call `$close()`.
+Stands up a local TCP server bound to `127.0.0.1` in a `callr` child
+process and bridges every accepted connection to a port on a pod. Each
+local connection gets its own port-forward WebSocket, so one failed
+upstream connection (pod restarting, remote port closed, token rejected)
+only drops that local connection: the failure is written to the bridge's
+log (`$log()`) and the bridge keeps accepting. Connections are served
+one at a time. Returns once the listener is up; the bridge lives until
+you call `$close()` (or the bridge object is garbage collected, or R
+exits).
+[`kube_port_forward()`](https://ian-flores.github.io/rk8s/reference/kube_port_forward.md)
+is the same call on a `Kube` session.
 
 ## Usage
 
@@ -17,7 +23,9 @@ pod_port_forward(client, namespace, name, remote_port, local_port = 0)
 - client:
 
   An
-  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md).
+  [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md)
+  or a `Kube` session from
+  [`kube()`](https://ian-flores.github.io/rk8s/reference/Kube.md).
 
 - namespace, name:
 
@@ -34,21 +42,36 @@ pod_port_forward(client, namespace, name, remote_port, local_port = 0)
 
 ## Value
 
-A `PortForwardBridge` with fields `port` (the local port), `process`
-(the `callr` background handle), and a `$close()` method.
+A `PortForwardBridge` with fields `port` (the local port),
+`remote_port`, `process` (the `callr` background handle) and `log_path`,
+and methods `$log(n = 20)` (last lines of the child's log) and
+`$close()` (stops the child; returns invisibly).
 
 ## Details
 
-Equivalent to `kubectl port-forward pod/<name> <local>:<remote>`.
+Before starting the child, the pod is fetched (a missing pod raises the
+API server's 404, a forbidden one its 403) and, when the cluster allows
+it, a `SelfSubjectAccessReview` checks that you may `create`
+`pods/portforward`.
+
+## Credentials in the child process
+
+The child receives a snapshot of the current bearer token. If the
+kubeconfig user gets its token from an exec plugin, a token file or an
+OIDC auth-provider, the child re-evaluates it for every new local
+connection (falling back to the snapshot if that fails), so long-lived
+bridges survive token rotation. A static token, or a session from
+[`kube_token()`](https://ian-flores.github.io/rk8s/reference/kube_token.md),
+is used as is and stops working when it expires.
 
 ## Examples
 
 ``` r
 if (FALSE) { # \dontrun{
 k <- kube()
-fwd <- pod_port_forward(k$client, "default", "nginx-abc", remote_port = 80)
-Sys.sleep(0.5)
+fwd <- pod_port_forward(k, "default", "nginx-abc", remote_port = 80)
 httr2::request(paste0("http://127.0.0.1:", fwd$port)) |> httr2::req_perform()
+fwd$log()
 fwd$close()
 } # }
 ```

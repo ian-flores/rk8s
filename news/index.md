@@ -2,6 +2,224 @@
 
 ## rk8s (development version)
 
+### Breaking changes
+
+- [`kube_scale()`](https://ian-flores.github.io/rk8s/reference/kube_scale.md)
+  now takes `(k, ref, replicas, name = NULL)`, so
+  `kube_scale(k, "deployment/web", 3)` works. The old order,
+  `kube_scale(k, "deployment", "web", replicas = 3)`, is an error; write
+  `kube_scale(k, "deployment/web", 3)` or
+  `kube_scale(k, "deployment", replicas = 3, name = "web")`. A resource
+  without a `scale` subresource gets a clear error.
+- `namespace = NULL` in
+  [`kube_get()`](https://ian-flores.github.io/rk8s/reference/kube_get.md)
+  and
+  [`kube_list()`](https://ian-flores.github.io/rk8s/reference/kube_list.md)
+  (and `DynamicResource$list()`) now lists across all namespaces, as it
+  already did for
+  [`kube_watch()`](https://ian-flores.github.io/rk8s/reference/kube_watch.md)
+  and `Manager`. It previously meant `"default"`. Single-object calls
+  with `namespace = NULL` use the session namespace, and raise
+  `rk8s_namespace_required` when there is none.
+- An error in a
+  [`kube_watch()`](https://ian-flores.github.io/rk8s/reference/kube_watch.md)
+  `on_event` callback now ends the watch and is raised again, instead of
+  becoming a warning per event. Pass `on_error = "warn"` for the old
+  behaviour. `Informer` event handlers work the same way
+  (`Informer$new(on_error =)`), and handlers are checked for the right
+  number of arguments when added.
+- [`pod_exec()`](https://ian-flores.github.io/rk8s/reference/pod_exec.md)
+  raises `rk8s_exec_error` when the command cannot be started (for
+  example, the executable does not exist), instead of returning empty
+  output with `exit_code = NA`. A command that runs and exits non-zero
+  still returns its exit code. Exec and port-forward fetch the pod
+  first, so a missing pod raises `rk8s_not_found` instead of a
+  connection error.
+- Exec and port-forward refuse, with an `rk8s_config_error`, a cluster
+  `proxy-url` (previously ignored without warning) and basic-auth users,
+  in addition to client-certificate users and `tls-server-name`.
+- Ordinary requests now time out after 30 seconds, with 5 seconds to
+  connect (`Configuration$timeout`, new
+  `Configuration$connect_timeout`). There was no limit before. Use
+  `kube(timeout = Inf)` to remove it. Watches, followed logs, exec and
+  port-forward are not affected.
+- POST requests and non-apply PATCH requests are no longer retried on
+  429, since a retry could apply them twice. PUT, DELETE and server-side
+  apply are retried on 429 and dropped connections; GET and HEAD also on
+  500, 502, 503 and 504.
+- [`kube_apply()`](https://ian-flores.github.io/rk8s/reference/kube_apply.md)
+  and
+  [`kube_create()`](https://ian-flores.github.io/rk8s/reference/kube_create.md)
+  return the object itself for a single-document manifest, and a list
+  only for several documents.
+  [`kube_apply()`](https://ian-flores.github.io/rk8s/reference/kube_apply.md),
+  [`kube_create()`](https://ian-flores.github.io/rk8s/reference/kube_create.md),
+  [`kube_patch()`](https://ian-flores.github.io/rk8s/reference/kube_patch.md),
+  [`kube_delete()`](https://ian-flores.github.io/rk8s/reference/kube_delete.md)
+  and
+  [`kube_scale()`](https://ian-flores.github.io/rk8s/reference/kube_scale.md)
+  return an `rk8s_object` invisibly;
+  [`kube_delete()`](https://ian-flores.github.io/rk8s/reference/kube_delete.md)
+  and
+  [`kube_scale()`](https://ian-flores.github.io/rk8s/reference/kube_scale.md)
+  used to return visibly.
+- [`list_kube_config_contexts()`](https://ian-flores.github.io/rk8s/reference/list_kube_config_contexts.md)
+  returns a data frame (`name`, `cluster`, `user`, `namespace`,
+  `current`) instead of a nested list.
+- ConfigMap and Secret `data` and `stringData` values are converted to
+  strings before sending (`TRUE` becomes `"true"`), and an `NA` value is
+  an error naming the key. Previously such manifests failed with a 500.
+- `Manager$controller()` errors when `reconcile` doesn’t take `req`,
+  `req, k` or `...`. A reconcile that returns something other than
+  `NULL`,
+  [`requeue()`](https://ian-flores.github.io/rk8s/reference/requeue.md)
+  or
+  [`requeue_after()`](https://ian-flores.github.io/rk8s/reference/requeue.md)
+  gets a warning (once per controller) and is treated as `NULL`;
+  returning `requeue` uncalled counts as
+  [`requeue()`](https://ian-flores.github.io/rk8s/reference/requeue.md).
+- [`set_owner()`](https://ian-flores.github.io/rk8s/reference/set_owner.md)
+  errors when the object is in a different namespace from its owner, or
+  is cluster-scoped with a namespaced owner. Kubernetes would have
+  garbage-collected such an object.
+
+### Errors
+
+- Errors are classed conditions that inherit from `rk8s_error`. HTTP
+  errors have a class per status: `rk8s_unauthorized` (401),
+  `rk8s_forbidden` (403), `rk8s_not_found` (404), `rk8s_conflict` (409),
+  `rk8s_gone` (410), `rk8s_invalid` (422), `rk8s_too_many_requests`
+  429. and `rk8s_server_error` (5xx), plus `rk8s_http_<code>` and
+       `rk8s_api_error` as before. The condition carries `status`,
+       `reason`, `body`, `path` and `method`; `exception` is kept.
+- New classes for other failures: `rk8s_connection_error` (unreachable
+  server, TLS failure, timeout; fields `host`, `curl_message`),
+  `rk8s_config_error` (missing or malformed kubeconfig, unknown context,
+  with the available contexts listed), `rk8s_exec_error` (exec
+  credential plugins and pod exec), `rk8s_unknown_resource` (with
+  `suggestions`) and `rk8s_namespace_required`. See
+  [`?"rk8s-conditions"`](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md).
+- A 404 from a discovery endpoint says the group/version isn’t served
+  and suggests the CRD may not be installed or `Established`.
+- `kube_get(missing_ok = TRUE)` returns `NULL` for an object that
+  doesn’t exist.
+- `options(rk8s.verbose = TRUE)` logs each retry.
+  [`kube()`](https://ian-flores.github.io/rk8s/reference/Kube.md) gains
+  `timeout` and `max_retries`.
+
+### Verbs
+
+- New
+  [`kube_create()`](https://ian-flores.github.io/rk8s/reference/kube_create.md)
+  (POST; fails if the object exists) and
+  [`kube_patch()`](https://ian-flores.github.io/rk8s/reference/kube_patch.md)
+  with `type = "merge"` (default), `"strategic"` or `"json"`.
+- New
+  [`kube_resources()`](https://ian-flores.github.io/rk8s/reference/kube_resources.md):
+  what the cluster serves, as a data frame, like
+  `kubectl api-resources`.
+- Resource references are resolved the way kubectl does them: plural,
+  singular, short name, kind, or `plural.group`, for built-in and custom
+  resources alike, through API discovery when the name isn’t in the
+  built-in table. Discovery is re-run once on a miss, so a CRD installed
+  mid-session is found. `"apiVersion:Kind/name"` works. An unknown name
+  raises `rk8s_unknown_resource` with close matches.
+- [`kube_logs()`](https://ian-flores.github.io/rk8s/reference/kube_logs.md)
+  takes `"pod/name"` and workload references such as `"deployment/web"`
+  (it picks a ready pod and says which), and gains `on_line` for
+  `follow = TRUE`.
+- [`kube_watch()`](https://ian-flores.github.io/rk8s/reference/kube_watch.md)
+  gains `on_error`, and its `on_event` is checked up front.
+- Label and field selectors can be a named list or named character
+  vector (`list(app = "web")`).
+- List items carry `kind` and `apiVersion`, so they can be passed to
+  [`kube_patch_status()`](https://ian-flores.github.io/rk8s/reference/kube_patch_status.md)
+  and
+  [`set_owner()`](https://ian-flores.github.io/rk8s/reference/set_owner.md).
+  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) on a
+  list shows `Pod` instead of `PodList` as the kind.
+- Printing an `rk8s_object` hides `metadata$managedFields`. Printing a
+  `Kube` session shows its context, server, namespace and user; printing
+  a `Manager` or a requeue result is a short summary.
+- In manifests read from YAML, sequences always stay arrays, so
+  `command: ["sh"]` no longer reaches the server as a string. In R
+  manifests, write one-element arrays with
+  [`list()`](https://rdrr.io/r/base/list.html) or
+  [`I()`](https://rdrr.io/r/base/AsIs.html).
+- [`kube_apply()`](https://ian-flores.github.io/rk8s/reference/kube_apply.md)
+  mentions `force = TRUE` when it fails with a field manager conflict.
+
+### Exec and port-forward
+
+- New `kube_exec(k, pod, command)` and
+  `kube_port_forward(k, pod, ports)`, session forms of
+  [`pod_exec()`](https://ian-flores.github.io/rk8s/reference/pod_exec.md)
+  and
+  [`pod_port_forward()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward.md)
+  with the namespace defaulting to the session’s.
+  [`kube_port_forward()`](https://ian-flores.github.io/rk8s/reference/kube_port_forward.md)
+  takes `80` or `"8080:80"`.
+  [`pod_exec()`](https://ian-flores.github.io/rk8s/reference/pod_exec.md),
+  [`pod_exec_open()`](https://ian-flores.github.io/rk8s/reference/pod_exec_open.md),
+  [`pod_port_forward()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward.md)
+  and
+  [`pod_port_forward_open()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward_open.md)
+  also accept a `Kube` session as `client`.
+- New `kube_token(k, service_account)`: a session that authenticates
+  with a ServiceAccount token from the TokenRequest API, for exec and
+  port-forward from client-certificate kubeconfigs such as kind’s.
+- In a pod with several containers and no `container`, exec uses the
+  `kubectl.kubernetes.io/default-container` annotation, or errors
+  listing the container names.
+- [`pod_port_forward()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward.md)
+  opens a separate WebSocket for each local connection, so one failed
+  upstream connection is logged and the bridge keeps accepting. The
+  bridge gains `$log()`; its startup errors include the child’s log. The
+  child process is stopped when the bridge is garbage collected. Before
+  starting, the pod is fetched and, where allowed, a
+  SelfSubjectAccessReview checks `pods/portforward`. Tokens from exec
+  plugins, token files and OIDC are re-read for each new connection.
+- `PodPortForwardSession` gains `on_error()`.
+
+### Controllers
+
+- New `kube_informer(k, ref, namespace)` builds an `Informer` from a
+  resource reference. `Informer$new()` and
+  [`run_as_leader()`](https://ian-flores.github.io/rk8s/reference/run_as_leader.md)
+  accept a `Kube` session.
+- `Manager`: messages, warnings and printed output from reconciles in
+  workers are captured and replayed with a `[controller] key:` prefix;
+  workers get the manager’s
+  [`.libPaths()`](https://rdrr.io/r/base/libPaths.html);
+  [`start()`](https://rdrr.io/r/stats/start.html) errors if the workers
+  haven’t started within 60 seconds;
+  [`step()`](https://rdrr.io/r/stats/step.html) starts the manager if
+  needed; a manager can be started again after
+  [`close()`](https://rdrr.io/r/base/connections.html), and every cached
+  object is queued again. Reconcile failures are logged with the attempt
+  number and the delay before the next try. `controller()` warns about
+  `<<-` in a reconcile with `workers > 1`.
+- [`kube_patch_status()`](https://ian-flores.github.io/rk8s/reference/kube_patch_status.md)
+  checks its `status` argument and returns invisibly;
+  `list(field = NULL)` removes that field.
+- [`kube_event()`](https://ian-flores.github.io/rk8s/reference/kube_event.md)
+  validates `type` and documents that events for cluster-scoped objects
+  go to the `"default"` namespace.
+- [`use_operator()`](https://ian-flores.github.io/rk8s/reference/use_operator.md)
+  pluralizes the kind properly (`Policy` becomes `policies`), its
+  Dockerfiles install `mirai`, and the generated `operator.R` logs each
+  reconcile and exits cleanly on Ctrl-C.
+- [`requeue_after()`](https://ian-flores.github.io/rk8s/reference/requeue.md)
+  validates `seconds`.
+
+### Other changes
+
+- The default User-Agent is `rk8s/<installed version>`.
+- `Configuration$new()` gains `connect_timeout`, `max_retries`,
+  `namespace` and `tls_server_name` arguments.
+- Generated model docs no longer have unescaped braces from the OpenAPI
+  descriptions.
+
 ### Controller building blocks
 
 - `Watch` gains [`open()`](https://rdrr.io/r/base/connections.html),
@@ -101,7 +319,8 @@
 - Limitations of the new transport, each reported with a clear error
   rather than an insecure connection: client-certificate-only users need
   a token for exec / port-forward, and `tls-server-name` is not
-  supported for them.
+  supported for them (see Breaking changes for `proxy-url` and basic
+  auth).
 - Sessions gain `pump(timeout)` to dispatch incoming frames without
   blocking for long; `PodPortForwardSession` gains `is_closed()`. Frames
   are dispatched only while `wait()` or `pump()` runs (as before, when
@@ -172,15 +391,15 @@
   [`kube()`](https://ian-flores.github.io/rk8s/reference/Kube.md) (whose
   `namespace` argument now defaults to `NULL`). In-cluster config reads
   the service account namespace.
-- Cluster `proxy-url` and `tls-server-name` are honoured.
+- Cluster `proxy-url` and `tls-server-name` are honoured (except by exec
+  and port-forward).
 - OIDC `auth-provider` users are supported, including id-token refresh;
   `load_kube_config(persist_config = TRUE)` writes refreshed tokens
   back. The removed `gcp`/`azure` auth-providers give an actionable
   error.
 - Ordinary requests are retried (`Configuration$max_retries`, default 3)
-  on 429 for any method and on 5xx/connection failures for GET/HEAD,
-  with jittered backoff and `Retry-After` support. New
-  `Configuration$timeout`.
+  with jittered backoff and `Retry-After` support; see Breaking changes
+  for which requests. New `Configuration$timeout`.
 - `DynamicResource$list()` (and so
   [`kube_list()`](https://ian-flores.github.io/rk8s/reference/kube_list.md))
   fetches all pages.
@@ -224,9 +443,8 @@
   [`kube_delete()`](https://ian-flores.github.io/rk8s/reference/kube_delete.md),
   [`kube_scale()`](https://ian-flores.github.io/rk8s/reference/kube_scale.md),
   [`kube_logs()`](https://ian-flores.github.io/rk8s/reference/kube_logs.md),
-  [`kube_watch()`](https://ian-flores.github.io/rk8s/reference/kube_watch.md).
-  This is the surface most users want — you never have to type
-  `V1Deployment$new(...)` to do everyday work.
+  [`kube_watch()`](https://ian-flores.github.io/rk8s/reference/kube_watch.md),
+  for everyday work without the generated model classes.
 - Resource refs accept any of: kind alias (`"pod"`, `"po"`, `"pods"`),
   `"kind/name"` (`"deployment/nginx"`), explicit `"apiVersion:Kind"`, or
   `c(apiVersion, Kind)`. Built-in alias table covers the common kubectl
@@ -255,16 +473,15 @@
   [`write()`](https://rdrr.io/r/base/write.html) / `on_data()` API
   matching the Python client’s design (no local TCP listener required).
 - Both depend on the `websocket` package (Suggests). Bearer-token auth
-  only — client-cert auth over WebSocket is not yet supported.
+  only; client-cert auth over WebSocket is not yet supported.
 
 ### Generated layer fixes
 
-- **Critical correctness fix**: the generator now resolves `$ref`
-  parameters against `spec$parameters` before emitting signatures. Prior
-  versions silently dropped `namespace`, `body`, `fieldManager`,
-  `force`, and other shared parameters from every namespaced operation —
-  making most generated `*_namespaced_*` methods unusable. All 944
-  operations regenerated.
+- The generator now resolves `$ref` parameters against `spec$parameters`
+  before emitting signatures. Prior versions silently dropped
+  `namespace`, `body`, `fieldManager`, `force`, and other shared
+  parameters from every namespaced operation, which made most generated
+  `*_namespaced_*` methods unusable. All 944 operations regenerated.
 - PATCH methods now accept an optional `content_type` argument,
   defaulting to the spec’s first `consumes` entry. Pass
   `application/apply-patch+yaml` for server-side apply, or
@@ -291,21 +508,21 @@ Initial release.
 
 ### Runtime
 
-- `Configuration` + `ApiClient` — transport, auth (bearer, basic,
+- `Configuration` + `ApiClient`: transport, auth (bearer, basic,
   client-cert, token-file, exec plugin), TLS, JSON (de)serialization,
   typed error translation.
 - [`load_kube_config()`](https://ian-flores.github.io/rk8s/reference/load_kube_config.md),
   [`load_incluster_config()`](https://ian-flores.github.io/rk8s/reference/load_incluster_config.md),
   [`list_kube_config_contexts()`](https://ian-flores.github.io/rk8s/reference/list_kube_config_contexts.md),
-  [`new_client_from_config()`](https://ian-flores.github.io/rk8s/reference/new_client_from_config.md)
-  — match the semantics of `kubernetes.config` in the Python client.
-- `Watch` — streaming line-delimited JSON with 410-Gone resume.
-- `Informer` + `Lister` — client-go-style shared cache, initial list
-  plus watch with per-handler add/update/delete events.
-- `DynamicClient` / `DynamicResource` — discovery-backed CRUD for
+  [`new_client_from_config()`](https://ian-flores.github.io/rk8s/reference/new_client_from_config.md):
+  match the semantics of `kubernetes.config` in the Python client.
+- `Watch`: streaming line-delimited JSON with 410-Gone resume.
+- `Informer` + `Lister`: client-go-style shared cache, initial list plus
+  watch with per-handler add/update/delete events.
+- `DynamicClient` / `DynamicResource`: discovery-backed CRUD for
   CustomResources and any untyped resource.
-- [`run_as_leader()`](https://ian-flores.github.io/rk8s/reference/run_as_leader.md)
-  — leader election against a `coordination.k8s.io/v1` Lease, with
+- [`run_as_leader()`](https://ian-flores.github.io/rk8s/reference/run_as_leader.md):
+  leader election against a `coordination.k8s.io/v1` Lease, with
   optional `callr`-driven background renewer.
 - `ApiException` + `rk8s_api_error` condition class.
 - [`create_from_yaml()`](https://ian-flores.github.io/rk8s/reference/create_from_yaml.md),
@@ -326,7 +543,6 @@ Initial release.
 
 ### Generator
 
-- `tools/gen/generate.R` + `tools/gen/lib.R` — reads a Kubernetes
-  OpenAPI v2 swagger.json and writes `R/gen_model_*.R` and
-  `R/gen_api_*.R`. Idempotent; NAMESPACE exports are managed between
-  sentinel lines.
+- `tools/gen/generate.R` + `tools/gen/lib.R`: reads a Kubernetes OpenAPI
+  v2 swagger.json and writes `R/gen_model_*.R` and `R/gen_api_*.R`.
+  Idempotent; NAMESPACE exports are managed between sentinel lines.

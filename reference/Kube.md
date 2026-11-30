@@ -1,11 +1,11 @@
 # Open a Kubernetes session
 
-Returns a `Kube` object - a thin wrapper over
+Returns a `Kube` object: a thin wrapper over
 [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md)
 and
 [DynamicClient](https://ian-flores.github.io/rk8s/reference/DynamicClient.md)
-that lets you write idiomatic R against the cluster without touching the
-typed `V1*` model classes:
+for working with the cluster through plain R lists instead of the typed
+`V1*` model classes:
 
 ## Usage
 
@@ -15,7 +15,9 @@ kube(
   context = NULL,
   namespace = NULL,
   client = NULL,
-  field_manager = "rk8s"
+  field_manager = "rk8s",
+  timeout = NULL,
+  max_retries = NULL
 )
 ```
 
@@ -48,9 +50,26 @@ kube(
   [`kube_apply()`](https://ian-flores.github.io/rk8s/reference/kube_apply.md)
   (defaults to `"rk8s"`).
 
+- timeout:
+
+  Total time limit in seconds for each ordinary (non-streaming) request,
+  or `Inf` for none. `NULL` keeps the
+  [Configuration](https://ian-flores.github.io/rk8s/reference/Configuration.md)
+  value (default 30). Watches, followed logs, exec and port-forward are
+  not affected.
+
+- max_retries:
+
+  Retries for transient failures (see
+  [rk8s-conditions](https://ian-flores.github.io/rk8s/reference/rk8s-conditions.md)).
+  `NULL` keeps the
+  [Configuration](https://ian-flores.github.io/rk8s/reference/Configuration.md)
+  value (default 3).
+
 ## Value
 
-A `Kube` object.
+A `Kube` object. Printing it shows the context, server, namespace and
+user.
 
 ## Details
 
@@ -58,33 +77,48 @@ A `Kube` object.
     k <- kube()                                   # ~/.kube/config
     kube_get(k, "pods", namespace = "default")
     kube_apply(k, "deployment.yaml")
-    kube_logs(k, "nginx-abc", namespace = "default")
+    kube_logs(k, "deployment/nginx", namespace = "default")
     kube_delete(k, "deployment/nginx", namespace = "default")
-    kube_scale(k, "deployment", "nginx", replicas = 5, namespace = "default")
+    kube_scale(k, "deployment/nginx", 5, namespace = "default")
     kube_watch(k, "pods", on_event = function(type, obj)
                  message(type, " ", obj$metadata$name))
 
-This is the high-level surface most users want. The typed classes
-(`V1Pod`, `CoreV1Api`, ...) and the
+The typed classes (`V1Pod`, `CoreV1Api`, ...) and the
 [DynamicClient](https://ian-flores.github.io/rk8s/reference/DynamicClient.md)
-still work and are there when you need them - `Kube` is built on top of
-both.
+remain available; `Kube` is built on both.
 
-Resource references can be:
+A resource reference (`ref`) can be:
 
-- a kind alias: `"pod"`, `"pods"`, `"po"`, `"deployment"`, `"deploy"`,
-  `"svc"`, ...
+- a resource name as `kubectl` accepts it: plural (`"pods"`), singular
+  (`"pod"`), short name (`"po"`, `"deploy"`), or kind (`"Deployment"`),
+  optionally qualified by group (`"deployments.apps"`). Names not in the
+  built-in table, including custom resources, are resolved through API
+  discovery; see
+  [`kube_resources()`](https://ian-flores.github.io/rk8s/reference/kube_resources.md).
 
-- `"kind/name"`: `"deployment/nginx"`
+- any of those followed by `/name`: `"deployment/nginx"`
 
-- an explicit `apiVersion+kind`: `"apps/v1:Deployment"`
+- `"apiVersion:Kind"`, optionally with `/name`: `"apps/v1:Deployment"`,
+  `"apps/v1:Deployment/nginx"`
 
-- a `c(api_version, kind)` vector: `c("apps/v1", "Deployment")`
+- a `c(apiVersion, Kind)` vector: `c("apps/v1", "Deployment")`
+
+An unknown name raises an `rk8s_unknown_resource` error listing close
+matches.
+
+Namespaces: verbs default to the session namespace (`k$namespace`).
+`namespace = NULL` means all namespaces for
+[`kube_get()`](https://ian-flores.github.io/rk8s/reference/kube_get.md)
+/
+[`kube_list()`](https://ian-flores.github.io/rk8s/reference/kube_list.md)
+collections and
+[`kube_watch()`](https://ian-flores.github.io/rk8s/reference/kube_watch.md);
+single-object calls use `k$namespace`.
 
 Constructed via `kube()`. Carries an
 [ApiClient](https://ian-flores.github.io/rk8s/reference/ApiClient.md), a
 [DynamicClient](https://ian-flores.github.io/rk8s/reference/DynamicClient.md),
-a default namespace, and a kind-to-resource alias table.
+a default namespace, and a table of built-in resource names.
 
 Usually you don't call `Kube` methods directly; use the `kube_*` verbs
 which dispatch into here.
@@ -110,6 +144,10 @@ which dispatch into here.
   Field manager used by
   [`kube_apply()`](https://ian-flores.github.io/rk8s/reference/kube_apply.md).
 
+- `user`:
+
+  Kubeconfig user name of the context, when known.
+
 ## Methods
 
 ### Public methods
@@ -119,6 +157,10 @@ which dispatch into here.
 - [`Kube$resource()`](#method-Kube-resource)
 
 - [`Kube$resource_and_name()`](#method-Kube-resource_and_name)
+
+- [`Kube$format()`](#method-Kube-format)
+
+- [`Kube$print()`](#method-Kube-print)
 
 - [`Kube$clone()`](#method-Kube-clone)
 
@@ -149,10 +191,8 @@ which dispatch into here.
 
 ### Method `resource()`
 
-Resolve a resource ref to a `DynamicResource`. Accepts: `"pod"`,
-`"pods"`, `"po"`, `"deployment/nginx"` (name is captured separately via
-`parse_ref`), `"apps/v1:Deployment"`, or a `c(api_version, kind)`
-vector.
+Resolve a resource reference to a `DynamicResource` whose single-object
+calls default to the session namespace.
 
 #### Usage
 
@@ -162,14 +202,14 @@ vector.
 
 - `ref`:
 
-  Resource reference.
+  Resource reference (see `kube()`).
 
 ------------------------------------------------------------------------
 
 ### Method `resource_and_name()`
 
-Parse `ref` and return both the resource and a name (if one was embedded
-as `"kind/name"`).
+Parse a resource reference and return both the resource and a name (if
+one was embedded as `"kind/name"`).
 
 #### Usage
 
@@ -179,7 +219,39 @@ as `"kind/name"`).
 
 - `ref`:
 
-  Resource reference.
+  Resource reference (see `kube()`).
+
+------------------------------------------------------------------------
+
+### Method [`format()`](https://rdrr.io/r/base/format.html)
+
+One-line-per-field summary (context, server, namespace, user).
+
+#### Usage
+
+    Kube$format(...)
+
+#### Arguments
+
+- `...`:
+
+  Ignored.
+
+------------------------------------------------------------------------
+
+### Method [`print()`](https://rdrr.io/r/base/print.html)
+
+Print the summary from `$format()`.
+
+#### Usage
+
+    Kube$print(...)
+
+#### Arguments
+
+- `...`:
+
+  Ignored.
 
 ------------------------------------------------------------------------
 
@@ -196,3 +268,13 @@ The objects of this class are cloneable with this method.
 - `deep`:
 
   Whether to make a deep clone.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+k <- kube()
+k
+kube_get(k, "pods")
+} # }
+```
