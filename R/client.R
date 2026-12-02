@@ -337,12 +337,14 @@ connection_stop <- function(host, curl_msg, timed_out = FALSE, req = NULL,
 # a cluster CA from the kubeconfig is not used: connections fail with
 # SEC_E_UNTRUSTED_ROOT unless the CA is in the store or curl uses OpenSSL
 # (CURL_SSL_BACKEND=openssl, read when curl loads, so it cannot be switched
-# from here); connection errors then say so. It reads client certificates
-# only as PKCS#12. And it fails a handshake when it cannot check revocation,
-# which is always the case for cluster certificates (they carry no CRL or
-# OCSP endpoints). kubectl does no revocation checks, so on Schannel rk8s
-# checks revocation on a best-effort basis only: a certificate that is known
-# to be revoked is still refused.
+# from here); connection errors then say so. It cannot use PEM client
+# certificates (and a PKCS#12 conversion lands the key in a legacy provider
+# that cannot sign a TLS 1.2 or 1.3 handshake), so client-certificate auth is
+# refused up front with the same fix. And it fails a handshake when it cannot
+# check revocation, which is always the case for cluster certificates (they
+# carry no CRL or OCSP endpoints). kubectl does no revocation checks, so on
+# Schannel rk8s checks revocation on a best-effort basis only: a certificate
+# that is known to be revoked is still refused.
 CURLSSLOPT_REVOKE_BEST_EFFORT <- 8L
 
 curl_uses_schannel <- function(ssl_version = curl::curl_version()$ssl_version) {
@@ -355,51 +357,27 @@ is_schannel_untrusted <- function(msg) {
         msg %||% "")
 }
 
+schannel_openssl_fix <- function() {
+  paste0("add CURL_SSL_BACKEND=openssl to your .Renviron (for example with ",
+         "usethis::edit_r_environ()) and restart R")
+}
+
 schannel_ca_hint <- function() {
   paste0(
     "\ncurl is using Windows' Schannel TLS, which ignores the cluster CA ",
     "from the kubeconfig and trusts only the Windows certificate store. ",
-    "Either add CURL_SSL_BACKEND=openssl to your .Renviron (for example with ",
-    "usethis::edit_r_environ()) and restart R, or import the cluster CA ",
+    "Either ", schannel_openssl_fix(), ", or import the cluster CA ",
     "into the Windows certificate store.")
 }
 
 client_cert_options <- function(cert_file, key_file,
                                 schannel = curl_uses_schannel()) {
   if (is.null(cert_file)) return(list())
-  if (!schannel) return(drop_nulls(list(sslcert = cert_file, sslkey = key_file)))
-  list(sslcert = pem_to_p12(cert_file, key_file %||% cert_file),
-       sslcerttype = "P12")
-}
-
-# Converts a PEM certificate (plus any chain after it) and key to a PKCS#12
-# file with an empty password. Cached per input file contents, so a rotated
-# exec-plugin credential gets a fresh file.
-p12_cache <- new.env(parent = emptyenv())
-
-pem_to_p12 <- function(cert_file, key_file) {
-  stamp <- unname(tools::md5sum(c(cert_file, key_file)))
-  if (anyNA(stamp)) {
-    rk8s_abort(paste0("cannot read client certificate ", cert_file,
-                      " or key ", key_file, "."), "rk8s_config_error")
+  if (schannel) {
+    rk8s_abort(paste0(
+      "This kubeconfig user authenticates with a client certificate, which ",
+      "curl cannot use with Windows' Schannel TLS. To fix it, ",
+      schannel_openssl_fix(), "."), "rk8s_config_error")
   }
-  id <- paste(stamp, collapse = ":")
-  hit <- p12_cache[[id]]
-  if (!is.null(hit) && file.exists(hit)) return(hit)
-  out <- tryCatch({
-    certs <- openssl::read_cert_bundle(cert_file)
-    key <- openssl::read_key(key_file, password = "")
-    path <- tempfile("rk8s-client-", fileext = ".p12")
-    openssl::write_p12(key = key, cert = certs[[1]],
-                       ca = if (length(certs) > 1) certs[-1],
-                       password = "", path = path)
-    Sys.chmod(path, "0600")
-    path
-  }, error = function(e) {
-    rk8s_abort(paste0("cannot convert client certificate ", cert_file,
-                      " to PKCS#12 for Schannel: ", conditionMessage(e)),
-               "rk8s_config_error")
-  })
-  assign(id, out, envir = p12_cache)
-  out
+  drop_nulls(list(sslcert = cert_file, sslkey = key_file))
 }

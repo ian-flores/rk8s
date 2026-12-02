@@ -119,6 +119,12 @@ test_that("kube_token makes exec work from a client-certificate session", {
 
   expect_error(kube_exec(certk, "pod", "ls"), "kube_token\\(",
                class = "rk8s_config_error")
+  if (curl_uses_schannel()) {
+    # TokenRequest itself needs the client certificate, which Schannel can't use.
+    expect_error(kube_token(certk, "debugger"), "CURL_SSL_BACKEND=openssl",
+                 class = "rk8s_config_error")
+    skip("Schannel cannot use client certificates")
+  }
 
   kt <- kube_token(certk, "debugger", duration = 7200)
   expect_s3_class(kt, "Kube")

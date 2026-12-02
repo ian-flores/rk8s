@@ -289,6 +289,7 @@ k <- kube(client = ApiClient$new(load_incluster_config()))
   the cluster CA in your kubeconfig. Add `CURL_SSL_BACKEND=openssl` to your
   `.Renviron` (`usethis::edit_r_environ()`) and restart R, or import the
   cluster CA into the Windows certificate store.
+  The same setting fixes "Schannel cannot use" client-certificate errors.
 * **A request times out.** The default limit is 30 seconds. Raise it with
   `kube(timeout = 120)` for slow calls, and check the server address with
   `print(k)`.

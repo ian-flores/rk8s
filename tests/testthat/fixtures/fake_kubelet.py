@@ -25,6 +25,7 @@
 # FAKE_CLIENT_CA: a CA file; when set, the TLS handshake requires a client
 # certificate signed by it, logs "CLIENT cn=<subject CN>", and accepts that
 # certificate in place of the bearer token on plain HTTP requests.
+# FAKE_MAX_TLS12: cap the server at TLS 1.2 (see helper-exec.R).
 import json, os, socket, ssl, struct, sys, threading, base64, hashlib
 from urllib.parse import urlsplit, parse_qs
 
@@ -252,6 +253,8 @@ def handle(raw):
 
 ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 ctx.load_cert_chain(CERT, KEY)
+if os.environ.get("FAKE_MAX_TLS12"):
+    ctx.maximum_version = ssl.TLSVersion.TLSv1_2
 if os.environ.get("FAKE_CLIENT_CA"):
     ctx.verify_mode = ssl.CERT_REQUIRED
     ctx.load_verify_locations(os.environ["FAKE_CLIENT_CA"])

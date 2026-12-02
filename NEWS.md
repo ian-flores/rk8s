@@ -62,13 +62,13 @@
   backend once curl is loaded, so the connection error now explains the two
   fixes: set `CURL_SSL_BACKEND=openssl` in `.Renviron`, or import the CA into
   the Windows store. CI now runs on Windows with both backends.
-* Client-certificate auth now works on Windows, where curl uses Schannel:
-  PEM certificates and keys from the kubeconfig (or an exec plugin) are
-  converted to a temporary PKCS#12 file, the only format Schannel reads.
-* On Schannel, certificate revocation is checked on a best-effort basis.
-  Cluster certificates have no CRL or OCSP endpoints, so a strict check fails
-  every handshake against a cluster with its own CA; kubectl does no
-  revocation checks at all.
+* On Windows with Schannel, a kubeconfig user with a client certificate now
+  gets an `rk8s_config_error` explaining that Schannel cannot use it and how
+  to switch curl to OpenSSL, instead of curl's "Problem with the local SSL
+  certificate".
+* On Schannel, rk8s asks curl to check certificate revocation on a
+  best-effort basis: cluster certificates carry no CRL or OCSP endpoints,
+  and kubectl does no revocation checks at all.
 
 ## Errors
 

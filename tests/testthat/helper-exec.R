@@ -32,6 +32,12 @@ local_fake_kubelet <- function(cn = "127.0.0.1", client_ca = NULL,
   file.create(logfile)
   env <- if (is.null(client_ca)) character() else
     c("current", FAKE_CLIENT_CA = normalizePath(client_ca))
+  # macOS's LibreSSL 3.3 sends a TLS 1.3 client CertificateVerify that
+  # OpenSSL 4 servers reject (decode_error); the API server (Go) accepts it.
+  # Cap only this fixture so the client-certificate tests still run there.
+  if (length(env) && grepl("^LibreSSL", curl::curl_version()$ssl_version)) {
+    env <- c(env, FAKE_MAX_TLS12 = "1")
+  }
   proc <- processx::process$new(
     py, c(test_path("fixtures", "fake_kubelet.py"), pki(pki_server(cn)),
           pki(paste0(pki_server(cn), "-key")), portfile, logfile),
