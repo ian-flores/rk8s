@@ -484,6 +484,7 @@ Controller <- R6::R6Class(
     base_delay = 0.25,
     max_delay = 300,
     profile = NULL,     # mirai compute profile while the pool is up
+    setup = NULL,       # the everywhere() setup tasks, until stop_pool()
     inflight = NULL,    # key -> mirai
 
     request_for = function(key) {
@@ -623,6 +624,7 @@ Controller <- R6::R6Class(
       # the workers, say) is reported here rather than on every reconcile.
       deadline <- as.numeric(Sys.time()) + private$startup_timeout
       results <- as.list(setup)
+      private$setup <- results
       while (any(vapply(results, mirai::unresolved, logical(1)))) {
         if (as.numeric(Sys.time()) >= deadline) {
           private$stop_pool()
@@ -649,6 +651,17 @@ Controller <- R6::R6Class(
       if (is.null(private$profile)) return(invisible())
       for (key in names(private$inflight)) self$queue$done(key)
       private$inflight <- list()
+      # mirai 2.7 / nanonext 1.10 can deadlock in daemons(0) (a hang in
+      # nng_close) while workers are still running the everywhere() setup,
+      # as after a startup timeout. Let the setup finish first, for a while;
+      # workers that never connect do not trigger the hang.
+      wait_until <- as.numeric(Sys.time()) + 30
+      while (length(private$setup) &&
+             any(vapply(private$setup, mirai::unresolved, logical(1))) &&
+             as.numeric(Sys.time()) < wait_until) {
+        Sys.sleep(0.02)
+      }
+      private$setup <- NULL
       try(mirai::daemons(0, .compute = private$profile), silent = TRUE)
       private$profile <- NULL
       invisible()

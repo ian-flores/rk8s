@@ -149,6 +149,10 @@
 
 ## Controllers
 
+* Stopping a worker pool no longer hangs when it happens while the workers
+  are still starting (for example after a startup timeout). mirai's
+  `daemons(0)` can deadlock in that window, so the manager now lets the
+  worker setup finish (for up to 30 seconds) before shutting the pool down.
 * New `kube_informer(k, ref, namespace)` builds an `Informer` from a
   resource reference. `Informer$new()` and `run_as_leader()` accept a
   `Kube` session.
