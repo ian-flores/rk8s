@@ -508,6 +508,13 @@ documents every class and field.
   vector in an R manifest went out as a single value; wrap it in
   [`list()`](https://rdrr.io/r/base/list.html) or
   [`I()`](https://rdrr.io/r/base/AsIs.html).
+- **On Windows, “certificate chain was issued by an authority that is
+  not trusted”.** R’s curl uses Windows’ Schannel TLS by default, which
+  ignores the cluster CA in your kubeconfig. Add
+  `CURL_SSL_BACKEND=openssl` to your `.Renviron`
+  (`usethis::edit_r_environ()`) and restart R, or import the cluster CA
+  into the Windows certificate store. The same setting fixes “Schannel
+  cannot use” client-certificate errors.
 - **Requests hang, then fail after 30 seconds.** The server address is
   unreachable from here. `print(k)` shows which one the session uses.
 

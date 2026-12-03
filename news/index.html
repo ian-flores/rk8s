@@ -62,6 +62,12 @@
 <code><a href="../reference/set_owner.html">set_owner()</a></code> errors when the object is in a different namespace from its owner, or is cluster-scoped with a namespaced owner. Kubernetes would have garbage-collected such an object.</li>
 </ul></div>
 <div class="section level3">
+<h3 id="windows-development-version">Windows<a class="anchor" aria-label="anchor" href="#windows-development-version"></a></h3>
+<ul><li>On Windows, R’s curl uses Schannel, which ignores the cluster CA from the kubeconfig and trusts only the Windows certificate store, so clusters with their own CA (kind, minikube, most self-managed clusters) were refused with “issued by an authority that is not trusted”. rk8s cannot switch curl’s TLS backend once curl is loaded, so the connection error now explains the two fixes: set <code>CURL_SSL_BACKEND=openssl</code> in <code>.Renviron</code>, or import the CA into the Windows store. CI now runs on Windows with both backends.</li>
+<li>On Windows with Schannel, a kubeconfig user with a client certificate now gets an <code>rk8s_config_error</code> explaining that Schannel cannot use it and how to switch curl to OpenSSL, instead of curl’s “Problem with the local SSL certificate”.</li>
+<li>On Schannel, rk8s asks curl to check certificate revocation on a best-effort basis: cluster certificates carry no CRL or OCSP endpoints, and kubectl does no revocation checks at all.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="errors-development-version">Errors<a class="anchor" aria-label="anchor" href="#errors-development-version"></a></h3>
 <ul><li>Errors are classed conditions that inherit from <code>rk8s_error</code>. HTTP errors have a class per status: <code>rk8s_unauthorized</code> (401), <code>rk8s_forbidden</code> (403), <code>rk8s_not_found</code> (404), <code>rk8s_conflict</code> (409), <code>rk8s_gone</code> (410), <code>rk8s_invalid</code> (422), <code>rk8s_too_many_requests</code>
 <ol start="429" style="list-style-type: decimal"><li>and <code>rk8s_server_error</code> (5xx), plus <code>rk8s_http_&lt;code&gt;</code> and <code>rk8s_api_error</code> as before. The condition carries <code>status</code>, <code>reason</code>, <code>body</code>, <code>path</code> and <code>method</code>; <code>exception</code> is kept.</li>
@@ -101,7 +107,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="controllers-development-version">Controllers<a class="anchor" aria-label="anchor" href="#controllers-development-version"></a></h3>
-<ul><li>New <code>kube_informer(k, ref, namespace)</code> builds an <code>Informer</code> from a resource reference. <code>Informer$new()</code> and <code><a href="../reference/run_as_leader.html">run_as_leader()</a></code> accept a <code>Kube</code> session.</li>
+<ul><li>Stopping a worker pool no longer hangs when it happens while the workers are still starting (for example after a startup timeout). mirai’s <code>daemons(0)</code> can deadlock in that window, so the manager now lets the worker setup finish (for up to 30 seconds) before shutting the pool down.</li>
+<li>New <code>kube_informer(k, ref, namespace)</code> builds an <code>Informer</code> from a resource reference. <code>Informer$new()</code> and <code><a href="../reference/run_as_leader.html">run_as_leader()</a></code> accept a <code>Kube</code> session.</li>
 <li>
 <code>Manager</code>: messages, warnings and printed output from reconciles in workers are captured and replayed with a <code>[controller] key:</code> prefix; workers get the manager’s <code><a href="https://rdrr.io/r/base/libPaths.html" class="external-link">.libPaths()</a></code>; <code><a href="https://rdrr.io/r/stats/start.html" class="external-link">start()</a></code> errors if the workers haven’t started within 60 seconds; <code><a href="https://rdrr.io/r/stats/step.html" class="external-link">step()</a></code> starts the manager if needed; a manager can be started again after <code><a href="https://rdrr.io/r/base/connections.html" class="external-link">close()</a></code>, and every cached object is queued again. Reconcile failures are logged with the attempt number and the delay before the next try. <code>controller()</code> warns about <code>&lt;&lt;-</code> in a reconcile with <code>workers &gt; 1</code>.</li>
 <li>

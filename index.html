@@ -320,6 +320,8 @@
 <li>
 <strong>A 500 mentioning <code>expected list</code> when applying from R.</strong> A field that should be an array was given as a length-one vector; wrap it in <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code> or <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code>.</li>
 <li>
+<strong>On Windows, “certificate chain was issued by an authority that is not trusted”.</strong> R’s curl uses Windows’ Schannel TLS by default, which ignores the cluster CA in your kubeconfig. Add <code>CURL_SSL_BACKEND=openssl</code> to your <code>.Renviron</code> (<code>usethis::edit_r_environ()</code>) and restart R, or import the cluster CA into the Windows certificate store. The same setting fixes “Schannel cannot use” client-certificate errors.</li>
+<li>
 <strong>A request times out.</strong> The default limit is 30 seconds. Raise it with <code>kube(timeout = 120)</code> for slow calls, and check the server address with <code>print(k)</code>.</li>
 </ul>
 </div>

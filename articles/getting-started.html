@@ -591,6 +591,14 @@ Use <code><a href="../reference/kube_token.html">kube_token()</a></code>.</li>
 list”).</strong> A length-one vector in an R manifest went out as a
 single value; wrap it in <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code> or <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code>.</li>
 <li>
+<strong>On Windows, “certificate chain was issued by an authority
+that is not trusted”.</strong> R’s curl uses Windows’ Schannel TLS by
+default, which ignores the cluster CA in your kubeconfig. Add
+<code>CURL_SSL_BACKEND=openssl</code> to your <code>.Renviron</code>
+(<code>usethis::edit_r_environ()</code>) and restart R, or import the
+cluster CA into the Windows certificate store. The same setting fixes
+“Schannel cannot use” client-certificate errors.</li>
+<li>
 <strong>Requests hang, then fail after 30 seconds.</strong> The
 server address is unreachable from here. <code>print(k)</code> shows
 which one the session uses.</li>

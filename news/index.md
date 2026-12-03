@@ -83,6 +83,24 @@
   is cluster-scoped with a namespaced owner. Kubernetes would have
   garbage-collected such an object.
 
+### Windows
+
+- On Windows, R’s curl uses Schannel, which ignores the cluster CA from
+  the kubeconfig and trusts only the Windows certificate store, so
+  clusters with their own CA (kind, minikube, most self-managed
+  clusters) were refused with “issued by an authority that is not
+  trusted”. rk8s cannot switch curl’s TLS backend once curl is loaded,
+  so the connection error now explains the two fixes: set
+  `CURL_SSL_BACKEND=openssl` in `.Renviron`, or import the CA into the
+  Windows store. CI now runs on Windows with both backends.
+- On Windows with Schannel, a kubeconfig user with a client certificate
+  now gets an `rk8s_config_error` explaining that Schannel cannot use it
+  and how to switch curl to OpenSSL, instead of curl’s “Problem with the
+  local SSL certificate”.
+- On Schannel, rk8s asks curl to check certificate revocation on a
+  best-effort basis: cluster certificates carry no CRL or OCSP
+  endpoints, and kubectl does no revocation checks at all.
+
 ### Errors
 
 - Errors are classed conditions that inherit from `rk8s_error`. HTTP
@@ -183,6 +201,11 @@
 
 ### Controllers
 
+- Stopping a worker pool no longer hangs when it happens while the
+  workers are still starting (for example after a startup timeout).
+  mirai’s `daemons(0)` can deadlock in that window, so the manager now
+  lets the worker setup finish (for up to 30 seconds) before shutting
+  the pool down.
 - New `kube_informer(k, ref, namespace)` builds an `Informer` from a
   resource reference. `Informer$new()` and
   [`run_as_leader()`](https://ian-flores.github.io/rk8s/reference/run_as_leader.md)
