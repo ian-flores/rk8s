@@ -28,12 +28,6 @@ test_that("exec validates its arguments before touching the network", {
 
 # ---- against the fake API server --------------------------------------------
 
-# The checks below also talk HTTPS through curl. Schannel (curl's TLS backend
-# on Windows) rejects the fixture's self-signed leaf certificate, so skip the
-# rest of the file there. The wss paths are covered on Windows by
-# test-ws-transport.R, which uses nanonext's TLS.
-skip_if_curl_schannel()
-
 test_that("a one-string command with spaces warns with the fix", {
   f <- local_fake_kubelet()
   expect_warning(r <- pod_exec(fake_client(f), "ns", "pod", "ls -la"),
@@ -118,15 +112,19 @@ test_that("kube_exec and pod_exec accept a Kube session", {
 
 test_that("kube_token makes exec work from a client-certificate session", {
   f <- local_fake_kubelet()
-  cert <- test_cert("127.0.0.1")
-  cf <- file.path(f$dir, "client.pem"); kf <- file.path(f$dir, "client.key")
-  writeLines(cert$server[1], cf); writeLines(cert$server[2], kf)
+  cf <- pki("client"); kf <- pki("client-key")
   certk <- kube(client = ApiClient$new(Configuration$new(
     host = f$host, cert_file = cf, key_file = kf, ssl_ca_cert = f$ca)),
     namespace = "ns", field_manager = "me")
 
   expect_error(kube_exec(certk, "pod", "ls"), "kube_token\\(",
                class = "rk8s_config_error")
+  if (curl_uses_schannel()) {
+    # TokenRequest itself needs the client certificate, which Schannel can't use.
+    expect_error(kube_token(certk, "debugger"), "CURL_SSL_BACKEND=openssl",
+                 class = "rk8s_config_error")
+    skip("Schannel cannot use client certificates")
+  }
 
   kt <- kube_token(certk, "debugger", duration = 7200)
   expect_s3_class(kt, "Kube")

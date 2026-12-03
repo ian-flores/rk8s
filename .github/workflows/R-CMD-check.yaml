@@ -10,7 +10,7 @@ permissions: read-all
 jobs:
   R-CMD-check:
     runs-on: ${{ matrix.config.os }}
-    name: ${{ matrix.config.os }} (R ${{ matrix.config.r }})
+    name: ${{ matrix.config.os }} (R ${{ matrix.config.r }}${{ matrix.config.ssl && format(', {0}', matrix.config.ssl) || '' }})
     strategy:
       fail-fast: false
       matrix:
@@ -19,11 +19,19 @@ jobs:
           - {os: ubuntu-latest,  r: 'devel'}
           - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
+          - {os: windows-latest, r: 'release', ssl: 'openssl'}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      # Empty means curl's default (Schannel on Windows).
+      CURL_SSL_BACKEND: ${{ matrix.config.ssl }}
     steps:
       - uses: actions/checkout@v4
+      # Schannel ignores CURLOPT_CAINFO and trusts only the Windows store, so
+      # put the test CA there for the Schannel job.
+      - name: Trust the test CA (Schannel)
+        if: runner.os == 'Windows' && !matrix.config.ssl
+        run: certutil -addstore -f Root tests\testthat\fixtures\pki\ca.pem
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: ${{ matrix.config.r }}
