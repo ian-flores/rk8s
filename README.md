@@ -156,6 +156,52 @@ soon as the lease is lost, which ends your loop before another replica
 takes over, so call it often. `Manager$run(leader_election =)` does this
 for you; see `vignette("operators")`.
 
+### Controllers and operators
+
+A `Manager` runs a reconcile function for each object that changes. The
+function looks at the object and makes the cluster match it:
+
+```r
+reconcile <- function(req, k) {
+  site <- kube_get(k, "example.com/v1:Site", req$name,
+                   namespace = req$namespace, missing_ok = TRUE)
+  if (is.null(site)) return(NULL)
+
+  config <- list(apiVersion = "v1", kind = "ConfigMap",
+                 metadata = list(name = paste0(req$name, "-spec")),
+                 data = list(domain = site$spec$domain))
+  kube_apply(k, set_owner(config, site), force = TRUE)
+  kube_patch_status(k, site, list(observedGeneration = site$metadata$generation))
+  kube_event(k, site, "Reconciled", "ConfigMap up to date")
+  NULL                       # or requeue(), or requeue_after(300)
+}
+
+mgr <- Manager$new(k)
+mgr$controller("example.com/v1:Site", owns = "configmaps",
+               reconcile = reconcile, workers = 4)
+mgr$run(leader_election = "site-operator", health_port = 8081L)
+```
+
+* `set_owner()` makes the ConfigMap belong to the `Site`. Kubernetes
+  deletes it with the `Site`, and a change to it reconciles the `Site`
+  again.
+* `kube_patch_status()` writes the status subresource, and `kube_event()`
+  records an event that `kubectl describe` shows.
+* `requeue()` retries with backoff, and `requeue_after(seconds)` looks
+  again later. An error is logged and retried.
+* `workers` runs that many reconciles at once (needs `mirai`).
+* `leader_election` lets only one replica work at a time, and
+  `health_port` serves `/healthz` and `/readyz` for the pod's probes.
+* For cleanup outside the cluster, use `add_finalizer()`,
+  `is_deleting()` and `remove_finalizer()`.
+
+`use_operator("site-operator", name = "site-operator", group =
+"example.com", kind = "Site")` writes this as a project, with a CRD,
+RBAC, a Dockerfile and a Deployment.
+[Writing an operator](https://ian-flores.github.io/rk8s/articles/operators.html)
+(`vignette("operators")`) goes from there to replicas running in a
+cluster.
+
 ### Exec and port-forward
 
 ```r
@@ -257,6 +303,10 @@ AppsV1Api$new(k$client)$create_namespaced_deployment(
 
 API groups added after Kubernetes 1.31 have no generated classes, but
 the verbs reach them through discovery, or with `"group/version:Kind"`.
+`DynamicClient` gives the same untyped access as an object
+(`k$dynamic$resource("example.com/v1", "Foo")$list()`), and
+`parse_quantity(c("100m", "256Mi"))` turns resource quantities into
+numbers.
 
 ## Authentication
 
@@ -281,6 +331,9 @@ k <- kube(client = ApiClient$new(load_incluster_config()))
   can-i <verb> <resource>` confirms it.
 * **Exec or port-forward fails with a client-certificate error.** Use
   `kube_token()`, as shown above.
+* **An operator's reconcile never runs.** Check its log for 403s (add the
+  resource to `deploy/rbac.yaml`), and that the replica holds the lease:
+  `kubectl get lease <name> -o yaml` shows the holder.
 * **A 500 mentioning `expected list` when applying from R.** A field that
   should be an array was given as a length-one vector; wrap it in
   `list()` or `I()`.
