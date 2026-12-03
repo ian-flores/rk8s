@@ -3,41 +3,25 @@
 #' V2ObjectMetricStatus
 #'
 #' ObjectMetricStatus indicates the current value of a metric describing a kubernetes object (for example, hits-per-second on an Ingress object).
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2ObjectMetricStatus$new(current = NULL, described_object = NULL,
+#'   metric = NULL)
+#' x <- V2ObjectMetricStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{current}}{\link{V2MetricValueStatus}. Required.}
+#'   \item{\code{described_object}}{\link{V2CrossVersionObjectReference}. Required.}
+#'   \item{\code{metric}}{\link{V2MetricIdentifier}. Required.}
+#' }
 #' @name V2ObjectMetricStatus
 #' @noMd
-#' @export
-V2ObjectMetricStatus <- R6::R6Class(
-  "V2ObjectMetricStatus",
-  public = list(
-    `current` = NULL,
-    `described_object` = NULL,
-    `metric` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`current` = NULL, `described_object` = NULL, `metric` = NULL) {
-      self$`current` <- `current`
-      self$`described_object` <- `described_object`
-      self$`metric` <- `metric`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["current"]] <- if (!is.null(self$`current`)) self$`current`$to_list() else NULL
-      out[["describedObject"]] <- if (!is.null(self$`described_object`)) self$`described_object`$to_list() else NULL
-      out[["metric"]] <- if (!is.null(self$`metric`)) self$`metric`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2ObjectMetricStatus$from_list <- function(x) {
-  V2ObjectMetricStatus$new(
-    `current` = if (is.null(x[["current"]])) NULL else V2MetricValueStatus$from_list(x[["current"]]),
-    `described_object` = if (is.null(x[["describedObject"]])) NULL else V2CrossVersionObjectReference$from_list(x[["describedObject"]]),
-    `metric` = if (is.null(x[["metric"]])) NULL else V2MetricIdentifier$from_list(x[["metric"]])
-  )
-}
-
-V2ObjectMetricStatus$required_fields <- c("metric", "current", "describedObject")
+V2ObjectMetricStatus <- NULL
 

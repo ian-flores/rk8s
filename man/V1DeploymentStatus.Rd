@@ -4,65 +4,33 @@
 \alias{V1DeploymentStatus}
 \title{V1DeploymentStatus}
 \description{
-V1DeploymentStatus
-
-V1DeploymentStatus
-}
-\details{
 DeploymentStatus is the most recently observed status of the Deployment.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1DeploymentStatus-new}{\code{V1DeploymentStatus$new()}}
-\item \href{#method-V1DeploymentStatus-to_list}{\code{V1DeploymentStatus$to_list()}}
-\item \href{#method-V1DeploymentStatus-clone}{\code{V1DeploymentStatus$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1DeploymentStatus$new(available_replicas = NULL,
+  collision_count = NULL, conditions = NULL, observed_generation = NULL,
+  ready_replicas = NULL, replicas = NULL, terminating_replicas = NULL,
+  unavailable_replicas = NULL, updated_replicas = NULL)
+x <- V1DeploymentStatus$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1DeploymentStatus-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1DeploymentStatus-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1DeploymentStatus$new(
-  available_replicas = NULL,
-  collision_count = NULL,
-  conditions = NULL,
-  observed_generation = NULL,
-  ready_replicas = NULL,
-  replicas = NULL,
-  unavailable_replicas = NULL,
-  updated_replicas = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1DeploymentStatus-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1DeploymentStatus-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1DeploymentStatus$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1DeploymentStatus-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1DeploymentStatus-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1DeploymentStatus$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{available_replicas}}{Integer.}
+  \item{\code{collision_count}}{Integer.}
+  \item{\code{conditions}}{List of \link{V1DeploymentCondition}.}
+  \item{\code{observed_generation}}{Integer.}
+  \item{\code{ready_replicas}}{Integer.}
+  \item{\code{replicas}}{Integer.}
+  \item{\code{terminating_replicas}}{Integer.}
+  \item{\code{unavailable_replicas}}{Integer.}
+  \item{\code{updated_replicas}}{Integer.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

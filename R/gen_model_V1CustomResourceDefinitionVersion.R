@@ -3,65 +3,33 @@
 #' V1CustomResourceDefinitionVersion
 #'
 #' CustomResourceDefinitionVersion describes a version for CRD.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CustomResourceDefinitionVersion$new(additional_printer_columns = NULL,
+#'   deprecated = NULL, deprecation_warning = NULL, name = NULL,
+#'   schema = NULL, selectable_fields = NULL, served = NULL,
+#'   storage = NULL, subresources = NULL)
+#' x <- V1CustomResourceDefinitionVersion$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{additional_printer_columns}}{List of \link{V1CustomResourceColumnDefinition}.}
+#'   \item{\code{deprecated}}{Logical.}
+#'   \item{\code{deprecation_warning}}{String.}
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{schema}}{\link{V1CustomResourceValidation}.}
+#'   \item{\code{selectable_fields}}{List of \link{V1SelectableField}.}
+#'   \item{\code{served}}{Logical. Required.}
+#'   \item{\code{storage}}{Logical. Required.}
+#'   \item{\code{subresources}}{\link{V1CustomResourceSubresources}.}
+#' }
 #' @name V1CustomResourceDefinitionVersion
 #' @noMd
-#' @export
-V1CustomResourceDefinitionVersion <- R6::R6Class(
-  "V1CustomResourceDefinitionVersion",
-  public = list(
-    `additional_printer_columns` = NULL,
-    `deprecated` = NULL,
-    `deprecation_warning` = NULL,
-    `name` = NULL,
-    `schema` = NULL,
-    `selectable_fields` = NULL,
-    `served` = NULL,
-    `storage` = NULL,
-    `subresources` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`additional_printer_columns` = NULL, `deprecated` = NULL, `deprecation_warning` = NULL, `name` = NULL, `schema` = NULL, `selectable_fields` = NULL, `served` = NULL, `storage` = NULL, `subresources` = NULL) {
-      self$`additional_printer_columns` <- `additional_printer_columns`
-      self$`deprecated` <- `deprecated`
-      self$`deprecation_warning` <- `deprecation_warning`
-      self$`name` <- `name`
-      self$`schema` <- `schema`
-      self$`selectable_fields` <- `selectable_fields`
-      self$`served` <- `served`
-      self$`storage` <- `storage`
-      self$`subresources` <- `subresources`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["additionalPrinterColumns"]] <- if (!is.null(self$`additional_printer_columns`)) lapply(self$`additional_printer_columns`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["deprecated"]] <- self$`deprecated`
-      out[["deprecationWarning"]] <- self$`deprecation_warning`
-      out[["name"]] <- self$`name`
-      out[["schema"]] <- if (!is.null(self$`schema`)) self$`schema`$to_list() else NULL
-      out[["selectableFields"]] <- if (!is.null(self$`selectable_fields`)) lapply(self$`selectable_fields`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["served"]] <- self$`served`
-      out[["storage"]] <- self$`storage`
-      out[["subresources"]] <- if (!is.null(self$`subresources`)) self$`subresources`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CustomResourceDefinitionVersion$from_list <- function(x) {
-  V1CustomResourceDefinitionVersion$new(
-    `additional_printer_columns` = if (is.null(x[["additionalPrinterColumns"]])) NULL else lapply(x[["additionalPrinterColumns"]], V1CustomResourceColumnDefinition$from_list),
-    `deprecated` = x[["deprecated"]],
-    `deprecation_warning` = x[["deprecationWarning"]],
-    `name` = x[["name"]],
-    `schema` = if (is.null(x[["schema"]])) NULL else V1CustomResourceValidation$from_list(x[["schema"]]),
-    `selectable_fields` = if (is.null(x[["selectableFields"]])) NULL else lapply(x[["selectableFields"]], V1SelectableField$from_list),
-    `served` = x[["served"]],
-    `storage` = x[["storage"]],
-    `subresources` = if (is.null(x[["subresources"]])) NULL else V1CustomResourceSubresources$from_list(x[["subresources"]])
-  )
-}
-
-V1CustomResourceDefinitionVersion$required_fields <- c("name", "served", "storage")
+V1CustomResourceDefinitionVersion <- NULL
 

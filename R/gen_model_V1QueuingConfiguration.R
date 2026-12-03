@@ -3,39 +3,27 @@
 #' V1QueuingConfiguration
 #'
 #' QueuingConfiguration holds the configuration parameters for queuing
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1QueuingConfiguration$new(hand_size = NULL, queue_length_limit = NULL,
+#'   queues = NULL)
+#' x <- V1QueuingConfiguration$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{hand_size}}{Integer.}
+#'   \item{\code{queue_length_limit}}{Integer.}
+#'   \item{\code{queues}}{Integer.}
+#' }
 #' @name V1QueuingConfiguration
 #' @noMd
-#' @export
-V1QueuingConfiguration <- R6::R6Class(
-  "V1QueuingConfiguration",
-  public = list(
-    `hand_size` = NULL,
-    `queue_length_limit` = NULL,
-    `queues` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`hand_size` = NULL, `queue_length_limit` = NULL, `queues` = NULL) {
-      self$`hand_size` <- `hand_size`
-      self$`queue_length_limit` <- `queue_length_limit`
-      self$`queues` <- `queues`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["handSize"]] <- self$`hand_size`
-      out[["queueLengthLimit"]] <- self$`queue_length_limit`
-      out[["queues"]] <- self$`queues`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1QueuingConfiguration$from_list <- function(x) {
-  V1QueuingConfiguration$new(
-    `hand_size` = x[["handSize"]],
-    `queue_length_limit` = x[["queueLengthLimit"]],
-    `queues` = x[["queues"]]
-  )
-}
+V1QueuingConfiguration <- NULL
 

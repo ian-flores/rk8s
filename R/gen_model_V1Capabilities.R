@@ -3,35 +3,23 @@
 #' V1Capabilities
 #'
 #' Adds and removes POSIX capabilities from running containers.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Capabilities$new(add = NULL, drop = NULL)
+#' x <- V1Capabilities$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{add}}{List of strings.}
+#'   \item{\code{drop}}{List of strings.}
+#' }
 #' @name V1Capabilities
 #' @noMd
-#' @export
-V1Capabilities <- R6::R6Class(
-  "V1Capabilities",
-  public = list(
-    `add` = NULL,
-    `drop` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`add` = NULL, `drop` = NULL) {
-      self$`add` <- `add`
-      self$`drop` <- `drop`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["add"]] <- self$`add`
-      out[["drop"]] <- self$`drop`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Capabilities$from_list <- function(x) {
-  V1Capabilities$new(
-    `add` = x[["add"]],
-    `drop` = x[["drop"]]
-  )
-}
+V1Capabilities <- NULL
 

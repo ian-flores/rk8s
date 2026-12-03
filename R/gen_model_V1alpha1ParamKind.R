@@ -3,35 +3,23 @@
 #' V1alpha1ParamKind
 #'
 #' ParamKind is a tuple of Group Kind and Version.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1alpha1ParamKind$new(api_version = NULL, kind = NULL)
+#' x <- V1alpha1ParamKind$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{kind}}{String.}
+#' }
 #' @name V1alpha1ParamKind
 #' @noMd
-#' @export
-V1alpha1ParamKind <- R6::R6Class(
-  "V1alpha1ParamKind",
-  public = list(
-    `api_version` = NULL,
-    `kind` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `kind` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`kind` <- `kind`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["kind"]] <- self$`kind`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1alpha1ParamKind$from_list <- function(x) {
-  V1alpha1ParamKind$new(
-    `api_version` = x[["apiVersion"]],
-    `kind` = x[["kind"]]
-  )
-}
+V1alpha1ParamKind <- NULL
 

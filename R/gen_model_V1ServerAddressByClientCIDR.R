@@ -3,37 +3,24 @@
 #' V1ServerAddressByClientCIDR
 #'
 #' ServerAddressByClientCIDR helps the client to determine the server address that they should use, depending on the clientCIDR that they match.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ServerAddressByClientCIDR$new(client_cidr = NULL,
+#'   server_address = NULL)
+#' x <- V1ServerAddressByClientCIDR$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{client_cidr}}{String. Required.}
+#'   \item{\code{server_address}}{String. Required.}
+#' }
 #' @name V1ServerAddressByClientCIDR
 #' @noMd
-#' @export
-V1ServerAddressByClientCIDR <- R6::R6Class(
-  "V1ServerAddressByClientCIDR",
-  public = list(
-    `client_cidr` = NULL,
-    `server_address` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`client_cidr` = NULL, `server_address` = NULL) {
-      self$`client_cidr` <- `client_cidr`
-      self$`server_address` <- `server_address`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["clientCIDR"]] <- self$`client_cidr`
-      out[["serverAddress"]] <- self$`server_address`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ServerAddressByClientCIDR$from_list <- function(x) {
-  V1ServerAddressByClientCIDR$new(
-    `client_cidr` = x[["clientCIDR"]],
-    `server_address` = x[["serverAddress"]]
-  )
-}
-
-V1ServerAddressByClientCIDR$required_fields <- c("clientCIDR", "serverAddress")
+V1ServerAddressByClientCIDR <- NULL
 

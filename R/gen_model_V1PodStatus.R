@@ -3,91 +3,51 @@
 #' V1PodStatus
 #'
 #' PodStatus represents information about the status of a pod. Status may trail the actual state of a system, especially if the node that hosts the pod cannot contact the control plane.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodStatus$new(allocated_resources = NULL, conditions = NULL,
+#'   container_statuses = NULL, ephemeral_container_statuses = NULL,
+#'   extended_resource_claim_status = NULL, host_ip = NULL,
+#'   host_i_ps = NULL, init_container_statuses = NULL, message = NULL,
+#'   node_allocatable_resource_claim_statuses = NULL,
+#'   nominated_node_name = NULL, observed_generation = NULL, phase = NULL,
+#'   pod_ip = NULL, pod_i_ps = NULL, qos_class = NULL, reason = NULL,
+#'   resize = NULL, resource_claim_statuses = NULL, resources = NULL,
+#'   start_time = NULL, volume_health = NULL)
+#' x <- V1PodStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{allocated_resources}}{Named list of \link{Quantity}.}
+#'   \item{\code{conditions}}{List of \link{V1PodCondition}.}
+#'   \item{\code{container_statuses}}{List of \link{V1ContainerStatus}.}
+#'   \item{\code{ephemeral_container_statuses}}{List of \link{V1ContainerStatus}.}
+#'   \item{\code{extended_resource_claim_status}}{\link{V1PodExtendedResourceClaimStatus}.}
+#'   \item{\code{host_ip}}{String.}
+#'   \item{\code{host_i_ps}}{List of \link{V1HostIP}.}
+#'   \item{\code{init_container_statuses}}{List of \link{V1ContainerStatus}.}
+#'   \item{\code{message}}{String.}
+#'   \item{\code{node_allocatable_resource_claim_statuses}}{List of \link{V1NodeAllocatableResourceClaimStatus}.}
+#'   \item{\code{nominated_node_name}}{String.}
+#'   \item{\code{observed_generation}}{Integer.}
+#'   \item{\code{phase}}{String.}
+#'   \item{\code{pod_ip}}{String.}
+#'   \item{\code{pod_i_ps}}{List of \link{V1PodIP}.}
+#'   \item{\code{qos_class}}{String.}
+#'   \item{\code{reason}}{String.}
+#'   \item{\code{resize}}{String.}
+#'   \item{\code{resource_claim_statuses}}{List of \link{V1PodResourceClaimStatus}.}
+#'   \item{\code{resources}}{\link{V1ResourceRequirements}.}
+#'   \item{\code{start_time}}{\link{V1Time}.}
+#'   \item{\code{volume_health}}{List of \link{V1PodVolumeHealth}.}
+#' }
 #' @name V1PodStatus
 #' @noMd
-#' @export
-V1PodStatus <- R6::R6Class(
-  "V1PodStatus",
-  public = list(
-    `conditions` = NULL,
-    `container_statuses` = NULL,
-    `ephemeral_container_statuses` = NULL,
-    `host_ip` = NULL,
-    `host_i_ps` = NULL,
-    `init_container_statuses` = NULL,
-    `message` = NULL,
-    `nominated_node_name` = NULL,
-    `phase` = NULL,
-    `pod_ip` = NULL,
-    `pod_i_ps` = NULL,
-    `qos_class` = NULL,
-    `reason` = NULL,
-    `resize` = NULL,
-    `resource_claim_statuses` = NULL,
-    `start_time` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`conditions` = NULL, `container_statuses` = NULL, `ephemeral_container_statuses` = NULL, `host_ip` = NULL, `host_i_ps` = NULL, `init_container_statuses` = NULL, `message` = NULL, `nominated_node_name` = NULL, `phase` = NULL, `pod_ip` = NULL, `pod_i_ps` = NULL, `qos_class` = NULL, `reason` = NULL, `resize` = NULL, `resource_claim_statuses` = NULL, `start_time` = NULL) {
-      self$`conditions` <- `conditions`
-      self$`container_statuses` <- `container_statuses`
-      self$`ephemeral_container_statuses` <- `ephemeral_container_statuses`
-      self$`host_ip` <- `host_ip`
-      self$`host_i_ps` <- `host_i_ps`
-      self$`init_container_statuses` <- `init_container_statuses`
-      self$`message` <- `message`
-      self$`nominated_node_name` <- `nominated_node_name`
-      self$`phase` <- `phase`
-      self$`pod_ip` <- `pod_ip`
-      self$`pod_i_ps` <- `pod_i_ps`
-      self$`qos_class` <- `qos_class`
-      self$`reason` <- `reason`
-      self$`resize` <- `resize`
-      self$`resource_claim_statuses` <- `resource_claim_statuses`
-      self$`start_time` <- `start_time`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["containerStatuses"]] <- if (!is.null(self$`container_statuses`)) lapply(self$`container_statuses`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["ephemeralContainerStatuses"]] <- if (!is.null(self$`ephemeral_container_statuses`)) lapply(self$`ephemeral_container_statuses`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["hostIP"]] <- self$`host_ip`
-      out[["hostIPs"]] <- if (!is.null(self$`host_i_ps`)) lapply(self$`host_i_ps`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["initContainerStatuses"]] <- if (!is.null(self$`init_container_statuses`)) lapply(self$`init_container_statuses`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["message"]] <- self$`message`
-      out[["nominatedNodeName"]] <- self$`nominated_node_name`
-      out[["phase"]] <- self$`phase`
-      out[["podIP"]] <- self$`pod_ip`
-      out[["podIPs"]] <- if (!is.null(self$`pod_i_ps`)) lapply(self$`pod_i_ps`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["qosClass"]] <- self$`qos_class`
-      out[["reason"]] <- self$`reason`
-      out[["resize"]] <- self$`resize`
-      out[["resourceClaimStatuses"]] <- if (!is.null(self$`resource_claim_statuses`)) lapply(self$`resource_claim_statuses`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["startTime"]] <- if (!is.null(self$`start_time`)) self$`start_time`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodStatus$from_list <- function(x) {
-  V1PodStatus$new(
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1PodCondition$from_list),
-    `container_statuses` = if (is.null(x[["containerStatuses"]])) NULL else lapply(x[["containerStatuses"]], V1ContainerStatus$from_list),
-    `ephemeral_container_statuses` = if (is.null(x[["ephemeralContainerStatuses"]])) NULL else lapply(x[["ephemeralContainerStatuses"]], V1ContainerStatus$from_list),
-    `host_ip` = x[["hostIP"]],
-    `host_i_ps` = if (is.null(x[["hostIPs"]])) NULL else lapply(x[["hostIPs"]], V1HostIP$from_list),
-    `init_container_statuses` = if (is.null(x[["initContainerStatuses"]])) NULL else lapply(x[["initContainerStatuses"]], V1ContainerStatus$from_list),
-    `message` = x[["message"]],
-    `nominated_node_name` = x[["nominatedNodeName"]],
-    `phase` = x[["phase"]],
-    `pod_ip` = x[["podIP"]],
-    `pod_i_ps` = if (is.null(x[["podIPs"]])) NULL else lapply(x[["podIPs"]], V1PodIP$from_list),
-    `qos_class` = x[["qosClass"]],
-    `reason` = x[["reason"]],
-    `resize` = x[["resize"]],
-    `resource_claim_statuses` = if (is.null(x[["resourceClaimStatuses"]])) NULL else lapply(x[["resourceClaimStatuses"]], V1PodResourceClaimStatus$from_list),
-    `start_time` = if (is.null(x[["startTime"]])) NULL else V1Time$from_list(x[["startTime"]])
-  )
-}
+V1PodStatus <- NULL
 

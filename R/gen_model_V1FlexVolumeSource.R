@@ -3,49 +3,27 @@
 #' V1FlexVolumeSource
 #'
 #' FlexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1FlexVolumeSource$new(driver = NULL, fs_type = NULL, options = NULL,
+#'   read_only = NULL, secret_ref = NULL)
+#' x <- V1FlexVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{driver}}{String. Required.}
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{options}}{Named list of strings.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{secret_ref}}{\link{V1LocalObjectReference}.}
+#' }
 #' @name V1FlexVolumeSource
 #' @noMd
-#' @export
-V1FlexVolumeSource <- R6::R6Class(
-  "V1FlexVolumeSource",
-  public = list(
-    `driver` = NULL,
-    `fs_type` = NULL,
-    `options` = NULL,
-    `read_only` = NULL,
-    `secret_ref` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`driver` = NULL, `fs_type` = NULL, `options` = NULL, `read_only` = NULL, `secret_ref` = NULL) {
-      self$`driver` <- `driver`
-      self$`fs_type` <- `fs_type`
-      self$`options` <- `options`
-      self$`read_only` <- `read_only`
-      self$`secret_ref` <- `secret_ref`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["driver"]] <- self$`driver`
-      out[["fsType"]] <- self$`fs_type`
-      out[["options"]] <- self$`options`
-      out[["readOnly"]] <- self$`read_only`
-      out[["secretRef"]] <- if (!is.null(self$`secret_ref`)) self$`secret_ref`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1FlexVolumeSource$from_list <- function(x) {
-  V1FlexVolumeSource$new(
-    `driver` = x[["driver"]],
-    `fs_type` = x[["fsType"]],
-    `options` = x[["options"]],
-    `read_only` = x[["readOnly"]],
-    `secret_ref` = if (is.null(x[["secretRef"]])) NULL else V1LocalObjectReference$from_list(x[["secretRef"]])
-  )
-}
-
-V1FlexVolumeSource$required_fields <- c("driver")
+V1FlexVolumeSource <- NULL
 

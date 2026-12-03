@@ -3,37 +3,25 @@
 #' V1ServiceAccountSubject
 #'
 #' ServiceAccountSubject holds detailed information for service-account-kind subject.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ServiceAccountSubject$new(name = NULL, namespace = NULL)
+#' x <- V1ServiceAccountSubject$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{namespace}}{String. Required.}
+#' }
 #' @name V1ServiceAccountSubject
 #' @noMd
-#' @export
-V1ServiceAccountSubject <- R6::R6Class(
-  "V1ServiceAccountSubject",
-  public = list(
-    `name` = NULL,
-    `namespace` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `namespace` = NULL) {
-      self$`name` <- `name`
-      self$`namespace` <- `namespace`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["namespace"]] <- self$`namespace`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ServiceAccountSubject$from_list <- function(x) {
-  V1ServiceAccountSubject$new(
-    `name` = x[["name"]],
-    `namespace` = x[["namespace"]]
-  )
-}
-
-V1ServiceAccountSubject$required_fields <- c("namespace", "name")
+V1ServiceAccountSubject <- NULL
 

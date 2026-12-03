@@ -4,70 +4,23 @@
 \alias{CertificatesApi}
 \title{CertificatesApi}
 \description{
-CertificatesApi
+Typed client for the \code{Certificates} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-CertificatesApi
+\preformatted{
+api <- CertificatesApi$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `Certificates` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-CertificatesApi-new}{\code{CertificatesApi$new()}}
-\item \href{#method-CertificatesApi-get_api_group}{\code{CertificatesApi$get_api_group()}}
-\item \href{#method-CertificatesApi-clone}{\code{CertificatesApi$clone()}}
+
+\subsection{get_api_group()}{
+Get information of a group
+\preformatted{
+api$get_api_group()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CertificatesApi-new"></a>}}
-\if{latex}{\out{\hypertarget{method-CertificatesApi-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CertificatesApi$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getCertificatesAPIGroup
-get information of a group}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CertificatesApi-get_api_group"></a>}}
-\if{latex}{\out{\hypertarget{method-CertificatesApi-get_api_group}{}}}
-\subsection{Method \code{get_api_group()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CertificatesApi$get_api_group()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CertificatesApi-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-CertificatesApi-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CertificatesApi$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

@@ -3,41 +3,24 @@
 #' V1RoleRef
 #'
 #' RoleRef contains information that points to the role being used
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1RoleRef$new(api_group = NULL, kind = NULL, name = NULL)
+#' x <- V1RoleRef$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_group}}{String.}
+#'   \item{\code{kind}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1RoleRef
 #' @noMd
-#' @export
-V1RoleRef <- R6::R6Class(
-  "V1RoleRef",
-  public = list(
-    `api_group` = NULL,
-    `kind` = NULL,
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_group` = NULL, `kind` = NULL, `name` = NULL) {
-      self$`api_group` <- `api_group`
-      self$`kind` <- `kind`
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiGroup"]] <- self$`api_group`
-      out[["kind"]] <- self$`kind`
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1RoleRef$from_list <- function(x) {
-  V1RoleRef$new(
-    `api_group` = x[["apiGroup"]],
-    `kind` = x[["kind"]],
-    `name` = x[["name"]]
-  )
-}
-
-V1RoleRef$required_fields <- c("apiGroup", "kind", "name")
+V1RoleRef <- NULL
 

@@ -3,37 +3,23 @@
 #' V1IPBlock
 #'
 #' IPBlock describes a particular CIDR (Ex. "192.168.1.0/24","2001:db8::/64") that is allowed to the pods matched by a NetworkPolicySpec's podSelector. The except entry describes CIDRs that should not be included within this rule.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1IPBlock$new(cidr = NULL, except = NULL)
+#' x <- V1IPBlock$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{cidr}}{String. Required.}
+#'   \item{\code{except}}{List of strings.}
+#' }
 #' @name V1IPBlock
 #' @noMd
-#' @export
-V1IPBlock <- R6::R6Class(
-  "V1IPBlock",
-  public = list(
-    `cidr` = NULL,
-    `except` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`cidr` = NULL, `except` = NULL) {
-      self$`cidr` <- `cidr`
-      self$`except` <- `except`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["cidr"]] <- self$`cidr`
-      out[["except"]] <- self$`except`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1IPBlock$from_list <- function(x) {
-  V1IPBlock$new(
-    `cidr` = x[["cidr"]],
-    `except` = x[["except"]]
-  )
-}
-
-V1IPBlock$required_fields <- c("cidr")
+V1IPBlock <- NULL
 

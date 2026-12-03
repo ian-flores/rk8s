@@ -3,45 +3,27 @@
 #' V1CSINode
 #'
 #' CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CSINode$new(api_version = NULL, kind = NULL, metadata = NULL,
+#'   spec = NULL, status = NULL)
+#' x <- V1CSINode$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#'   \item{\code{spec}}{\link{V1CSINodeSpec}. Required.}
+#'   \item{\code{status}}{\link{V1CSINodeStatus}.}
+#' }
 #' @name V1CSINode
 #' @noMd
-#' @export
-V1CSINode <- R6::R6Class(
-  "V1CSINode",
-  public = list(
-    `api_version` = NULL,
-    `kind` = NULL,
-    `metadata` = NULL,
-    `spec` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `kind` = NULL, `metadata` = NULL, `spec` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`kind` <- `kind`
-      self$`metadata` <- `metadata`
-      self$`spec` <- `spec`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["kind"]] <- self$`kind`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["spec"]] <- if (!is.null(self$`spec`)) self$`spec`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CSINode$from_list <- function(x) {
-  V1CSINode$new(
-    `api_version` = x[["apiVersion"]],
-    `kind` = x[["kind"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]]),
-    `spec` = if (is.null(x[["spec"]])) NULL else V1CSINodeSpec$from_list(x[["spec"]])
-  )
-}
-
-V1CSINode$required_fields <- c("spec")
+V1CSINode <- NULL
 

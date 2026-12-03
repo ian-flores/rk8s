@@ -3,37 +3,23 @@
 #' V1NonResourceRule
 #'
 #' NonResourceRule holds information that describes a rule for the non-resource
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NonResourceRule$new(non_resource_ur_ls = NULL, verbs = NULL)
+#' x <- V1NonResourceRule$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{non_resource_ur_ls}}{List of strings.}
+#'   \item{\code{verbs}}{List of strings. Required.}
+#' }
 #' @name V1NonResourceRule
 #' @noMd
-#' @export
-V1NonResourceRule <- R6::R6Class(
-  "V1NonResourceRule",
-  public = list(
-    `non_resource_ur_ls` = NULL,
-    `verbs` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`non_resource_ur_ls` = NULL, `verbs` = NULL) {
-      self$`non_resource_ur_ls` <- `non_resource_ur_ls`
-      self$`verbs` <- `verbs`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["nonResourceURLs"]] <- self$`non_resource_ur_ls`
-      out[["verbs"]] <- self$`verbs`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NonResourceRule$from_list <- function(x) {
-  V1NonResourceRule$new(
-    `non_resource_ur_ls` = x[["nonResourceURLs"]],
-    `verbs` = x[["verbs"]]
-  )
-}
-
-V1NonResourceRule$required_fields <- c("verbs")
+V1NonResourceRule <- NULL
 

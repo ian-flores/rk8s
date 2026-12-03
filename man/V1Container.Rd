@@ -4,81 +4,54 @@
 \alias{V1Container}
 \title{V1Container}
 \description{
-V1Container
-
-V1Container
-}
-\details{
 A single application container that you want to run within a pod.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1Container-new}{\code{V1Container$new()}}
-\item \href{#method-V1Container-to_list}{\code{V1Container$to_list()}}
-\item \href{#method-V1Container-clone}{\code{V1Container$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1Container$new(args = NULL, command = NULL, env = NULL,
+  env_from = NULL, image = NULL, image_pull_policy = NULL,
+  lifecycle = NULL, liveness_probe = NULL, name = NULL, ports = NULL,
+  readiness_probe = NULL, resize_policy = NULL, resources = NULL,
+  restart_policy = NULL, restart_policy_rules = NULL,
+  security_context = NULL, startup_probe = NULL, stdin = NULL,
+  stdin_once = NULL, termination_message_path = NULL,
+  termination_message_policy = NULL, tty = NULL, volume_devices = NULL,
+  volume_mounts = NULL, working_dir = NULL)
+x <- V1Container$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Container-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Container-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Container$new(
-  args = NULL,
-  command = NULL,
-  env = NULL,
-  env_from = NULL,
-  image = NULL,
-  image_pull_policy = NULL,
-  lifecycle = NULL,
-  liveness_probe = NULL,
-  name = NULL,
-  ports = NULL,
-  readiness_probe = NULL,
-  resize_policy = NULL,
-  resources = NULL,
-  restart_policy = NULL,
-  security_context = NULL,
-  startup_probe = NULL,
-  stdin = NULL,
-  stdin_once = NULL,
-  termination_message_path = NULL,
-  termination_message_policy = NULL,
-  tty = NULL,
-  volume_devices = NULL,
-  volume_mounts = NULL,
-  working_dir = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Container-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Container-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Container$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Container-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Container-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Container$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{args}}{List of strings.}
+  \item{\code{command}}{List of strings.}
+  \item{\code{env}}{List of \link{V1EnvVar}.}
+  \item{\code{env_from}}{List of \link{V1EnvFromSource}.}
+  \item{\code{image}}{String.}
+  \item{\code{image_pull_policy}}{String.}
+  \item{\code{lifecycle}}{\link{V1Lifecycle}.}
+  \item{\code{liveness_probe}}{\link{V1Probe}.}
+  \item{\code{name}}{String. Required.}
+  \item{\code{ports}}{List of \link{V1ContainerPort}.}
+  \item{\code{readiness_probe}}{\link{V1Probe}.}
+  \item{\code{resize_policy}}{List of \link{V1ContainerResizePolicy}.}
+  \item{\code{resources}}{\link{V1ResourceRequirements}.}
+  \item{\code{restart_policy}}{String.}
+  \item{\code{restart_policy_rules}}{List of \link{V1ContainerRestartRule}.}
+  \item{\code{security_context}}{\link{V1SecurityContext}.}
+  \item{\code{startup_probe}}{\link{V1Probe}.}
+  \item{\code{stdin}}{Logical.}
+  \item{\code{stdin_once}}{Logical.}
+  \item{\code{termination_message_path}}{String.}
+  \item{\code{termination_message_policy}}{String.}
+  \item{\code{tty}}{Logical.}
+  \item{\code{volume_devices}}{List of \link{V1VolumeDevice}.}
+  \item{\code{volume_mounts}}{List of \link{V1VolumeMount}.}
+  \item{\code{working_dir}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

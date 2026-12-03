@@ -3,37 +3,23 @@
 #' V1WatchEvent
 #'
 #' Event represents a single event to a watched resource.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1WatchEvent$new(object = NULL, type = NULL)
+#' x <- V1WatchEvent$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{object}}{\link{RawExtension}. Required.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1WatchEvent
 #' @noMd
-#' @export
-V1WatchEvent <- R6::R6Class(
-  "V1WatchEvent",
-  public = list(
-    `object` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`object` = NULL, `type` = NULL) {
-      self$`object` <- `object`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["object"]] <- if (!is.null(self$`object`)) self$`object`$to_list() else NULL
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1WatchEvent$from_list <- function(x) {
-  V1WatchEvent$new(
-    `object` = if (is.null(x[["object"]])) NULL else RawExtension$from_list(x[["object"]]),
-    `type` = x[["type"]]
-  )
-}
-
-V1WatchEvent$required_fields <- c("type", "object")
+V1WatchEvent <- NULL
 

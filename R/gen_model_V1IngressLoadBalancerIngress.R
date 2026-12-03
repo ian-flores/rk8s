@@ -3,39 +3,25 @@
 #' V1IngressLoadBalancerIngress
 #'
 #' IngressLoadBalancerIngress represents the status of a load-balancer ingress point.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1IngressLoadBalancerIngress$new(hostname = NULL, ip = NULL,
+#'   ports = NULL)
+#' x <- V1IngressLoadBalancerIngress$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{hostname}}{String.}
+#'   \item{\code{ip}}{String.}
+#'   \item{\code{ports}}{List of \link{V1IngressPortStatus}.}
+#' }
 #' @name V1IngressLoadBalancerIngress
 #' @noMd
-#' @export
-V1IngressLoadBalancerIngress <- R6::R6Class(
-  "V1IngressLoadBalancerIngress",
-  public = list(
-    `hostname` = NULL,
-    `ip` = NULL,
-    `ports` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`hostname` = NULL, `ip` = NULL, `ports` = NULL) {
-      self$`hostname` <- `hostname`
-      self$`ip` <- `ip`
-      self$`ports` <- `ports`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["hostname"]] <- self$`hostname`
-      out[["ip"]] <- self$`ip`
-      out[["ports"]] <- if (!is.null(self$`ports`)) lapply(self$`ports`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1IngressLoadBalancerIngress$from_list <- function(x) {
-  V1IngressLoadBalancerIngress$new(
-    `hostname` = x[["hostname"]],
-    `ip` = x[["ip"]],
-    `ports` = if (is.null(x[["ports"]])) NULL else lapply(x[["ports"]], V1IngressPortStatus$from_list)
-  )
-}
+V1IngressLoadBalancerIngress <- NULL
 

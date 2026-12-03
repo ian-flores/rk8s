@@ -3,39 +3,26 @@
 #' V1CustomResourceDefinitionStatus
 #'
 #' CustomResourceDefinitionStatus indicates the state of the CustomResourceDefinition
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CustomResourceDefinitionStatus$new(accepted_names = NULL,
+#'   conditions = NULL, observed_generation = NULL, stored_versions = NULL)
+#' x <- V1CustomResourceDefinitionStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{accepted_names}}{\link{V1CustomResourceDefinitionNames}.}
+#'   \item{\code{conditions}}{List of \link{V1CustomResourceDefinitionCondition}.}
+#'   \item{\code{observed_generation}}{Integer.}
+#'   \item{\code{stored_versions}}{List of strings.}
+#' }
 #' @name V1CustomResourceDefinitionStatus
 #' @noMd
-#' @export
-V1CustomResourceDefinitionStatus <- R6::R6Class(
-  "V1CustomResourceDefinitionStatus",
-  public = list(
-    `accepted_names` = NULL,
-    `conditions` = NULL,
-    `stored_versions` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`accepted_names` = NULL, `conditions` = NULL, `stored_versions` = NULL) {
-      self$`accepted_names` <- `accepted_names`
-      self$`conditions` <- `conditions`
-      self$`stored_versions` <- `stored_versions`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["acceptedNames"]] <- if (!is.null(self$`accepted_names`)) self$`accepted_names`$to_list() else NULL
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["storedVersions"]] <- self$`stored_versions`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CustomResourceDefinitionStatus$from_list <- function(x) {
-  V1CustomResourceDefinitionStatus$new(
-    `accepted_names` = if (is.null(x[["acceptedNames"]])) NULL else V1CustomResourceDefinitionNames$from_list(x[["acceptedNames"]]),
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1CustomResourceDefinitionCondition$from_list),
-    `stored_versions` = x[["storedVersions"]]
-  )
-}
+V1CustomResourceDefinitionStatus <- NULL
 

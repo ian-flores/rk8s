@@ -3,37 +3,23 @@
 #' V1ResourceClaim
 #'
 #' ResourceClaim references one entry in PodSpec.ResourceClaims.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ResourceClaim$new(name = NULL, request = NULL)
+#' x <- V1ResourceClaim$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{request}}{String.}
+#' }
 #' @name V1ResourceClaim
 #' @noMd
-#' @export
-V1ResourceClaim <- R6::R6Class(
-  "V1ResourceClaim",
-  public = list(
-    `name` = NULL,
-    `request` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `request` = NULL) {
-      self$`name` <- `name`
-      self$`request` <- `request`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["request"]] <- self$`request`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ResourceClaim$from_list <- function(x) {
-  V1ResourceClaim$new(
-    `name` = x[["name"]],
-    `request` = x[["request"]]
-  )
-}
-
-V1ResourceClaim$required_fields <- c("name")
+V1ResourceClaim <- NULL
 

@@ -4,64 +4,29 @@
 \alias{V1Secret}
 \title{V1Secret}
 \description{
-V1Secret
-
-V1Secret
-}
-\details{
 Secret holds secret data of a certain type. The total bytes of the values in the Data field must be less than MaxSecretSize bytes.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1Secret-new}{\code{V1Secret$new()}}
-\item \href{#method-V1Secret-to_list}{\code{V1Secret$to_list()}}
-\item \href{#method-V1Secret-clone}{\code{V1Secret$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1Secret$new(api_version = NULL, data = NULL, immutable = NULL,
+  kind = NULL, metadata = NULL, string_data = NULL, type = NULL)
+x <- V1Secret$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Secret-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Secret-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Secret$new(
-  api_version = NULL,
-  data = NULL,
-  immutable = NULL,
-  kind = NULL,
-  metadata = NULL,
-  string_data = NULL,
-  type = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Secret-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Secret-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Secret$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Secret-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Secret-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Secret$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_version}}{String.}
+  \item{\code{data}}{Named list of strings.}
+  \item{\code{immutable}}{Logical.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ObjectMeta}.}
+  \item{\code{string_data}}{Named list of strings.}
+  \item{\code{type}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

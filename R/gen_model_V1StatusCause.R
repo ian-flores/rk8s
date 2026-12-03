@@ -3,39 +3,24 @@
 #' V1StatusCause
 #'
 #' StatusCause provides more information about an api.Status failure, including cases when multiple errors are encountered.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1StatusCause$new(field = NULL, message = NULL, reason = NULL)
+#' x <- V1StatusCause$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{field}}{String.}
+#'   \item{\code{message}}{String.}
+#'   \item{\code{reason}}{String.}
+#' }
 #' @name V1StatusCause
 #' @noMd
-#' @export
-V1StatusCause <- R6::R6Class(
-  "V1StatusCause",
-  public = list(
-    `field` = NULL,
-    `message` = NULL,
-    `reason` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`field` = NULL, `message` = NULL, `reason` = NULL) {
-      self$`field` <- `field`
-      self$`message` <- `message`
-      self$`reason` <- `reason`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["field"]] <- self$`field`
-      out[["message"]] <- self$`message`
-      out[["reason"]] <- self$`reason`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1StatusCause$from_list <- function(x) {
-  V1StatusCause$new(
-    `field` = x[["field"]],
-    `message` = x[["message"]],
-    `reason` = x[["reason"]]
-  )
-}
+V1StatusCause <- NULL
 

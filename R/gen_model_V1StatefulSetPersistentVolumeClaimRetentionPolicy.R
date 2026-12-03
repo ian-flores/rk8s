@@ -3,35 +3,24 @@
 #' V1StatefulSetPersistentVolumeClaimRetentionPolicy
 #'
 #' StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs created from the StatefulSet VolumeClaimTemplates.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1StatefulSetPersistentVolumeClaimRetentionPolicy$new(when_deleted = NULL,
+#'   when_scaled = NULL)
+#' x <- V1StatefulSetPersistentVolumeClaimRetentionPolicy$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{when_deleted}}{String.}
+#'   \item{\code{when_scaled}}{String.}
+#' }
 #' @name V1StatefulSetPersistentVolumeClaimRetentionPolicy
 #' @noMd
-#' @export
-V1StatefulSetPersistentVolumeClaimRetentionPolicy <- R6::R6Class(
-  "V1StatefulSetPersistentVolumeClaimRetentionPolicy",
-  public = list(
-    `when_deleted` = NULL,
-    `when_scaled` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`when_deleted` = NULL, `when_scaled` = NULL) {
-      self$`when_deleted` <- `when_deleted`
-      self$`when_scaled` <- `when_scaled`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["whenDeleted"]] <- self$`when_deleted`
-      out[["whenScaled"]] <- self$`when_scaled`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1StatefulSetPersistentVolumeClaimRetentionPolicy$from_list <- function(x) {
-  V1StatefulSetPersistentVolumeClaimRetentionPolicy$new(
-    `when_deleted` = x[["whenDeleted"]],
-    `when_scaled` = x[["whenScaled"]]
-  )
-}
+V1StatefulSetPersistentVolumeClaimRetentionPolicy <- NULL
 

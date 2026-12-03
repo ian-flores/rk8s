@@ -3,33 +3,22 @@
 #' V1ForZone
 #'
 #' ForZone provides information about which zones should consume this endpoint.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ForZone$new(name = NULL)
+#' x <- V1ForZone$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1ForZone
 #' @noMd
-#' @export
-V1ForZone <- R6::R6Class(
-  "V1ForZone",
-  public = list(
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL) {
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ForZone$from_list <- function(x) {
-  V1ForZone$new(
-    `name` = x[["name"]]
-  )
-}
-
-V1ForZone$required_fields <- c("name")
+V1ForZone <- NULL
 

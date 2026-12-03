@@ -3,41 +3,24 @@
 #' V1APIGroupList
 #'
 #' APIGroupList is a list of APIGroup, to allow clients to discover the API at /apis.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1APIGroupList$new(api_version = NULL, groups = NULL, kind = NULL)
+#' x <- V1APIGroupList$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{groups}}{List of \link{V1APIGroup}. Required.}
+#'   \item{\code{kind}}{String.}
+#' }
 #' @name V1APIGroupList
 #' @noMd
-#' @export
-V1APIGroupList <- R6::R6Class(
-  "V1APIGroupList",
-  public = list(
-    `api_version` = NULL,
-    `groups` = NULL,
-    `kind` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `groups` = NULL, `kind` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`groups` <- `groups`
-      self$`kind` <- `kind`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["groups"]] <- if (!is.null(self$`groups`)) lapply(self$`groups`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["kind"]] <- self$`kind`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1APIGroupList$from_list <- function(x) {
-  V1APIGroupList$new(
-    `api_version` = x[["apiVersion"]],
-    `groups` = if (is.null(x[["groups"]])) NULL else lapply(x[["groups"]], V1APIGroup$from_list),
-    `kind` = x[["kind"]]
-  )
-}
-
-V1APIGroupList$required_fields <- c("groups")
+V1APIGroupList <- NULL
 

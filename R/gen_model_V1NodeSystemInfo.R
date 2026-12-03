@@ -3,69 +3,37 @@
 #' V1NodeSystemInfo
 #'
 #' NodeSystemInfo is a set of ids/uuids to uniquely identify the node.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NodeSystemInfo$new(architecture = NULL, boot_id = NULL,
+#'   container_runtime_version = NULL, kernel_version = NULL,
+#'   kube_proxy_version = NULL, kubelet_version = NULL, machine_id = NULL,
+#'   operating_system = NULL, os_image = NULL,
+#'   running_in_user_namespace = NULL, swap = NULL, system_uuid = NULL)
+#' x <- V1NodeSystemInfo$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{architecture}}{String. Required.}
+#'   \item{\code{boot_id}}{String. Required.}
+#'   \item{\code{container_runtime_version}}{String. Required.}
+#'   \item{\code{kernel_version}}{String. Required.}
+#'   \item{\code{kube_proxy_version}}{String. Required.}
+#'   \item{\code{kubelet_version}}{String. Required.}
+#'   \item{\code{machine_id}}{String. Required.}
+#'   \item{\code{operating_system}}{String. Required.}
+#'   \item{\code{os_image}}{String. Required.}
+#'   \item{\code{running_in_user_namespace}}{Logical.}
+#'   \item{\code{swap}}{\link{V1NodeSwapStatus}.}
+#'   \item{\code{system_uuid}}{String. Required.}
+#' }
 #' @name V1NodeSystemInfo
 #' @noMd
-#' @export
-V1NodeSystemInfo <- R6::R6Class(
-  "V1NodeSystemInfo",
-  public = list(
-    `architecture` = NULL,
-    `boot_id` = NULL,
-    `container_runtime_version` = NULL,
-    `kernel_version` = NULL,
-    `kube_proxy_version` = NULL,
-    `kubelet_version` = NULL,
-    `machine_id` = NULL,
-    `operating_system` = NULL,
-    `os_image` = NULL,
-    `system_uuid` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`architecture` = NULL, `boot_id` = NULL, `container_runtime_version` = NULL, `kernel_version` = NULL, `kube_proxy_version` = NULL, `kubelet_version` = NULL, `machine_id` = NULL, `operating_system` = NULL, `os_image` = NULL, `system_uuid` = NULL) {
-      self$`architecture` <- `architecture`
-      self$`boot_id` <- `boot_id`
-      self$`container_runtime_version` <- `container_runtime_version`
-      self$`kernel_version` <- `kernel_version`
-      self$`kube_proxy_version` <- `kube_proxy_version`
-      self$`kubelet_version` <- `kubelet_version`
-      self$`machine_id` <- `machine_id`
-      self$`operating_system` <- `operating_system`
-      self$`os_image` <- `os_image`
-      self$`system_uuid` <- `system_uuid`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["architecture"]] <- self$`architecture`
-      out[["bootID"]] <- self$`boot_id`
-      out[["containerRuntimeVersion"]] <- self$`container_runtime_version`
-      out[["kernelVersion"]] <- self$`kernel_version`
-      out[["kubeProxyVersion"]] <- self$`kube_proxy_version`
-      out[["kubeletVersion"]] <- self$`kubelet_version`
-      out[["machineID"]] <- self$`machine_id`
-      out[["operatingSystem"]] <- self$`operating_system`
-      out[["osImage"]] <- self$`os_image`
-      out[["systemUUID"]] <- self$`system_uuid`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NodeSystemInfo$from_list <- function(x) {
-  V1NodeSystemInfo$new(
-    `architecture` = x[["architecture"]],
-    `boot_id` = x[["bootID"]],
-    `container_runtime_version` = x[["containerRuntimeVersion"]],
-    `kernel_version` = x[["kernelVersion"]],
-    `kube_proxy_version` = x[["kubeProxyVersion"]],
-    `kubelet_version` = x[["kubeletVersion"]],
-    `machine_id` = x[["machineID"]],
-    `operating_system` = x[["operatingSystem"]],
-    `os_image` = x[["osImage"]],
-    `system_uuid` = x[["systemUUID"]]
-  )
-}
-
-V1NodeSystemInfo$required_fields <- c("machineID", "systemUUID", "bootID", "kernelVersion", "osImage", "containerRuntimeVersion", "kubeletVersion", "kubeProxyVersion", "operatingSystem", "architecture")
+V1NodeSystemInfo <- NULL
 

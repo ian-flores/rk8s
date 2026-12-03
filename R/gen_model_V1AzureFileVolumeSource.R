@@ -3,41 +3,25 @@
 #' V1AzureFileVolumeSource
 #'
 #' AzureFile represents an Azure File Service mount on the host and bind mount to the pod.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1AzureFileVolumeSource$new(read_only = NULL, secret_name = NULL,
+#'   share_name = NULL)
+#' x <- V1AzureFileVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{secret_name}}{String. Required.}
+#'   \item{\code{share_name}}{String. Required.}
+#' }
 #' @name V1AzureFileVolumeSource
 #' @noMd
-#' @export
-V1AzureFileVolumeSource <- R6::R6Class(
-  "V1AzureFileVolumeSource",
-  public = list(
-    `read_only` = NULL,
-    `secret_name` = NULL,
-    `share_name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`read_only` = NULL, `secret_name` = NULL, `share_name` = NULL) {
-      self$`read_only` <- `read_only`
-      self$`secret_name` <- `secret_name`
-      self$`share_name` <- `share_name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["readOnly"]] <- self$`read_only`
-      out[["secretName"]] <- self$`secret_name`
-      out[["shareName"]] <- self$`share_name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1AzureFileVolumeSource$from_list <- function(x) {
-  V1AzureFileVolumeSource$new(
-    `read_only` = x[["readOnly"]],
-    `secret_name` = x[["secretName"]],
-    `share_name` = x[["shareName"]]
-  )
-}
-
-V1AzureFileVolumeSource$required_fields <- c("secretName", "shareName")
+V1AzureFileVolumeSource <- NULL
 

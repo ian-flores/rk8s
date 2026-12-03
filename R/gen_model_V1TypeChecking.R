@@ -3,31 +3,24 @@
 #' V1TypeChecking
 #'
 #' TypeChecking contains results of type checking the expressions in the ValidatingAdmissionPolicy
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1TypeChecking$new(expression_warnings = NULL)
+#' x <- V1TypeChecking$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{expression_warnings}}{List of \link{V1ExpressionWarning}.}
+#' }
 #' @name V1TypeChecking
 #' @noMd
-#' @export
-V1TypeChecking <- R6::R6Class(
-  "V1TypeChecking",
-  public = list(
-    `expression_warnings` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`expression_warnings` = NULL) {
-      self$`expression_warnings` <- `expression_warnings`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["expressionWarnings"]] <- if (!is.null(self$`expression_warnings`)) lapply(self$`expression_warnings`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1TypeChecking$from_list <- function(x) {
-  V1TypeChecking$new(
-    `expression_warnings` = if (is.null(x[["expressionWarnings"]])) NULL else lapply(x[["expressionWarnings"]], V1ExpressionWarning$from_list)
-  )
-}
+V1TypeChecking <- NULL
 

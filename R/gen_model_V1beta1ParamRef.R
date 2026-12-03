@@ -3,43 +3,28 @@
 #' V1beta1ParamRef
 #'
 #' ParamRef describes how to locate the params to be used as input to expressions of rules applied by a policy binding.
+#'
+#' Added in Kubernetes 1.28; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1beta1ParamRef$new(name = NULL, namespace = NULL,
+#'   parameter_not_found_action = NULL, selector = NULL)
+#' x <- V1beta1ParamRef$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String.}
+#'   \item{\code{namespace}}{String.}
+#'   \item{\code{parameter_not_found_action}}{String.}
+#'   \item{\code{selector}}{\link{V1LabelSelector}.}
+#' }
 #' @name V1beta1ParamRef
 #' @noMd
-#' @export
-V1beta1ParamRef <- R6::R6Class(
-  "V1beta1ParamRef",
-  public = list(
-    `name` = NULL,
-    `namespace` = NULL,
-    `parameter_not_found_action` = NULL,
-    `selector` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `namespace` = NULL, `parameter_not_found_action` = NULL, `selector` = NULL) {
-      self$`name` <- `name`
-      self$`namespace` <- `namespace`
-      self$`parameter_not_found_action` <- `parameter_not_found_action`
-      self$`selector` <- `selector`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["namespace"]] <- self$`namespace`
-      out[["parameterNotFoundAction"]] <- self$`parameter_not_found_action`
-      out[["selector"]] <- if (!is.null(self$`selector`)) self$`selector`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1beta1ParamRef$from_list <- function(x) {
-  V1beta1ParamRef$new(
-    `name` = x[["name"]],
-    `namespace` = x[["namespace"]],
-    `parameter_not_found_action` = x[["parameterNotFoundAction"]],
-    `selector` = if (is.null(x[["selector"]])) NULL else V1LabelSelector$from_list(x[["selector"]])
-  )
-}
+V1beta1ParamRef <- NULL
 

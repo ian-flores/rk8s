@@ -82,6 +82,7 @@ reference:
   - list_kube_config_contexts
   - new_client_from_config
   - kube_token
+  - kube_version
   - Configuration
   - ApiClient
 
@@ -138,18 +139,21 @@ reference:
   desc: >
     One R6 class per API group and version, generated from the Kubernetes
     OpenAPI spec. Methods mirror the operation names of the official
-    Python client.
+    Python client; `rk8s_api_classes` describes their arguments.
   contents:
+  - rk8s_api_classes
   - matches("Api$")
 
 - title: Models
   desc: >
     R6 model classes for every Kubernetes object, generated from the
-    OpenAPI spec. Each has `$new()`, `$to_list()` and `$from_list()`.
+    OpenAPI spec. Each has `$new()`, `$to_list()` and `$from_list()`;
+    `rk8s_models` explains how they work.
   contents:
+  - rk8s_models
   - matches("^V[0-9]")
   - -matches("Api$")
-  - matches("^(Admissionregistration|Apiextensions|Apiregistration|Authentication|Core|Discovery|Events|Flowcontrol|Rbac|Storage)V1[A-Z]")
+  - matches("^(Admissionregistration|Apiextensions|Apiregistration|Authentication|Core|Discovery|Events|Flowcontrol|Rbac|Resource|Storage)V1[A-Z]")
   - -matches("Api$")
   - Info
   - IntOrString

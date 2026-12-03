@@ -4,56 +4,22 @@
 \alias{V1LocalObjectReference}
 \title{V1LocalObjectReference}
 \description{
-V1LocalObjectReference
-
-V1LocalObjectReference
-}
-\details{
 LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1LocalObjectReference-new}{\code{V1LocalObjectReference$new()}}
-\item \href{#method-V1LocalObjectReference-to_list}{\code{V1LocalObjectReference$to_list()}}
-\item \href{#method-V1LocalObjectReference-clone}{\code{V1LocalObjectReference$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1LocalObjectReference$new(name = NULL)
+x <- V1LocalObjectReference$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LocalObjectReference-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LocalObjectReference-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LocalObjectReference$new(name = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LocalObjectReference-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LocalObjectReference-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LocalObjectReference$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LocalObjectReference-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LocalObjectReference-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LocalObjectReference$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+  \item{\code{name}}{String.}
 }
 }
-}
+

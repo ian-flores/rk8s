@@ -3,31 +3,24 @@
 #' V1FlowSchemaStatus
 #'
 #' FlowSchemaStatus represents the current state of a FlowSchema.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1FlowSchemaStatus$new(conditions = NULL)
+#' x <- V1FlowSchemaStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{conditions}}{List of \link{V1FlowSchemaCondition}.}
+#' }
 #' @name V1FlowSchemaStatus
 #' @noMd
-#' @export
-V1FlowSchemaStatus <- R6::R6Class(
-  "V1FlowSchemaStatus",
-  public = list(
-    `conditions` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`conditions` = NULL) {
-      self$`conditions` <- `conditions`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1FlowSchemaStatus$from_list <- function(x) {
-  V1FlowSchemaStatus$new(
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1FlowSchemaCondition$from_list)
-  )
-}
+V1FlowSchemaStatus <- NULL
 

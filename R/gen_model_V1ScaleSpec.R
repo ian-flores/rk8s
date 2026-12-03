@@ -3,31 +3,22 @@
 #' V1ScaleSpec
 #'
 #' ScaleSpec describes the attributes of a scale subresource.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ScaleSpec$new(replicas = NULL)
+#' x <- V1ScaleSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{replicas}}{Integer.}
+#' }
 #' @name V1ScaleSpec
 #' @noMd
-#' @export
-V1ScaleSpec <- R6::R6Class(
-  "V1ScaleSpec",
-  public = list(
-    `replicas` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`replicas` = NULL) {
-      self$`replicas` <- `replicas`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["replicas"]] <- self$`replicas`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ScaleSpec$from_list <- function(x) {
-  V1ScaleSpec$new(
-    `replicas` = x[["replicas"]]
-  )
-}
+V1ScaleSpec <- NULL
 

@@ -3,31 +3,24 @@
 #' V1NodeFeatures
 #'
 #' NodeFeatures describes the set of features implemented by the CRI implementation. The features contained in the NodeFeatures should depend only on the cri implementation independent of runtime handlers.
+#'
+#' Added in Kubernetes 1.31; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NodeFeatures$new(supplemental_groups_policy = NULL)
+#' x <- V1NodeFeatures$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{supplemental_groups_policy}}{Logical.}
+#' }
 #' @name V1NodeFeatures
 #' @noMd
-#' @export
-V1NodeFeatures <- R6::R6Class(
-  "V1NodeFeatures",
-  public = list(
-    `supplemental_groups_policy` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`supplemental_groups_policy` = NULL) {
-      self$`supplemental_groups_policy` <- `supplemental_groups_policy`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["supplementalGroupsPolicy"]] <- self$`supplemental_groups_policy`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NodeFeatures$from_list <- function(x) {
-  V1NodeFeatures$new(
-    `supplemental_groups_policy` = x[["supplementalGroupsPolicy"]]
-  )
-}
+V1NodeFeatures <- NULL
 

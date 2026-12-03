@@ -4,61 +4,26 @@
 \alias{V1NetworkPolicySpec}
 \title{V1NetworkPolicySpec}
 \description{
-V1NetworkPolicySpec
-
-V1NetworkPolicySpec
-}
-\details{
 NetworkPolicySpec provides the specification of a NetworkPolicy
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1NetworkPolicySpec-new}{\code{V1NetworkPolicySpec$new()}}
-\item \href{#method-V1NetworkPolicySpec-to_list}{\code{V1NetworkPolicySpec$to_list()}}
-\item \href{#method-V1NetworkPolicySpec-clone}{\code{V1NetworkPolicySpec$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1NetworkPolicySpec$new(egress = NULL, ingress = NULL,
+  pod_selector = NULL, policy_types = NULL)
+x <- V1NetworkPolicySpec$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1NetworkPolicySpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1NetworkPolicySpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1NetworkPolicySpec$new(
-  egress = NULL,
-  ingress = NULL,
-  pod_selector = NULL,
-  policy_types = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1NetworkPolicySpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1NetworkPolicySpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1NetworkPolicySpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1NetworkPolicySpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1NetworkPolicySpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1NetworkPolicySpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{egress}}{List of \link{V1NetworkPolicyEgressRule}.}
+  \item{\code{ingress}}{List of \link{V1NetworkPolicyIngressRule}.}
+  \item{\code{pod_selector}}{\link{V1LabelSelector}.}
+  \item{\code{policy_types}}{List of strings.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

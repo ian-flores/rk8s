@@ -4,63 +4,28 @@
 \alias{V1CustomResourceColumnDefinition}
 \title{V1CustomResourceColumnDefinition}
 \description{
-V1CustomResourceColumnDefinition
-
-V1CustomResourceColumnDefinition
-}
-\details{
 CustomResourceColumnDefinition specifies a column for server side printing.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1CustomResourceColumnDefinition-new}{\code{V1CustomResourceColumnDefinition$new()}}
-\item \href{#method-V1CustomResourceColumnDefinition-to_list}{\code{V1CustomResourceColumnDefinition$to_list()}}
-\item \href{#method-V1CustomResourceColumnDefinition-clone}{\code{V1CustomResourceColumnDefinition$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1CustomResourceColumnDefinition$new(description = NULL, format = NULL,
+  json_path = NULL, name = NULL, priority = NULL, type = NULL)
+x <- V1CustomResourceColumnDefinition$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceColumnDefinition-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceColumnDefinition-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceColumnDefinition$new(
-  description = NULL,
-  format = NULL,
-  json_path = NULL,
-  name = NULL,
-  priority = NULL,
-  type = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceColumnDefinition-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceColumnDefinition-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceColumnDefinition$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceColumnDefinition-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceColumnDefinition-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceColumnDefinition$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{description}}{String.}
+  \item{\code{format}}{String.}
+  \item{\code{json_path}}{String. Required.}
+  \item{\code{name}}{String. Required.}
+  \item{\code{priority}}{Integer.}
+  \item{\code{type}}{String. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

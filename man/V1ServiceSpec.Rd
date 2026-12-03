@@ -4,77 +4,50 @@
 \alias{V1ServiceSpec}
 \title{V1ServiceSpec}
 \description{
-V1ServiceSpec
-
-V1ServiceSpec
-}
-\details{
 ServiceSpec describes the attributes that a user creates on a service.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ServiceSpec-new}{\code{V1ServiceSpec$new()}}
-\item \href{#method-V1ServiceSpec-to_list}{\code{V1ServiceSpec$to_list()}}
-\item \href{#method-V1ServiceSpec-clone}{\code{V1ServiceSpec$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ServiceSpec$new(allocate_load_balancer_node_ports = NULL,
+  cluster_ip = NULL, cluster_i_ps = NULL, external_i_ps = NULL,
+  external_name = NULL, external_traffic_policy = NULL,
+  health_check_node_port = NULL, internal_traffic_policy = NULL,
+  ip_families = NULL, ip_family_policy = NULL,
+  load_balancer_class = NULL, load_balancer_ip = NULL,
+  load_balancer_source_ranges = NULL, ports = NULL,
+  publish_not_ready_addresses = NULL, selector = NULL,
+  session_affinity = NULL, session_affinity_config = NULL,
+  traffic_distribution = NULL, type = NULL)
+x <- V1ServiceSpec$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ServiceSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ServiceSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ServiceSpec$new(
-  allocate_load_balancer_node_ports = NULL,
-  cluster_ip = NULL,
-  cluster_i_ps = NULL,
-  external_i_ps = NULL,
-  external_name = NULL,
-  external_traffic_policy = NULL,
-  health_check_node_port = NULL,
-  internal_traffic_policy = NULL,
-  ip_families = NULL,
-  ip_family_policy = NULL,
-  load_balancer_class = NULL,
-  load_balancer_ip = NULL,
-  load_balancer_source_ranges = NULL,
-  ports = NULL,
-  publish_not_ready_addresses = NULL,
-  selector = NULL,
-  session_affinity = NULL,
-  session_affinity_config = NULL,
-  traffic_distribution = NULL,
-  type = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ServiceSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ServiceSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ServiceSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ServiceSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ServiceSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ServiceSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{allocate_load_balancer_node_ports}}{Logical.}
+  \item{\code{cluster_ip}}{String.}
+  \item{\code{cluster_i_ps}}{List of strings.}
+  \item{\code{external_i_ps}}{List of strings.}
+  \item{\code{external_name}}{String.}
+  \item{\code{external_traffic_policy}}{String.}
+  \item{\code{health_check_node_port}}{Integer.}
+  \item{\code{internal_traffic_policy}}{String.}
+  \item{\code{ip_families}}{List of strings.}
+  \item{\code{ip_family_policy}}{String.}
+  \item{\code{load_balancer_class}}{String.}
+  \item{\code{load_balancer_ip}}{String.}
+  \item{\code{load_balancer_source_ranges}}{List of strings.}
+  \item{\code{ports}}{List of \link{V1ServicePort}.}
+  \item{\code{publish_not_ready_addresses}}{Logical.}
+  \item{\code{selector}}{Named list of strings.}
+  \item{\code{session_affinity}}{String.}
+  \item{\code{session_affinity_config}}{\link{V1SessionAffinityConfig}.}
+  \item{\code{traffic_distribution}}{String.}
+  \item{\code{type}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

@@ -3,35 +3,23 @@
 #' V1ResourceQuotaStatus
 #'
 #' ResourceQuotaStatus defines the enforced hard limits and observed use.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ResourceQuotaStatus$new(hard = NULL, used = NULL)
+#' x <- V1ResourceQuotaStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{hard}}{Named list of \link{Quantity}.}
+#'   \item{\code{used}}{Named list of \link{Quantity}.}
+#' }
 #' @name V1ResourceQuotaStatus
 #' @noMd
-#' @export
-V1ResourceQuotaStatus <- R6::R6Class(
-  "V1ResourceQuotaStatus",
-  public = list(
-    `hard` = NULL,
-    `used` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`hard` = NULL, `used` = NULL) {
-      self$`hard` <- `hard`
-      self$`used` <- `used`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["hard"]] <- if (!is.null(self$`hard`)) lapply(self$`hard`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["used"]] <- if (!is.null(self$`used`)) lapply(self$`used`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ResourceQuotaStatus$from_list <- function(x) {
-  V1ResourceQuotaStatus$new(
-    `hard` = if (is.null(x[["hard"]])) NULL else lapply(x[["hard"]], Quantity$from_list),
-    `used` = if (is.null(x[["used"]])) NULL else lapply(x[["used"]], Quantity$from_list)
-  )
-}
+V1ResourceQuotaStatus <- NULL
 

@@ -4,56 +4,23 @@
 \alias{V1LocalVolumeSource}
 \title{V1LocalVolumeSource}
 \description{
-V1LocalVolumeSource
+Local represents directly-attached storage with node affinity
+}
+\section{Constructor}{
 
-V1LocalVolumeSource
+\preformatted{
+V1LocalVolumeSource$new(fs_type = NULL, path = NULL)
+x <- V1LocalVolumeSource$from_list(list(...))
+x$to_list()
 }
-\details{
-Local represents directly-attached storage with node affinity (Beta feature)
-}
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1LocalVolumeSource-new}{\code{V1LocalVolumeSource$new()}}
-\item \href{#method-V1LocalVolumeSource-to_list}{\code{V1LocalVolumeSource$to_list()}}
-\item \href{#method-V1LocalVolumeSource-clone}{\code{V1LocalVolumeSource$clone()}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LocalVolumeSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LocalVolumeSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LocalVolumeSource$new(fs_type = NULL, path = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LocalVolumeSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LocalVolumeSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LocalVolumeSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LocalVolumeSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LocalVolumeSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LocalVolumeSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{fs_type}}{String.}
+  \item{\code{path}}{String. Required.}
 }
 }
+

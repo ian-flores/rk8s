@@ -4,56 +4,23 @@
 \alias{V1PodDNSConfigOption}
 \title{V1PodDNSConfigOption}
 \description{
-V1PodDNSConfigOption
-
-V1PodDNSConfigOption
-}
-\details{
 PodDNSConfigOption defines DNS resolver options of a pod.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1PodDNSConfigOption-new}{\code{V1PodDNSConfigOption$new()}}
-\item \href{#method-V1PodDNSConfigOption-to_list}{\code{V1PodDNSConfigOption$to_list()}}
-\item \href{#method-V1PodDNSConfigOption-clone}{\code{V1PodDNSConfigOption$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1PodDNSConfigOption$new(name = NULL, value = NULL)
+x <- V1PodDNSConfigOption$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodDNSConfigOption-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodDNSConfigOption-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodDNSConfigOption$new(name = NULL, value = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodDNSConfigOption-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodDNSConfigOption-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodDNSConfigOption$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodDNSConfigOption-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodDNSConfigOption-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodDNSConfigOption$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{name}}{String.}
+  \item{\code{value}}{String.}
 }
 }
+

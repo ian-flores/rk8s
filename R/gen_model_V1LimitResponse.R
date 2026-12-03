@@ -3,37 +3,25 @@
 #' V1LimitResponse
 #'
 #' LimitResponse defines how to handle requests that can not be executed right now.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1LimitResponse$new(queuing = NULL, type = NULL)
+#' x <- V1LimitResponse$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{queuing}}{\link{V1QueuingConfiguration}.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1LimitResponse
 #' @noMd
-#' @export
-V1LimitResponse <- R6::R6Class(
-  "V1LimitResponse",
-  public = list(
-    `queuing` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`queuing` = NULL, `type` = NULL) {
-      self$`queuing` <- `queuing`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["queuing"]] <- if (!is.null(self$`queuing`)) self$`queuing`$to_list() else NULL
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1LimitResponse$from_list <- function(x) {
-  V1LimitResponse$new(
-    `queuing` = if (is.null(x[["queuing"]])) NULL else V1QueuingConfiguration$from_list(x[["queuing"]]),
-    `type` = x[["type"]]
-  )
-}
-
-V1LimitResponse$required_fields <- c("type")
+V1LimitResponse <- NULL
 

@@ -2,38 +2,24 @@
 
 #' V1LocalVolumeSource
 #'
-#' Local represents directly-attached storage with node affinity (Beta feature)
+#' Local represents directly-attached storage with node affinity
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1LocalVolumeSource$new(fs_type = NULL, path = NULL)
+#' x <- V1LocalVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{path}}{String. Required.}
+#' }
 #' @name V1LocalVolumeSource
 #' @noMd
-#' @export
-V1LocalVolumeSource <- R6::R6Class(
-  "V1LocalVolumeSource",
-  public = list(
-    `fs_type` = NULL,
-    `path` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`fs_type` = NULL, `path` = NULL) {
-      self$`fs_type` <- `fs_type`
-      self$`path` <- `path`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["fsType"]] <- self$`fs_type`
-      out[["path"]] <- self$`path`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1LocalVolumeSource$from_list <- function(x) {
-  V1LocalVolumeSource$new(
-    `fs_type` = x[["fsType"]],
-    `path` = x[["path"]]
-  )
-}
-
-V1LocalVolumeSource$required_fields <- c("path")
+V1LocalVolumeSource <- NULL
 

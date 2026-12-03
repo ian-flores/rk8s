@@ -3,31 +3,22 @@
 #' V1VolumeNodeResources
 #'
 #' VolumeNodeResources is a set of resource limits for scheduling of volumes.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1VolumeNodeResources$new(count = NULL)
+#' x <- V1VolumeNodeResources$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{count}}{Integer.}
+#' }
 #' @name V1VolumeNodeResources
 #' @noMd
-#' @export
-V1VolumeNodeResources <- R6::R6Class(
-  "V1VolumeNodeResources",
-  public = list(
-    `count` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`count` = NULL) {
-      self$`count` <- `count`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["count"]] <- self$`count`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1VolumeNodeResources$from_list <- function(x) {
-  V1VolumeNodeResources$new(
-    `count` = x[["count"]]
-  )
-}
+V1VolumeNodeResources <- NULL
 

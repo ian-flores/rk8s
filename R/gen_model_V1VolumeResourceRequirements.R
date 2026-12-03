@@ -3,35 +3,25 @@
 #' V1VolumeResourceRequirements
 #'
 #' VolumeResourceRequirements describes the storage resource requirements for a volume.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1VolumeResourceRequirements$new(limits = NULL, requests = NULL)
+#' x <- V1VolumeResourceRequirements$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{limits}}{Named list of \link{Quantity}.}
+#'   \item{\code{requests}}{Named list of \link{Quantity}.}
+#' }
 #' @name V1VolumeResourceRequirements
 #' @noMd
-#' @export
-V1VolumeResourceRequirements <- R6::R6Class(
-  "V1VolumeResourceRequirements",
-  public = list(
-    `limits` = NULL,
-    `requests` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`limits` = NULL, `requests` = NULL) {
-      self$`limits` <- `limits`
-      self$`requests` <- `requests`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["limits"]] <- if (!is.null(self$`limits`)) lapply(self$`limits`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["requests"]] <- if (!is.null(self$`requests`)) lapply(self$`requests`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1VolumeResourceRequirements$from_list <- function(x) {
-  V1VolumeResourceRequirements$new(
-    `limits` = if (is.null(x[["limits"]])) NULL else lapply(x[["limits"]], Quantity$from_list),
-    `requests` = if (is.null(x[["requests"]])) NULL else lapply(x[["requests"]], Quantity$from_list)
-  )
-}
+V1VolumeResourceRequirements <- NULL
 

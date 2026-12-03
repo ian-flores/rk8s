@@ -3,49 +3,27 @@
 #' V1LocalSubjectAccessReview
 #'
 #' LocalSubjectAccessReview checks whether or not a user or group can perform an action in a given namespace. Having a namespace scoped resource makes it much easier to grant namespace scoped policy that includes permissions checking.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1LocalSubjectAccessReview$new(api_version = NULL, kind = NULL,
+#'   metadata = NULL, spec = NULL, status = NULL)
+#' x <- V1LocalSubjectAccessReview$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#'   \item{\code{spec}}{\link{V1SubjectAccessReviewSpec}. Required.}
+#'   \item{\code{status}}{\link{V1SubjectAccessReviewStatus}.}
+#' }
 #' @name V1LocalSubjectAccessReview
 #' @noMd
-#' @export
-V1LocalSubjectAccessReview <- R6::R6Class(
-  "V1LocalSubjectAccessReview",
-  public = list(
-    `api_version` = NULL,
-    `kind` = NULL,
-    `metadata` = NULL,
-    `spec` = NULL,
-    `status` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `kind` = NULL, `metadata` = NULL, `spec` = NULL, `status` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`kind` <- `kind`
-      self$`metadata` <- `metadata`
-      self$`spec` <- `spec`
-      self$`status` <- `status`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["kind"]] <- self$`kind`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["spec"]] <- if (!is.null(self$`spec`)) self$`spec`$to_list() else NULL
-      out[["status"]] <- if (!is.null(self$`status`)) self$`status`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1LocalSubjectAccessReview$from_list <- function(x) {
-  V1LocalSubjectAccessReview$new(
-    `api_version` = x[["apiVersion"]],
-    `kind` = x[["kind"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]]),
-    `spec` = if (is.null(x[["spec"]])) NULL else V1SubjectAccessReviewSpec$from_list(x[["spec"]]),
-    `status` = if (is.null(x[["status"]])) NULL else V1SubjectAccessReviewStatus$from_list(x[["status"]])
-  )
-}
-
-V1LocalSubjectAccessReview$required_fields <- c("spec")
+V1LocalSubjectAccessReview <- NULL
 

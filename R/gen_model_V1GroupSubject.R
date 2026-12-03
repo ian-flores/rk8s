@@ -3,33 +3,24 @@
 #' V1GroupSubject
 #'
 #' GroupSubject holds detailed information for group-kind subject.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1GroupSubject$new(name = NULL)
+#' x <- V1GroupSubject$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1GroupSubject
 #' @noMd
-#' @export
-V1GroupSubject <- R6::R6Class(
-  "V1GroupSubject",
-  public = list(
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL) {
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1GroupSubject$from_list <- function(x) {
-  V1GroupSubject$new(
-    `name` = x[["name"]]
-  )
-}
-
-V1GroupSubject$required_fields <- c("name")
+V1GroupSubject <- NULL
 

@@ -3,45 +3,27 @@
 #' V1HorizontalPodAutoscalerSpec
 #'
 #' specification of a horizontal pod autoscaler.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1HorizontalPodAutoscalerSpec$new(max_replicas = NULL,
+#'   min_replicas = NULL, scale_target_ref = NULL,
+#'   target_cpu_utilization_percentage = NULL)
+#' x <- V1HorizontalPodAutoscalerSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{max_replicas}}{Integer. Required.}
+#'   \item{\code{min_replicas}}{Integer.}
+#'   \item{\code{scale_target_ref}}{\link{V1CrossVersionObjectReference}. Required.}
+#'   \item{\code{target_cpu_utilization_percentage}}{Integer.}
+#' }
 #' @name V1HorizontalPodAutoscalerSpec
 #' @noMd
-#' @export
-V1HorizontalPodAutoscalerSpec <- R6::R6Class(
-  "V1HorizontalPodAutoscalerSpec",
-  public = list(
-    `max_replicas` = NULL,
-    `min_replicas` = NULL,
-    `scale_target_ref` = NULL,
-    `target_cpu_utilization_percentage` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`max_replicas` = NULL, `min_replicas` = NULL, `scale_target_ref` = NULL, `target_cpu_utilization_percentage` = NULL) {
-      self$`max_replicas` <- `max_replicas`
-      self$`min_replicas` <- `min_replicas`
-      self$`scale_target_ref` <- `scale_target_ref`
-      self$`target_cpu_utilization_percentage` <- `target_cpu_utilization_percentage`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["maxReplicas"]] <- self$`max_replicas`
-      out[["minReplicas"]] <- self$`min_replicas`
-      out[["scaleTargetRef"]] <- if (!is.null(self$`scale_target_ref`)) self$`scale_target_ref`$to_list() else NULL
-      out[["targetCPUUtilizationPercentage"]] <- self$`target_cpu_utilization_percentage`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1HorizontalPodAutoscalerSpec$from_list <- function(x) {
-  V1HorizontalPodAutoscalerSpec$new(
-    `max_replicas` = x[["maxReplicas"]],
-    `min_replicas` = x[["minReplicas"]],
-    `scale_target_ref` = if (is.null(x[["scaleTargetRef"]])) NULL else V1CrossVersionObjectReference$from_list(x[["scaleTargetRef"]]),
-    `target_cpu_utilization_percentage` = x[["targetCPUUtilizationPercentage"]]
-  )
-}
-
-V1HorizontalPodAutoscalerSpec$required_fields <- c("scaleTargetRef", "maxReplicas")
+V1HorizontalPodAutoscalerSpec <- NULL
 

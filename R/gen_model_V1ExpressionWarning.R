@@ -3,37 +3,25 @@
 #' V1ExpressionWarning
 #'
 #' ExpressionWarning is a warning information that targets a specific expression.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ExpressionWarning$new(field_ref = NULL, warning = NULL)
+#' x <- V1ExpressionWarning$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{field_ref}}{String. Required.}
+#'   \item{\code{warning}}{String. Required.}
+#' }
 #' @name V1ExpressionWarning
 #' @noMd
-#' @export
-V1ExpressionWarning <- R6::R6Class(
-  "V1ExpressionWarning",
-  public = list(
-    `field_ref` = NULL,
-    `warning` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`field_ref` = NULL, `warning` = NULL) {
-      self$`field_ref` <- `field_ref`
-      self$`warning` <- `warning`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["fieldRef"]] <- self$`field_ref`
-      out[["warning"]] <- self$`warning`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ExpressionWarning$from_list <- function(x) {
-  V1ExpressionWarning$new(
-    `field_ref` = x[["fieldRef"]],
-    `warning` = x[["warning"]]
-  )
-}
-
-V1ExpressionWarning$required_fields <- c("fieldRef", "warning")
+V1ExpressionWarning <- NULL
 

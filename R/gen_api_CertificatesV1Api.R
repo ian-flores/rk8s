@@ -2,384 +2,360 @@
 
 #' CertificatesV1Api
 #'
-#' Typed Kubernetes API client for the `CertificatesV1` surface. See generated methods for available operations.
+#' Typed client for the \code{CertificatesV1} operations of the Kubernetes API.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' api <- CertificatesV1Api$new(api_client = ApiClient$new())
+#' }
+#' See \link{rk8s_api_classes} for the arguments the methods share.
+#'
+#' @section Methods:
+#' \subsection{get_api_resources()}{
+#' Get available resources
+#' \preformatted{
+#' api$get_api_resources()
+#' }
+#' }
+#' \subsection{list_certificate_signing_request()}{
+#' List or watch objects of kind CertificateSigningRequest
+#' \preformatted{
+#' api$list_certificate_signing_request(pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_certificate_signing_request()}{
+#' Create a CertificateSigningRequest
+#' \preformatted{
+#' api$create_certificate_signing_request(body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_certificate_signing_request()}{
+#' Delete collection of CertificateSigningRequest
+#' \preformatted{
+#' api$delete_collection_certificate_signing_request(pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_certificate_signing_request()}{
+#' Read the specified CertificateSigningRequest
+#' \preformatted{
+#' api$read_certificate_signing_request(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_certificate_signing_request()}{
+#' Replace the specified CertificateSigningRequest
+#' \preformatted{
+#' api$replace_certificate_signing_request(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_certificate_signing_request()}{
+#' Partially update the specified CertificateSigningRequest
+#' \preformatted{
+#' api$patch_certificate_signing_request(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_certificate_signing_request()}{
+#' Delete a CertificateSigningRequest
+#' \preformatted{
+#' api$delete_certificate_signing_request(name, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_certificate_signing_request_approval()}{
+#' Read approval of the specified CertificateSigningRequest
+#' \preformatted{
+#' api$read_certificate_signing_request_approval(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_certificate_signing_request_approval()}{
+#' Replace approval of the specified CertificateSigningRequest
+#' \preformatted{
+#' api$replace_certificate_signing_request_approval(name, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_certificate_signing_request_approval()}{
+#' Partially update approval of the specified CertificateSigningRequest
+#' \preformatted{
+#' api$patch_certificate_signing_request_approval(name, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{read_certificate_signing_request_status()}{
+#' Read status of the specified CertificateSigningRequest
+#' \preformatted{
+#' api$read_certificate_signing_request_status(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_certificate_signing_request_status()}{
+#' Replace status of the specified CertificateSigningRequest
+#' \preformatted{
+#' api$replace_certificate_signing_request_status(name, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_certificate_signing_request_status()}{
+#' Partially update status of the specified CertificateSigningRequest
+#' \preformatted{
+#' api$patch_certificate_signing_request_status(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_cluster_trust_bundle()}{
+#' List or watch objects of kind ClusterTrustBundle. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$list_cluster_trust_bundle(pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_cluster_trust_bundle()}{
+#' Create a ClusterTrustBundle. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$create_cluster_trust_bundle(body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_cluster_trust_bundle()}{
+#' Delete collection of ClusterTrustBundle. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$delete_collection_cluster_trust_bundle(pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_cluster_trust_bundle()}{
+#' Read the specified ClusterTrustBundle. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$read_cluster_trust_bundle(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_cluster_trust_bundle()}{
+#' Replace the specified ClusterTrustBundle. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$replace_cluster_trust_bundle(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_cluster_trust_bundle()}{
+#' Partially update the specified ClusterTrustBundle. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$patch_cluster_trust_bundle(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_cluster_trust_bundle()}{
+#' Delete a ClusterTrustBundle. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$delete_cluster_trust_bundle(name, pretty = NULL, dry_run = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_pod_certificate_request()}{
+#' List or watch objects of kind PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$list_namespaced_pod_certificate_request(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_pod_certificate_request()}{
+#' Create a PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$create_namespaced_pod_certificate_request(namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_pod_certificate_request()}{
+#' Delete collection of PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$delete_collection_namespaced_pod_certificate_request(namespace,
+#'   pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_pod_certificate_request()}{
+#' Read the specified PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$read_namespaced_pod_certificate_request(name, namespace,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_pod_certificate_request()}{
+#' Replace the specified PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$replace_namespaced_pod_certificate_request(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_pod_certificate_request()}{
+#' Partially update the specified PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$patch_namespaced_pod_certificate_request(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_pod_certificate_request()}{
+#' Delete a PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$delete_namespaced_pod_certificate_request(name, namespace,
+#'   pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_pod_certificate_request_status()}{
+#' Read status of the specified PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$read_namespaced_pod_certificate_request_status(name, namespace,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_pod_certificate_request_status()}{
+#' Replace status of the specified PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$replace_namespaced_pod_certificate_request_status(name, namespace,
+#'   body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_pod_certificate_request_status()}{
+#' Partially update status of the specified PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$patch_namespaced_pod_certificate_request_status(name, namespace,
+#'   body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_pod_certificate_request_for_all_namespaces()}{
+#' List or watch objects of kind PodCertificateRequest. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$list_pod_certificate_request_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_certificate_signing_request_list()}{
+#' Watch individual changes to a list of CertificateSigningRequest. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_certificate_signing_request_list(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_certificate_signing_request()}{
+#' Watch changes to an object of kind CertificateSigningRequest. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_certificate_signing_request(name,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_cluster_trust_bundle_list()}{
+#' Watch individual changes to a list of ClusterTrustBundle. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$watch_cluster_trust_bundle_list(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_cluster_trust_bundle()}{
+#' Watch changes to an object of kind ClusterTrustBundle. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$watch_cluster_trust_bundle(name, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_pod_certificate_request_list()}{
+#' Watch individual changes to a list of PodCertificateRequest. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$watch_namespaced_pod_certificate_request_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_pod_certificate_request()}{
+#' Watch changes to an object of kind PodCertificateRequest. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$watch_namespaced_pod_certificate_request(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_pod_certificate_request_list_for_all_namespaces()}{
+#' Watch individual changes to a list of PodCertificateRequest. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.37.
+#' \preformatted{
+#' api$watch_pod_certificate_request_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
 #' @name CertificatesV1Api
 #' @noMd
-#' @export
-CertificatesV1Api <- R6::R6Class(
-  "CertificatesV1Api",
-  public = list(
-    #' @field api_client The backing [ApiClient].
-    api_client = NULL,
-    #' @description
-    #' @param api_client An [ApiClient].
-    initialize = function(api_client = ApiClient$new()) {
-      self$api_client <- api_client
-    }
-    ,
-    #' getCertificatesV1APIResources
-    #' get available resources
-    get_api_resources = function() {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/",
-        method = "GET",
-        path_params = list(),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1APIResourceList",
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCertificatesV1CertificateSigningRequest
-    #' list or watch objects of kind CertificateSigningRequest
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_certificate_signing_request = function(pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1CertificateSigningRequestList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCertificatesV1CertificateSigningRequest
-    #' create a CertificateSigningRequest
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_certificate_signing_request = function(body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests",
-        method = "POST",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CertificateSigningRequest",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCertificatesV1CollectionCertificateSigningRequest
-    #' delete collection of CertificateSigningRequest
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_certificate_signing_request = function(pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests",
-        method = "DELETE",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCertificatesV1CertificateSigningRequest
-    #' read the specified CertificateSigningRequest
-    #' @param name
-    #' @param pretty = NULL
-    read_certificate_signing_request = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1CertificateSigningRequest",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCertificatesV1CertificateSigningRequest
-    #' replace the specified CertificateSigningRequest
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_certificate_signing_request = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests/{name}",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CertificateSigningRequest",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCertificatesV1CertificateSigningRequest
-    #' partially update the specified CertificateSigningRequest
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_certificate_signing_request = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CertificateSigningRequest",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCertificatesV1CertificateSigningRequest
-    #' delete a CertificateSigningRequest
-    #' @param name
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_certificate_signing_request = function(name, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCertificatesV1CertificateSigningRequestApproval
-    #' read approval of the specified CertificateSigningRequest
-    #' @param name
-    #' @param pretty = NULL
-    read_certificate_signing_request_approval = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests/{name}/approval",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1CertificateSigningRequest",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCertificatesV1CertificateSigningRequestApproval
-    #' replace approval of the specified CertificateSigningRequest
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_certificate_signing_request_approval = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests/{name}/approval",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CertificateSigningRequest",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCertificatesV1CertificateSigningRequestApproval
-    #' partially update approval of the specified CertificateSigningRequest
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_certificate_signing_request_approval = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests/{name}/approval",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CertificateSigningRequest",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCertificatesV1CertificateSigningRequestStatus
-    #' read status of the specified CertificateSigningRequest
-    #' @param name
-    #' @param pretty = NULL
-    read_certificate_signing_request_status = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1CertificateSigningRequest",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCertificatesV1CertificateSigningRequestStatus
-    #' replace status of the specified CertificateSigningRequest
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_certificate_signing_request_status = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CertificateSigningRequest",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCertificatesV1CertificateSigningRequestStatus
-    #' partially update status of the specified CertificateSigningRequest
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_certificate_signing_request_status = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/certificatesigningrequests/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CertificateSigningRequest",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCertificatesV1CertificateSigningRequestList
-    #' watch individual changes to a list of CertificateSigningRequest. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_certificate_signing_request_list = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/watch/certificatesigningrequests",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCertificatesV1CertificateSigningRequest
-    #' watch changes to an object of kind CertificateSigningRequest. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_certificate_signing_request = function(name, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/v1/watch/certificatesigningrequests/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-  )
-)
+NULL
+
+CertificatesV1Api <- NULL
 

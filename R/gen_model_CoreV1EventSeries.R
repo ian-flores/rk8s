@@ -3,35 +3,23 @@
 #' CoreV1EventSeries
 #'
 #' EventSeries contain information on series of events, i.e. thing that was/is happening continuously for some time.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' CoreV1EventSeries$new(count = NULL, last_observed_time = NULL)
+#' x <- CoreV1EventSeries$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{count}}{Integer.}
+#'   \item{\code{last_observed_time}}{\link{V1MicroTime}.}
+#' }
 #' @name CoreV1EventSeries
 #' @noMd
-#' @export
-CoreV1EventSeries <- R6::R6Class(
-  "CoreV1EventSeries",
-  public = list(
-    `count` = NULL,
-    `last_observed_time` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`count` = NULL, `last_observed_time` = NULL) {
-      self$`count` <- `count`
-      self$`last_observed_time` <- `last_observed_time`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["count"]] <- self$`count`
-      out[["lastObservedTime"]] <- if (!is.null(self$`last_observed_time`)) self$`last_observed_time`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-CoreV1EventSeries$from_list <- function(x) {
-  CoreV1EventSeries$new(
-    `count` = x[["count"]],
-    `last_observed_time` = if (is.null(x[["lastObservedTime"]])) NULL else V1MicroTime$from_list(x[["lastObservedTime"]])
-  )
-}
+CoreV1EventSeries <- NULL
 

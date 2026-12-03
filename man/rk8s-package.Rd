@@ -20,9 +20,10 @@ discovery; see \code{\link[=kube_resources]{kube_resources()}}.
 \code{\link[=run_as_leader]{run_as_leader()}}, and a \link{Manager} that runs reconcile functions.
 \code{\link[=use_operator]{use_operator()}} writes an operator project to start from.
 \item Typed API classes (\code{CoreV1Api}, ...) and model classes (\code{V1Pod}, ...)
-generated from the Kubernetes 1.31 OpenAPI specification, with method
-names matching the official Python client. Newer API groups are
-reachable through the verbs and \link{DynamicClient}.
+generated from the Kubernetes 1.37 OpenAPI specification, with method
+names matching the official Python client; see \link{rk8s_models}. API
+groups they don't cover are reachable through the verbs and
+\link{DynamicClient}.
 }
 
 Connection settings come from a kubeconfig (\code{\link[=load_kube_config]{load_kube_config()}}) or the

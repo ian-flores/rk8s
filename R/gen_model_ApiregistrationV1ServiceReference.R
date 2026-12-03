@@ -3,39 +3,25 @@
 #' ApiregistrationV1ServiceReference
 #'
 #' ServiceReference holds a reference to Service.legacy.k8s.io
+#'
+#' @section Constructor:
+#' \preformatted{
+#' ApiregistrationV1ServiceReference$new(name = NULL, namespace = NULL,
+#'   port = NULL)
+#' x <- ApiregistrationV1ServiceReference$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String.}
+#'   \item{\code{namespace}}{String.}
+#'   \item{\code{port}}{Integer.}
+#' }
 #' @name ApiregistrationV1ServiceReference
 #' @noMd
-#' @export
-ApiregistrationV1ServiceReference <- R6::R6Class(
-  "ApiregistrationV1ServiceReference",
-  public = list(
-    `name` = NULL,
-    `namespace` = NULL,
-    `port` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `namespace` = NULL, `port` = NULL) {
-      self$`name` <- `name`
-      self$`namespace` <- `namespace`
-      self$`port` <- `port`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["namespace"]] <- self$`namespace`
-      out[["port"]] <- self$`port`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-ApiregistrationV1ServiceReference$from_list <- function(x) {
-  ApiregistrationV1ServiceReference$new(
-    `name` = x[["name"]],
-    `namespace` = x[["namespace"]],
-    `port` = x[["port"]]
-  )
-}
+ApiregistrationV1ServiceReference <- NULL
 

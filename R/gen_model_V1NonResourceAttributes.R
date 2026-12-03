@@ -3,35 +3,23 @@
 #' V1NonResourceAttributes
 #'
 #' NonResourceAttributes includes the authorization attributes available for non-resource requests to the Authorizer interface
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NonResourceAttributes$new(path = NULL, verb = NULL)
+#' x <- V1NonResourceAttributes$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{path}}{String.}
+#'   \item{\code{verb}}{String.}
+#' }
 #' @name V1NonResourceAttributes
 #' @noMd
-#' @export
-V1NonResourceAttributes <- R6::R6Class(
-  "V1NonResourceAttributes",
-  public = list(
-    `path` = NULL,
-    `verb` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`path` = NULL, `verb` = NULL) {
-      self$`path` <- `path`
-      self$`verb` <- `verb`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["path"]] <- self$`path`
-      out[["verb"]] <- self$`verb`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NonResourceAttributes$from_list <- function(x) {
-  V1NonResourceAttributes$new(
-    `path` = x[["path"]],
-    `verb` = x[["verb"]]
-  )
-}
+V1NonResourceAttributes <- NULL
 

@@ -4,56 +4,22 @@
 \alias{V1DownwardAPIProjection}
 \title{V1DownwardAPIProjection}
 \description{
-V1DownwardAPIProjection
-
-V1DownwardAPIProjection
-}
-\details{
 Represents downward API info for projecting into a projected volume. Note that this is identical to a downwardAPI volume source without the default mode.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1DownwardAPIProjection-new}{\code{V1DownwardAPIProjection$new()}}
-\item \href{#method-V1DownwardAPIProjection-to_list}{\code{V1DownwardAPIProjection$to_list()}}
-\item \href{#method-V1DownwardAPIProjection-clone}{\code{V1DownwardAPIProjection$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1DownwardAPIProjection$new(items = NULL)
+x <- V1DownwardAPIProjection$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1DownwardAPIProjection-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1DownwardAPIProjection-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1DownwardAPIProjection$new(items = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1DownwardAPIProjection-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1DownwardAPIProjection-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1DownwardAPIProjection$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1DownwardAPIProjection-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1DownwardAPIProjection-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1DownwardAPIProjection$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+  \item{\code{items}}{List of \link{V1DownwardAPIVolumeFile}.}
 }
 }
-}
+

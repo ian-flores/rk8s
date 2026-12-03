@@ -5,43 +5,29 @@
 #' LimitedPriorityLevelConfiguration specifies how to handle requests that are subject to limits. It addresses two issues:
 #'   - How are requests for this priority level limited?
 #'   - What should be done with requests that exceed the limit?
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1LimitedPriorityLevelConfiguration$new(borrowing_limit_percent = NULL,
+#'   lendable_percent = NULL, limit_response = NULL,
+#'   nominal_concurrency_shares = NULL)
+#' x <- V1LimitedPriorityLevelConfiguration$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{borrowing_limit_percent}}{Integer.}
+#'   \item{\code{lendable_percent}}{Integer.}
+#'   \item{\code{limit_response}}{\link{V1LimitResponse}. Required.}
+#'   \item{\code{nominal_concurrency_shares}}{Integer.}
+#' }
 #' @name V1LimitedPriorityLevelConfiguration
 #' @noMd
-#' @export
-V1LimitedPriorityLevelConfiguration <- R6::R6Class(
-  "V1LimitedPriorityLevelConfiguration",
-  public = list(
-    `borrowing_limit_percent` = NULL,
-    `lendable_percent` = NULL,
-    `limit_response` = NULL,
-    `nominal_concurrency_shares` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`borrowing_limit_percent` = NULL, `lendable_percent` = NULL, `limit_response` = NULL, `nominal_concurrency_shares` = NULL) {
-      self$`borrowing_limit_percent` <- `borrowing_limit_percent`
-      self$`lendable_percent` <- `lendable_percent`
-      self$`limit_response` <- `limit_response`
-      self$`nominal_concurrency_shares` <- `nominal_concurrency_shares`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["borrowingLimitPercent"]] <- self$`borrowing_limit_percent`
-      out[["lendablePercent"]] <- self$`lendable_percent`
-      out[["limitResponse"]] <- if (!is.null(self$`limit_response`)) self$`limit_response`$to_list() else NULL
-      out[["nominalConcurrencyShares"]] <- self$`nominal_concurrency_shares`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1LimitedPriorityLevelConfiguration$from_list <- function(x) {
-  V1LimitedPriorityLevelConfiguration$new(
-    `borrowing_limit_percent` = x[["borrowingLimitPercent"]],
-    `lendable_percent` = x[["lendablePercent"]],
-    `limit_response` = if (is.null(x[["limitResponse"]])) NULL else V1LimitResponse$from_list(x[["limitResponse"]]),
-    `nominal_concurrency_shares` = x[["nominalConcurrencyShares"]]
-  )
-}
+V1LimitedPriorityLevelConfiguration <- NULL
 

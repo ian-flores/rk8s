@@ -3,47 +3,27 @@
 #' V1RuleWithOperations
 #'
 #' RuleWithOperations is a tuple of Operations and Resources. It is recommended to make sure that all the tuple expansions are valid.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1RuleWithOperations$new(api_groups = NULL, api_versions = NULL,
+#'   operations = NULL, resources = NULL, scope = NULL)
+#' x <- V1RuleWithOperations$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_groups}}{List of strings.}
+#'   \item{\code{api_versions}}{List of strings.}
+#'   \item{\code{operations}}{List of strings.}
+#'   \item{\code{resources}}{List of strings.}
+#'   \item{\code{scope}}{String.}
+#' }
 #' @name V1RuleWithOperations
 #' @noMd
-#' @export
-V1RuleWithOperations <- R6::R6Class(
-  "V1RuleWithOperations",
-  public = list(
-    `api_groups` = NULL,
-    `api_versions` = NULL,
-    `operations` = NULL,
-    `resources` = NULL,
-    `scope` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_groups` = NULL, `api_versions` = NULL, `operations` = NULL, `resources` = NULL, `scope` = NULL) {
-      self$`api_groups` <- `api_groups`
-      self$`api_versions` <- `api_versions`
-      self$`operations` <- `operations`
-      self$`resources` <- `resources`
-      self$`scope` <- `scope`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiGroups"]] <- self$`api_groups`
-      out[["apiVersions"]] <- self$`api_versions`
-      out[["operations"]] <- self$`operations`
-      out[["resources"]] <- self$`resources`
-      out[["scope"]] <- self$`scope`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1RuleWithOperations$from_list <- function(x) {
-  V1RuleWithOperations$new(
-    `api_groups` = x[["apiGroups"]],
-    `api_versions` = x[["apiVersions"]],
-    `operations` = x[["operations"]],
-    `resources` = x[["resources"]],
-    `scope` = x[["scope"]]
-  )
-}
+V1RuleWithOperations <- NULL
 

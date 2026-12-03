@@ -3,39 +3,25 @@
 #' V1ResourceQuotaSpec
 #'
 #' ResourceQuotaSpec defines the desired hard limits to enforce for Quota.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ResourceQuotaSpec$new(hard = NULL, scope_selector = NULL,
+#'   scopes = NULL)
+#' x <- V1ResourceQuotaSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{hard}}{Named list of \link{Quantity}.}
+#'   \item{\code{scope_selector}}{\link{V1ScopeSelector}.}
+#'   \item{\code{scopes}}{List of strings.}
+#' }
 #' @name V1ResourceQuotaSpec
 #' @noMd
-#' @export
-V1ResourceQuotaSpec <- R6::R6Class(
-  "V1ResourceQuotaSpec",
-  public = list(
-    `hard` = NULL,
-    `scope_selector` = NULL,
-    `scopes` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`hard` = NULL, `scope_selector` = NULL, `scopes` = NULL) {
-      self$`hard` <- `hard`
-      self$`scope_selector` <- `scope_selector`
-      self$`scopes` <- `scopes`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["hard"]] <- if (!is.null(self$`hard`)) lapply(self$`hard`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["scopeSelector"]] <- if (!is.null(self$`scope_selector`)) self$`scope_selector`$to_list() else NULL
-      out[["scopes"]] <- self$`scopes`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ResourceQuotaSpec$from_list <- function(x) {
-  V1ResourceQuotaSpec$new(
-    `hard` = if (is.null(x[["hard"]])) NULL else lapply(x[["hard"]], Quantity$from_list),
-    `scope_selector` = if (is.null(x[["scopeSelector"]])) NULL else V1ScopeSelector$from_list(x[["scopeSelector"]]),
-    `scopes` = x[["scopes"]]
-  )
-}
+V1ResourceQuotaSpec <- NULL
 

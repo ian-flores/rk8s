@@ -4,80 +4,29 @@
 \alias{LogsApi}
 \title{LogsApi}
 \description{
-LogsApi
+Typed client for the \code{Logs} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-LogsApi
+\preformatted{
+api <- LogsApi$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `Logs` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-LogsApi-new}{\code{LogsApi$new()}}
-\item \href{#method-LogsApi-log_file_list_handler}{\code{LogsApi$log_file_list_handler()}}
-\item \href{#method-LogsApi-log_file_handler}{\code{LogsApi$log_file_handler()}}
-\item \href{#method-LogsApi-clone}{\code{LogsApi$clone()}}
+
+\subsection{log_file_list_handler()}{
+LogFileListHandler
+\preformatted{
+api$log_file_list_handler()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-LogsApi-new"></a>}}
-\if{latex}{\out{\hypertarget{method-LogsApi-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LogsApi$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
+\subsection{log_file_handler()}{
+LogFileHandler
+\preformatted{
+api$log_file_handler(logpath)
+}
+}
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-logFileListHandler
-logFileHandler}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-LogsApi-log_file_list_handler"></a>}}
-\if{latex}{\out{\hypertarget{method-LogsApi-log_file_list_handler}{}}}
-\subsection{Method \code{log_file_list_handler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LogsApi$log_file_list_handler()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-LogsApi-log_file_handler"></a>}}
-\if{latex}{\out{\hypertarget{method-LogsApi-log_file_handler}{}}}
-\subsection{Method \code{log_file_handler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LogsApi$log_file_handler(logpath)}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-LogsApi-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-LogsApi-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LogsApi$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

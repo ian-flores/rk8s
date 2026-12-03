@@ -3,55 +3,30 @@
 #' V1ManagedFieldsEntry
 #'
 #' ManagedFieldsEntry is a workflow-id, a FieldSet and the group version of the resource that the fieldset applies to.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ManagedFieldsEntry$new(api_version = NULL, fields_type = NULL,
+#'   fields_v1 = NULL, manager = NULL, operation = NULL,
+#'   subresource = NULL, time = NULL)
+#' x <- V1ManagedFieldsEntry$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{fields_type}}{String.}
+#'   \item{\code{fields_v1}}{\link{V1FieldsV1}.}
+#'   \item{\code{manager}}{String.}
+#'   \item{\code{operation}}{String.}
+#'   \item{\code{subresource}}{String.}
+#'   \item{\code{time}}{\link{V1Time}.}
+#' }
 #' @name V1ManagedFieldsEntry
 #' @noMd
-#' @export
-V1ManagedFieldsEntry <- R6::R6Class(
-  "V1ManagedFieldsEntry",
-  public = list(
-    `api_version` = NULL,
-    `fields_type` = NULL,
-    `fields_v1` = NULL,
-    `manager` = NULL,
-    `operation` = NULL,
-    `subresource` = NULL,
-    `time` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `fields_type` = NULL, `fields_v1` = NULL, `manager` = NULL, `operation` = NULL, `subresource` = NULL, `time` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`fields_type` <- `fields_type`
-      self$`fields_v1` <- `fields_v1`
-      self$`manager` <- `manager`
-      self$`operation` <- `operation`
-      self$`subresource` <- `subresource`
-      self$`time` <- `time`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["fieldsType"]] <- self$`fields_type`
-      out[["fieldsV1"]] <- if (!is.null(self$`fields_v1`)) self$`fields_v1`$to_list() else NULL
-      out[["manager"]] <- self$`manager`
-      out[["operation"]] <- self$`operation`
-      out[["subresource"]] <- self$`subresource`
-      out[["time"]] <- if (!is.null(self$`time`)) self$`time`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ManagedFieldsEntry$from_list <- function(x) {
-  V1ManagedFieldsEntry$new(
-    `api_version` = x[["apiVersion"]],
-    `fields_type` = x[["fieldsType"]],
-    `fields_v1` = if (is.null(x[["fieldsV1"]])) NULL else V1FieldsV1$from_list(x[["fieldsV1"]]),
-    `manager` = x[["manager"]],
-    `operation` = x[["operation"]],
-    `subresource` = x[["subresource"]],
-    `time` = if (is.null(x[["time"]])) NULL else V1Time$from_list(x[["time"]])
-  )
-}
+V1ManagedFieldsEntry <- NULL
 

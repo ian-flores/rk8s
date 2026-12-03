@@ -3,45 +3,26 @@
 #' V1CinderVolumeSource
 #'
 #' Represents a cinder volume resource in Openstack. A Cinder volume must exist before mounting to a container. The volume must also be in the same region as the kubelet. Cinder volumes support ownership management and SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CinderVolumeSource$new(fs_type = NULL, read_only = NULL,
+#'   secret_ref = NULL, volume_id = NULL)
+#' x <- V1CinderVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{secret_ref}}{\link{V1LocalObjectReference}.}
+#'   \item{\code{volume_id}}{String. Required.}
+#' }
 #' @name V1CinderVolumeSource
 #' @noMd
-#' @export
-V1CinderVolumeSource <- R6::R6Class(
-  "V1CinderVolumeSource",
-  public = list(
-    `fs_type` = NULL,
-    `read_only` = NULL,
-    `secret_ref` = NULL,
-    `volume_id` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`fs_type` = NULL, `read_only` = NULL, `secret_ref` = NULL, `volume_id` = NULL) {
-      self$`fs_type` <- `fs_type`
-      self$`read_only` <- `read_only`
-      self$`secret_ref` <- `secret_ref`
-      self$`volume_id` <- `volume_id`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["fsType"]] <- self$`fs_type`
-      out[["readOnly"]] <- self$`read_only`
-      out[["secretRef"]] <- if (!is.null(self$`secret_ref`)) self$`secret_ref`$to_list() else NULL
-      out[["volumeID"]] <- self$`volume_id`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CinderVolumeSource$from_list <- function(x) {
-  V1CinderVolumeSource$new(
-    `fs_type` = x[["fsType"]],
-    `read_only` = x[["readOnly"]],
-    `secret_ref` = if (is.null(x[["secretRef"]])) NULL else V1LocalObjectReference$from_list(x[["secretRef"]]),
-    `volume_id` = x[["volumeID"]]
-  )
-}
-
-V1CinderVolumeSource$required_fields <- c("volumeID")
+V1CinderVolumeSource <- NULL
 

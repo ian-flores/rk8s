@@ -3,31 +3,22 @@
 #' V1SessionAffinityConfig
 #'
 #' SessionAffinityConfig represents the configurations of session affinity.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SessionAffinityConfig$new(client_ip = NULL)
+#' x <- V1SessionAffinityConfig$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{client_ip}}{\link{V1ClientIPConfig}.}
+#' }
 #' @name V1SessionAffinityConfig
 #' @noMd
-#' @export
-V1SessionAffinityConfig <- R6::R6Class(
-  "V1SessionAffinityConfig",
-  public = list(
-    `client_ip` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`client_ip` = NULL) {
-      self$`client_ip` <- `client_ip`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["clientIP"]] <- if (!is.null(self$`client_ip`)) self$`client_ip`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SessionAffinityConfig$from_list <- function(x) {
-  V1SessionAffinityConfig$new(
-    `client_ip` = if (is.null(x[["clientIP"]])) NULL else V1ClientIPConfig$from_list(x[["clientIP"]])
-  )
-}
+V1SessionAffinityConfig <- NULL
 

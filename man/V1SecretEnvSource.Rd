@@ -4,58 +4,26 @@
 \alias{V1SecretEnvSource}
 \title{V1SecretEnvSource}
 \description{
-V1SecretEnvSource
-
-V1SecretEnvSource
+SecretEnvSource selects a Secret to populate the environment variables with.
 }
 \details{
-SecretEnvSource selects a Secret to populate the environment variables with.
-
 The contents of the target Secret's Data field will represent the key-value pairs as environment variables.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1SecretEnvSource-new}{\code{V1SecretEnvSource$new()}}
-\item \href{#method-V1SecretEnvSource-to_list}{\code{V1SecretEnvSource$to_list()}}
-\item \href{#method-V1SecretEnvSource-clone}{\code{V1SecretEnvSource$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1SecretEnvSource$new(name = NULL, optional = NULL)
+x <- V1SecretEnvSource$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SecretEnvSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SecretEnvSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SecretEnvSource$new(name = NULL, optional = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SecretEnvSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SecretEnvSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SecretEnvSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SecretEnvSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SecretEnvSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SecretEnvSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{name}}{String.}
+  \item{\code{optional}}{Logical.}
 }
 }
+

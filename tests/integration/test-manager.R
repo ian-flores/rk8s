@@ -26,6 +26,9 @@ get_or_null <- function(k, ref, name) {
            rk8s_api_error = function(e) NULL)
 }
 
+# Garbage collection of owned objects waits up to 60 seconds: after a CRD is
+# deleted and recreated (as these tests do), the garbage collector only
+# watches the new one after its 30-second rediscovery.
 test_that("a Manager reconciles a custom resource into an owned ConfigMap", {
   k <- kube(namespace = "default")
   kube_apply(k, greeting_crd)
@@ -90,7 +93,7 @@ test_that("a Manager reconciles a custom resource into an owned ConfigMap", {
   # Deleting the Greeting garbage-collects the ConfigMap via its owner ref.
   kube_delete(k, "rk8s.dev/v1:Greeting", "hello")
   expect_true(wait_for(function() is.null(get_or_null(k, "configmap", "greeting-hello")),
-                       budget = 30))
+                       budget = 60))
   expect_gt(reconciles, 3)
 })
 
@@ -178,7 +181,7 @@ test_that("operator helpers work against a real API server", {
   expect_true(wait_for(function() is.null(get_or_null(k, "rk8s.dev/v1:Note", "n1"))))
   expect_equal(cleaned_up, "n1")
   expect_true(wait_for(function() is.null(get_or_null(k, "configmap", "note-n1")),
-                       budget = 30))
+                       budget = 60))
 })
 
 test_that("workers reconcile in parallel against a real API server", {

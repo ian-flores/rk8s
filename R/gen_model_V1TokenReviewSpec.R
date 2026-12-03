@@ -3,35 +3,23 @@
 #' V1TokenReviewSpec
 #'
 #' TokenReviewSpec is a description of the token authentication request.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1TokenReviewSpec$new(audiences = NULL, token = NULL)
+#' x <- V1TokenReviewSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{audiences}}{List of strings.}
+#'   \item{\code{token}}{String. Required.}
+#' }
 #' @name V1TokenReviewSpec
 #' @noMd
-#' @export
-V1TokenReviewSpec <- R6::R6Class(
-  "V1TokenReviewSpec",
-  public = list(
-    `audiences` = NULL,
-    `token` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`audiences` = NULL, `token` = NULL) {
-      self$`audiences` <- `audiences`
-      self$`token` <- `token`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["audiences"]] <- self$`audiences`
-      out[["token"]] <- self$`token`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1TokenReviewSpec$from_list <- function(x) {
-  V1TokenReviewSpec$new(
-    `audiences` = x[["audiences"]],
-    `token` = x[["token"]]
-  )
-}
+V1TokenReviewSpec <- NULL
 

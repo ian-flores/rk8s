@@ -3,31 +3,22 @@
 #' V1DownwardAPIProjection
 #'
 #' Represents downward API info for projecting into a projected volume. Note that this is identical to a downwardAPI volume source without the default mode.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1DownwardAPIProjection$new(items = NULL)
+#' x <- V1DownwardAPIProjection$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{items}}{List of \link{V1DownwardAPIVolumeFile}.}
+#' }
 #' @name V1DownwardAPIProjection
 #' @noMd
-#' @export
-V1DownwardAPIProjection <- R6::R6Class(
-  "V1DownwardAPIProjection",
-  public = list(
-    `items` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`items` = NULL) {
-      self$`items` <- `items`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["items"]] <- if (!is.null(self$`items`)) lapply(self$`items`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1DownwardAPIProjection$from_list <- function(x) {
-  V1DownwardAPIProjection$new(
-    `items` = if (is.null(x[["items"]])) NULL else lapply(x[["items"]], V1DownwardAPIVolumeFile$from_list)
-  )
-}
+V1DownwardAPIProjection <- NULL
 

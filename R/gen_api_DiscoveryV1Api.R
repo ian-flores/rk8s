@@ -2,319 +2,128 @@
 
 #' DiscoveryV1Api
 #'
-#' Typed Kubernetes API client for the `DiscoveryV1` surface. See generated methods for available operations.
+#' Typed client for the \code{DiscoveryV1} operations of the Kubernetes API.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' api <- DiscoveryV1Api$new(api_client = ApiClient$new())
+#' }
+#' See \link{rk8s_api_classes} for the arguments the methods share.
+#'
+#' @section Methods:
+#' \subsection{get_api_resources()}{
+#' Get available resources
+#' \preformatted{
+#' api$get_api_resources()
+#' }
+#' }
+#' \subsection{list_endpoint_slice_for_all_namespaces()}{
+#' List or watch objects of kind EndpointSlice
+#' \preformatted{
+#' api$list_endpoint_slice_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_endpoint_slice()}{
+#' List or watch objects of kind EndpointSlice
+#' \preformatted{
+#' api$list_namespaced_endpoint_slice(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_endpoint_slice()}{
+#' Create an EndpointSlice
+#' \preformatted{
+#' api$create_namespaced_endpoint_slice(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_endpoint_slice()}{
+#' Delete collection of EndpointSlice
+#' \preformatted{
+#' api$delete_collection_namespaced_endpoint_slice(namespace,
+#'   pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_endpoint_slice()}{
+#' Read the specified EndpointSlice
+#' \preformatted{
+#' api$read_namespaced_endpoint_slice(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_endpoint_slice()}{
+#' Replace the specified EndpointSlice
+#' \preformatted{
+#' api$replace_namespaced_endpoint_slice(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_endpoint_slice()}{
+#' Partially update the specified EndpointSlice
+#' \preformatted{
+#' api$patch_namespaced_endpoint_slice(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_endpoint_slice()}{
+#' Delete an EndpointSlice
+#' \preformatted{
+#' api$delete_namespaced_endpoint_slice(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{watch_endpoint_slice_list_for_all_namespaces()}{
+#' Watch individual changes to a list of EndpointSlice. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_endpoint_slice_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_endpoint_slice_list()}{
+#' Watch individual changes to a list of EndpointSlice. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_endpoint_slice_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_endpoint_slice()}{
+#' Watch changes to an object of kind EndpointSlice. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_endpoint_slice(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
 #' @name DiscoveryV1Api
 #' @noMd
-#' @export
-DiscoveryV1Api <- R6::R6Class(
-  "DiscoveryV1Api",
-  public = list(
-    #' @field api_client The backing [ApiClient].
-    api_client = NULL,
-    #' @description
-    #' @param api_client An [ApiClient].
-    initialize = function(api_client = ApiClient$new()) {
-      self$api_client <- api_client
-    }
-    ,
-    #' getDiscoveryV1APIResources
-    #' get available resources
-    get_api_resources = function() {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/",
-        method = "GET",
-        path_params = list(),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1APIResourceList",
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listDiscoveryV1EndpointSliceForAllNamespaces
-    #' list or watch objects of kind EndpointSlice
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_endpoint_slice_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/endpointslices",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1EndpointSliceList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listDiscoveryV1NamespacedEndpointSlice
-    #' list or watch objects of kind EndpointSlice
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_endpoint_slice = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/namespaces/{namespace}/endpointslices",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1EndpointSliceList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createDiscoveryV1NamespacedEndpointSlice
-    #' create an EndpointSlice
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_endpoint_slice = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/namespaces/{namespace}/endpointslices",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1EndpointSlice",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteDiscoveryV1CollectionNamespacedEndpointSlice
-    #' delete collection of EndpointSlice
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_endpoint_slice = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/namespaces/{namespace}/endpointslices",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readDiscoveryV1NamespacedEndpointSlice
-    #' read the specified EndpointSlice
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_endpoint_slice = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/namespaces/{namespace}/endpointslices/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1EndpointSlice",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceDiscoveryV1NamespacedEndpointSlice
-    #' replace the specified EndpointSlice
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_endpoint_slice = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/namespaces/{namespace}/endpointslices/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1EndpointSlice",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchDiscoveryV1NamespacedEndpointSlice
-    #' partially update the specified EndpointSlice
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_endpoint_slice = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/namespaces/{namespace}/endpointslices/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1EndpointSlice",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteDiscoveryV1NamespacedEndpointSlice
-    #' delete an EndpointSlice
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_endpoint_slice = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/namespaces/{namespace}/endpointslices/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchDiscoveryV1EndpointSliceListForAllNamespaces
-    #' watch individual changes to a list of EndpointSlice. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_endpoint_slice_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/watch/endpointslices",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchDiscoveryV1NamespacedEndpointSliceList
-    #' watch individual changes to a list of EndpointSlice. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_endpoint_slice_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/watch/namespaces/{namespace}/endpointslices",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchDiscoveryV1NamespacedEndpointSlice
-    #' watch changes to an object of kind EndpointSlice. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_endpoint_slice = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/discovery.k8s.io/v1/watch/namespaces/{namespace}/endpointslices/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-  )
-)
+NULL
+
+DiscoveryV1Api <- NULL
 

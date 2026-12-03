@@ -3,35 +3,25 @@
 #' V1EmptyDirVolumeSource
 #'
 #' Represents an empty directory for a pod. Empty directory volumes support ownership management and SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1EmptyDirVolumeSource$new(medium = NULL, mode = NULL,
+#'   size_limit = NULL)
+#' x <- V1EmptyDirVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{medium}}{String.}
+#'   \item{\code{mode}}{Integer.}
+#'   \item{\code{size_limit}}{\link{Quantity}.}
+#' }
 #' @name V1EmptyDirVolumeSource
 #' @noMd
-#' @export
-V1EmptyDirVolumeSource <- R6::R6Class(
-  "V1EmptyDirVolumeSource",
-  public = list(
-    `medium` = NULL,
-    `size_limit` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`medium` = NULL, `size_limit` = NULL) {
-      self$`medium` <- `medium`
-      self$`size_limit` <- `size_limit`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["medium"]] <- self$`medium`
-      out[["sizeLimit"]] <- if (!is.null(self$`size_limit`)) self$`size_limit`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1EmptyDirVolumeSource$from_list <- function(x) {
-  V1EmptyDirVolumeSource$new(
-    `medium` = x[["medium"]],
-    `size_limit` = if (is.null(x[["sizeLimit"]])) NULL else Quantity$from_list(x[["sizeLimit"]])
-  )
-}
+V1EmptyDirVolumeSource <- NULL
 

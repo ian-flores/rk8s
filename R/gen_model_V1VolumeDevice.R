@@ -3,37 +3,23 @@
 #' V1VolumeDevice
 #'
 #' volumeDevice describes a mapping of a raw block device within a container.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1VolumeDevice$new(device_path = NULL, name = NULL)
+#' x <- V1VolumeDevice$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{device_path}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1VolumeDevice
 #' @noMd
-#' @export
-V1VolumeDevice <- R6::R6Class(
-  "V1VolumeDevice",
-  public = list(
-    `device_path` = NULL,
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`device_path` = NULL, `name` = NULL) {
-      self$`device_path` <- `device_path`
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["devicePath"]] <- self$`device_path`
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1VolumeDevice$from_list <- function(x) {
-  V1VolumeDevice$new(
-    `device_path` = x[["devicePath"]],
-    `name` = x[["name"]]
-  )
-}
-
-V1VolumeDevice$required_fields <- c("name", "devicePath")
+V1VolumeDevice <- NULL
 

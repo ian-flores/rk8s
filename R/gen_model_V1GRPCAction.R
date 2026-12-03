@@ -2,38 +2,25 @@
 
 #' V1GRPCAction
 #'
-#' (no description)
+#' GRPCAction specifies an action involving a GRPC service.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1GRPCAction$new(mode = NULL, port = NULL, service = NULL)
+#' x <- V1GRPCAction$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{mode}}{String.}
+#'   \item{\code{port}}{Integer. Required.}
+#'   \item{\code{service}}{String.}
+#' }
 #' @name V1GRPCAction
 #' @noMd
-#' @export
-V1GRPCAction <- R6::R6Class(
-  "V1GRPCAction",
-  public = list(
-    `port` = NULL,
-    `service` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`port` = NULL, `service` = NULL) {
-      self$`port` <- `port`
-      self$`service` <- `service`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["port"]] <- self$`port`
-      out[["service"]] <- self$`service`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1GRPCAction$from_list <- function(x) {
-  V1GRPCAction$new(
-    `port` = x[["port"]],
-    `service` = x[["service"]]
-  )
-}
-
-V1GRPCAction$required_fields <- c("port")
+V1GRPCAction <- NULL
 

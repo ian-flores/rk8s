@@ -4,2128 +4,566 @@
 \alias{StorageV1Api}
 \title{StorageV1Api}
 \description{
-StorageV1Api
+Typed client for the \code{StorageV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-StorageV1Api
+\preformatted{
+api <- StorageV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `StorageV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-StorageV1Api-new}{\code{StorageV1Api$new()}}
-\item \href{#method-StorageV1Api-get_api_resources}{\code{StorageV1Api$get_api_resources()}}
-\item \href{#method-StorageV1Api-list_csi_driver}{\code{StorageV1Api$list_csi_driver()}}
-\item \href{#method-StorageV1Api-create_csi_driver}{\code{StorageV1Api$create_csi_driver()}}
-\item \href{#method-StorageV1Api-delete_collection_csi_driver}{\code{StorageV1Api$delete_collection_csi_driver()}}
-\item \href{#method-StorageV1Api-read_csi_driver}{\code{StorageV1Api$read_csi_driver()}}
-\item \href{#method-StorageV1Api-replace_csi_driver}{\code{StorageV1Api$replace_csi_driver()}}
-\item \href{#method-StorageV1Api-patch_csi_driver}{\code{StorageV1Api$patch_csi_driver()}}
-\item \href{#method-StorageV1Api-delete_csi_driver}{\code{StorageV1Api$delete_csi_driver()}}
-\item \href{#method-StorageV1Api-list_csi_node}{\code{StorageV1Api$list_csi_node()}}
-\item \href{#method-StorageV1Api-create_csi_node}{\code{StorageV1Api$create_csi_node()}}
-\item \href{#method-StorageV1Api-delete_collection_csi_node}{\code{StorageV1Api$delete_collection_csi_node()}}
-\item \href{#method-StorageV1Api-read_csi_node}{\code{StorageV1Api$read_csi_node()}}
-\item \href{#method-StorageV1Api-replace_csi_node}{\code{StorageV1Api$replace_csi_node()}}
-\item \href{#method-StorageV1Api-patch_csi_node}{\code{StorageV1Api$patch_csi_node()}}
-\item \href{#method-StorageV1Api-delete_csi_node}{\code{StorageV1Api$delete_csi_node()}}
-\item \href{#method-StorageV1Api-list_csi_storage_capacity_for_all_namespaces}{\code{StorageV1Api$list_csi_storage_capacity_for_all_namespaces()}}
-\item \href{#method-StorageV1Api-list_namespaced_csi_storage_capacity}{\code{StorageV1Api$list_namespaced_csi_storage_capacity()}}
-\item \href{#method-StorageV1Api-create_namespaced_csi_storage_capacity}{\code{StorageV1Api$create_namespaced_csi_storage_capacity()}}
-\item \href{#method-StorageV1Api-delete_collection_namespaced_csi_storage_capacity}{\code{StorageV1Api$delete_collection_namespaced_csi_storage_capacity()}}
-\item \href{#method-StorageV1Api-read_namespaced_csi_storage_capacity}{\code{StorageV1Api$read_namespaced_csi_storage_capacity()}}
-\item \href{#method-StorageV1Api-replace_namespaced_csi_storage_capacity}{\code{StorageV1Api$replace_namespaced_csi_storage_capacity()}}
-\item \href{#method-StorageV1Api-patch_namespaced_csi_storage_capacity}{\code{StorageV1Api$patch_namespaced_csi_storage_capacity()}}
-\item \href{#method-StorageV1Api-delete_namespaced_csi_storage_capacity}{\code{StorageV1Api$delete_namespaced_csi_storage_capacity()}}
-\item \href{#method-StorageV1Api-list_storage_class}{\code{StorageV1Api$list_storage_class()}}
-\item \href{#method-StorageV1Api-create_storage_class}{\code{StorageV1Api$create_storage_class()}}
-\item \href{#method-StorageV1Api-delete_collection_storage_class}{\code{StorageV1Api$delete_collection_storage_class()}}
-\item \href{#method-StorageV1Api-read_storage_class}{\code{StorageV1Api$read_storage_class()}}
-\item \href{#method-StorageV1Api-replace_storage_class}{\code{StorageV1Api$replace_storage_class()}}
-\item \href{#method-StorageV1Api-patch_storage_class}{\code{StorageV1Api$patch_storage_class()}}
-\item \href{#method-StorageV1Api-delete_storage_class}{\code{StorageV1Api$delete_storage_class()}}
-\item \href{#method-StorageV1Api-list_volume_attachment}{\code{StorageV1Api$list_volume_attachment()}}
-\item \href{#method-StorageV1Api-create_volume_attachment}{\code{StorageV1Api$create_volume_attachment()}}
-\item \href{#method-StorageV1Api-delete_collection_volume_attachment}{\code{StorageV1Api$delete_collection_volume_attachment()}}
-\item \href{#method-StorageV1Api-read_volume_attachment}{\code{StorageV1Api$read_volume_attachment()}}
-\item \href{#method-StorageV1Api-replace_volume_attachment}{\code{StorageV1Api$replace_volume_attachment()}}
-\item \href{#method-StorageV1Api-patch_volume_attachment}{\code{StorageV1Api$patch_volume_attachment()}}
-\item \href{#method-StorageV1Api-delete_volume_attachment}{\code{StorageV1Api$delete_volume_attachment()}}
-\item \href{#method-StorageV1Api-read_volume_attachment_status}{\code{StorageV1Api$read_volume_attachment_status()}}
-\item \href{#method-StorageV1Api-replace_volume_attachment_status}{\code{StorageV1Api$replace_volume_attachment_status()}}
-\item \href{#method-StorageV1Api-patch_volume_attachment_status}{\code{StorageV1Api$patch_volume_attachment_status()}}
-\item \href{#method-StorageV1Api-watch_csi_driver_list}{\code{StorageV1Api$watch_csi_driver_list()}}
-\item \href{#method-StorageV1Api-watch_csi_driver}{\code{StorageV1Api$watch_csi_driver()}}
-\item \href{#method-StorageV1Api-watch_csi_node_list}{\code{StorageV1Api$watch_csi_node_list()}}
-\item \href{#method-StorageV1Api-watch_csi_node}{\code{StorageV1Api$watch_csi_node()}}
-\item \href{#method-StorageV1Api-watch_csi_storage_capacity_list_for_all_namespaces}{\code{StorageV1Api$watch_csi_storage_capacity_list_for_all_namespaces()}}
-\item \href{#method-StorageV1Api-watch_namespaced_csi_storage_capacity_list}{\code{StorageV1Api$watch_namespaced_csi_storage_capacity_list()}}
-\item \href{#method-StorageV1Api-watch_namespaced_csi_storage_capacity}{\code{StorageV1Api$watch_namespaced_csi_storage_capacity()}}
-\item \href{#method-StorageV1Api-watch_storage_class_list}{\code{StorageV1Api$watch_storage_class_list()}}
-\item \href{#method-StorageV1Api-watch_storage_class}{\code{StorageV1Api$watch_storage_class()}}
-\item \href{#method-StorageV1Api-watch_volume_attachment_list}{\code{StorageV1Api$watch_volume_attachment_list()}}
-\item \href{#method-StorageV1Api-watch_volume_attachment}{\code{StorageV1Api$watch_volume_attachment()}}
-\item \href{#method-StorageV1Api-clone}{\code{StorageV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getStorageV1APIResources
-get available resources
-listStorageV1CSIDriver
-list or watch objects of kind CSIDriver}
-}
-\if{html}{\out{</div>}}
+\subsection{list_csi_driver()}{
+List or watch objects of kind CSIDriver
+\preformatted{
+api$list_csi_driver(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-list_csi_driver"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-list_csi_driver}{}}}
-\subsection{Method \code{list_csi_driver()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$list_csi_driver(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createStorageV1CSIDriver
-create a CSIDriver}
-}
-\if{html}{\out{</div>}}
+\subsection{create_csi_driver()}{
+Create a CSIDriver
+\preformatted{
+api$create_csi_driver(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-create_csi_driver"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-create_csi_driver}{}}}
-\subsection{Method \code{create_csi_driver()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$create_csi_driver(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteStorageV1CollectionCSIDriver
-delete collection of CSIDriver}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_collection_csi_driver()}{
+Delete collection of CSIDriver
+\preformatted{
+api$delete_collection_csi_driver(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-delete_collection_csi_driver"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-delete_collection_csi_driver}{}}}
-\subsection{Method \code{delete_collection_csi_driver()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$delete_collection_csi_driver(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{read_csi_driver()}{
+Read the specified CSIDriver
+\preformatted{
+api$read_csi_driver(name, pretty = NULL)
+}
+}
+\subsection{replace_csi_driver()}{
+Replace the specified CSIDriver
+\preformatted{
+api$replace_csi_driver(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_csi_driver()}{
+Partially update the specified CSIDriver
+\preformatted{
+api$patch_csi_driver(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_csi_driver()}{
+Delete a CSIDriver
+\preformatted{
+api$delete_csi_driver(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readStorageV1CSIDriver
-read the specified CSIDriver}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-read_csi_driver"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-read_csi_driver}{}}}
-\subsection{Method \code{read_csi_driver()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$read_csi_driver(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceStorageV1CSIDriver
-replace the specified CSIDriver}
-}
-\if{html}{\out{</div>}}
+\subsection{list_csi_node()}{
+List or watch objects of kind CSINode
+\preformatted{
+api$list_csi_node(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-replace_csi_driver"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-replace_csi_driver}{}}}
-\subsection{Method \code{replace_csi_driver()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$replace_csi_driver(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchStorageV1CSIDriver
-partially update the specified CSIDriver}
-}
-\if{html}{\out{</div>}}
+\subsection{create_csi_node()}{
+Create a CSINode
+\preformatted{
+api$create_csi_node(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-patch_csi_driver"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-patch_csi_driver}{}}}
-\subsection{Method \code{patch_csi_driver()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$patch_csi_driver(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteStorageV1CSIDriver
-delete a CSIDriver}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_collection_csi_node()}{
+Delete collection of CSINode
+\preformatted{
+api$delete_collection_csi_node(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-delete_csi_driver"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-delete_csi_driver}{}}}
-\subsection{Method \code{delete_csi_driver()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$delete_csi_driver(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{read_csi_node()}{
+Read the specified CSINode
+\preformatted{
+api$read_csi_node(name, pretty = NULL)
+}
+}
+\subsection{replace_csi_node()}{
+Replace the specified CSINode
+\preformatted{
+api$replace_csi_node(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_csi_node()}{
+Partially update the specified CSINode
+\preformatted{
+api$patch_csi_node(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_csi_node()}{
+Delete a CSINode
+\preformatted{
+api$delete_csi_node(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listStorageV1CSINode
-list or watch objects of kind CSINode}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-list_csi_node"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-list_csi_node}{}}}
-\subsection{Method \code{list_csi_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$list_csi_node(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createStorageV1CSINode
-create a CSINode}
-}
-\if{html}{\out{</div>}}
+\subsection{read_csi_node_status()}{
+Read status of the specified CSINode. Added in Kubernetes 1.37.
+\preformatted{
+api$read_csi_node_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-create_csi_node"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-create_csi_node}{}}}
-\subsection{Method \code{create_csi_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$create_csi_node(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteStorageV1CollectionCSINode
-delete collection of CSINode}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_csi_node_status()}{
+Replace status of the specified CSINode. Added in Kubernetes 1.37.
+\preformatted{
+api$replace_csi_node_status(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-delete_collection_csi_node"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-delete_collection_csi_node}{}}}
-\subsection{Method \code{delete_collection_csi_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$delete_collection_csi_node(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{patch_csi_node_status()}{
+Partially update status of the specified CSINode. Added in Kubernetes 1.37.
+\preformatted{
+api$patch_csi_node_status(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{list_csi_storage_capacity_for_all_namespaces()}{
+List or watch objects of kind CSIStorageCapacity
+\preformatted{
+api$list_csi_storage_capacity_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{list_namespaced_csi_storage_capacity()}{
+List or watch objects of kind CSIStorageCapacity
+\preformatted{
+api$list_namespaced_csi_storage_capacity(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_csi_storage_capacity()}{
+Create a CSIStorageCapacity
+\preformatted{
+api$create_namespaced_csi_storage_capacity(namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_csi_storage_capacity()}{
+Delete collection of CSIStorageCapacity
+\preformatted{
+api$delete_collection_namespaced_csi_storage_capacity(namespace,
+  pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readStorageV1CSINode
-read the specified CSINode}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-read_csi_node"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-read_csi_node}{}}}
-\subsection{Method \code{read_csi_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$read_csi_node(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceStorageV1CSINode
-replace the specified CSINode}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_csi_storage_capacity()}{
+Read the specified CSIStorageCapacity
+\preformatted{
+api$read_namespaced_csi_storage_capacity(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-replace_csi_node"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-replace_csi_node}{}}}
-\subsection{Method \code{replace_csi_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$replace_csi_node(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchStorageV1CSINode
-partially update the specified CSINode}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_csi_storage_capacity()}{
+Replace the specified CSIStorageCapacity
+\preformatted{
+api$replace_namespaced_csi_storage_capacity(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-patch_csi_node"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-patch_csi_node}{}}}
-\subsection{Method \code{patch_csi_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$patch_csi_node(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteStorageV1CSINode
-delete a CSINode}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_csi_storage_capacity()}{
+Partially update the specified CSIStorageCapacity
+\preformatted{
+api$patch_namespaced_csi_storage_capacity(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-delete_csi_node"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-delete_csi_node}{}}}
-\subsection{Method \code{delete_csi_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$delete_csi_node(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_namespaced_csi_storage_capacity()}{
+Delete a CSIStorageCapacity
+\preformatted{
+api$delete_namespaced_csi_storage_capacity(name, namespace,
+  pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{list_storage_class()}{
+List or watch objects of kind StorageClass
+\preformatted{
+api$list_storage_class(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_storage_class()}{
+Create a StorageClass
+\preformatted{
+api$create_storage_class(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_storage_class()}{
+Delete collection of StorageClass
+\preformatted{
+api$delete_collection_storage_class(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+}
+}
+\subsection{read_storage_class()}{
+Read the specified StorageClass
+\preformatted{
+api$read_storage_class(name, pretty = NULL)
+}
+}
+\subsection{replace_storage_class()}{
+Replace the specified StorageClass
+\preformatted{
+api$replace_storage_class(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_storage_class()}{
+Partially update the specified StorageClass
+\preformatted{
+api$patch_storage_class(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_storage_class()}{
+Delete a StorageClass
+\preformatted{
+api$delete_storage_class(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listStorageV1CSIStorageCapacityForAllNamespaces
-list or watch objects of kind CSIStorageCapacity}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-list_csi_storage_capacity_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-list_csi_storage_capacity_for_all_namespaces}{}}}
-\subsection{Method \code{list_csi_storage_capacity_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$list_csi_storage_capacity_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listStorageV1NamespacedCSIStorageCapacity
-list or watch objects of kind CSIStorageCapacity}
-}
-\if{html}{\out{</div>}}
+\subsection{list_volume_attachment()}{
+List or watch objects of kind VolumeAttachment
+\preformatted{
+api$list_volume_attachment(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-list_namespaced_csi_storage_capacity"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-list_namespaced_csi_storage_capacity}{}}}
-\subsection{Method \code{list_namespaced_csi_storage_capacity()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$list_namespaced_csi_storage_capacity(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createStorageV1NamespacedCSIStorageCapacity
-create a CSIStorageCapacity}
-}
-\if{html}{\out{</div>}}
+\subsection{create_volume_attachment()}{
+Create a VolumeAttachment
+\preformatted{
+api$create_volume_attachment(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-create_namespaced_csi_storage_capacity"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-create_namespaced_csi_storage_capacity}{}}}
-\subsection{Method \code{create_namespaced_csi_storage_capacity()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$create_namespaced_csi_storage_capacity(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteStorageV1CollectionNamespacedCSIStorageCapacity
-delete collection of CSIStorageCapacity}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_collection_volume_attachment()}{
+Delete collection of VolumeAttachment
+\preformatted{
+api$delete_collection_volume_attachment(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-delete_collection_namespaced_csi_storage_capacity"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-delete_collection_namespaced_csi_storage_capacity}{}}}
-\subsection{Method \code{delete_collection_namespaced_csi_storage_capacity()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$delete_collection_namespaced_csi_storage_capacity(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{read_volume_attachment()}{
+Read the specified VolumeAttachment
+\preformatted{
+api$read_volume_attachment(name, pretty = NULL)
+}
+}
+\subsection{replace_volume_attachment()}{
+Replace the specified VolumeAttachment
+\preformatted{
+api$replace_volume_attachment(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_volume_attachment()}{
+Partially update the specified VolumeAttachment
+\preformatted{
+api$patch_volume_attachment(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_volume_attachment()}{
+Delete a VolumeAttachment
+\preformatted{
+api$delete_volume_attachment(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readStorageV1NamespacedCSIStorageCapacity
-read the specified CSIStorageCapacity}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-read_namespaced_csi_storage_capacity"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-read_namespaced_csi_storage_capacity}{}}}
-\subsection{Method \code{read_namespaced_csi_storage_capacity()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$read_namespaced_csi_storage_capacity(
-  name,
-  namespace,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceStorageV1NamespacedCSIStorageCapacity
-replace the specified CSIStorageCapacity}
-}
-\if{html}{\out{</div>}}
+\subsection{read_volume_attachment_status()}{
+Read status of the specified VolumeAttachment
+\preformatted{
+api$read_volume_attachment_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-replace_namespaced_csi_storage_capacity"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-replace_namespaced_csi_storage_capacity}{}}}
-\subsection{Method \code{replace_namespaced_csi_storage_capacity()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$replace_namespaced_csi_storage_capacity(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchStorageV1NamespacedCSIStorageCapacity
-partially update the specified CSIStorageCapacity}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_volume_attachment_status()}{
+Replace status of the specified VolumeAttachment
+\preformatted{
+api$replace_volume_attachment_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-patch_namespaced_csi_storage_capacity"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-patch_namespaced_csi_storage_capacity}{}}}
-\subsection{Method \code{patch_namespaced_csi_storage_capacity()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$patch_namespaced_csi_storage_capacity(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteStorageV1NamespacedCSIStorageCapacity
-delete a CSIStorageCapacity}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_volume_attachment_status()}{
+Partially update status of the specified VolumeAttachment
+\preformatted{
+api$patch_volume_attachment_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-delete_namespaced_csi_storage_capacity"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-delete_namespaced_csi_storage_capacity}{}}}
-\subsection{Method \code{delete_namespaced_csi_storage_capacity()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$delete_namespaced_csi_storage_capacity(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{list_volume_attributes_class()}{
+List or watch objects of kind VolumeAttributesClass. Added in Kubernetes 1.34.
+\preformatted{
+api$list_volume_attributes_class(pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_volume_attributes_class()}{
+Create a VolumeAttributesClass. Added in Kubernetes 1.34.
+\preformatted{
+api$create_volume_attributes_class(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_volume_attributes_class()}{
+Delete collection of VolumeAttributesClass. Added in Kubernetes 1.34.
+\preformatted{
+api$delete_collection_volume_attributes_class(pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listStorageV1StorageClass
-list or watch objects of kind StorageClass}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-list_storage_class"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-list_storage_class}{}}}
-\subsection{Method \code{list_storage_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$list_storage_class(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createStorageV1StorageClass
-create a StorageClass}
-}
-\if{html}{\out{</div>}}
+\subsection{read_volume_attributes_class()}{
+Read the specified VolumeAttributesClass. Added in Kubernetes 1.34.
+\preformatted{
+api$read_volume_attributes_class(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-create_storage_class"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-create_storage_class}{}}}
-\subsection{Method \code{create_storage_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$create_storage_class(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteStorageV1CollectionStorageClass
-delete collection of StorageClass}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_volume_attributes_class()}{
+Replace the specified VolumeAttributesClass. Added in Kubernetes 1.34.
+\preformatted{
+api$replace_volume_attributes_class(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-delete_collection_storage_class"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-delete_collection_storage_class}{}}}
-\subsection{Method \code{delete_collection_storage_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$delete_collection_storage_class(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{patch_volume_attributes_class()}{
+Partially update the specified VolumeAttributesClass. Added in Kubernetes 1.34.
+\preformatted{
+api$patch_volume_attributes_class(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_volume_attributes_class()}{
+Delete a VolumeAttributesClass. Added in Kubernetes 1.34.
+\preformatted{
+api$delete_volume_attributes_class(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{watch_csi_driver_list()}{
+Watch individual changes to a list of CSIDriver. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_csi_driver_list(allow_watch_bookmarks = NULL, continue = NULL,
+  field_selector = NULL, label_selector = NULL, limit = NULL,
+  pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_csi_driver()}{
+Watch changes to an object of kind CSIDriver. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_csi_driver(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_csi_node_list()}{
+Watch individual changes to a list of CSINode. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_csi_node_list(allow_watch_bookmarks = NULL, continue = NULL,
+  field_selector = NULL, label_selector = NULL, limit = NULL,
+  pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_csi_node()}{
+Watch changes to an object of kind CSINode. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_csi_node(name, allow_watch_bookmarks = NULL, continue = NULL,
+  field_selector = NULL, label_selector = NULL, limit = NULL,
+  pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_csi_storage_capacity_list_for_all_namespaces()}{
+Watch individual changes to a list of CSIStorageCapacity. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_csi_storage_capacity_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_csi_storage_capacity_list()}{
+Watch individual changes to a list of CSIStorageCapacity. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_csi_storage_capacity_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_csi_storage_capacity()}{
+Watch changes to an object of kind CSIStorageCapacity. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_csi_storage_capacity(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_storage_class_list()}{
+Watch individual changes to a list of StorageClass. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_storage_class_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_storage_class()}{
+Watch changes to an object of kind StorageClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_storage_class(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_volume_attachment_list()}{
+Watch individual changes to a list of VolumeAttachment. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_volume_attachment_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readStorageV1StorageClass
-read the specified StorageClass}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-read_storage_class"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-read_storage_class}{}}}
-\subsection{Method \code{read_storage_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$read_storage_class(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceStorageV1StorageClass
-replace the specified StorageClass}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-replace_storage_class"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-replace_storage_class}{}}}
-\subsection{Method \code{replace_storage_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$replace_storage_class(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchStorageV1StorageClass
-partially update the specified StorageClass}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-patch_storage_class"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-patch_storage_class}{}}}
-\subsection{Method \code{patch_storage_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$patch_storage_class(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteStorageV1StorageClass
-delete a StorageClass}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-delete_storage_class"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-delete_storage_class}{}}}
-\subsection{Method \code{delete_storage_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$delete_storage_class(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listStorageV1VolumeAttachment
-list or watch objects of kind VolumeAttachment}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-list_volume_attachment"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-list_volume_attachment}{}}}
-\subsection{Method \code{list_volume_attachment()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$list_volume_attachment(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createStorageV1VolumeAttachment
-create a VolumeAttachment}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-create_volume_attachment"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-create_volume_attachment}{}}}
-\subsection{Method \code{create_volume_attachment()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$create_volume_attachment(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteStorageV1CollectionVolumeAttachment
-delete collection of VolumeAttachment}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-delete_collection_volume_attachment"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-delete_collection_volume_attachment}{}}}
-\subsection{Method \code{delete_collection_volume_attachment()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$delete_collection_volume_attachment(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
-  grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readStorageV1VolumeAttachment
-read the specified VolumeAttachment}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-read_volume_attachment"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-read_volume_attachment}{}}}
-\subsection{Method \code{read_volume_attachment()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$read_volume_attachment(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceStorageV1VolumeAttachment
-replace the specified VolumeAttachment}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-replace_volume_attachment"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-replace_volume_attachment}{}}}
-\subsection{Method \code{replace_volume_attachment()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$replace_volume_attachment(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchStorageV1VolumeAttachment
-partially update the specified VolumeAttachment}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-patch_volume_attachment"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-patch_volume_attachment}{}}}
-\subsection{Method \code{patch_volume_attachment()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$patch_volume_attachment(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteStorageV1VolumeAttachment
-delete a VolumeAttachment}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-delete_volume_attachment"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-delete_volume_attachment}{}}}
-\subsection{Method \code{delete_volume_attachment()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$delete_volume_attachment(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readStorageV1VolumeAttachmentStatus
-read status of the specified VolumeAttachment}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-read_volume_attachment_status"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-read_volume_attachment_status}{}}}
-\subsection{Method \code{read_volume_attachment_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$read_volume_attachment_status(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceStorageV1VolumeAttachmentStatus
-replace status of the specified VolumeAttachment}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-replace_volume_attachment_status"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-replace_volume_attachment_status}{}}}
-\subsection{Method \code{replace_volume_attachment_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$replace_volume_attachment_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchStorageV1VolumeAttachmentStatus
-partially update status of the specified VolumeAttachment}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-patch_volume_attachment_status"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-patch_volume_attachment_status}{}}}
-\subsection{Method \code{patch_volume_attachment_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$patch_volume_attachment_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-watchStorageV1CSIDriverList
-watch individual changes to a list of CSIDriver. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_csi_driver_list"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_csi_driver_list}{}}}
-\subsection{Method \code{watch_csi_driver_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_csi_driver_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchStorageV1CSIDriver
-watch changes to an object of kind CSIDriver. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_csi_driver"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_csi_driver}{}}}
-\subsection{Method \code{watch_csi_driver()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_csi_driver(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchStorageV1CSINodeList
-watch individual changes to a list of CSINode. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_csi_node_list"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_csi_node_list}{}}}
-\subsection{Method \code{watch_csi_node_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_csi_node_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchStorageV1CSINode
-watch changes to an object of kind CSINode. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_csi_node"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_csi_node}{}}}
-\subsection{Method \code{watch_csi_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_csi_node(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchStorageV1CSIStorageCapacityListForAllNamespaces
-watch individual changes to a list of CSIStorageCapacity. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_csi_storage_capacity_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_csi_storage_capacity_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_csi_storage_capacity_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_csi_storage_capacity_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchStorageV1NamespacedCSIStorageCapacityList
-watch individual changes to a list of CSIStorageCapacity. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_namespaced_csi_storage_capacity_list"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_namespaced_csi_storage_capacity_list}{}}}
-\subsection{Method \code{watch_namespaced_csi_storage_capacity_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_namespaced_csi_storage_capacity_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchStorageV1NamespacedCSIStorageCapacity
-watch changes to an object of kind CSIStorageCapacity. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_namespaced_csi_storage_capacity"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_namespaced_csi_storage_capacity}{}}}
-\subsection{Method \code{watch_namespaced_csi_storage_capacity()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_namespaced_csi_storage_capacity(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchStorageV1StorageClassList
-watch individual changes to a list of StorageClass. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_storage_class_list"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_storage_class_list}{}}}
-\subsection{Method \code{watch_storage_class_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_storage_class_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchStorageV1StorageClass
-watch changes to an object of kind StorageClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_storage_class"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_storage_class}{}}}
-\subsection{Method \code{watch_storage_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_storage_class(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchStorageV1VolumeAttachmentList
-watch individual changes to a list of VolumeAttachment. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_volume_attachment_list"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_volume_attachment_list}{}}}
-\subsection{Method \code{watch_volume_attachment_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_volume_attachment_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchStorageV1VolumeAttachment
-watch changes to an object of kind VolumeAttachment. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
 }
-\if{html}{\out{</div>}}
+\subsection{watch_volume_attachment()}{
+Watch changes to an object of kind VolumeAttachment. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_volume_attachment(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-watch_volume_attachment"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-watch_volume_attachment}{}}}
-\subsection{Method \code{watch_volume_attachment()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$watch_volume_attachment(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
+\subsection{watch_volume_attributes_class_list()}{
+Watch individual changes to a list of VolumeAttributesClass. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.34.
+\preformatted{
+api$watch_volume_attributes_class_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
 }
-\if{html}{\out{</div>}}
+\subsection{watch_volume_attributes_class()}{
+Watch changes to an object of kind VolumeAttributesClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.34.
+\preformatted{
+api$watch_volume_attributes_class(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-StorageV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-StorageV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{StorageV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

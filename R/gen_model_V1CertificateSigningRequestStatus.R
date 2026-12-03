@@ -3,35 +3,24 @@
 #' V1CertificateSigningRequestStatus
 #'
 #' CertificateSigningRequestStatus contains conditions used to indicate approved/denied/failed status of the request, and the issued certificate.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CertificateSigningRequestStatus$new(certificate = NULL,
+#'   conditions = NULL)
+#' x <- V1CertificateSigningRequestStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{certificate}}{String.}
+#'   \item{\code{conditions}}{List of \link{V1CertificateSigningRequestCondition}.}
+#' }
 #' @name V1CertificateSigningRequestStatus
 #' @noMd
-#' @export
-V1CertificateSigningRequestStatus <- R6::R6Class(
-  "V1CertificateSigningRequestStatus",
-  public = list(
-    `certificate` = NULL,
-    `conditions` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`certificate` = NULL, `conditions` = NULL) {
-      self$`certificate` <- `certificate`
-      self$`conditions` <- `conditions`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["certificate"]] <- self$`certificate`
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CertificateSigningRequestStatus$from_list <- function(x) {
-  V1CertificateSigningRequestStatus$new(
-    `certificate` = x[["certificate"]],
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1CertificateSigningRequestCondition$from_list)
-  )
-}
+V1CertificateSigningRequestStatus <- NULL
 

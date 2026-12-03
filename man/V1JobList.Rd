@@ -4,56 +4,26 @@
 \alias{V1JobList}
 \title{V1JobList}
 \description{
-V1JobList
-
-V1JobList
-}
-\details{
 JobList is a collection of jobs.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1JobList-new}{\code{V1JobList$new()}}
-\item \href{#method-V1JobList-to_list}{\code{V1JobList$to_list()}}
-\item \href{#method-V1JobList-clone}{\code{V1JobList$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1JobList$new(api_version = NULL, items = NULL, kind = NULL,
+  metadata = NULL)
+x <- V1JobList$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1JobList-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1JobList-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1JobList$new(api_version = NULL, items = NULL, kind = NULL, metadata = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1JobList-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1JobList-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1JobList$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1JobList-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1JobList-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1JobList$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_version}}{String.}
+  \item{\code{items}}{List of \link{V1Job}. Required.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ListMeta}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

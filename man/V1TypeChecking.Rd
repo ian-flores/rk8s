@@ -4,56 +4,25 @@
 \alias{V1TypeChecking}
 \title{V1TypeChecking}
 \description{
-V1TypeChecking
-
-V1TypeChecking
-}
-\details{
 TypeChecking contains results of type checking the expressions in the ValidatingAdmissionPolicy
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1TypeChecking-new}{\code{V1TypeChecking$new()}}
-\item \href{#method-V1TypeChecking-to_list}{\code{V1TypeChecking$to_list()}}
-\item \href{#method-V1TypeChecking-clone}{\code{V1TypeChecking$clone()}}
+\details{
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1TypeChecking$new(expression_warnings = NULL)
+x <- V1TypeChecking$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1TypeChecking-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1TypeChecking-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1TypeChecking$new(expression_warnings = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1TypeChecking-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1TypeChecking-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1TypeChecking$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1TypeChecking-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1TypeChecking-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1TypeChecking$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+  \item{\code{expression_warnings}}{List of \link{V1ExpressionWarning}.}
 }
 }
-}
+

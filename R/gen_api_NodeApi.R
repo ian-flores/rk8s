@@ -2,36 +2,24 @@
 
 #' NodeApi
 #'
-#' Typed Kubernetes API client for the `Node` surface. See generated methods for available operations.
+#' Typed client for the \code{Node} operations of the Kubernetes API.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' api <- NodeApi$new(api_client = ApiClient$new())
+#' }
+#' See \link{rk8s_api_classes} for the arguments the methods share.
+#'
+#' @section Methods:
+#' \subsection{get_api_group()}{
+#' Get information of a group
+#' \preformatted{
+#' api$get_api_group()
+#' }
+#' }
 #' @name NodeApi
 #' @noMd
-#' @export
-NodeApi <- R6::R6Class(
-  "NodeApi",
-  public = list(
-    #' @field api_client The backing [ApiClient].
-    api_client = NULL,
-    #' @description
-    #' @param api_client An [ApiClient].
-    initialize = function(api_client = ApiClient$new()) {
-      self$api_client <- api_client
-    }
-    ,
-    #' getNodeAPIGroup
-    #' get information of a group
-    get_api_group = function() {
-      self$api_client$call_api(
-        resource_path = "/apis/node.k8s.io/",
-        method = "GET",
-        path_params = list(),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1APIGroup",
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-  )
-)
+NULL
+
+NodeApi <- NULL
 

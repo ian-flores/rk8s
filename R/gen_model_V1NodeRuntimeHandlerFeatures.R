@@ -3,35 +3,26 @@
 #' V1NodeRuntimeHandlerFeatures
 #'
 #' NodeRuntimeHandlerFeatures is a set of features implemented by the runtime handler.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NodeRuntimeHandlerFeatures$new(recursive_read_only_mounts = NULL,
+#'   user_namespaces = NULL)
+#' x <- V1NodeRuntimeHandlerFeatures$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{recursive_read_only_mounts}}{Logical.}
+#'   \item{\code{user_namespaces}}{Logical.}
+#' }
 #' @name V1NodeRuntimeHandlerFeatures
 #' @noMd
-#' @export
-V1NodeRuntimeHandlerFeatures <- R6::R6Class(
-  "V1NodeRuntimeHandlerFeatures",
-  public = list(
-    `recursive_read_only_mounts` = NULL,
-    `user_namespaces` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`recursive_read_only_mounts` = NULL, `user_namespaces` = NULL) {
-      self$`recursive_read_only_mounts` <- `recursive_read_only_mounts`
-      self$`user_namespaces` <- `user_namespaces`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["recursiveReadOnlyMounts"]] <- self$`recursive_read_only_mounts`
-      out[["userNamespaces"]] <- self$`user_namespaces`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NodeRuntimeHandlerFeatures$from_list <- function(x) {
-  V1NodeRuntimeHandlerFeatures$new(
-    `recursive_read_only_mounts` = x[["recursiveReadOnlyMounts"]],
-    `user_namespaces` = x[["userNamespaces"]]
-  )
-}
+V1NodeRuntimeHandlerFeatures <- NULL
 

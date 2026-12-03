@@ -3,41 +3,25 @@
 #' V1ResourceFieldSelector
 #'
 #' ResourceFieldSelector represents container resources (cpu, memory) and their output format
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ResourceFieldSelector$new(container_name = NULL, divisor = NULL,
+#'   resource = NULL)
+#' x <- V1ResourceFieldSelector$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{container_name}}{String.}
+#'   \item{\code{divisor}}{\link{Quantity}.}
+#'   \item{\code{resource}}{String. Required.}
+#' }
 #' @name V1ResourceFieldSelector
 #' @noMd
-#' @export
-V1ResourceFieldSelector <- R6::R6Class(
-  "V1ResourceFieldSelector",
-  public = list(
-    `container_name` = NULL,
-    `divisor` = NULL,
-    `resource` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`container_name` = NULL, `divisor` = NULL, `resource` = NULL) {
-      self$`container_name` <- `container_name`
-      self$`divisor` <- `divisor`
-      self$`resource` <- `resource`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["containerName"]] <- self$`container_name`
-      out[["divisor"]] <- if (!is.null(self$`divisor`)) self$`divisor`$to_list() else NULL
-      out[["resource"]] <- self$`resource`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ResourceFieldSelector$from_list <- function(x) {
-  V1ResourceFieldSelector$new(
-    `container_name` = x[["containerName"]],
-    `divisor` = if (is.null(x[["divisor"]])) NULL else Quantity$from_list(x[["divisor"]]),
-    `resource` = x[["resource"]]
-  )
-}
-
-V1ResourceFieldSelector$required_fields <- c("resource")
+V1ResourceFieldSelector <- NULL
 

@@ -5,60 +5,25 @@
 \alias{V1PodFailurePolicyOnExitCodesRequirement}
 \title{V1PodFailurePolicyOnExitCodesRequirement}
 \description{
-V1PodFailurePolicyOnExitCodesRequirement
-
-V1PodFailurePolicyOnExitCodesRequirement
-}
-\details{
 PodFailurePolicyOnExitCodesRequirement describes the requirement for handling a failed pod based on its container exit codes. In particular, it lookups the .state.terminated.exitCode for each app container and init container status, represented by the .status.containerStatuses and .status.initContainerStatuses fields in the Pod status, respectively. Containers completed with success (exit code 0) are excluded from the requirement check.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1PodFailurePolicyOnExitCodesRequirement-new}{\code{V1PodFailurePolicyOnExitCodesRequirement$new()}}
-\item \href{#method-V1PodFailurePolicyOnExitCodesRequirement-to_list}{\code{V1PodFailurePolicyOnExitCodesRequirement$to_list()}}
-\item \href{#method-V1PodFailurePolicyOnExitCodesRequirement-clone}{\code{V1PodFailurePolicyOnExitCodesRequirement$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1PodFailurePolicyOnExitCodesRequirement$new(container_name = NULL,
+  operator = NULL, values = NULL)
+x <- V1PodFailurePolicyOnExitCodesRequirement$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodFailurePolicyOnExitCodesRequirement-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodFailurePolicyOnExitCodesRequirement-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodFailurePolicyOnExitCodesRequirement$new(
-  container_name = NULL,
-  operator = NULL,
-  values = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodFailurePolicyOnExitCodesRequirement-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodFailurePolicyOnExitCodesRequirement-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodFailurePolicyOnExitCodesRequirement$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodFailurePolicyOnExitCodesRequirement-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodFailurePolicyOnExitCodesRequirement-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodFailurePolicyOnExitCodesRequirement$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{container_name}}{String.}
+  \item{\code{operator}}{String. Required.}
+  \item{\code{values}}{List of integers. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

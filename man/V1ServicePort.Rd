@@ -4,63 +4,28 @@
 \alias{V1ServicePort}
 \title{V1ServicePort}
 \description{
-V1ServicePort
-
-V1ServicePort
-}
-\details{
 ServicePort contains information on service's port.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ServicePort-new}{\code{V1ServicePort$new()}}
-\item \href{#method-V1ServicePort-to_list}{\code{V1ServicePort$to_list()}}
-\item \href{#method-V1ServicePort-clone}{\code{V1ServicePort$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ServicePort$new(app_protocol = NULL, name = NULL, node_port = NULL,
+  port = NULL, protocol = NULL, target_port = NULL)
+x <- V1ServicePort$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ServicePort-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ServicePort-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ServicePort$new(
-  app_protocol = NULL,
-  name = NULL,
-  node_port = NULL,
-  port = NULL,
-  protocol = NULL,
-  target_port = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ServicePort-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ServicePort-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ServicePort$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ServicePort-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ServicePort-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ServicePort$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{app_protocol}}{String.}
+  \item{\code{name}}{String.}
+  \item{\code{node_port}}{Integer.}
+  \item{\code{port}}{Integer. Required.}
+  \item{\code{protocol}}{String.}
+  \item{\code{target_port}}{\link{IntOrString}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

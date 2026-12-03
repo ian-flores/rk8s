@@ -4,62 +4,27 @@
 \alias{V1RuleWithOperations}
 \title{V1RuleWithOperations}
 \description{
-V1RuleWithOperations
-
-V1RuleWithOperations
-}
-\details{
 RuleWithOperations is a tuple of Operations and Resources. It is recommended to make sure that all the tuple expansions are valid.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1RuleWithOperations-new}{\code{V1RuleWithOperations$new()}}
-\item \href{#method-V1RuleWithOperations-to_list}{\code{V1RuleWithOperations$to_list()}}
-\item \href{#method-V1RuleWithOperations-clone}{\code{V1RuleWithOperations$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1RuleWithOperations$new(api_groups = NULL, api_versions = NULL,
+  operations = NULL, resources = NULL, scope = NULL)
+x <- V1RuleWithOperations$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1RuleWithOperations-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1RuleWithOperations-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1RuleWithOperations$new(
-  api_groups = NULL,
-  api_versions = NULL,
-  operations = NULL,
-  resources = NULL,
-  scope = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1RuleWithOperations-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1RuleWithOperations-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1RuleWithOperations$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1RuleWithOperations-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1RuleWithOperations-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1RuleWithOperations$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_groups}}{List of strings.}
+  \item{\code{api_versions}}{List of strings.}
+  \item{\code{operations}}{List of strings.}
+  \item{\code{resources}}{List of strings.}
+  \item{\code{scope}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

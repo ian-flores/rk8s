@@ -4,56 +4,25 @@
 \alias{V1Taint}
 \title{V1Taint}
 \description{
-V1Taint
-
-V1Taint
-}
-\details{
 The node this Taint is attached to has the "effect" on any pod that does not tolerate the Taint.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1Taint-new}{\code{V1Taint$new()}}
-\item \href{#method-V1Taint-to_list}{\code{V1Taint$to_list()}}
-\item \href{#method-V1Taint-clone}{\code{V1Taint$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1Taint$new(effect = NULL, key = NULL, time_added = NULL, value = NULL)
+x <- V1Taint$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Taint-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Taint-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Taint$new(effect = NULL, key = NULL, time_added = NULL, value = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Taint-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Taint-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Taint$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Taint-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Taint-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Taint$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{effect}}{String. Required.}
+  \item{\code{key}}{String. Required.}
+  \item{\code{time_added}}{\link{V1Time}.}
+  \item{\code{value}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

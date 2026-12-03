@@ -12,9 +12,10 @@
 #'   [run_as_leader()], and a [Manager] that runs reconcile functions.
 #'   [use_operator()] writes an operator project to start from.
 #' * Typed API classes (`CoreV1Api`, ...) and model classes (`V1Pod`, ...)
-#'   generated from the Kubernetes 1.31 OpenAPI specification, with method
-#'   names matching the official Python client. Newer API groups are
-#'   reachable through the verbs and [DynamicClient].
+#'   generated from the Kubernetes 1.37 OpenAPI specification, with method
+#'   names matching the official Python client; see [rk8s_models]. API
+#'   groups they don't cover are reachable through the verbs and
+#'   [DynamicClient].
 #'
 #' Connection settings come from a kubeconfig ([load_kube_config()]) or the
 #' in-cluster ServiceAccount ([load_incluster_config()]). Errors are classed

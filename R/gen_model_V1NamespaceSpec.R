@@ -3,31 +3,22 @@
 #' V1NamespaceSpec
 #'
 #' NamespaceSpec describes the attributes on a Namespace.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NamespaceSpec$new(finalizers = NULL)
+#' x <- V1NamespaceSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{finalizers}}{List of strings.}
+#' }
 #' @name V1NamespaceSpec
 #' @noMd
-#' @export
-V1NamespaceSpec <- R6::R6Class(
-  "V1NamespaceSpec",
-  public = list(
-    `finalizers` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`finalizers` = NULL) {
-      self$`finalizers` <- `finalizers`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["finalizers"]] <- self$`finalizers`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NamespaceSpec$from_list <- function(x) {
-  V1NamespaceSpec$new(
-    `finalizers` = x[["finalizers"]]
-  )
-}
+V1NamespaceSpec <- NULL
 

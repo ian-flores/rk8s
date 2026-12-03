@@ -3,37 +3,23 @@
 #' V1PhotonPersistentDiskVolumeSource
 #'
 #' Represents a Photon Controller persistent disk resource.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PhotonPersistentDiskVolumeSource$new(fs_type = NULL, pd_id = NULL)
+#' x <- V1PhotonPersistentDiskVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{pd_id}}{String. Required.}
+#' }
 #' @name V1PhotonPersistentDiskVolumeSource
 #' @noMd
-#' @export
-V1PhotonPersistentDiskVolumeSource <- R6::R6Class(
-  "V1PhotonPersistentDiskVolumeSource",
-  public = list(
-    `fs_type` = NULL,
-    `pd_id` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`fs_type` = NULL, `pd_id` = NULL) {
-      self$`fs_type` <- `fs_type`
-      self$`pd_id` <- `pd_id`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["fsType"]] <- self$`fs_type`
-      out[["pdID"]] <- self$`pd_id`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PhotonPersistentDiskVolumeSource$from_list <- function(x) {
-  V1PhotonPersistentDiskVolumeSource$new(
-    `fs_type` = x[["fsType"]],
-    `pd_id` = x[["pdID"]]
-  )
-}
-
-V1PhotonPersistentDiskVolumeSource$required_fields <- c("pdID")
+V1PhotonPersistentDiskVolumeSource <- NULL
 

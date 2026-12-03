@@ -3,39 +3,25 @@
 #' V1EndpointConditions
 #'
 #' EndpointConditions represents the current condition of an endpoint.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1EndpointConditions$new(ready = NULL, serving = NULL,
+#'   terminating = NULL)
+#' x <- V1EndpointConditions$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{ready}}{Logical.}
+#'   \item{\code{serving}}{Logical.}
+#'   \item{\code{terminating}}{Logical.}
+#' }
 #' @name V1EndpointConditions
 #' @noMd
-#' @export
-V1EndpointConditions <- R6::R6Class(
-  "V1EndpointConditions",
-  public = list(
-    `ready` = NULL,
-    `serving` = NULL,
-    `terminating` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`ready` = NULL, `serving` = NULL, `terminating` = NULL) {
-      self$`ready` <- `ready`
-      self$`serving` <- `serving`
-      self$`terminating` <- `terminating`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["ready"]] <- self$`ready`
-      out[["serving"]] <- self$`serving`
-      out[["terminating"]] <- self$`terminating`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1EndpointConditions$from_list <- function(x) {
-  V1EndpointConditions$new(
-    `ready` = x[["ready"]],
-    `serving` = x[["serving"]],
-    `terminating` = x[["terminating"]]
-  )
-}
+V1EndpointConditions <- NULL
 

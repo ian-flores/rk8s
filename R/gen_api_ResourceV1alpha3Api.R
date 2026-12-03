@@ -2,1459 +2,229 @@
 
 #' ResourceV1alpha3Api
 #'
-#' Typed Kubernetes API client for the `ResourceV1alpha3` surface. See generated methods for available operations.
+#' Typed client for the \code{ResourceV1alpha3} operations of the Kubernetes API.
+#'
+#' Added in Kubernetes 1.31; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' api <- ResourceV1alpha3Api$new(api_client = ApiClient$new())
+#' }
+#' See \link{rk8s_api_classes} for the arguments the methods share.
+#'
+#' @section Methods:
+#' \subsection{get_api_resources()}{
+#' Get available resources. Added in Kubernetes 1.31.
+#' \preformatted{
+#' api$get_api_resources()
+#' }
+#' }
+#' \subsection{list_device_taint_rule()}{
+#' List or watch objects of kind DeviceTaintRule. Added in Kubernetes 1.33.
+#' \preformatted{
+#' api$list_device_taint_rule(pretty = NULL, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_device_taint_rule()}{
+#' Create a DeviceTaintRule. Added in Kubernetes 1.33.
+#' \preformatted{
+#' api$create_device_taint_rule(body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_device_taint_rule()}{
+#' Delete collection of DeviceTaintRule. Added in Kubernetes 1.33.
+#' \preformatted{
+#' api$delete_collection_device_taint_rule(pretty = NULL, continue = NULL,
+#'   dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_device_taint_rule()}{
+#' Read the specified DeviceTaintRule. Added in Kubernetes 1.33.
+#' \preformatted{
+#' api$read_device_taint_rule(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_device_taint_rule()}{
+#' Replace the specified DeviceTaintRule. Added in Kubernetes 1.33.
+#' \preformatted{
+#' api$replace_device_taint_rule(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_device_taint_rule()}{
+#' Partially update the specified DeviceTaintRule. Added in Kubernetes 1.33.
+#' \preformatted{
+#' api$patch_device_taint_rule(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_device_taint_rule()}{
+#' Delete a DeviceTaintRule. Added in Kubernetes 1.33.
+#' \preformatted{
+#' api$delete_device_taint_rule(name, pretty = NULL, dry_run = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_device_taint_rule_status()}{
+#' Read status of the specified DeviceTaintRule. Added in Kubernetes 1.35.
+#' \preformatted{
+#' api$read_device_taint_rule_status(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_device_taint_rule_status()}{
+#' Replace status of the specified DeviceTaintRule. Added in Kubernetes 1.35.
+#' \preformatted{
+#' api$replace_device_taint_rule_status(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_device_taint_rule_status()}{
+#' Partially update status of the specified DeviceTaintRule. Added in Kubernetes 1.35.
+#' \preformatted{
+#' api$patch_device_taint_rule_status(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_resource_pool_status_request()}{
+#' List or watch objects of kind ResourcePoolStatusRequest. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$list_resource_pool_status_request(pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_resource_pool_status_request()}{
+#' Create a ResourcePoolStatusRequest. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$create_resource_pool_status_request(body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_resource_pool_status_request()}{
+#' Delete collection of ResourcePoolStatusRequest. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$delete_collection_resource_pool_status_request(pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_resource_pool_status_request()}{
+#' Read the specified ResourcePoolStatusRequest. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$read_resource_pool_status_request(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_resource_pool_status_request()}{
+#' Replace the specified ResourcePoolStatusRequest. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$replace_resource_pool_status_request(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_resource_pool_status_request()}{
+#' Partially update the specified ResourcePoolStatusRequest. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$patch_resource_pool_status_request(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_resource_pool_status_request()}{
+#' Delete a ResourcePoolStatusRequest. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$delete_resource_pool_status_request(name, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_resource_pool_status_request_status()}{
+#' Read status of the specified ResourcePoolStatusRequest. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$read_resource_pool_status_request_status(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_resource_pool_status_request_status()}{
+#' Replace status of the specified ResourcePoolStatusRequest. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$replace_resource_pool_status_request_status(name, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_resource_pool_status_request_status()}{
+#' Partially update status of the specified ResourcePoolStatusRequest. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$patch_resource_pool_status_request_status(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{watch_device_taint_rule_list()}{
+#' Watch individual changes to a list of DeviceTaintRule. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.33.
+#' \preformatted{
+#' api$watch_device_taint_rule_list(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_device_taint_rule()}{
+#' Watch changes to an object of kind DeviceTaintRule. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.33.
+#' \preformatted{
+#' api$watch_device_taint_rule(name, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_resource_pool_status_request_list()}{
+#' Watch individual changes to a list of ResourcePoolStatusRequest. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$watch_resource_pool_status_request_list(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_resource_pool_status_request()}{
+#' Watch changes to an object of kind ResourcePoolStatusRequest. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.36.
+#' \preformatted{
+#' api$watch_resource_pool_status_request(name,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
 #' @name ResourceV1alpha3Api
 #' @noMd
-#' @export
-ResourceV1alpha3Api <- R6::R6Class(
-  "ResourceV1alpha3Api",
-  public = list(
-    #' @field api_client The backing [ApiClient].
-    api_client = NULL,
-    #' @description
-    #' @param api_client An [ApiClient].
-    initialize = function(api_client = ApiClient$new()) {
-      self$api_client <- api_client
-    }
-    ,
-    #' getResourceV1alpha3APIResources
-    #' get available resources
-    get_api_resources = function() {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/",
-        method = "GET",
-        path_params = list(),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1APIResourceList",
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listResourceV1alpha3DeviceClass
-    #' list or watch objects of kind DeviceClass
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_device_class = function(pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/deviceclasses",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3DeviceClassList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createResourceV1alpha3DeviceClass
-    #' create a DeviceClass
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_device_class = function(body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/deviceclasses",
-        method = "POST",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3DeviceClass",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteResourceV1alpha3CollectionDeviceClass
-    #' delete collection of DeviceClass
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_device_class = function(pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/deviceclasses",
-        method = "DELETE",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readResourceV1alpha3DeviceClass
-    #' read the specified DeviceClass
-    #' @param name
-    #' @param pretty = NULL
-    read_device_class = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/deviceclasses/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3DeviceClass",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceResourceV1alpha3DeviceClass
-    #' replace the specified DeviceClass
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_device_class = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/deviceclasses/{name}",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3DeviceClass",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchResourceV1alpha3DeviceClass
-    #' partially update the specified DeviceClass
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_device_class = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/deviceclasses/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3DeviceClass",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteResourceV1alpha3DeviceClass
-    #' delete a DeviceClass
-    #' @param name
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_device_class = function(name, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/deviceclasses/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3DeviceClass",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listResourceV1alpha3NamespacedPodSchedulingContext
-    #' list or watch objects of kind PodSchedulingContext
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_pod_scheduling_context = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/podschedulingcontexts",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3PodSchedulingContextList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createResourceV1alpha3NamespacedPodSchedulingContext
-    #' create a PodSchedulingContext
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_pod_scheduling_context = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/podschedulingcontexts",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3PodSchedulingContext",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteResourceV1alpha3CollectionNamespacedPodSchedulingContext
-    #' delete collection of PodSchedulingContext
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_pod_scheduling_context = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/podschedulingcontexts",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readResourceV1alpha3NamespacedPodSchedulingContext
-    #' read the specified PodSchedulingContext
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_pod_scheduling_context = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/podschedulingcontexts/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3PodSchedulingContext",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceResourceV1alpha3NamespacedPodSchedulingContext
-    #' replace the specified PodSchedulingContext
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_pod_scheduling_context = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/podschedulingcontexts/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3PodSchedulingContext",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchResourceV1alpha3NamespacedPodSchedulingContext
-    #' partially update the specified PodSchedulingContext
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_pod_scheduling_context = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/podschedulingcontexts/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3PodSchedulingContext",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteResourceV1alpha3NamespacedPodSchedulingContext
-    #' delete a PodSchedulingContext
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_pod_scheduling_context = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/podschedulingcontexts/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3PodSchedulingContext",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readResourceV1alpha3NamespacedPodSchedulingContextStatus
-    #' read status of the specified PodSchedulingContext
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_pod_scheduling_context_status = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/podschedulingcontexts/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3PodSchedulingContext",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceResourceV1alpha3NamespacedPodSchedulingContextStatus
-    #' replace status of the specified PodSchedulingContext
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_pod_scheduling_context_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/podschedulingcontexts/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3PodSchedulingContext",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchResourceV1alpha3NamespacedPodSchedulingContextStatus
-    #' partially update status of the specified PodSchedulingContext
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_pod_scheduling_context_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/podschedulingcontexts/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3PodSchedulingContext",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listResourceV1alpha3NamespacedResourceClaim
-    #' list or watch objects of kind ResourceClaim
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_resource_claim = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaims",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3ResourceClaimList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createResourceV1alpha3NamespacedResourceClaim
-    #' create a ResourceClaim
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_resource_claim = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaims",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteResourceV1alpha3CollectionNamespacedResourceClaim
-    #' delete collection of ResourceClaim
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_resource_claim = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaims",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readResourceV1alpha3NamespacedResourceClaim
-    #' read the specified ResourceClaim
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_resource_claim = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaims/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3ResourceClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceResourceV1alpha3NamespacedResourceClaim
-    #' replace the specified ResourceClaim
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_resource_claim = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaims/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchResourceV1alpha3NamespacedResourceClaim
-    #' partially update the specified ResourceClaim
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_resource_claim = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaims/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceClaim",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteResourceV1alpha3NamespacedResourceClaim
-    #' delete a ResourceClaim
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_resource_claim = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaims/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readResourceV1alpha3NamespacedResourceClaimStatus
-    #' read status of the specified ResourceClaim
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_resource_claim_status = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaims/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3ResourceClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceResourceV1alpha3NamespacedResourceClaimStatus
-    #' replace status of the specified ResourceClaim
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_resource_claim_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaims/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchResourceV1alpha3NamespacedResourceClaimStatus
-    #' partially update status of the specified ResourceClaim
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_resource_claim_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaims/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceClaim",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listResourceV1alpha3NamespacedResourceClaimTemplate
-    #' list or watch objects of kind ResourceClaimTemplate
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_resource_claim_template = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaimtemplates",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3ResourceClaimTemplateList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createResourceV1alpha3NamespacedResourceClaimTemplate
-    #' create a ResourceClaimTemplate
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_resource_claim_template = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaimtemplates",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceClaimTemplate",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteResourceV1alpha3CollectionNamespacedResourceClaimTemplate
-    #' delete collection of ResourceClaimTemplate
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_resource_claim_template = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaimtemplates",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readResourceV1alpha3NamespacedResourceClaimTemplate
-    #' read the specified ResourceClaimTemplate
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_resource_claim_template = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaimtemplates/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3ResourceClaimTemplate",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceResourceV1alpha3NamespacedResourceClaimTemplate
-    #' replace the specified ResourceClaimTemplate
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_resource_claim_template = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaimtemplates/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceClaimTemplate",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchResourceV1alpha3NamespacedResourceClaimTemplate
-    #' partially update the specified ResourceClaimTemplate
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_resource_claim_template = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaimtemplates/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceClaimTemplate",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteResourceV1alpha3NamespacedResourceClaimTemplate
-    #' delete a ResourceClaimTemplate
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_resource_claim_template = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/namespaces/{namespace}/resourceclaimtemplates/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceClaimTemplate",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listResourceV1alpha3PodSchedulingContextForAllNamespaces
-    #' list or watch objects of kind PodSchedulingContext
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_pod_scheduling_context_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/podschedulingcontexts",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3PodSchedulingContextList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listResourceV1alpha3ResourceClaimForAllNamespaces
-    #' list or watch objects of kind ResourceClaim
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_resource_claim_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/resourceclaims",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3ResourceClaimList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listResourceV1alpha3ResourceClaimTemplateForAllNamespaces
-    #' list or watch objects of kind ResourceClaimTemplate
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_resource_claim_template_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/resourceclaimtemplates",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3ResourceClaimTemplateList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listResourceV1alpha3ResourceSlice
-    #' list or watch objects of kind ResourceSlice
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_resource_slice = function(pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/resourceslices",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3ResourceSliceList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createResourceV1alpha3ResourceSlice
-    #' create a ResourceSlice
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_resource_slice = function(body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/resourceslices",
-        method = "POST",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceSlice",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteResourceV1alpha3CollectionResourceSlice
-    #' delete collection of ResourceSlice
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_resource_slice = function(pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/resourceslices",
-        method = "DELETE",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readResourceV1alpha3ResourceSlice
-    #' read the specified ResourceSlice
-    #' @param name
-    #' @param pretty = NULL
-    read_resource_slice = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/resourceslices/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha3ResourceSlice",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceResourceV1alpha3ResourceSlice
-    #' replace the specified ResourceSlice
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_resource_slice = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/resourceslices/{name}",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceSlice",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchResourceV1alpha3ResourceSlice
-    #' partially update the specified ResourceSlice
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_resource_slice = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/resourceslices/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceSlice",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteResourceV1alpha3ResourceSlice
-    #' delete a ResourceSlice
-    #' @param name
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_resource_slice = function(name, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/resourceslices/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha3ResourceSlice",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3DeviceClassList
-    #' watch individual changes to a list of DeviceClass. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_device_class_list = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/deviceclasses",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3DeviceClass
-    #' watch changes to an object of kind DeviceClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_device_class = function(name, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/deviceclasses/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3NamespacedPodSchedulingContextList
-    #' watch individual changes to a list of PodSchedulingContext. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_pod_scheduling_context_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/namespaces/{namespace}/podschedulingcontexts",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3NamespacedPodSchedulingContext
-    #' watch changes to an object of kind PodSchedulingContext. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_pod_scheduling_context = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/namespaces/{namespace}/podschedulingcontexts/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3NamespacedResourceClaimList
-    #' watch individual changes to a list of ResourceClaim. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_resource_claim_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/namespaces/{namespace}/resourceclaims",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3NamespacedResourceClaim
-    #' watch changes to an object of kind ResourceClaim. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_resource_claim = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/namespaces/{namespace}/resourceclaims/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3NamespacedResourceClaimTemplateList
-    #' watch individual changes to a list of ResourceClaimTemplate. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_resource_claim_template_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/namespaces/{namespace}/resourceclaimtemplates",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3NamespacedResourceClaimTemplate
-    #' watch changes to an object of kind ResourceClaimTemplate. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_resource_claim_template = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/namespaces/{namespace}/resourceclaimtemplates/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3PodSchedulingContextListForAllNamespaces
-    #' watch individual changes to a list of PodSchedulingContext. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_pod_scheduling_context_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/podschedulingcontexts",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3ResourceClaimListForAllNamespaces
-    #' watch individual changes to a list of ResourceClaim. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_resource_claim_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/resourceclaims",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3ResourceClaimTemplateListForAllNamespaces
-    #' watch individual changes to a list of ResourceClaimTemplate. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_resource_claim_template_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/resourceclaimtemplates",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3ResourceSliceList
-    #' watch individual changes to a list of ResourceSlice. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_resource_slice_list = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/resourceslices",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchResourceV1alpha3ResourceSlice
-    #' watch changes to an object of kind ResourceSlice. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_resource_slice = function(name, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/resource.k8s.io/v1alpha3/watch/resourceslices/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-  )
-)
+NULL
+
+ResourceV1alpha3Api <- NULL
 

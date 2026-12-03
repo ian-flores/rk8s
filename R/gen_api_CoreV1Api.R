@@ -2,5851 +2,2110 @@
 
 #' CoreV1Api
 #'
-#' Typed Kubernetes API client for the `CoreV1` surface. See generated methods for available operations.
+#' Typed client for the \code{CoreV1} operations of the Kubernetes API.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' api <- CoreV1Api$new(api_client = ApiClient$new())
+#' }
+#' See \link{rk8s_api_classes} for the arguments the methods share.
+#'
+#' @section Methods:
+#' \subsection{get_api_resources()}{
+#' Get available resources
+#' \preformatted{
+#' api$get_api_resources()
+#' }
+#' }
+#' \subsection{list_component_status()}{
+#' List objects of kind ComponentStatus
+#' \preformatted{
+#' api$list_component_status(allow_watch_bookmarks = NULL, continue = NULL,
+#'   field_selector = NULL, label_selector = NULL, limit = NULL,
+#'   pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{read_component_status()}{
+#' Read the specified ComponentStatus
+#' \preformatted{
+#' api$read_component_status(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{list_config_map_for_all_namespaces()}{
+#' List or watch objects of kind ConfigMap
+#' \preformatted{
+#' api$list_config_map_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_endpoints_for_all_namespaces()}{
+#' List or watch objects of kind Endpoints
+#' \preformatted{
+#' api$list_endpoints_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_event_for_all_namespaces()}{
+#' List or watch objects of kind Event
+#' \preformatted{
+#' api$list_event_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_limit_range_for_all_namespaces()}{
+#' List or watch objects of kind LimitRange
+#' \preformatted{
+#' api$list_limit_range_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_namespace()}{
+#' List or watch objects of kind Namespace
+#' \preformatted{
+#' api$list_namespace(pretty = NULL, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespace()}{
+#' Create a Namespace
+#' \preformatted{
+#' api$create_namespace(body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_binding()}{
+#' Create a Binding
+#' \preformatted{
+#' api$create_namespaced_binding(namespace, body, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, pretty = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_config_map()}{
+#' List or watch objects of kind ConfigMap
+#' \preformatted{
+#' api$list_namespaced_config_map(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_config_map()}{
+#' Create a ConfigMap
+#' \preformatted{
+#' api$create_namespaced_config_map(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_config_map()}{
+#' Delete collection of ConfigMap
+#' \preformatted{
+#' api$delete_collection_namespaced_config_map(namespace, pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_config_map()}{
+#' Read the specified ConfigMap
+#' \preformatted{
+#' api$read_namespaced_config_map(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_config_map()}{
+#' Replace the specified ConfigMap
+#' \preformatted{
+#' api$replace_namespaced_config_map(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_config_map()}{
+#' Partially update the specified ConfigMap
+#' \preformatted{
+#' api$patch_namespaced_config_map(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_config_map()}{
+#' Delete a ConfigMap
+#' \preformatted{
+#' api$delete_namespaced_config_map(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_endpoints()}{
+#' List or watch objects of kind Endpoints
+#' \preformatted{
+#' api$list_namespaced_endpoints(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_endpoints()}{
+#' Create Endpoints
+#' \preformatted{
+#' api$create_namespaced_endpoints(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_endpoints()}{
+#' Delete collection of Endpoints
+#' \preformatted{
+#' api$delete_collection_namespaced_endpoints(namespace, pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_endpoints()}{
+#' Read the specified Endpoints
+#' \preformatted{
+#' api$read_namespaced_endpoints(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_endpoints()}{
+#' Replace the specified Endpoints
+#' \preformatted{
+#' api$replace_namespaced_endpoints(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_endpoints()}{
+#' Partially update the specified Endpoints
+#' \preformatted{
+#' api$patch_namespaced_endpoints(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_endpoints()}{
+#' Delete Endpoints
+#' \preformatted{
+#' api$delete_namespaced_endpoints(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_event()}{
+#' List or watch objects of kind Event
+#' \preformatted{
+#' api$list_namespaced_event(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_event()}{
+#' Create an Event
+#' \preformatted{
+#' api$create_namespaced_event(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_event()}{
+#' Delete collection of Event
+#' \preformatted{
+#' api$delete_collection_namespaced_event(namespace, pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_event()}{
+#' Read the specified Event
+#' \preformatted{
+#' api$read_namespaced_event(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_event()}{
+#' Replace the specified Event
+#' \preformatted{
+#' api$replace_namespaced_event(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_event()}{
+#' Partially update the specified Event
+#' \preformatted{
+#' api$patch_namespaced_event(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_event()}{
+#' Delete an Event
+#' \preformatted{
+#' api$delete_namespaced_event(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_limit_range()}{
+#' List or watch objects of kind LimitRange
+#' \preformatted{
+#' api$list_namespaced_limit_range(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_limit_range()}{
+#' Create a LimitRange
+#' \preformatted{
+#' api$create_namespaced_limit_range(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_limit_range()}{
+#' Delete collection of LimitRange
+#' \preformatted{
+#' api$delete_collection_namespaced_limit_range(namespace, pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_limit_range()}{
+#' Read the specified LimitRange
+#' \preformatted{
+#' api$read_namespaced_limit_range(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_limit_range()}{
+#' Replace the specified LimitRange
+#' \preformatted{
+#' api$replace_namespaced_limit_range(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_limit_range()}{
+#' Partially update the specified LimitRange
+#' \preformatted{
+#' api$patch_namespaced_limit_range(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_limit_range()}{
+#' Delete a LimitRange
+#' \preformatted{
+#' api$delete_namespaced_limit_range(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_persistent_volume_claim()}{
+#' List or watch objects of kind PersistentVolumeClaim
+#' \preformatted{
+#' api$list_namespaced_persistent_volume_claim(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_persistent_volume_claim()}{
+#' Create a PersistentVolumeClaim
+#' \preformatted{
+#' api$create_namespaced_persistent_volume_claim(namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_persistent_volume_claim()}{
+#' Delete collection of PersistentVolumeClaim
+#' \preformatted{
+#' api$delete_collection_namespaced_persistent_volume_claim(namespace,
+#'   pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_persistent_volume_claim()}{
+#' Read the specified PersistentVolumeClaim
+#' \preformatted{
+#' api$read_namespaced_persistent_volume_claim(name, namespace,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_persistent_volume_claim()}{
+#' Replace the specified PersistentVolumeClaim
+#' \preformatted{
+#' api$replace_namespaced_persistent_volume_claim(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_persistent_volume_claim()}{
+#' Partially update the specified PersistentVolumeClaim
+#' \preformatted{
+#' api$patch_namespaced_persistent_volume_claim(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_persistent_volume_claim()}{
+#' Delete a PersistentVolumeClaim
+#' \preformatted{
+#' api$delete_namespaced_persistent_volume_claim(name, namespace,
+#'   pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_persistent_volume_claim_status()}{
+#' Read status of the specified PersistentVolumeClaim
+#' \preformatted{
+#' api$read_namespaced_persistent_volume_claim_status(name, namespace,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_persistent_volume_claim_status()}{
+#' Replace status of the specified PersistentVolumeClaim
+#' \preformatted{
+#' api$replace_namespaced_persistent_volume_claim_status(name, namespace,
+#'   body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_persistent_volume_claim_status()}{
+#' Partially update status of the specified PersistentVolumeClaim
+#' \preformatted{
+#' api$patch_namespaced_persistent_volume_claim_status(name, namespace,
+#'   body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_namespaced_pod()}{
+#' List or watch objects of kind Pod
+#' \preformatted{
+#' api$list_namespaced_pod(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_pod()}{
+#' Create a Pod
+#' \preformatted{
+#' api$create_namespaced_pod(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_pod()}{
+#' Delete collection of Pod
+#' \preformatted{
+#' api$delete_collection_namespaced_pod(namespace, pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_pod()}{
+#' Read the specified Pod
+#' \preformatted{
+#' api$read_namespaced_pod(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_pod()}{
+#' Replace the specified Pod
+#' \preformatted{
+#' api$replace_namespaced_pod(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_pod()}{
+#' Partially update the specified Pod
+#' \preformatted{
+#' api$patch_namespaced_pod(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_pod()}{
+#' Delete a Pod
+#' \preformatted{
+#' api$delete_namespaced_pod(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{connect_get_namespaced_pod_attach()}{
+#' Connect GET requests to attach of Pod
+#' \preformatted{
+#' api$connect_get_namespaced_pod_attach(name, namespace, container = NULL,
+#'   stderr = NULL, stdin = NULL, stdout = NULL, tty = NULL)
+#' }
+#' }
+#' \subsection{connect_post_namespaced_pod_attach()}{
+#' Connect POST requests to attach of Pod
+#' \preformatted{
+#' api$connect_post_namespaced_pod_attach(name, namespace,
+#'   container = NULL, stderr = NULL, stdin = NULL, stdout = NULL,
+#'   tty = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_pod_binding()}{
+#' Create binding of a Pod
+#' \preformatted{
+#' api$create_namespaced_pod_binding(name, namespace, body, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, pretty = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_pod_ephemeralcontainers()}{
+#' Read ephemeralcontainers of the specified Pod
+#' \preformatted{
+#' api$read_namespaced_pod_ephemeralcontainers(name, namespace,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_pod_ephemeralcontainers()}{
+#' Replace ephemeralcontainers of the specified Pod
+#' \preformatted{
+#' api$replace_namespaced_pod_ephemeralcontainers(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_pod_ephemeralcontainers()}{
+#' Partially update ephemeralcontainers of the specified Pod
+#' \preformatted{
+#' api$patch_namespaced_pod_ephemeralcontainers(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{create_namespaced_pod_eviction()}{
+#' Create eviction of a Pod
+#' \preformatted{
+#' api$create_namespaced_pod_eviction(name, namespace, body,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{connect_get_namespaced_pod_exec()}{
+#' Connect GET requests to exec of Pod
+#' \preformatted{
+#' api$connect_get_namespaced_pod_exec(name, namespace, command = NULL,
+#'   container = NULL, stderr = NULL, stdin = NULL, stdout = NULL,
+#'   tty = NULL)
+#' }
+#' }
+#' \subsection{connect_post_namespaced_pod_exec()}{
+#' Connect POST requests to exec of Pod
+#' \preformatted{
+#' api$connect_post_namespaced_pod_exec(name, namespace, command = NULL,
+#'   container = NULL, stderr = NULL, stdin = NULL, stdout = NULL,
+#'   tty = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_pod_log()}{
+#' Read log of the specified Pod
+#' \preformatted{
+#' api$read_namespaced_pod_log(name, namespace, container = NULL,
+#'   follow = NULL, insecure_skip_tls_verify_backend = NULL,
+#'   limit_bytes = NULL, pretty = NULL, previous = NULL,
+#'   since_seconds = NULL, stream = NULL, tail_lines = NULL,
+#'   timestamps = NULL)
+#' }
+#' }
+#' \subsection{connect_get_namespaced_pod_portforward()}{
+#' Connect GET requests to portforward of Pod
+#' \preformatted{
+#' api$connect_get_namespaced_pod_portforward(name, namespace,
+#'   ports = NULL)
+#' }
+#' }
+#' \subsection{connect_post_namespaced_pod_portforward()}{
+#' Connect POST requests to portforward of Pod
+#' \preformatted{
+#' api$connect_post_namespaced_pod_portforward(name, namespace,
+#'   ports = NULL)
+#' }
+#' }
+#' \subsection{connect_get_namespaced_pod_proxy()}{
+#' Connect GET requests to proxy of Pod
+#' \preformatted{
+#' api$connect_get_namespaced_pod_proxy(name, namespace, path = NULL)
+#' }
+#' }
+#' \subsection{connect_post_namespaced_pod_proxy()}{
+#' Connect POST requests to proxy of Pod
+#' \preformatted{
+#' api$connect_post_namespaced_pod_proxy(name, namespace, path = NULL)
+#' }
+#' }
+#' \subsection{connect_put_namespaced_pod_proxy()}{
+#' Connect PUT requests to proxy of Pod
+#' \preformatted{
+#' api$connect_put_namespaced_pod_proxy(name, namespace, path = NULL)
+#' }
+#' }
+#' \subsection{connect_patch_namespaced_pod_proxy()}{
+#' Connect PATCH requests to proxy of Pod
+#' \preformatted{
+#' api$connect_patch_namespaced_pod_proxy(name, namespace, path = NULL,
+#'   content_type = "*/*")
+#' }
+#' }
+#' \subsection{connect_delete_namespaced_pod_proxy()}{
+#' Connect DELETE requests to proxy of Pod
+#' \preformatted{
+#' api$connect_delete_namespaced_pod_proxy(name, namespace, path = NULL)
+#' }
+#' }
+#' \subsection{connect_options_namespaced_pod_proxy()}{
+#' Connect OPTIONS requests to proxy of Pod
+#' \preformatted{
+#' api$connect_options_namespaced_pod_proxy(name, namespace, path = NULL)
+#' }
+#' }
+#' \subsection{connect_head_namespaced_pod_proxy()}{
+#' Connect HEAD requests to proxy of Pod
+#' \preformatted{
+#' api$connect_head_namespaced_pod_proxy(name, namespace, path = NULL)
+#' }
+#' }
+#' \subsection{connect_get_namespaced_pod_proxy_with_path()}{
+#' Connect GET requests to proxy of Pod
+#' \preformatted{
+#' api$connect_get_namespaced_pod_proxy_with_path(name, namespace, path,
+#'   path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_post_namespaced_pod_proxy_with_path()}{
+#' Connect POST requests to proxy of Pod
+#' \preformatted{
+#' api$connect_post_namespaced_pod_proxy_with_path(name, namespace, path,
+#'   path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_put_namespaced_pod_proxy_with_path()}{
+#' Connect PUT requests to proxy of Pod
+#' \preformatted{
+#' api$connect_put_namespaced_pod_proxy_with_path(name, namespace, path,
+#'   path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_patch_namespaced_pod_proxy_with_path()}{
+#' Connect PATCH requests to proxy of Pod
+#' \preformatted{
+#' api$connect_patch_namespaced_pod_proxy_with_path(name, namespace, path,
+#'   path_query = NULL, content_type = "*/*")
+#' }
+#' }
+#' \subsection{connect_delete_namespaced_pod_proxy_with_path()}{
+#' Connect DELETE requests to proxy of Pod
+#' \preformatted{
+#' api$connect_delete_namespaced_pod_proxy_with_path(name, namespace, path,
+#'   path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_options_namespaced_pod_proxy_with_path()}{
+#' Connect OPTIONS requests to proxy of Pod
+#' \preformatted{
+#' api$connect_options_namespaced_pod_proxy_with_path(name, namespace,
+#'   path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_head_namespaced_pod_proxy_with_path()}{
+#' Connect HEAD requests to proxy of Pod
+#' \preformatted{
+#' api$connect_head_namespaced_pod_proxy_with_path(name, namespace, path,
+#'   path_query = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_pod_resize()}{
+#' Read resize of the specified Pod. Added in Kubernetes 1.32.
+#' \preformatted{
+#' api$read_namespaced_pod_resize(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_pod_resize()}{
+#' Replace resize of the specified Pod. Added in Kubernetes 1.32.
+#' \preformatted{
+#' api$replace_namespaced_pod_resize(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_pod_resize()}{
+#' Partially update resize of the specified Pod. Added in Kubernetes 1.32.
+#' \preformatted{
+#' api$patch_namespaced_pod_resize(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{read_namespaced_pod_status()}{
+#' Read status of the specified Pod
+#' \preformatted{
+#' api$read_namespaced_pod_status(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_pod_status()}{
+#' Replace status of the specified Pod
+#' \preformatted{
+#' api$replace_namespaced_pod_status(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_pod_status()}{
+#' Partially update status of the specified Pod
+#' \preformatted{
+#' api$patch_namespaced_pod_status(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_namespaced_pod_template()}{
+#' List or watch objects of kind PodTemplate
+#' \preformatted{
+#' api$list_namespaced_pod_template(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_pod_template()}{
+#' Create a PodTemplate
+#' \preformatted{
+#' api$create_namespaced_pod_template(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_pod_template()}{
+#' Delete collection of PodTemplate
+#' \preformatted{
+#' api$delete_collection_namespaced_pod_template(namespace, pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_pod_template()}{
+#' Read the specified PodTemplate
+#' \preformatted{
+#' api$read_namespaced_pod_template(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_pod_template()}{
+#' Replace the specified PodTemplate
+#' \preformatted{
+#' api$replace_namespaced_pod_template(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_pod_template()}{
+#' Partially update the specified PodTemplate
+#' \preformatted{
+#' api$patch_namespaced_pod_template(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_pod_template()}{
+#' Delete a PodTemplate
+#' \preformatted{
+#' api$delete_namespaced_pod_template(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_replication_controller()}{
+#' List or watch objects of kind ReplicationController
+#' \preformatted{
+#' api$list_namespaced_replication_controller(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_replication_controller()}{
+#' Create a ReplicationController
+#' \preformatted{
+#' api$create_namespaced_replication_controller(namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_replication_controller()}{
+#' Delete collection of ReplicationController
+#' \preformatted{
+#' api$delete_collection_namespaced_replication_controller(namespace,
+#'   pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_replication_controller()}{
+#' Read the specified ReplicationController
+#' \preformatted{
+#' api$read_namespaced_replication_controller(name, namespace,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_replication_controller()}{
+#' Replace the specified ReplicationController
+#' \preformatted{
+#' api$replace_namespaced_replication_controller(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_replication_controller()}{
+#' Partially update the specified ReplicationController
+#' \preformatted{
+#' api$patch_namespaced_replication_controller(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_replication_controller()}{
+#' Delete a ReplicationController
+#' \preformatted{
+#' api$delete_namespaced_replication_controller(name, namespace,
+#'   pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_replication_controller_scale()}{
+#' Read scale of the specified ReplicationController
+#' \preformatted{
+#' api$read_namespaced_replication_controller_scale(name, namespace,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_replication_controller_scale()}{
+#' Replace scale of the specified ReplicationController
+#' \preformatted{
+#' api$replace_namespaced_replication_controller_scale(name, namespace,
+#'   body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_replication_controller_scale()}{
+#' Partially update scale of the specified ReplicationController
+#' \preformatted{
+#' api$patch_namespaced_replication_controller_scale(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{read_namespaced_replication_controller_status()}{
+#' Read status of the specified ReplicationController
+#' \preformatted{
+#' api$read_namespaced_replication_controller_status(name, namespace,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_replication_controller_status()}{
+#' Replace status of the specified ReplicationController
+#' \preformatted{
+#' api$replace_namespaced_replication_controller_status(name, namespace,
+#'   body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_replication_controller_status()}{
+#' Partially update status of the specified ReplicationController
+#' \preformatted{
+#' api$patch_namespaced_replication_controller_status(name, namespace,
+#'   body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_namespaced_resource_quota()}{
+#' List or watch objects of kind ResourceQuota
+#' \preformatted{
+#' api$list_namespaced_resource_quota(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_resource_quota()}{
+#' Create a ResourceQuota
+#' \preformatted{
+#' api$create_namespaced_resource_quota(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_resource_quota()}{
+#' Delete collection of ResourceQuota
+#' \preformatted{
+#' api$delete_collection_namespaced_resource_quota(namespace,
+#'   pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_resource_quota()}{
+#' Read the specified ResourceQuota
+#' \preformatted{
+#' api$read_namespaced_resource_quota(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_resource_quota()}{
+#' Replace the specified ResourceQuota
+#' \preformatted{
+#' api$replace_namespaced_resource_quota(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_resource_quota()}{
+#' Partially update the specified ResourceQuota
+#' \preformatted{
+#' api$patch_namespaced_resource_quota(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_resource_quota()}{
+#' Delete a ResourceQuota
+#' \preformatted{
+#' api$delete_namespaced_resource_quota(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_resource_quota_status()}{
+#' Read status of the specified ResourceQuota
+#' \preformatted{
+#' api$read_namespaced_resource_quota_status(name, namespace,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_resource_quota_status()}{
+#' Replace status of the specified ResourceQuota
+#' \preformatted{
+#' api$replace_namespaced_resource_quota_status(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_resource_quota_status()}{
+#' Partially update status of the specified ResourceQuota
+#' \preformatted{
+#' api$patch_namespaced_resource_quota_status(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_namespaced_secret()}{
+#' List or watch objects of kind Secret
+#' \preformatted{
+#' api$list_namespaced_secret(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_secret()}{
+#' Create a Secret
+#' \preformatted{
+#' api$create_namespaced_secret(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_secret()}{
+#' Delete collection of Secret
+#' \preformatted{
+#' api$delete_collection_namespaced_secret(namespace, pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_secret()}{
+#' Read the specified Secret
+#' \preformatted{
+#' api$read_namespaced_secret(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_secret()}{
+#' Replace the specified Secret
+#' \preformatted{
+#' api$replace_namespaced_secret(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_secret()}{
+#' Partially update the specified Secret
+#' \preformatted{
+#' api$patch_namespaced_secret(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_secret()}{
+#' Delete a Secret
+#' \preformatted{
+#' api$delete_namespaced_secret(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_service_account()}{
+#' List or watch objects of kind ServiceAccount
+#' \preformatted{
+#' api$list_namespaced_service_account(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_service_account()}{
+#' Create a ServiceAccount
+#' \preformatted{
+#' api$create_namespaced_service_account(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_service_account()}{
+#' Delete collection of ServiceAccount
+#' \preformatted{
+#' api$delete_collection_namespaced_service_account(namespace,
+#'   pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_service_account()}{
+#' Read the specified ServiceAccount
+#' \preformatted{
+#' api$read_namespaced_service_account(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_service_account()}{
+#' Replace the specified ServiceAccount
+#' \preformatted{
+#' api$replace_namespaced_service_account(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_service_account()}{
+#' Partially update the specified ServiceAccount
+#' \preformatted{
+#' api$patch_namespaced_service_account(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_service_account()}{
+#' Delete a ServiceAccount
+#' \preformatted{
+#' api$delete_namespaced_service_account(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_service_account_token()}{
+#' Create token of a ServiceAccount
+#' \preformatted{
+#' api$create_namespaced_service_account_token(name, namespace, body,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   pretty = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_service()}{
+#' List or watch objects of kind Service
+#' \preformatted{
+#' api$list_namespaced_service(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_service()}{
+#' Create a Service
+#' \preformatted{
+#' api$create_namespaced_service(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_service()}{
+#' Delete collection of Service
+#' \preformatted{
+#' api$delete_collection_namespaced_service(namespace, pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_service()}{
+#' Read the specified Service
+#' \preformatted{
+#' api$read_namespaced_service(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_service()}{
+#' Replace the specified Service
+#' \preformatted{
+#' api$replace_namespaced_service(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_service()}{
+#' Partially update the specified Service
+#' \preformatted{
+#' api$patch_namespaced_service(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_service()}{
+#' Delete a Service
+#' \preformatted{
+#' api$delete_namespaced_service(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{connect_get_namespaced_service_proxy()}{
+#' Connect GET requests to proxy of Service
+#' \preformatted{
+#' api$connect_get_namespaced_service_proxy(name, namespace, path = NULL)
+#' }
+#' }
+#' \subsection{connect_post_namespaced_service_proxy()}{
+#' Connect POST requests to proxy of Service
+#' \preformatted{
+#' api$connect_post_namespaced_service_proxy(name, namespace, path = NULL)
+#' }
+#' }
+#' \subsection{connect_put_namespaced_service_proxy()}{
+#' Connect PUT requests to proxy of Service
+#' \preformatted{
+#' api$connect_put_namespaced_service_proxy(name, namespace, path = NULL)
+#' }
+#' }
+#' \subsection{connect_patch_namespaced_service_proxy()}{
+#' Connect PATCH requests to proxy of Service
+#' \preformatted{
+#' api$connect_patch_namespaced_service_proxy(name, namespace, path = NULL,
+#'   content_type = "*/*")
+#' }
+#' }
+#' \subsection{connect_delete_namespaced_service_proxy()}{
+#' Connect DELETE requests to proxy of Service
+#' \preformatted{
+#' api$connect_delete_namespaced_service_proxy(name, namespace,
+#'   path = NULL)
+#' }
+#' }
+#' \subsection{connect_options_namespaced_service_proxy()}{
+#' Connect OPTIONS requests to proxy of Service
+#' \preformatted{
+#' api$connect_options_namespaced_service_proxy(name, namespace,
+#'   path = NULL)
+#' }
+#' }
+#' \subsection{connect_head_namespaced_service_proxy()}{
+#' Connect HEAD requests to proxy of Service
+#' \preformatted{
+#' api$connect_head_namespaced_service_proxy(name, namespace, path = NULL)
+#' }
+#' }
+#' \subsection{connect_get_namespaced_service_proxy_with_path()}{
+#' Connect GET requests to proxy of Service
+#' \preformatted{
+#' api$connect_get_namespaced_service_proxy_with_path(name, namespace,
+#'   path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_post_namespaced_service_proxy_with_path()}{
+#' Connect POST requests to proxy of Service
+#' \preformatted{
+#' api$connect_post_namespaced_service_proxy_with_path(name, namespace,
+#'   path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_put_namespaced_service_proxy_with_path()}{
+#' Connect PUT requests to proxy of Service
+#' \preformatted{
+#' api$connect_put_namespaced_service_proxy_with_path(name, namespace,
+#'   path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_patch_namespaced_service_proxy_with_path()}{
+#' Connect PATCH requests to proxy of Service
+#' \preformatted{
+#' api$connect_patch_namespaced_service_proxy_with_path(name, namespace,
+#'   path, path_query = NULL, content_type = "*/*")
+#' }
+#' }
+#' \subsection{connect_delete_namespaced_service_proxy_with_path()}{
+#' Connect DELETE requests to proxy of Service
+#' \preformatted{
+#' api$connect_delete_namespaced_service_proxy_with_path(name, namespace,
+#'   path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_options_namespaced_service_proxy_with_path()}{
+#' Connect OPTIONS requests to proxy of Service
+#' \preformatted{
+#' api$connect_options_namespaced_service_proxy_with_path(name, namespace,
+#'   path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_head_namespaced_service_proxy_with_path()}{
+#' Connect HEAD requests to proxy of Service
+#' \preformatted{
+#' api$connect_head_namespaced_service_proxy_with_path(name, namespace,
+#'   path, path_query = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_service_status()}{
+#' Read status of the specified Service
+#' \preformatted{
+#' api$read_namespaced_service_status(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_service_status()}{
+#' Replace status of the specified Service
+#' \preformatted{
+#' api$replace_namespaced_service_status(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_service_status()}{
+#' Partially update status of the specified Service
+#' \preformatted{
+#' api$patch_namespaced_service_status(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{read_namespace()}{
+#' Read the specified Namespace
+#' \preformatted{
+#' api$read_namespace(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespace()}{
+#' Replace the specified Namespace
+#' \preformatted{
+#' api$replace_namespace(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespace()}{
+#' Partially update the specified Namespace
+#' \preformatted{
+#' api$patch_namespace(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespace()}{
+#' Delete a Namespace
+#' \preformatted{
+#' api$delete_namespace(name, pretty = NULL, dry_run = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{replace_namespace_finalize()}{
+#' Replace finalize of the specified Namespace
+#' \preformatted{
+#' api$replace_namespace_finalize(name, body, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, pretty = NULL)
+#' }
+#' }
+#' \subsection{read_namespace_status()}{
+#' Read status of the specified Namespace
+#' \preformatted{
+#' api$read_namespace_status(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespace_status()}{
+#' Replace status of the specified Namespace
+#' \preformatted{
+#' api$replace_namespace_status(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespace_status()}{
+#' Partially update status of the specified Namespace
+#' \preformatted{
+#' api$patch_namespace_status(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_node()}{
+#' List or watch objects of kind Node
+#' \preformatted{
+#' api$list_node(pretty = NULL, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_node()}{
+#' Create a Node
+#' \preformatted{
+#' api$create_node(body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_node()}{
+#' Delete collection of Node
+#' \preformatted{
+#' api$delete_collection_node(pretty = NULL, continue = NULL,
+#'   dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_node()}{
+#' Read the specified Node
+#' \preformatted{
+#' api$read_node(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_node()}{
+#' Replace the specified Node
+#' \preformatted{
+#' api$replace_node(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_node()}{
+#' Partially update the specified Node
+#' \preformatted{
+#' api$patch_node(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_node()}{
+#' Delete a Node
+#' \preformatted{
+#' api$delete_node(name, pretty = NULL, dry_run = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{connect_get_node_proxy()}{
+#' Connect GET requests to proxy of Node
+#' \preformatted{
+#' api$connect_get_node_proxy(name, path = NULL)
+#' }
+#' }
+#' \subsection{connect_post_node_proxy()}{
+#' Connect POST requests to proxy of Node
+#' \preformatted{
+#' api$connect_post_node_proxy(name, path = NULL)
+#' }
+#' }
+#' \subsection{connect_put_node_proxy()}{
+#' Connect PUT requests to proxy of Node
+#' \preformatted{
+#' api$connect_put_node_proxy(name, path = NULL)
+#' }
+#' }
+#' \subsection{connect_patch_node_proxy()}{
+#' Connect PATCH requests to proxy of Node
+#' \preformatted{
+#' api$connect_patch_node_proxy(name, path = NULL, content_type = "*/*")
+#' }
+#' }
+#' \subsection{connect_delete_node_proxy()}{
+#' Connect DELETE requests to proxy of Node
+#' \preformatted{
+#' api$connect_delete_node_proxy(name, path = NULL)
+#' }
+#' }
+#' \subsection{connect_options_node_proxy()}{
+#' Connect OPTIONS requests to proxy of Node
+#' \preformatted{
+#' api$connect_options_node_proxy(name, path = NULL)
+#' }
+#' }
+#' \subsection{connect_head_node_proxy()}{
+#' Connect HEAD requests to proxy of Node
+#' \preformatted{
+#' api$connect_head_node_proxy(name, path = NULL)
+#' }
+#' }
+#' \subsection{connect_get_node_proxy_with_path()}{
+#' Connect GET requests to proxy of Node
+#' \preformatted{
+#' api$connect_get_node_proxy_with_path(name, path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_post_node_proxy_with_path()}{
+#' Connect POST requests to proxy of Node
+#' \preformatted{
+#' api$connect_post_node_proxy_with_path(name, path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_put_node_proxy_with_path()}{
+#' Connect PUT requests to proxy of Node
+#' \preformatted{
+#' api$connect_put_node_proxy_with_path(name, path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_patch_node_proxy_with_path()}{
+#' Connect PATCH requests to proxy of Node
+#' \preformatted{
+#' api$connect_patch_node_proxy_with_path(name, path, path_query = NULL,
+#'   content_type = "*/*")
+#' }
+#' }
+#' \subsection{connect_delete_node_proxy_with_path()}{
+#' Connect DELETE requests to proxy of Node
+#' \preformatted{
+#' api$connect_delete_node_proxy_with_path(name, path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_options_node_proxy_with_path()}{
+#' Connect OPTIONS requests to proxy of Node
+#' \preformatted{
+#' api$connect_options_node_proxy_with_path(name, path, path_query = NULL)
+#' }
+#' }
+#' \subsection{connect_head_node_proxy_with_path()}{
+#' Connect HEAD requests to proxy of Node
+#' \preformatted{
+#' api$connect_head_node_proxy_with_path(name, path, path_query = NULL)
+#' }
+#' }
+#' \subsection{read_node_status()}{
+#' Read status of the specified Node
+#' \preformatted{
+#' api$read_node_status(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_node_status()}{
+#' Replace status of the specified Node
+#' \preformatted{
+#' api$replace_node_status(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_node_status()}{
+#' Partially update status of the specified Node
+#' \preformatted{
+#' api$patch_node_status(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_persistent_volume_claim_for_all_namespaces()}{
+#' List or watch objects of kind PersistentVolumeClaim
+#' \preformatted{
+#' api$list_persistent_volume_claim_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_persistent_volume()}{
+#' List or watch objects of kind PersistentVolume
+#' \preformatted{
+#' api$list_persistent_volume(pretty = NULL, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_persistent_volume()}{
+#' Create a PersistentVolume
+#' \preformatted{
+#' api$create_persistent_volume(body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_persistent_volume()}{
+#' Delete collection of PersistentVolume
+#' \preformatted{
+#' api$delete_collection_persistent_volume(pretty = NULL, continue = NULL,
+#'   dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_persistent_volume()}{
+#' Read the specified PersistentVolume
+#' \preformatted{
+#' api$read_persistent_volume(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_persistent_volume()}{
+#' Replace the specified PersistentVolume
+#' \preformatted{
+#' api$replace_persistent_volume(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_persistent_volume()}{
+#' Partially update the specified PersistentVolume
+#' \preformatted{
+#' api$patch_persistent_volume(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_persistent_volume()}{
+#' Delete a PersistentVolume
+#' \preformatted{
+#' api$delete_persistent_volume(name, pretty = NULL, dry_run = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_persistent_volume_status()}{
+#' Read status of the specified PersistentVolume
+#' \preformatted{
+#' api$read_persistent_volume_status(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_persistent_volume_status()}{
+#' Replace status of the specified PersistentVolume
+#' \preformatted{
+#' api$replace_persistent_volume_status(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_persistent_volume_status()}{
+#' Partially update status of the specified PersistentVolume
+#' \preformatted{
+#' api$patch_persistent_volume_status(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_pod_for_all_namespaces()}{
+#' List or watch objects of kind Pod
+#' \preformatted{
+#' api$list_pod_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_pod_template_for_all_namespaces()}{
+#' List or watch objects of kind PodTemplate
+#' \preformatted{
+#' api$list_pod_template_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_replication_controller_for_all_namespaces()}{
+#' List or watch objects of kind ReplicationController
+#' \preformatted{
+#' api$list_replication_controller_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_resource_quota_for_all_namespaces()}{
+#' List or watch objects of kind ResourceQuota
+#' \preformatted{
+#' api$list_resource_quota_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_secret_for_all_namespaces()}{
+#' List or watch objects of kind Secret
+#' \preformatted{
+#' api$list_secret_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_service_account_for_all_namespaces()}{
+#' List or watch objects of kind ServiceAccount
+#' \preformatted{
+#' api$list_service_account_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_service_for_all_namespaces()}{
+#' List or watch objects of kind Service
+#' \preformatted{
+#' api$list_service_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_config_map_list_for_all_namespaces()}{
+#' Watch individual changes to a list of ConfigMap. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_config_map_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_endpoints_list_for_all_namespaces()}{
+#' Watch individual changes to a list of Endpoints. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_endpoints_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_event_list_for_all_namespaces()}{
+#' Watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_event_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_limit_range_list_for_all_namespaces()}{
+#' Watch individual changes to a list of LimitRange. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_limit_range_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespace_list()}{
+#' Watch individual changes to a list of Namespace. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespace_list(allow_watch_bookmarks = NULL, continue = NULL,
+#'   field_selector = NULL, label_selector = NULL, limit = NULL,
+#'   pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_config_map_list()}{
+#' Watch individual changes to a list of ConfigMap. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_config_map_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_config_map()}{
+#' Watch changes to an object of kind ConfigMap. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_config_map(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_endpoints_list()}{
+#' Watch individual changes to a list of Endpoints. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_endpoints_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_endpoints()}{
+#' Watch changes to an object of kind Endpoints. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_endpoints(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_event_list()}{
+#' Watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_event_list(namespace, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_event()}{
+#' Watch changes to an object of kind Event. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_event(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_limit_range_list()}{
+#' Watch individual changes to a list of LimitRange. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_limit_range_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_limit_range()}{
+#' Watch changes to an object of kind LimitRange. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_limit_range(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_persistent_volume_claim_list()}{
+#' Watch individual changes to a list of PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_persistent_volume_claim_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_persistent_volume_claim()}{
+#' Watch changes to an object of kind PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_persistent_volume_claim(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_pod_list()}{
+#' Watch individual changes to a list of Pod. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_pod_list(namespace, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_pod()}{
+#' Watch changes to an object of kind Pod. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_pod(name, namespace, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_pod_template_list()}{
+#' Watch individual changes to a list of PodTemplate. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_pod_template_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_pod_template()}{
+#' Watch changes to an object of kind PodTemplate. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_pod_template(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_replication_controller_list()}{
+#' Watch individual changes to a list of ReplicationController. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_replication_controller_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_replication_controller()}{
+#' Watch changes to an object of kind ReplicationController. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_replication_controller(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_resource_quota_list()}{
+#' Watch individual changes to a list of ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_resource_quota_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_resource_quota()}{
+#' Watch changes to an object of kind ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_resource_quota(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_secret_list()}{
+#' Watch individual changes to a list of Secret. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_secret_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_secret()}{
+#' Watch changes to an object of kind Secret. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_secret(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_service_account_list()}{
+#' Watch individual changes to a list of ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_service_account_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_service_account()}{
+#' Watch changes to an object of kind ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_service_account(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_service_list()}{
+#' Watch individual changes to a list of Service. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_service_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_service()}{
+#' Watch changes to an object of kind Service. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_service(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespace()}{
+#' Watch changes to an object of kind Namespace. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespace(name, allow_watch_bookmarks = NULL, continue = NULL,
+#'   field_selector = NULL, label_selector = NULL, limit = NULL,
+#'   pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_node_list()}{
+#' Watch individual changes to a list of Node. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_node_list(allow_watch_bookmarks = NULL, continue = NULL,
+#'   field_selector = NULL, label_selector = NULL, limit = NULL,
+#'   pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_node()}{
+#' Watch changes to an object of kind Node. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_node(name, allow_watch_bookmarks = NULL, continue = NULL,
+#'   field_selector = NULL, label_selector = NULL, limit = NULL,
+#'   pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_persistent_volume_claim_list_for_all_namespaces()}{
+#' Watch individual changes to a list of PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_persistent_volume_claim_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_persistent_volume_list()}{
+#' Watch individual changes to a list of PersistentVolume. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_persistent_volume_list(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_persistent_volume()}{
+#' Watch changes to an object of kind PersistentVolume. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_persistent_volume(name, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_pod_list_for_all_namespaces()}{
+#' Watch individual changes to a list of Pod. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_pod_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_pod_template_list_for_all_namespaces()}{
+#' Watch individual changes to a list of PodTemplate. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_pod_template_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_replication_controller_list_for_all_namespaces()}{
+#' Watch individual changes to a list of ReplicationController. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_replication_controller_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_resource_quota_list_for_all_namespaces()}{
+#' Watch individual changes to a list of ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_resource_quota_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_secret_list_for_all_namespaces()}{
+#' Watch individual changes to a list of Secret. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_secret_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_service_account_list_for_all_namespaces()}{
+#' Watch individual changes to a list of ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_service_account_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_service_list_for_all_namespaces()}{
+#' Watch individual changes to a list of Service. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_service_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
 #' @name CoreV1Api
 #' @noMd
-#' @export
-CoreV1Api <- R6::R6Class(
-  "CoreV1Api",
-  public = list(
-    #' @field api_client The backing [ApiClient].
-    api_client = NULL,
-    #' @description
-    #' @param api_client An [ApiClient].
-    initialize = function(api_client = ApiClient$new()) {
-      self$api_client <- api_client
-    }
-    ,
-    #' getCoreV1APIResources
-    #' get available resources
-    get_api_resources = function() {
-      self$api_client$call_api(
-        resource_path = "/api/v1/",
-        method = "GET",
-        path_params = list(),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1APIResourceList",
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1ComponentStatus
-    #' list objects of kind ComponentStatus
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_component_status = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/componentstatuses",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ComponentStatusList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1ComponentStatus
-    #' read the specified ComponentStatus
-    #' @param name
-    #' @param pretty = NULL
-    read_component_status = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/componentstatuses/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ComponentStatus",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1ConfigMapForAllNamespaces
-    #' list or watch objects of kind ConfigMap
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_config_map_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/configmaps",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ConfigMapList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1EndpointsForAllNamespaces
-    #' list or watch objects of kind Endpoints
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_endpoints_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/endpoints",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1EndpointsList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1EventForAllNamespaces
-    #' list or watch objects of kind Event
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_event_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/events",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "CoreV1EventList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1LimitRangeForAllNamespaces
-    #' list or watch objects of kind LimitRange
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_limit_range_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/limitranges",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1LimitRangeList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1Namespace
-    #' list or watch objects of kind Namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespace = function(pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1NamespaceList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1Namespace
-    #' create a Namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespace = function(body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces",
-        method = "POST",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Namespace",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedBinding
-    #' create a Binding
-    #' @param namespace
-    #' @param body
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param pretty = NULL
-    create_namespaced_binding = function(namespace, body, dry_run = NULL, field_manager = NULL, field_validation = NULL, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/bindings",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `pretty` = pretty),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Binding",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedConfigMap
-    #' list or watch objects of kind ConfigMap
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_config_map = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/configmaps",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ConfigMapList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedConfigMap
-    #' create a ConfigMap
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_config_map = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/configmaps",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ConfigMap",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedConfigMap
-    #' delete collection of ConfigMap
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_config_map = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/configmaps",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedConfigMap
-    #' read the specified ConfigMap
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_config_map = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/configmaps/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ConfigMap",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedConfigMap
-    #' replace the specified ConfigMap
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_config_map = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/configmaps/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ConfigMap",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedConfigMap
-    #' partially update the specified ConfigMap
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_config_map = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/configmaps/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ConfigMap",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedConfigMap
-    #' delete a ConfigMap
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_config_map = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/configmaps/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedEndpoints
-    #' list or watch objects of kind Endpoints
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_endpoints = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/endpoints",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1EndpointsList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedEndpoints
-    #' create Endpoints
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_endpoints = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/endpoints",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Endpoints",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedEndpoints
-    #' delete collection of Endpoints
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_endpoints = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/endpoints",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedEndpoints
-    #' read the specified Endpoints
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_endpoints = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/endpoints/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Endpoints",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedEndpoints
-    #' replace the specified Endpoints
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_endpoints = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/endpoints/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Endpoints",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedEndpoints
-    #' partially update the specified Endpoints
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_endpoints = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/endpoints/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Endpoints",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedEndpoints
-    #' delete Endpoints
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_endpoints = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/endpoints/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedEvent
-    #' list or watch objects of kind Event
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_event = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/events",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "CoreV1EventList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedEvent
-    #' create an Event
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_event = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/events",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "CoreV1Event",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedEvent
-    #' delete collection of Event
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_event = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/events",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedEvent
-    #' read the specified Event
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_event = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/events/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "CoreV1Event",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedEvent
-    #' replace the specified Event
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_event = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/events/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "CoreV1Event",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedEvent
-    #' partially update the specified Event
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_event = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/events/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "CoreV1Event",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedEvent
-    #' delete an Event
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_event = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/events/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedLimitRange
-    #' list or watch objects of kind LimitRange
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_limit_range = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/limitranges",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1LimitRangeList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedLimitRange
-    #' create a LimitRange
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_limit_range = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/limitranges",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1LimitRange",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedLimitRange
-    #' delete collection of LimitRange
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_limit_range = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/limitranges",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedLimitRange
-    #' read the specified LimitRange
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_limit_range = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/limitranges/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1LimitRange",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedLimitRange
-    #' replace the specified LimitRange
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_limit_range = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/limitranges/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1LimitRange",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedLimitRange
-    #' partially update the specified LimitRange
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_limit_range = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/limitranges/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1LimitRange",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedLimitRange
-    #' delete a LimitRange
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_limit_range = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/limitranges/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedPersistentVolumeClaim
-    #' list or watch objects of kind PersistentVolumeClaim
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_persistent_volume_claim = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/persistentvolumeclaims",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PersistentVolumeClaimList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedPersistentVolumeClaim
-    #' create a PersistentVolumeClaim
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_persistent_volume_claim = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/persistentvolumeclaims",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolumeClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedPersistentVolumeClaim
-    #' delete collection of PersistentVolumeClaim
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_persistent_volume_claim = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/persistentvolumeclaims",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedPersistentVolumeClaim
-    #' read the specified PersistentVolumeClaim
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_persistent_volume_claim = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PersistentVolumeClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedPersistentVolumeClaim
-    #' replace the specified PersistentVolumeClaim
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_persistent_volume_claim = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolumeClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedPersistentVolumeClaim
-    #' partially update the specified PersistentVolumeClaim
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_persistent_volume_claim = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolumeClaim",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedPersistentVolumeClaim
-    #' delete a PersistentVolumeClaim
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_persistent_volume_claim = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolumeClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedPersistentVolumeClaimStatus
-    #' read status of the specified PersistentVolumeClaim
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_persistent_volume_claim_status = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PersistentVolumeClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedPersistentVolumeClaimStatus
-    #' replace status of the specified PersistentVolumeClaim
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_persistent_volume_claim_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolumeClaim",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedPersistentVolumeClaimStatus
-    #' partially update status of the specified PersistentVolumeClaim
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_persistent_volume_claim_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolumeClaim",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedPod
-    #' list or watch objects of kind Pod
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_pod = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PodList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedPod
-    #' create a Pod
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_pod = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Pod",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedPod
-    #' delete collection of Pod
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_pod = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedPod
-    #' read the specified Pod
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_pod = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Pod",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedPod
-    #' replace the specified Pod
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_pod = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Pod",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedPod
-    #' partially update the specified Pod
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_pod = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Pod",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedPod
-    #' delete a Pod
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_pod = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Pod",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' connectCoreV1GetNamespacedPodAttach
-    #' connect GET requests to attach of Pod
-    #' @param name
-    #' @param namespace
-    #' @param container = NULL
-    #' @param stderr = NULL
-    #' @param stdin = NULL
-    #' @param stdout = NULL
-    #' @param tty = NULL
-    connect_get_namespaced_pod_attach = function(name, namespace, container = NULL, stderr = NULL, stdin = NULL, stdout = NULL, tty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/attach",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`container` = container, `stderr` = stderr, `stdin` = stdin, `stdout` = stdout, `tty` = tty),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PostNamespacedPodAttach
-    #' connect POST requests to attach of Pod
-    #' @param name
-    #' @param namespace
-    #' @param container = NULL
-    #' @param stderr = NULL
-    #' @param stdin = NULL
-    #' @param stdout = NULL
-    #' @param tty = NULL
-    connect_post_namespaced_pod_attach = function(name, namespace, container = NULL, stderr = NULL, stdin = NULL, stdout = NULL, tty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/attach",
-        method = "POST",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`container` = container, `stderr` = stderr, `stdin` = stdin, `stdout` = stdout, `tty` = tty),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedPodBinding
-    #' create binding of a Pod
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param pretty = NULL
-    create_namespaced_pod_binding = function(name, namespace, body, dry_run = NULL, field_manager = NULL, field_validation = NULL, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/binding",
-        method = "POST",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `pretty` = pretty),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Binding",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedPodEphemeralcontainers
-    #' read ephemeralcontainers of the specified Pod
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_pod_ephemeralcontainers = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/ephemeralcontainers",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Pod",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedPodEphemeralcontainers
-    #' replace ephemeralcontainers of the specified Pod
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_pod_ephemeralcontainers = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/ephemeralcontainers",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Pod",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedPodEphemeralcontainers
-    #' partially update ephemeralcontainers of the specified Pod
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_pod_ephemeralcontainers = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/ephemeralcontainers",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Pod",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedPodEviction
-    #' create eviction of a Pod
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param pretty = NULL
-    create_namespaced_pod_eviction = function(name, namespace, body, dry_run = NULL, field_manager = NULL, field_validation = NULL, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/eviction",
-        method = "POST",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `pretty` = pretty),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Eviction",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' connectCoreV1GetNamespacedPodExec
-    #' connect GET requests to exec of Pod
-    #' @param name
-    #' @param namespace
-    #' @param command = NULL
-    #' @param container = NULL
-    #' @param stderr = NULL
-    #' @param stdin = NULL
-    #' @param stdout = NULL
-    #' @param tty = NULL
-    connect_get_namespaced_pod_exec = function(name, namespace, command = NULL, container = NULL, stderr = NULL, stdin = NULL, stdout = NULL, tty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/exec",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`command` = command, `container` = container, `stderr` = stderr, `stdin` = stdin, `stdout` = stdout, `tty` = tty),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PostNamespacedPodExec
-    #' connect POST requests to exec of Pod
-    #' @param name
-    #' @param namespace
-    #' @param command = NULL
-    #' @param container = NULL
-    #' @param stderr = NULL
-    #' @param stdin = NULL
-    #' @param stdout = NULL
-    #' @param tty = NULL
-    connect_post_namespaced_pod_exec = function(name, namespace, command = NULL, container = NULL, stderr = NULL, stdin = NULL, stdout = NULL, tty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/exec",
-        method = "POST",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`command` = command, `container` = container, `stderr` = stderr, `stdin` = stdin, `stdout` = stdout, `tty` = tty),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedPodLog
-    #' read log of the specified Pod
-    #' @param name
-    #' @param namespace
-    #' @param container = NULL
-    #' @param follow = NULL
-    #' @param insecure_skip_tls_verify_backend = NULL
-    #' @param limit_bytes = NULL
-    #' @param pretty = NULL
-    #' @param previous = NULL
-    #' @param since_seconds = NULL
-    #' @param tail_lines = NULL
-    #' @param timestamps = NULL
-    read_namespaced_pod_log = function(name, namespace, container = NULL, follow = NULL, insecure_skip_tls_verify_backend = NULL, limit_bytes = NULL, pretty = NULL, previous = NULL, since_seconds = NULL, tail_lines = NULL, timestamps = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/log",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`container` = container, `follow` = follow, `insecureSkipTLSVerifyBackend` = insecure_skip_tls_verify_backend, `limitBytes` = limit_bytes, `pretty` = pretty, `previous` = previous, `sinceSeconds` = since_seconds, `tailLines` = tail_lines, `timestamps` = timestamps),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "text/plain"
-      )
-    }
-    ,
-    #' connectCoreV1GetNamespacedPodPortforward
-    #' connect GET requests to portforward of Pod
-    #' @param name
-    #' @param namespace
-    #' @param ports = NULL
-    connect_get_namespaced_pod_portforward = function(name, namespace, ports = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/portforward",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`ports` = ports),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PostNamespacedPodPortforward
-    #' connect POST requests to portforward of Pod
-    #' @param name
-    #' @param namespace
-    #' @param ports = NULL
-    connect_post_namespaced_pod_portforward = function(name, namespace, ports = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/portforward",
-        method = "POST",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`ports` = ports),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1GetNamespacedPodProxy
-    #' connect GET requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_get_namespaced_pod_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PostNamespacedPodProxy
-    #' connect POST requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_post_namespaced_pod_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
-        method = "POST",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PutNamespacedPodProxy
-    #' connect PUT requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_put_namespaced_pod_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PatchNamespacedPodProxy
-    #' connect PATCH requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    #' @param content_type = "*/*"
-    connect_patch_namespaced_pod_proxy = function(name, namespace, path = NULL, content_type = "*/*") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = content_type,
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1DeleteNamespacedPodProxy
-    #' connect DELETE requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_delete_namespaced_pod_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1OptionsNamespacedPodProxy
-    #' connect OPTIONS requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_options_namespaced_pod_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
-        method = "OPTIONS",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1HeadNamespacedPodProxy
-    #' connect HEAD requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_head_namespaced_pod_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
-        method = "HEAD",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1GetNamespacedPodProxyWithPath
-    #' connect GET requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_get_namespaced_pod_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PostNamespacedPodProxyWithPath
-    #' connect POST requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_post_namespaced_pod_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
-        method = "POST",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PutNamespacedPodProxyWithPath
-    #' connect PUT requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_put_namespaced_pod_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PatchNamespacedPodProxyWithPath
-    #' connect PATCH requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    #' @param content_type = "*/*"
-    connect_patch_namespaced_pod_proxy_with_path = function(name, namespace, path, path_query = NULL, content_type = "*/*") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = content_type,
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1DeleteNamespacedPodProxyWithPath
-    #' connect DELETE requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_delete_namespaced_pod_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1OptionsNamespacedPodProxyWithPath
-    #' connect OPTIONS requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_options_namespaced_pod_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
-        method = "OPTIONS",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1HeadNamespacedPodProxyWithPath
-    #' connect HEAD requests to proxy of Pod
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_head_namespaced_pod_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
-        method = "HEAD",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedPodStatus
-    #' read status of the specified Pod
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_pod_status = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Pod",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedPodStatus
-    #' replace status of the specified Pod
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_pod_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Pod",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedPodStatus
-    #' partially update status of the specified Pod
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_pod_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/pods/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Pod",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedPodTemplate
-    #' list or watch objects of kind PodTemplate
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_pod_template = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/podtemplates",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PodTemplateList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedPodTemplate
-    #' create a PodTemplate
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_pod_template = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/podtemplates",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PodTemplate",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedPodTemplate
-    #' delete collection of PodTemplate
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_pod_template = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/podtemplates",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedPodTemplate
-    #' read the specified PodTemplate
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_pod_template = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/podtemplates/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PodTemplate",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedPodTemplate
-    #' replace the specified PodTemplate
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_pod_template = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/podtemplates/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PodTemplate",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedPodTemplate
-    #' partially update the specified PodTemplate
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_pod_template = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/podtemplates/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PodTemplate",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedPodTemplate
-    #' delete a PodTemplate
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_pod_template = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/podtemplates/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PodTemplate",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedReplicationController
-    #' list or watch objects of kind ReplicationController
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_replication_controller = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ReplicationControllerList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedReplicationController
-    #' create a ReplicationController
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_replication_controller = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ReplicationController",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedReplicationController
-    #' delete collection of ReplicationController
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_replication_controller = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedReplicationController
-    #' read the specified ReplicationController
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_replication_controller = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ReplicationController",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedReplicationController
-    #' replace the specified ReplicationController
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_replication_controller = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ReplicationController",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedReplicationController
-    #' partially update the specified ReplicationController
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_replication_controller = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ReplicationController",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedReplicationController
-    #' delete a ReplicationController
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_replication_controller = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedReplicationControllerScale
-    #' read scale of the specified ReplicationController
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_replication_controller_scale = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Scale",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedReplicationControllerScale
-    #' replace scale of the specified ReplicationController
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_replication_controller_scale = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Scale",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedReplicationControllerScale
-    #' partially update scale of the specified ReplicationController
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_replication_controller_scale = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Scale",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedReplicationControllerStatus
-    #' read status of the specified ReplicationController
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_replication_controller_status = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ReplicationController",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedReplicationControllerStatus
-    #' replace status of the specified ReplicationController
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_replication_controller_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ReplicationController",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedReplicationControllerStatus
-    #' partially update status of the specified ReplicationController
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_replication_controller_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ReplicationController",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedResourceQuota
-    #' list or watch objects of kind ResourceQuota
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_resource_quota = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/resourcequotas",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ResourceQuotaList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedResourceQuota
-    #' create a ResourceQuota
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_resource_quota = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/resourcequotas",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ResourceQuota",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedResourceQuota
-    #' delete collection of ResourceQuota
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_resource_quota = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/resourcequotas",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedResourceQuota
-    #' read the specified ResourceQuota
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_resource_quota = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/resourcequotas/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ResourceQuota",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedResourceQuota
-    #' replace the specified ResourceQuota
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_resource_quota = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/resourcequotas/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ResourceQuota",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedResourceQuota
-    #' partially update the specified ResourceQuota
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_resource_quota = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/resourcequotas/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ResourceQuota",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedResourceQuota
-    #' delete a ResourceQuota
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_resource_quota = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/resourcequotas/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ResourceQuota",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedResourceQuotaStatus
-    #' read status of the specified ResourceQuota
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_resource_quota_status = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/resourcequotas/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ResourceQuota",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedResourceQuotaStatus
-    #' replace status of the specified ResourceQuota
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_resource_quota_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/resourcequotas/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ResourceQuota",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedResourceQuotaStatus
-    #' partially update status of the specified ResourceQuota
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_resource_quota_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/resourcequotas/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ResourceQuota",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedSecret
-    #' list or watch objects of kind Secret
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_secret = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/secrets",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1SecretList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedSecret
-    #' create a Secret
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_secret = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/secrets",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Secret",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedSecret
-    #' delete collection of Secret
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_secret = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/secrets",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedSecret
-    #' read the specified Secret
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_secret = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/secrets/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Secret",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedSecret
-    #' replace the specified Secret
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_secret = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/secrets/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Secret",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedSecret
-    #' partially update the specified Secret
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_secret = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/secrets/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Secret",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedSecret
-    #' delete a Secret
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_secret = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/secrets/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedServiceAccount
-    #' list or watch objects of kind ServiceAccount
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_service_account = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/serviceaccounts",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ServiceAccountList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedServiceAccount
-    #' create a ServiceAccount
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_service_account = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/serviceaccounts",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ServiceAccount",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedServiceAccount
-    #' delete collection of ServiceAccount
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_service_account = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/serviceaccounts",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedServiceAccount
-    #' read the specified ServiceAccount
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_service_account = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/serviceaccounts/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ServiceAccount",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedServiceAccount
-    #' replace the specified ServiceAccount
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_service_account = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/serviceaccounts/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ServiceAccount",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedServiceAccount
-    #' partially update the specified ServiceAccount
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_service_account = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/serviceaccounts/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ServiceAccount",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedServiceAccount
-    #' delete a ServiceAccount
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_service_account = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/serviceaccounts/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1ServiceAccount",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedServiceAccountToken
-    #' create token of a ServiceAccount
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param pretty = NULL
-    create_namespaced_service_account_token = function(name, namespace, body, dry_run = NULL, field_manager = NULL, field_validation = NULL, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/serviceaccounts/{name}/token",
-        method = "POST",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `pretty` = pretty),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "AuthenticationV1TokenRequest",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1NamespacedService
-    #' list or watch objects of kind Service
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_service = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ServiceList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1NamespacedService
-    #' create a Service
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_service = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Service",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNamespacedService
-    #' delete collection of Service
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_service = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedService
-    #' read the specified Service
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_service = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Service",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedService
-    #' replace the specified Service
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_service = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Service",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedService
-    #' partially update the specified Service
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_service = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Service",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1NamespacedService
-    #' delete a Service
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_service = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Service",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' connectCoreV1GetNamespacedServiceProxy
-    #' connect GET requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_get_namespaced_service_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PostNamespacedServiceProxy
-    #' connect POST requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_post_namespaced_service_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy",
-        method = "POST",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PutNamespacedServiceProxy
-    #' connect PUT requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_put_namespaced_service_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PatchNamespacedServiceProxy
-    #' connect PATCH requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    #' @param content_type = "*/*"
-    connect_patch_namespaced_service_proxy = function(name, namespace, path = NULL, content_type = "*/*") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = content_type,
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1DeleteNamespacedServiceProxy
-    #' connect DELETE requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_delete_namespaced_service_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1OptionsNamespacedServiceProxy
-    #' connect OPTIONS requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_options_namespaced_service_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy",
-        method = "OPTIONS",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1HeadNamespacedServiceProxy
-    #' connect HEAD requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path = NULL
-    connect_head_namespaced_service_proxy = function(name, namespace, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy",
-        method = "HEAD",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1GetNamespacedServiceProxyWithPath
-    #' connect GET requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_get_namespaced_service_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PostNamespacedServiceProxyWithPath
-    #' connect POST requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_post_namespaced_service_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
-        method = "POST",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PutNamespacedServiceProxyWithPath
-    #' connect PUT requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_put_namespaced_service_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PatchNamespacedServiceProxyWithPath
-    #' connect PATCH requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    #' @param content_type = "*/*"
-    connect_patch_namespaced_service_proxy_with_path = function(name, namespace, path, path_query = NULL, content_type = "*/*") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = content_type,
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1DeleteNamespacedServiceProxyWithPath
-    #' connect DELETE requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_delete_namespaced_service_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1OptionsNamespacedServiceProxyWithPath
-    #' connect OPTIONS requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_options_namespaced_service_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
-        method = "OPTIONS",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1HeadNamespacedServiceProxyWithPath
-    #' connect HEAD requests to proxy of Service
-    #' @param name
-    #' @param namespace
-    #' @param path
-    #' @param path_query = NULL
-    connect_head_namespaced_service_proxy_with_path = function(name, namespace, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
-        method = "HEAD",
-        path_params = list(`name` = name, `namespace` = namespace, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' readCoreV1NamespacedServiceStatus
-    #' read status of the specified Service
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_service_status = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Service",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespacedServiceStatus
-    #' replace status of the specified Service
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_service_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Service",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespacedServiceStatus
-    #' partially update status of the specified Service
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_service_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{namespace}/services/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Service",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1Namespace
-    #' read the specified Namespace
-    #' @param name
-    #' @param pretty = NULL
-    read_namespace = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Namespace",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1Namespace
-    #' replace the specified Namespace
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespace = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{name}",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Namespace",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1Namespace
-    #' partially update the specified Namespace
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespace = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Namespace",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1Namespace
-    #' delete a Namespace
-    #' @param name
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespace = function(name, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespaceFinalize
-    #' replace finalize of the specified Namespace
-    #' @param name
-    #' @param body
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param pretty = NULL
-    replace_namespace_finalize = function(name, body, dry_run = NULL, field_manager = NULL, field_validation = NULL, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{name}/finalize",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `pretty` = pretty),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Namespace",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1NamespaceStatus
-    #' read status of the specified Namespace
-    #' @param name
-    #' @param pretty = NULL
-    read_namespace_status = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Namespace",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NamespaceStatus
-    #' replace status of the specified Namespace
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespace_status = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Namespace",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NamespaceStatus
-    #' partially update status of the specified Namespace
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespace_status = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/namespaces/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Namespace",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1Node
-    #' list or watch objects of kind Node
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_node = function(pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1NodeList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1Node
-    #' create a Node
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_node = function(body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes",
-        method = "POST",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Node",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionNode
-    #' delete collection of Node
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_node = function(pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes",
-        method = "DELETE",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1Node
-    #' read the specified Node
-    #' @param name
-    #' @param pretty = NULL
-    read_node = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Node",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1Node
-    #' replace the specified Node
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_node = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Node",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1Node
-    #' partially update the specified Node
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_node = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Node",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1Node
-    #' delete a Node
-    #' @param name
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_node = function(name, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' connectCoreV1GetNodeProxy
-    #' connect GET requests to proxy of Node
-    #' @param name
-    #' @param path = NULL
-    connect_get_node_proxy = function(name, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PostNodeProxy
-    #' connect POST requests to proxy of Node
-    #' @param name
-    #' @param path = NULL
-    connect_post_node_proxy = function(name, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy",
-        method = "POST",
-        path_params = list(`name` = name),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PutNodeProxy
-    #' connect PUT requests to proxy of Node
-    #' @param name
-    #' @param path = NULL
-    connect_put_node_proxy = function(name, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PatchNodeProxy
-    #' connect PATCH requests to proxy of Node
-    #' @param name
-    #' @param path = NULL
-    #' @param content_type = "*/*"
-    connect_patch_node_proxy = function(name, path = NULL, content_type = "*/*") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = content_type,
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1DeleteNodeProxy
-    #' connect DELETE requests to proxy of Node
-    #' @param name
-    #' @param path = NULL
-    connect_delete_node_proxy = function(name, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy",
-        method = "DELETE",
-        path_params = list(`name` = name),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1OptionsNodeProxy
-    #' connect OPTIONS requests to proxy of Node
-    #' @param name
-    #' @param path = NULL
-    connect_options_node_proxy = function(name, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy",
-        method = "OPTIONS",
-        path_params = list(`name` = name),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1HeadNodeProxy
-    #' connect HEAD requests to proxy of Node
-    #' @param name
-    #' @param path = NULL
-    connect_head_node_proxy = function(name, path = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy",
-        method = "HEAD",
-        path_params = list(`name` = name),
-        query_params = list(`path` = path),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1GetNodeProxyWithPath
-    #' connect GET requests to proxy of Node
-    #' @param name
-    #' @param path
-    #' @param path_query = NULL
-    connect_get_node_proxy_with_path = function(name, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy/{path}",
-        method = "GET",
-        path_params = list(`name` = name, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PostNodeProxyWithPath
-    #' connect POST requests to proxy of Node
-    #' @param name
-    #' @param path
-    #' @param path_query = NULL
-    connect_post_node_proxy_with_path = function(name, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy/{path}",
-        method = "POST",
-        path_params = list(`name` = name, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PutNodeProxyWithPath
-    #' connect PUT requests to proxy of Node
-    #' @param name
-    #' @param path
-    #' @param path_query = NULL
-    connect_put_node_proxy_with_path = function(name, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy/{path}",
-        method = "PUT",
-        path_params = list(`name` = name, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1PatchNodeProxyWithPath
-    #' connect PATCH requests to proxy of Node
-    #' @param name
-    #' @param path
-    #' @param path_query = NULL
-    #' @param content_type = "*/*"
-    connect_patch_node_proxy_with_path = function(name, path, path_query = NULL, content_type = "*/*") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy/{path}",
-        method = "PATCH",
-        path_params = list(`name` = name, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = content_type,
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1DeleteNodeProxyWithPath
-    #' connect DELETE requests to proxy of Node
-    #' @param name
-    #' @param path
-    #' @param path_query = NULL
-    connect_delete_node_proxy_with_path = function(name, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy/{path}",
-        method = "DELETE",
-        path_params = list(`name` = name, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1OptionsNodeProxyWithPath
-    #' connect OPTIONS requests to proxy of Node
-    #' @param name
-    #' @param path
-    #' @param path_query = NULL
-    connect_options_node_proxy_with_path = function(name, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy/{path}",
-        method = "OPTIONS",
-        path_params = list(`name` = name, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' connectCoreV1HeadNodeProxyWithPath
-    #' connect HEAD requests to proxy of Node
-    #' @param name
-    #' @param path
-    #' @param path_query = NULL
-    connect_head_node_proxy_with_path = function(name, path, path_query = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/proxy/{path}",
-        method = "HEAD",
-        path_params = list(`name` = name, `path` = path),
-        query_params = list(`path` = path_query),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "*/*",
-        accept = "*/*"
-      )
-    }
-    ,
-    #' readCoreV1NodeStatus
-    #' read status of the specified Node
-    #' @param name
-    #' @param pretty = NULL
-    read_node_status = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Node",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1NodeStatus
-    #' replace status of the specified Node
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_node_status = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Node",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1NodeStatus
-    #' partially update status of the specified Node
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_node_status = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/nodes/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Node",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1PersistentVolumeClaimForAllNamespaces
-    #' list or watch objects of kind PersistentVolumeClaim
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_persistent_volume_claim_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumeclaims",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PersistentVolumeClaimList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1PersistentVolume
-    #' list or watch objects of kind PersistentVolume
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_persistent_volume = function(pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumes",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PersistentVolumeList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createCoreV1PersistentVolume
-    #' create a PersistentVolume
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_persistent_volume = function(body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumes",
-        method = "POST",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolume",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1CollectionPersistentVolume
-    #' delete collection of PersistentVolume
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_persistent_volume = function(pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumes",
-        method = "DELETE",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1PersistentVolume
-    #' read the specified PersistentVolume
-    #' @param name
-    #' @param pretty = NULL
-    read_persistent_volume = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumes/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PersistentVolume",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1PersistentVolume
-    #' replace the specified PersistentVolume
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_persistent_volume = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumes/{name}",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolume",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1PersistentVolume
-    #' partially update the specified PersistentVolume
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_persistent_volume = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumes/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolume",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteCoreV1PersistentVolume
-    #' delete a PersistentVolume
-    #' @param name
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_persistent_volume = function(name, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumes/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolume",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readCoreV1PersistentVolumeStatus
-    #' read status of the specified PersistentVolume
-    #' @param name
-    #' @param pretty = NULL
-    read_persistent_volume_status = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumes/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PersistentVolume",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceCoreV1PersistentVolumeStatus
-    #' replace status of the specified PersistentVolume
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_persistent_volume_status = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumes/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolume",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchCoreV1PersistentVolumeStatus
-    #' partially update status of the specified PersistentVolume
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_persistent_volume_status = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/api/v1/persistentvolumes/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1PersistentVolume",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1PodForAllNamespaces
-    #' list or watch objects of kind Pod
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_pod_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/pods",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PodList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1PodTemplateForAllNamespaces
-    #' list or watch objects of kind PodTemplate
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_pod_template_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/podtemplates",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1PodTemplateList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1ReplicationControllerForAllNamespaces
-    #' list or watch objects of kind ReplicationController
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_replication_controller_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/replicationcontrollers",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ReplicationControllerList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1ResourceQuotaForAllNamespaces
-    #' list or watch objects of kind ResourceQuota
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_resource_quota_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/resourcequotas",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ResourceQuotaList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1SecretForAllNamespaces
-    #' list or watch objects of kind Secret
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_secret_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/secrets",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1SecretList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1ServiceAccountForAllNamespaces
-    #' list or watch objects of kind ServiceAccount
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_service_account_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/serviceaccounts",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ServiceAccountList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listCoreV1ServiceForAllNamespaces
-    #' list or watch objects of kind Service
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_service_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/services",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1ServiceList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1ConfigMapListForAllNamespaces
-    #' watch individual changes to a list of ConfigMap. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_config_map_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/configmaps",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1EndpointsListForAllNamespaces
-    #' watch individual changes to a list of Endpoints. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_endpoints_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/endpoints",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1EventListForAllNamespaces
-    #' watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_event_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/events",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1LimitRangeListForAllNamespaces
-    #' watch individual changes to a list of LimitRange. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_limit_range_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/limitranges",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespaceList
-    #' watch individual changes to a list of Namespace. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespace_list = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedConfigMapList
-    #' watch individual changes to a list of ConfigMap. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_config_map_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/configmaps",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedConfigMap
-    #' watch changes to an object of kind ConfigMap. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_config_map = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/configmaps/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedEndpointsList
-    #' watch individual changes to a list of Endpoints. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_endpoints_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/endpoints",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedEndpoints
-    #' watch changes to an object of kind Endpoints. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_endpoints = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/endpoints/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedEventList
-    #' watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_event_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/events",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedEvent
-    #' watch changes to an object of kind Event. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_event = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/events/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedLimitRangeList
-    #' watch individual changes to a list of LimitRange. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_limit_range_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/limitranges",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedLimitRange
-    #' watch changes to an object of kind LimitRange. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_limit_range = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/limitranges/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedPersistentVolumeClaimList
-    #' watch individual changes to a list of PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_persistent_volume_claim_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/persistentvolumeclaims",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedPersistentVolumeClaim
-    #' watch changes to an object of kind PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_persistent_volume_claim = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/persistentvolumeclaims/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedPodList
-    #' watch individual changes to a list of Pod. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_pod_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/pods",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedPod
-    #' watch changes to an object of kind Pod. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_pod = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/pods/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedPodTemplateList
-    #' watch individual changes to a list of PodTemplate. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_pod_template_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/podtemplates",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedPodTemplate
-    #' watch changes to an object of kind PodTemplate. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_pod_template = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/podtemplates/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedReplicationControllerList
-    #' watch individual changes to a list of ReplicationController. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_replication_controller_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/replicationcontrollers",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedReplicationController
-    #' watch changes to an object of kind ReplicationController. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_replication_controller = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/replicationcontrollers/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedResourceQuotaList
-    #' watch individual changes to a list of ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_resource_quota_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/resourcequotas",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedResourceQuota
-    #' watch changes to an object of kind ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_resource_quota = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/resourcequotas/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedSecretList
-    #' watch individual changes to a list of Secret. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_secret_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/secrets",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedSecret
-    #' watch changes to an object of kind Secret. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_secret = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/secrets/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedServiceAccountList
-    #' watch individual changes to a list of ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_service_account_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/serviceaccounts",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedServiceAccount
-    #' watch changes to an object of kind ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_service_account = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/serviceaccounts/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedServiceList
-    #' watch individual changes to a list of Service. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_service_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/services",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NamespacedService
-    #' watch changes to an object of kind Service. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_service = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{namespace}/services/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1Namespace
-    #' watch changes to an object of kind Namespace. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespace = function(name, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/namespaces/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1NodeList
-    #' watch individual changes to a list of Node. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_node_list = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/nodes",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1Node
-    #' watch changes to an object of kind Node. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_node = function(name, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/nodes/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1PersistentVolumeClaimListForAllNamespaces
-    #' watch individual changes to a list of PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_persistent_volume_claim_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/persistentvolumeclaims",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1PersistentVolumeList
-    #' watch individual changes to a list of PersistentVolume. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_persistent_volume_list = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/persistentvolumes",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1PersistentVolume
-    #' watch changes to an object of kind PersistentVolume. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_persistent_volume = function(name, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/persistentvolumes/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1PodListForAllNamespaces
-    #' watch individual changes to a list of Pod. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_pod_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/pods",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1PodTemplateListForAllNamespaces
-    #' watch individual changes to a list of PodTemplate. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_pod_template_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/podtemplates",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1ReplicationControllerListForAllNamespaces
-    #' watch individual changes to a list of ReplicationController. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_replication_controller_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/replicationcontrollers",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1ResourceQuotaListForAllNamespaces
-    #' watch individual changes to a list of ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_resource_quota_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/resourcequotas",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1SecretListForAllNamespaces
-    #' watch individual changes to a list of Secret. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_secret_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/secrets",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1ServiceAccountListForAllNamespaces
-    #' watch individual changes to a list of ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_service_account_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/serviceaccounts",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchCoreV1ServiceListForAllNamespaces
-    #' watch individual changes to a list of Service. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_service_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/api/v1/watch/services",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-  )
-)
+NULL
+
+CoreV1Api <- NULL
 

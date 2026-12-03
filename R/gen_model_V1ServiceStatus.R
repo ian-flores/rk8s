@@ -3,35 +3,23 @@
 #' V1ServiceStatus
 #'
 #' ServiceStatus represents the current status of a service.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ServiceStatus$new(conditions = NULL, load_balancer = NULL)
+#' x <- V1ServiceStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{conditions}}{List of \link{V1Condition}.}
+#'   \item{\code{load_balancer}}{\link{V1LoadBalancerStatus}.}
+#' }
 #' @name V1ServiceStatus
 #' @noMd
-#' @export
-V1ServiceStatus <- R6::R6Class(
-  "V1ServiceStatus",
-  public = list(
-    `conditions` = NULL,
-    `load_balancer` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`conditions` = NULL, `load_balancer` = NULL) {
-      self$`conditions` <- `conditions`
-      self$`load_balancer` <- `load_balancer`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["loadBalancer"]] <- if (!is.null(self$`load_balancer`)) self$`load_balancer`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ServiceStatus$from_list <- function(x) {
-  V1ServiceStatus$new(
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1Condition$from_list),
-    `load_balancer` = if (is.null(x[["loadBalancer"]])) NULL else V1LoadBalancerStatus$from_list(x[["loadBalancer"]])
-  )
-}
+V1ServiceStatus <- NULL
 

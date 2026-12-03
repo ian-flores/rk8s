@@ -3,45 +3,26 @@
 #' V1ReplicaSetSpec
 #'
 #' ReplicaSetSpec is the specification of a ReplicaSet.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ReplicaSetSpec$new(min_ready_seconds = NULL, replicas = NULL,
+#'   selector = NULL, template = NULL)
+#' x <- V1ReplicaSetSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{min_ready_seconds}}{Integer.}
+#'   \item{\code{replicas}}{Integer.}
+#'   \item{\code{selector}}{\link{V1LabelSelector}. Required.}
+#'   \item{\code{template}}{\link{V1PodTemplateSpec}.}
+#' }
 #' @name V1ReplicaSetSpec
 #' @noMd
-#' @export
-V1ReplicaSetSpec <- R6::R6Class(
-  "V1ReplicaSetSpec",
-  public = list(
-    `min_ready_seconds` = NULL,
-    `replicas` = NULL,
-    `selector` = NULL,
-    `template` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`min_ready_seconds` = NULL, `replicas` = NULL, `selector` = NULL, `template` = NULL) {
-      self$`min_ready_seconds` <- `min_ready_seconds`
-      self$`replicas` <- `replicas`
-      self$`selector` <- `selector`
-      self$`template` <- `template`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["minReadySeconds"]] <- self$`min_ready_seconds`
-      out[["replicas"]] <- self$`replicas`
-      out[["selector"]] <- if (!is.null(self$`selector`)) self$`selector`$to_list() else NULL
-      out[["template"]] <- if (!is.null(self$`template`)) self$`template`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ReplicaSetSpec$from_list <- function(x) {
-  V1ReplicaSetSpec$new(
-    `min_ready_seconds` = x[["minReadySeconds"]],
-    `replicas` = x[["replicas"]],
-    `selector` = if (is.null(x[["selector"]])) NULL else V1LabelSelector$from_list(x[["selector"]]),
-    `template` = if (is.null(x[["template"]])) NULL else V1PodTemplateSpec$from_list(x[["template"]])
-  )
-}
-
-V1ReplicaSetSpec$required_fields <- c("selector")
+V1ReplicaSetSpec <- NULL
 

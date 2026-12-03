@@ -4,56 +4,23 @@
 \alias{V1SecretReference}
 \title{V1SecretReference}
 \description{
-V1SecretReference
-
-V1SecretReference
-}
-\details{
 SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1SecretReference-new}{\code{V1SecretReference$new()}}
-\item \href{#method-V1SecretReference-to_list}{\code{V1SecretReference$to_list()}}
-\item \href{#method-V1SecretReference-clone}{\code{V1SecretReference$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1SecretReference$new(name = NULL, namespace = NULL)
+x <- V1SecretReference$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SecretReference-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SecretReference-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SecretReference$new(name = NULL, namespace = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SecretReference-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SecretReference-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SecretReference$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SecretReference-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SecretReference-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SecretReference$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{name}}{String.}
+  \item{\code{namespace}}{String.}
 }
 }
+

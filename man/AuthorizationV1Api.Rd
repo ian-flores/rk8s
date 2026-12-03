@@ -4,195 +4,52 @@
 \alias{AuthorizationV1Api}
 \title{AuthorizationV1Api}
 \description{
-AuthorizationV1Api
+Typed client for the \code{AuthorizationV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-AuthorizationV1Api
+\preformatted{
+api <- AuthorizationV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `AuthorizationV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-AuthorizationV1Api-new}{\code{AuthorizationV1Api$new()}}
-\item \href{#method-AuthorizationV1Api-get_api_resources}{\code{AuthorizationV1Api$get_api_resources()}}
-\item \href{#method-AuthorizationV1Api-create_namespaced_local_subject_access_review}{\code{AuthorizationV1Api$create_namespaced_local_subject_access_review()}}
-\item \href{#method-AuthorizationV1Api-create_self_subject_access_review}{\code{AuthorizationV1Api$create_self_subject_access_review()}}
-\item \href{#method-AuthorizationV1Api-create_self_subject_rules_review}{\code{AuthorizationV1Api$create_self_subject_rules_review()}}
-\item \href{#method-AuthorizationV1Api-create_subject_access_review}{\code{AuthorizationV1Api$create_subject_access_review()}}
-\item \href{#method-AuthorizationV1Api-clone}{\code{AuthorizationV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthorizationV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthorizationV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthorizationV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
+\subsection{create_namespaced_local_subject_access_review()}{
+Create a LocalSubjectAccessReview
+\preformatted{
+api$create_namespaced_local_subject_access_review(namespace, body,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  pretty = NULL)
+}
+}
+\subsection{create_self_subject_access_review()}{
+Create a SelfSubjectAccessReview
+\preformatted{
+api$create_self_subject_access_review(body, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, pretty = NULL)
+}
+}
+\subsection{create_self_subject_rules_review()}{
+Create a SelfSubjectRulesReview
+\preformatted{
+api$create_self_subject_rules_review(body, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, pretty = NULL)
+}
+}
+\subsection{create_subject_access_review()}{
+Create a SubjectAccessReview
+\preformatted{
+api$create_subject_access_review(body, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, pretty = NULL)
+}
+}
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getAuthorizationV1APIResources
-get available resources
-createAuthorizationV1NamespacedLocalSubjectAccessReview
-create a LocalSubjectAccessReview}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthorizationV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthorizationV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthorizationV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthorizationV1Api-create_namespaced_local_subject_access_review"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthorizationV1Api-create_namespaced_local_subject_access_review}{}}}
-\subsection{Method \code{create_namespaced_local_subject_access_review()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthorizationV1Api$create_namespaced_local_subject_access_review(
-  namespace,
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL
-createAuthorizationV1SelfSubjectAccessReview
-create a SelfSubjectAccessReview}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthorizationV1Api-create_self_subject_access_review"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthorizationV1Api-create_self_subject_access_review}{}}}
-\subsection{Method \code{create_self_subject_access_review()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthorizationV1Api$create_self_subject_access_review(
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL
-createAuthorizationV1SelfSubjectRulesReview
-create a SelfSubjectRulesReview}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthorizationV1Api-create_self_subject_rules_review"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthorizationV1Api-create_self_subject_rules_review}{}}}
-\subsection{Method \code{create_self_subject_rules_review()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthorizationV1Api$create_self_subject_rules_review(
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL
-createAuthorizationV1SubjectAccessReview
-create a SubjectAccessReview}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthorizationV1Api-create_subject_access_review"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthorizationV1Api-create_subject_access_review}{}}}
-\subsection{Method \code{create_subject_access_review()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthorizationV1Api$create_subject_access_review(
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthorizationV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthorizationV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthorizationV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

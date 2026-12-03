@@ -3,35 +3,25 @@
 #' V1NodeRuntimeHandler
 #'
 #' NodeRuntimeHandler is a set of runtime handler information.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NodeRuntimeHandler$new(features = NULL, name = NULL)
+#' x <- V1NodeRuntimeHandler$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{features}}{\link{V1NodeRuntimeHandlerFeatures}.}
+#'   \item{\code{name}}{String.}
+#' }
 #' @name V1NodeRuntimeHandler
 #' @noMd
-#' @export
-V1NodeRuntimeHandler <- R6::R6Class(
-  "V1NodeRuntimeHandler",
-  public = list(
-    `features` = NULL,
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`features` = NULL, `name` = NULL) {
-      self$`features` <- `features`
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["features"]] <- if (!is.null(self$`features`)) self$`features`$to_list() else NULL
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NodeRuntimeHandler$from_list <- function(x) {
-  V1NodeRuntimeHandler$new(
-    `features` = if (is.null(x[["features"]])) NULL else V1NodeRuntimeHandlerFeatures$from_list(x[["features"]]),
-    `name` = x[["name"]]
-  )
-}
+V1NodeRuntimeHandler <- NULL
 

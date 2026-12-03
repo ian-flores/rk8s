@@ -3,43 +3,27 @@
 #' V1EnvVarSource
 #'
 #' EnvVarSource represents a source for the value of an EnvVar.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1EnvVarSource$new(config_map_key_ref = NULL, field_ref = NULL,
+#'   file_key_ref = NULL, resource_field_ref = NULL, secret_key_ref = NULL)
+#' x <- V1EnvVarSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{config_map_key_ref}}{\link{V1ConfigMapKeySelector}.}
+#'   \item{\code{field_ref}}{\link{V1ObjectFieldSelector}.}
+#'   \item{\code{file_key_ref}}{\link{V1FileKeySelector}.}
+#'   \item{\code{resource_field_ref}}{\link{V1ResourceFieldSelector}.}
+#'   \item{\code{secret_key_ref}}{\link{V1SecretKeySelector}.}
+#' }
 #' @name V1EnvVarSource
 #' @noMd
-#' @export
-V1EnvVarSource <- R6::R6Class(
-  "V1EnvVarSource",
-  public = list(
-    `config_map_key_ref` = NULL,
-    `field_ref` = NULL,
-    `resource_field_ref` = NULL,
-    `secret_key_ref` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`config_map_key_ref` = NULL, `field_ref` = NULL, `resource_field_ref` = NULL, `secret_key_ref` = NULL) {
-      self$`config_map_key_ref` <- `config_map_key_ref`
-      self$`field_ref` <- `field_ref`
-      self$`resource_field_ref` <- `resource_field_ref`
-      self$`secret_key_ref` <- `secret_key_ref`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["configMapKeyRef"]] <- if (!is.null(self$`config_map_key_ref`)) self$`config_map_key_ref`$to_list() else NULL
-      out[["fieldRef"]] <- if (!is.null(self$`field_ref`)) self$`field_ref`$to_list() else NULL
-      out[["resourceFieldRef"]] <- if (!is.null(self$`resource_field_ref`)) self$`resource_field_ref`$to_list() else NULL
-      out[["secretKeyRef"]] <- if (!is.null(self$`secret_key_ref`)) self$`secret_key_ref`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1EnvVarSource$from_list <- function(x) {
-  V1EnvVarSource$new(
-    `config_map_key_ref` = if (is.null(x[["configMapKeyRef"]])) NULL else V1ConfigMapKeySelector$from_list(x[["configMapKeyRef"]]),
-    `field_ref` = if (is.null(x[["fieldRef"]])) NULL else V1ObjectFieldSelector$from_list(x[["fieldRef"]]),
-    `resource_field_ref` = if (is.null(x[["resourceFieldRef"]])) NULL else V1ResourceFieldSelector$from_list(x[["resourceFieldRef"]]),
-    `secret_key_ref` = if (is.null(x[["secretKeyRef"]])) NULL else V1SecretKeySelector$from_list(x[["secretKeyRef"]])
-  )
-}
+V1EnvVarSource <- NULL
 

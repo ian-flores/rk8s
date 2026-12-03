@@ -39,21 +39,22 @@
 #' Non-canonical values will still parse as long as they are well formed, but will be re-emitted in their canonical form. (So always use canonical form, or don't diff.)
 #' 
 #' This format is intended to make it difficult to use these numbers without writing some sort of special handling code in the hopes that that will cause implementors to also use a fixed point implementation.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' Quantity$new(value = NULL)
+#' x <- Quantity$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{value}}{The value as sent on the wire (a string, number or list).}
+#' }
 #' @name Quantity
 #' @noMd
-#' @export
-Quantity <- R6::R6Class(
-  "Quantity",
-  public = list(
-    #' @field value Underlying scalar / unstructured value.
-    value = NULL,
-    #' @description Construct.
-    #' @param value The underlying value.
-    initialize = function(value = NULL) { self$value <- value },
-    #' @description Return the underlying value (no key wrapping).
-    to_list = function() self$value
-  )
-)
+NULL
 
-Quantity$from_list <- function(x) Quantity$new(value = x)
+Quantity <- NULL
 

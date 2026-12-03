@@ -3,53 +3,29 @@
 #' V1ValidationRule
 #'
 #' ValidationRule describes a validation rule written in the CEL expression language.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ValidationRule$new(field_path = NULL, message = NULL,
+#'   message_expression = NULL, optional_old_self = NULL, reason = NULL,
+#'   rule = NULL)
+#' x <- V1ValidationRule$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{field_path}}{String.}
+#'   \item{\code{message}}{String.}
+#'   \item{\code{message_expression}}{String.}
+#'   \item{\code{optional_old_self}}{Logical.}
+#'   \item{\code{reason}}{String.}
+#'   \item{\code{rule}}{String. Required.}
+#' }
 #' @name V1ValidationRule
 #' @noMd
-#' @export
-V1ValidationRule <- R6::R6Class(
-  "V1ValidationRule",
-  public = list(
-    `field_path` = NULL,
-    `message` = NULL,
-    `message_expression` = NULL,
-    `optional_old_self` = NULL,
-    `reason` = NULL,
-    `rule` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`field_path` = NULL, `message` = NULL, `message_expression` = NULL, `optional_old_self` = NULL, `reason` = NULL, `rule` = NULL) {
-      self$`field_path` <- `field_path`
-      self$`message` <- `message`
-      self$`message_expression` <- `message_expression`
-      self$`optional_old_self` <- `optional_old_self`
-      self$`reason` <- `reason`
-      self$`rule` <- `rule`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["fieldPath"]] <- self$`field_path`
-      out[["message"]] <- self$`message`
-      out[["messageExpression"]] <- self$`message_expression`
-      out[["optionalOldSelf"]] <- self$`optional_old_self`
-      out[["reason"]] <- self$`reason`
-      out[["rule"]] <- self$`rule`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ValidationRule$from_list <- function(x) {
-  V1ValidationRule$new(
-    `field_path` = x[["fieldPath"]],
-    `message` = x[["message"]],
-    `message_expression` = x[["messageExpression"]],
-    `optional_old_self` = x[["optionalOldSelf"]],
-    `reason` = x[["reason"]],
-    `rule` = x[["rule"]]
-  )
-}
-
-V1ValidationRule$required_fields <- c("rule")
+V1ValidationRule <- NULL
 

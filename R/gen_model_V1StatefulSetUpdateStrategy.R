@@ -3,35 +3,23 @@
 #' V1StatefulSetUpdateStrategy
 #'
 #' StatefulSetUpdateStrategy indicates the strategy that the StatefulSet controller will use to perform updates. It includes any additional parameters necessary to perform the update for the indicated strategy.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1StatefulSetUpdateStrategy$new(rolling_update = NULL, type = NULL)
+#' x <- V1StatefulSetUpdateStrategy$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{rolling_update}}{\link{V1RollingUpdateStatefulSetStrategy}.}
+#'   \item{\code{type}}{String.}
+#' }
 #' @name V1StatefulSetUpdateStrategy
 #' @noMd
-#' @export
-V1StatefulSetUpdateStrategy <- R6::R6Class(
-  "V1StatefulSetUpdateStrategy",
-  public = list(
-    `rolling_update` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`rolling_update` = NULL, `type` = NULL) {
-      self$`rolling_update` <- `rolling_update`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["rollingUpdate"]] <- if (!is.null(self$`rolling_update`)) self$`rolling_update`$to_list() else NULL
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1StatefulSetUpdateStrategy$from_list <- function(x) {
-  V1StatefulSetUpdateStrategy$new(
-    `rolling_update` = if (is.null(x[["rollingUpdate"]])) NULL else V1RollingUpdateStatefulSetStrategy$from_list(x[["rollingUpdate"]]),
-    `type` = x[["type"]]
-  )
-}
+V1StatefulSetUpdateStrategy <- NULL
 

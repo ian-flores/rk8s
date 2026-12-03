@@ -3,31 +3,22 @@
 #' V1VolumeNodeAffinity
 #'
 #' VolumeNodeAffinity defines constraints that limit what nodes this volume can be accessed from.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1VolumeNodeAffinity$new(required = NULL)
+#' x <- V1VolumeNodeAffinity$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{required}}{\link{V1NodeSelector}.}
+#' }
 #' @name V1VolumeNodeAffinity
 #' @noMd
-#' @export
-V1VolumeNodeAffinity <- R6::R6Class(
-  "V1VolumeNodeAffinity",
-  public = list(
-    `required` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`required` = NULL) {
-      self$`required` <- `required`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["required"]] <- if (!is.null(self$`required`)) self$`required`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1VolumeNodeAffinity$from_list <- function(x) {
-  V1VolumeNodeAffinity$new(
-    `required` = if (is.null(x[["required"]])) NULL else V1NodeSelector$from_list(x[["required"]])
-  )
-}
+V1VolumeNodeAffinity <- NULL
 

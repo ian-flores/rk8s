@@ -3,71 +3,36 @@
 #' V1JobStatus
 #'
 #' JobStatus represents the current state of a Job.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1JobStatus$new(active = NULL, completed_indexes = NULL,
+#'   completion_time = NULL, conditions = NULL, failed = NULL,
+#'   failed_indexes = NULL, ready = NULL, start_time = NULL,
+#'   succeeded = NULL, terminating = NULL,
+#'   uncounted_terminated_pods = NULL)
+#' x <- V1JobStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{active}}{Integer.}
+#'   \item{\code{completed_indexes}}{String.}
+#'   \item{\code{completion_time}}{\link{V1Time}.}
+#'   \item{\code{conditions}}{List of \link{V1JobCondition}.}
+#'   \item{\code{failed}}{Integer.}
+#'   \item{\code{failed_indexes}}{String.}
+#'   \item{\code{ready}}{Integer.}
+#'   \item{\code{start_time}}{\link{V1Time}.}
+#'   \item{\code{succeeded}}{Integer.}
+#'   \item{\code{terminating}}{Integer.}
+#'   \item{\code{uncounted_terminated_pods}}{\link{V1UncountedTerminatedPods}.}
+#' }
 #' @name V1JobStatus
 #' @noMd
-#' @export
-V1JobStatus <- R6::R6Class(
-  "V1JobStatus",
-  public = list(
-    `active` = NULL,
-    `completed_indexes` = NULL,
-    `completion_time` = NULL,
-    `conditions` = NULL,
-    `failed` = NULL,
-    `failed_indexes` = NULL,
-    `ready` = NULL,
-    `start_time` = NULL,
-    `succeeded` = NULL,
-    `terminating` = NULL,
-    `uncounted_terminated_pods` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`active` = NULL, `completed_indexes` = NULL, `completion_time` = NULL, `conditions` = NULL, `failed` = NULL, `failed_indexes` = NULL, `ready` = NULL, `start_time` = NULL, `succeeded` = NULL, `terminating` = NULL, `uncounted_terminated_pods` = NULL) {
-      self$`active` <- `active`
-      self$`completed_indexes` <- `completed_indexes`
-      self$`completion_time` <- `completion_time`
-      self$`conditions` <- `conditions`
-      self$`failed` <- `failed`
-      self$`failed_indexes` <- `failed_indexes`
-      self$`ready` <- `ready`
-      self$`start_time` <- `start_time`
-      self$`succeeded` <- `succeeded`
-      self$`terminating` <- `terminating`
-      self$`uncounted_terminated_pods` <- `uncounted_terminated_pods`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["active"]] <- self$`active`
-      out[["completedIndexes"]] <- self$`completed_indexes`
-      out[["completionTime"]] <- if (!is.null(self$`completion_time`)) self$`completion_time`$to_list() else NULL
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["failed"]] <- self$`failed`
-      out[["failedIndexes"]] <- self$`failed_indexes`
-      out[["ready"]] <- self$`ready`
-      out[["startTime"]] <- if (!is.null(self$`start_time`)) self$`start_time`$to_list() else NULL
-      out[["succeeded"]] <- self$`succeeded`
-      out[["terminating"]] <- self$`terminating`
-      out[["uncountedTerminatedPods"]] <- if (!is.null(self$`uncounted_terminated_pods`)) self$`uncounted_terminated_pods`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1JobStatus$from_list <- function(x) {
-  V1JobStatus$new(
-    `active` = x[["active"]],
-    `completed_indexes` = x[["completedIndexes"]],
-    `completion_time` = if (is.null(x[["completionTime"]])) NULL else V1Time$from_list(x[["completionTime"]]),
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1JobCondition$from_list),
-    `failed` = x[["failed"]],
-    `failed_indexes` = x[["failedIndexes"]],
-    `ready` = x[["ready"]],
-    `start_time` = if (is.null(x[["startTime"]])) NULL else V1Time$from_list(x[["startTime"]]),
-    `succeeded` = x[["succeeded"]],
-    `terminating` = x[["terminating"]],
-    `uncounted_terminated_pods` = if (is.null(x[["uncountedTerminatedPods"]])) NULL else V1UncountedTerminatedPods$from_list(x[["uncountedTerminatedPods"]])
-  )
-}
+V1JobStatus <- NULL
 

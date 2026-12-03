@@ -3,49 +3,27 @@
 #' V1PolicyRule
 #'
 #' PolicyRule holds information that describes a policy rule, but does not contain information about who the rule applies to or which namespace the rule applies to.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PolicyRule$new(api_groups = NULL, non_resource_ur_ls = NULL,
+#'   resource_names = NULL, resources = NULL, verbs = NULL)
+#' x <- V1PolicyRule$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_groups}}{List of strings.}
+#'   \item{\code{non_resource_ur_ls}}{List of strings.}
+#'   \item{\code{resource_names}}{List of strings.}
+#'   \item{\code{resources}}{List of strings.}
+#'   \item{\code{verbs}}{List of strings. Required.}
+#' }
 #' @name V1PolicyRule
 #' @noMd
-#' @export
-V1PolicyRule <- R6::R6Class(
-  "V1PolicyRule",
-  public = list(
-    `api_groups` = NULL,
-    `non_resource_ur_ls` = NULL,
-    `resource_names` = NULL,
-    `resources` = NULL,
-    `verbs` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_groups` = NULL, `non_resource_ur_ls` = NULL, `resource_names` = NULL, `resources` = NULL, `verbs` = NULL) {
-      self$`api_groups` <- `api_groups`
-      self$`non_resource_ur_ls` <- `non_resource_ur_ls`
-      self$`resource_names` <- `resource_names`
-      self$`resources` <- `resources`
-      self$`verbs` <- `verbs`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiGroups"]] <- self$`api_groups`
-      out[["nonResourceURLs"]] <- self$`non_resource_ur_ls`
-      out[["resourceNames"]] <- self$`resource_names`
-      out[["resources"]] <- self$`resources`
-      out[["verbs"]] <- self$`verbs`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PolicyRule$from_list <- function(x) {
-  V1PolicyRule$new(
-    `api_groups` = x[["apiGroups"]],
-    `non_resource_ur_ls` = x[["nonResourceURLs"]],
-    `resource_names` = x[["resourceNames"]],
-    `resources` = x[["resources"]],
-    `verbs` = x[["verbs"]]
-  )
-}
-
-V1PolicyRule$required_fields <- c("verbs")
+V1PolicyRule <- NULL
 

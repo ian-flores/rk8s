@@ -3,37 +3,23 @@
 #' V1PersistentVolumeClaimTemplate
 #'
 #' PersistentVolumeClaimTemplate is used to produce PersistentVolumeClaim objects as part of an EphemeralVolumeSource.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PersistentVolumeClaimTemplate$new(metadata = NULL, spec = NULL)
+#' x <- V1PersistentVolumeClaimTemplate$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#'   \item{\code{spec}}{\link{V1PersistentVolumeClaimSpec}. Required.}
+#' }
 #' @name V1PersistentVolumeClaimTemplate
 #' @noMd
-#' @export
-V1PersistentVolumeClaimTemplate <- R6::R6Class(
-  "V1PersistentVolumeClaimTemplate",
-  public = list(
-    `metadata` = NULL,
-    `spec` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`metadata` = NULL, `spec` = NULL) {
-      self$`metadata` <- `metadata`
-      self$`spec` <- `spec`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["spec"]] <- if (!is.null(self$`spec`)) self$`spec`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PersistentVolumeClaimTemplate$from_list <- function(x) {
-  V1PersistentVolumeClaimTemplate$new(
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]]),
-    `spec` = if (is.null(x[["spec"]])) NULL else V1PersistentVolumeClaimSpec$from_list(x[["spec"]])
-  )
-}
-
-V1PersistentVolumeClaimTemplate$required_fields <- c("spec")
+V1PersistentVolumeClaimTemplate <- NULL
 

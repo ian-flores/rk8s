@@ -7,43 +7,28 @@
 #' For a given admission request, each binding will cause its policy to be evaluated N times, where N is 1 for policies/bindings that don't use params, otherwise N is the number of parameters selected by the binding.
 #' 
 #' The CEL expressions of a policy must have a computed CEL cost below the maximum CEL budget. Each evaluation of the policy is given an independent CEL cost budget. Adding/removing policies, bindings, or params can not affect whether a given (policy, binding, param) combination is within its own CEL budget.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ValidatingAdmissionPolicyBinding$new(api_version = NULL, kind = NULL,
+#'   metadata = NULL, spec = NULL)
+#' x <- V1ValidatingAdmissionPolicyBinding$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#'   \item{\code{spec}}{\link{V1ValidatingAdmissionPolicyBindingSpec}. Required.}
+#' }
 #' @name V1ValidatingAdmissionPolicyBinding
 #' @noMd
-#' @export
-V1ValidatingAdmissionPolicyBinding <- R6::R6Class(
-  "V1ValidatingAdmissionPolicyBinding",
-  public = list(
-    `api_version` = NULL,
-    `kind` = NULL,
-    `metadata` = NULL,
-    `spec` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `kind` = NULL, `metadata` = NULL, `spec` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`kind` <- `kind`
-      self$`metadata` <- `metadata`
-      self$`spec` <- `spec`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["kind"]] <- self$`kind`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["spec"]] <- if (!is.null(self$`spec`)) self$`spec`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ValidatingAdmissionPolicyBinding$from_list <- function(x) {
-  V1ValidatingAdmissionPolicyBinding$new(
-    `api_version` = x[["apiVersion"]],
-    `kind` = x[["kind"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]]),
-    `spec` = if (is.null(x[["spec"]])) NULL else V1ValidatingAdmissionPolicyBindingSpec$from_list(x[["spec"]])
-  )
-}
+V1ValidatingAdmissionPolicyBinding <- NULL
 

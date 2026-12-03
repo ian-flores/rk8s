@@ -4,530 +4,124 @@
 \alias{ApiextensionsV1Api}
 \title{ApiextensionsV1Api}
 \description{
-ApiextensionsV1Api
+Typed client for the \code{ApiextensionsV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-ApiextensionsV1Api
+\preformatted{
+api <- ApiextensionsV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `ApiextensionsV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-ApiextensionsV1Api-new}{\code{ApiextensionsV1Api$new()}}
-\item \href{#method-ApiextensionsV1Api-get_api_resources}{\code{ApiextensionsV1Api$get_api_resources()}}
-\item \href{#method-ApiextensionsV1Api-list_custom_resource_definition}{\code{ApiextensionsV1Api$list_custom_resource_definition()}}
-\item \href{#method-ApiextensionsV1Api-create_custom_resource_definition}{\code{ApiextensionsV1Api$create_custom_resource_definition()}}
-\item \href{#method-ApiextensionsV1Api-delete_collection_custom_resource_definition}{\code{ApiextensionsV1Api$delete_collection_custom_resource_definition()}}
-\item \href{#method-ApiextensionsV1Api-read_custom_resource_definition}{\code{ApiextensionsV1Api$read_custom_resource_definition()}}
-\item \href{#method-ApiextensionsV1Api-replace_custom_resource_definition}{\code{ApiextensionsV1Api$replace_custom_resource_definition()}}
-\item \href{#method-ApiextensionsV1Api-patch_custom_resource_definition}{\code{ApiextensionsV1Api$patch_custom_resource_definition()}}
-\item \href{#method-ApiextensionsV1Api-delete_custom_resource_definition}{\code{ApiextensionsV1Api$delete_custom_resource_definition()}}
-\item \href{#method-ApiextensionsV1Api-read_custom_resource_definition_status}{\code{ApiextensionsV1Api$read_custom_resource_definition_status()}}
-\item \href{#method-ApiextensionsV1Api-replace_custom_resource_definition_status}{\code{ApiextensionsV1Api$replace_custom_resource_definition_status()}}
-\item \href{#method-ApiextensionsV1Api-patch_custom_resource_definition_status}{\code{ApiextensionsV1Api$patch_custom_resource_definition_status()}}
-\item \href{#method-ApiextensionsV1Api-watch_custom_resource_definition_list}{\code{ApiextensionsV1Api$watch_custom_resource_definition_list()}}
-\item \href{#method-ApiextensionsV1Api-watch_custom_resource_definition}{\code{ApiextensionsV1Api$watch_custom_resource_definition()}}
-\item \href{#method-ApiextensionsV1Api-clone}{\code{ApiextensionsV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getApiextensionsV1APIResources
-get available resources
-listApiextensionsV1CustomResourceDefinition
-list or watch objects of kind CustomResourceDefinition}
-}
-\if{html}{\out{</div>}}
+\subsection{list_custom_resource_definition()}{
+List or watch objects of kind CustomResourceDefinition
+\preformatted{
+api$list_custom_resource_definition(pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-list_custom_resource_definition"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-list_custom_resource_definition}{}}}
-\subsection{Method \code{list_custom_resource_definition()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$list_custom_resource_definition(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createApiextensionsV1CustomResourceDefinition
-create a CustomResourceDefinition}
-}
-\if{html}{\out{</div>}}
+\subsection{create_custom_resource_definition()}{
+Create a CustomResourceDefinition
+\preformatted{
+api$create_custom_resource_definition(body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-create_custom_resource_definition"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-create_custom_resource_definition}{}}}
-\subsection{Method \code{create_custom_resource_definition()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$create_custom_resource_definition(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteApiextensionsV1CollectionCustomResourceDefinition
-delete collection of CustomResourceDefinition}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-delete_collection_custom_resource_definition"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-delete_collection_custom_resource_definition}{}}}
-\subsection{Method \code{delete_collection_custom_resource_definition()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$delete_collection_custom_resource_definition(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{delete_collection_custom_resource_definition()}{
+Delete collection of CustomResourceDefinition
+\preformatted{
+api$delete_collection_custom_resource_definition(pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readApiextensionsV1CustomResourceDefinition
-read the specified CustomResourceDefinition}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-read_custom_resource_definition"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-read_custom_resource_definition}{}}}
-\subsection{Method \code{read_custom_resource_definition()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$read_custom_resource_definition(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceApiextensionsV1CustomResourceDefinition
-replace the specified CustomResourceDefinition}
-}
-\if{html}{\out{</div>}}
+\subsection{read_custom_resource_definition()}{
+Read the specified CustomResourceDefinition
+\preformatted{
+api$read_custom_resource_definition(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-replace_custom_resource_definition"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-replace_custom_resource_definition}{}}}
-\subsection{Method \code{replace_custom_resource_definition()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$replace_custom_resource_definition(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchApiextensionsV1CustomResourceDefinition
-partially update the specified CustomResourceDefinition}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_custom_resource_definition()}{
+Replace the specified CustomResourceDefinition
+\preformatted{
+api$replace_custom_resource_definition(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-patch_custom_resource_definition"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-patch_custom_resource_definition}{}}}
-\subsection{Method \code{patch_custom_resource_definition()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$patch_custom_resource_definition(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteApiextensionsV1CustomResourceDefinition
-delete a CustomResourceDefinition}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_custom_resource_definition()}{
+Partially update the specified CustomResourceDefinition
+\preformatted{
+api$patch_custom_resource_definition(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-delete_custom_resource_definition"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-delete_custom_resource_definition}{}}}
-\subsection{Method \code{delete_custom_resource_definition()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$delete_custom_resource_definition(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readApiextensionsV1CustomResourceDefinitionStatus
-read status of the specified CustomResourceDefinition}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_custom_resource_definition()}{
+Delete a CustomResourceDefinition
+\preformatted{
+api$delete_custom_resource_definition(name, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-read_custom_resource_definition_status"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-read_custom_resource_definition_status}{}}}
-\subsection{Method \code{read_custom_resource_definition_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$read_custom_resource_definition_status(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceApiextensionsV1CustomResourceDefinitionStatus
-replace status of the specified CustomResourceDefinition}
-}
-\if{html}{\out{</div>}}
+\subsection{read_custom_resource_definition_status()}{
+Read status of the specified CustomResourceDefinition
+\preformatted{
+api$read_custom_resource_definition_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-replace_custom_resource_definition_status"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-replace_custom_resource_definition_status}{}}}
-\subsection{Method \code{replace_custom_resource_definition_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$replace_custom_resource_definition_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchApiextensionsV1CustomResourceDefinitionStatus
-partially update status of the specified CustomResourceDefinition}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_custom_resource_definition_status()}{
+Replace status of the specified CustomResourceDefinition
+\preformatted{
+api$replace_custom_resource_definition_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-patch_custom_resource_definition_status"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-patch_custom_resource_definition_status}{}}}
-\subsection{Method \code{patch_custom_resource_definition_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$patch_custom_resource_definition_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-watchApiextensionsV1CustomResourceDefinitionList
-watch individual changes to a list of CustomResourceDefinition. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_custom_resource_definition_status()}{
+Partially update status of the specified CustomResourceDefinition
+\preformatted{
+api$patch_custom_resource_definition_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-watch_custom_resource_definition_list"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-watch_custom_resource_definition_list}{}}}
-\subsection{Method \code{watch_custom_resource_definition_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$watch_custom_resource_definition_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchApiextensionsV1CustomResourceDefinition
-watch changes to an object of kind CustomResourceDefinition. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_custom_resource_definition_list()}{
+Watch individual changes to a list of CustomResourceDefinition. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_custom_resource_definition_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-watch_custom_resource_definition"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-watch_custom_resource_definition}{}}}
-\subsection{Method \code{watch_custom_resource_definition()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$watch_custom_resource_definition(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_custom_resource_definition()}{
+Watch changes to an object of kind CustomResourceDefinition. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_custom_resource_definition(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
 }
+

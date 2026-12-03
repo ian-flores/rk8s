@@ -3,31 +3,24 @@
 #' V1ContainerUser
 #'
 #' ContainerUser represents user identity information
+#'
+#' Added in Kubernetes 1.31; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ContainerUser$new(linux = NULL)
+#' x <- V1ContainerUser$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{linux}}{\link{V1LinuxContainerUser}.}
+#' }
 #' @name V1ContainerUser
 #' @noMd
-#' @export
-V1ContainerUser <- R6::R6Class(
-  "V1ContainerUser",
-  public = list(
-    `linux` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`linux` = NULL) {
-      self$`linux` <- `linux`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["linux"]] <- if (!is.null(self$`linux`)) self$`linux`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ContainerUser$from_list <- function(x) {
-  V1ContainerUser$new(
-    `linux` = if (is.null(x[["linux"]])) NULL else V1LinuxContainerUser$from_list(x[["linux"]])
-  )
-}
+V1ContainerUser <- NULL
 

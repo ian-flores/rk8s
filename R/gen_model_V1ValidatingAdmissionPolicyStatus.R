@@ -3,39 +3,27 @@
 #' V1ValidatingAdmissionPolicyStatus
 #'
 #' ValidatingAdmissionPolicyStatus represents the status of an admission validation policy.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ValidatingAdmissionPolicyStatus$new(conditions = NULL,
+#'   observed_generation = NULL, type_checking = NULL)
+#' x <- V1ValidatingAdmissionPolicyStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{conditions}}{List of \link{V1Condition}.}
+#'   \item{\code{observed_generation}}{Integer.}
+#'   \item{\code{type_checking}}{\link{V1TypeChecking}.}
+#' }
 #' @name V1ValidatingAdmissionPolicyStatus
 #' @noMd
-#' @export
-V1ValidatingAdmissionPolicyStatus <- R6::R6Class(
-  "V1ValidatingAdmissionPolicyStatus",
-  public = list(
-    `conditions` = NULL,
-    `observed_generation` = NULL,
-    `type_checking` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`conditions` = NULL, `observed_generation` = NULL, `type_checking` = NULL) {
-      self$`conditions` <- `conditions`
-      self$`observed_generation` <- `observed_generation`
-      self$`type_checking` <- `type_checking`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["observedGeneration"]] <- self$`observed_generation`
-      out[["typeChecking"]] <- if (!is.null(self$`type_checking`)) self$`type_checking`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ValidatingAdmissionPolicyStatus$from_list <- function(x) {
-  V1ValidatingAdmissionPolicyStatus$new(
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1Condition$from_list),
-    `observed_generation` = x[["observedGeneration"]],
-    `type_checking` = if (is.null(x[["typeChecking"]])) NULL else V1TypeChecking$from_list(x[["typeChecking"]])
-  )
-}
+V1ValidatingAdmissionPolicyStatus <- NULL
 

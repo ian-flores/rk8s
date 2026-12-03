@@ -24,5 +24,5 @@ jobs:
         run: Rscript tools/gen/generate.R tools/gen/spec/swagger.json R
       - name: Confirm tree is clean
         run: |
-          git diff --exit-code -- R/ NAMESPACE \
+          git diff --exit-code -- R/ NAMESPACE tools/gen/names.tsv \
             || (echo 'Generator output drifted from committed files.'; exit 1)

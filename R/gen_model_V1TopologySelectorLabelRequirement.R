@@ -3,37 +3,23 @@
 #' V1TopologySelectorLabelRequirement
 #'
 #' A topology selector requirement is a selector that matches given label. This is an alpha feature and may change in the future.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1TopologySelectorLabelRequirement$new(key = NULL, values = NULL)
+#' x <- V1TopologySelectorLabelRequirement$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{key}}{String. Required.}
+#'   \item{\code{values}}{List of strings. Required.}
+#' }
 #' @name V1TopologySelectorLabelRequirement
 #' @noMd
-#' @export
-V1TopologySelectorLabelRequirement <- R6::R6Class(
-  "V1TopologySelectorLabelRequirement",
-  public = list(
-    `key` = NULL,
-    `values` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`key` = NULL, `values` = NULL) {
-      self$`key` <- `key`
-      self$`values` <- `values`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["key"]] <- self$`key`
-      out[["values"]] <- self$`values`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1TopologySelectorLabelRequirement$from_list <- function(x) {
-  V1TopologySelectorLabelRequirement$new(
-    `key` = x[["key"]],
-    `values` = x[["values"]]
-  )
-}
-
-V1TopologySelectorLabelRequirement$required_fields <- c("key", "values")
+V1TopologySelectorLabelRequirement <- NULL
 

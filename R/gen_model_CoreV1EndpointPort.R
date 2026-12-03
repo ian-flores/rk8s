@@ -2,46 +2,27 @@
 
 #' CoreV1EndpointPort
 #'
-#' EndpointPort is a tuple that describes a single port.
+#' EndpointPort is a tuple that describes a single port. Deprecated: This API is deprecated in v1.33+.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' CoreV1EndpointPort$new(app_protocol = NULL, name = NULL, port = NULL,
+#'   protocol = NULL)
+#' x <- CoreV1EndpointPort$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{app_protocol}}{String.}
+#'   \item{\code{name}}{String.}
+#'   \item{\code{port}}{Integer. Required.}
+#'   \item{\code{protocol}}{String.}
+#' }
 #' @name CoreV1EndpointPort
 #' @noMd
-#' @export
-CoreV1EndpointPort <- R6::R6Class(
-  "CoreV1EndpointPort",
-  public = list(
-    `app_protocol` = NULL,
-    `name` = NULL,
-    `port` = NULL,
-    `protocol` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`app_protocol` = NULL, `name` = NULL, `port` = NULL, `protocol` = NULL) {
-      self$`app_protocol` <- `app_protocol`
-      self$`name` <- `name`
-      self$`port` <- `port`
-      self$`protocol` <- `protocol`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["appProtocol"]] <- self$`app_protocol`
-      out[["name"]] <- self$`name`
-      out[["port"]] <- self$`port`
-      out[["protocol"]] <- self$`protocol`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-CoreV1EndpointPort$from_list <- function(x) {
-  CoreV1EndpointPort$new(
-    `app_protocol` = x[["appProtocol"]],
-    `name` = x[["name"]],
-    `port` = x[["port"]],
-    `protocol` = x[["protocol"]]
-  )
-}
-
-CoreV1EndpointPort$required_fields <- c("port")
+CoreV1EndpointPort <- NULL
 

@@ -3,43 +3,26 @@
 #' V1ReplicationControllerSpec
 #'
 #' ReplicationControllerSpec is the specification of a replication controller.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ReplicationControllerSpec$new(min_ready_seconds = NULL,
+#'   replicas = NULL, selector = NULL, template = NULL)
+#' x <- V1ReplicationControllerSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{min_ready_seconds}}{Integer.}
+#'   \item{\code{replicas}}{Integer.}
+#'   \item{\code{selector}}{Named list of strings.}
+#'   \item{\code{template}}{\link{V1PodTemplateSpec}.}
+#' }
 #' @name V1ReplicationControllerSpec
 #' @noMd
-#' @export
-V1ReplicationControllerSpec <- R6::R6Class(
-  "V1ReplicationControllerSpec",
-  public = list(
-    `min_ready_seconds` = NULL,
-    `replicas` = NULL,
-    `selector` = NULL,
-    `template` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`min_ready_seconds` = NULL, `replicas` = NULL, `selector` = NULL, `template` = NULL) {
-      self$`min_ready_seconds` <- `min_ready_seconds`
-      self$`replicas` <- `replicas`
-      self$`selector` <- `selector`
-      self$`template` <- `template`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["minReadySeconds"]] <- self$`min_ready_seconds`
-      out[["replicas"]] <- self$`replicas`
-      out[["selector"]] <- self$`selector`
-      out[["template"]] <- if (!is.null(self$`template`)) self$`template`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ReplicationControllerSpec$from_list <- function(x) {
-  V1ReplicationControllerSpec$new(
-    `min_ready_seconds` = x[["minReadySeconds"]],
-    `replicas` = x[["replicas"]],
-    `selector` = x[["selector"]],
-    `template` = if (is.null(x[["template"]])) NULL else V1PodTemplateSpec$from_list(x[["template"]])
-  )
-}
+V1ReplicationControllerSpec <- NULL
 

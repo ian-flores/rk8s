@@ -3,37 +3,23 @@
 #' V1GroupVersionForDiscovery
 #'
 #' GroupVersion contains the "group/version" and "version" string of a version. It is made a struct to keep extensibility.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1GroupVersionForDiscovery$new(group_version = NULL, version = NULL)
+#' x <- V1GroupVersionForDiscovery$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{group_version}}{String. Required.}
+#'   \item{\code{version}}{String. Required.}
+#' }
 #' @name V1GroupVersionForDiscovery
 #' @noMd
-#' @export
-V1GroupVersionForDiscovery <- R6::R6Class(
-  "V1GroupVersionForDiscovery",
-  public = list(
-    `group_version` = NULL,
-    `version` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`group_version` = NULL, `version` = NULL) {
-      self$`group_version` <- `group_version`
-      self$`version` <- `version`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["groupVersion"]] <- self$`group_version`
-      out[["version"]] <- self$`version`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1GroupVersionForDiscovery$from_list <- function(x) {
-  V1GroupVersionForDiscovery$new(
-    `group_version` = x[["groupVersion"]],
-    `version` = x[["version"]]
-  )
-}
-
-V1GroupVersionForDiscovery$required_fields <- c("groupVersion", "version")
+V1GroupVersionForDiscovery <- NULL
 

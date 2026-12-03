@@ -3,33 +3,22 @@
 #' V1CSINodeSpec
 #'
 #' CSINodeSpec holds information about the specification of all CSI drivers installed on a node
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CSINodeSpec$new(drivers = NULL)
+#' x <- V1CSINodeSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{drivers}}{List of \link{V1CSINodeDriver}. Required.}
+#' }
 #' @name V1CSINodeSpec
 #' @noMd
-#' @export
-V1CSINodeSpec <- R6::R6Class(
-  "V1CSINodeSpec",
-  public = list(
-    `drivers` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`drivers` = NULL) {
-      self$`drivers` <- `drivers`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["drivers"]] <- if (!is.null(self$`drivers`)) lapply(self$`drivers`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CSINodeSpec$from_list <- function(x) {
-  V1CSINodeSpec$new(
-    `drivers` = if (is.null(x[["drivers"]])) NULL else lapply(x[["drivers"]], V1CSINodeDriver$from_list)
-  )
-}
-
-V1CSINodeSpec$required_fields <- c("drivers")
+V1CSINodeSpec <- NULL
 

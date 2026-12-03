@@ -3,61 +3,32 @@
 #' V1TopologySpreadConstraint
 #'
 #' TopologySpreadConstraint specifies how to spread matching pods among the given topology.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1TopologySpreadConstraint$new(label_selector = NULL,
+#'   match_label_keys = NULL, max_skew = NULL, min_domains = NULL,
+#'   node_affinity_policy = NULL, node_taints_policy = NULL,
+#'   topology_key = NULL, when_unsatisfiable = NULL)
+#' x <- V1TopologySpreadConstraint$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{label_selector}}{\link{V1LabelSelector}.}
+#'   \item{\code{match_label_keys}}{List of strings.}
+#'   \item{\code{max_skew}}{Integer. Required.}
+#'   \item{\code{min_domains}}{Integer.}
+#'   \item{\code{node_affinity_policy}}{String.}
+#'   \item{\code{node_taints_policy}}{String.}
+#'   \item{\code{topology_key}}{String. Required.}
+#'   \item{\code{when_unsatisfiable}}{String. Required.}
+#' }
 #' @name V1TopologySpreadConstraint
 #' @noMd
-#' @export
-V1TopologySpreadConstraint <- R6::R6Class(
-  "V1TopologySpreadConstraint",
-  public = list(
-    `label_selector` = NULL,
-    `match_label_keys` = NULL,
-    `max_skew` = NULL,
-    `min_domains` = NULL,
-    `node_affinity_policy` = NULL,
-    `node_taints_policy` = NULL,
-    `topology_key` = NULL,
-    `when_unsatisfiable` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`label_selector` = NULL, `match_label_keys` = NULL, `max_skew` = NULL, `min_domains` = NULL, `node_affinity_policy` = NULL, `node_taints_policy` = NULL, `topology_key` = NULL, `when_unsatisfiable` = NULL) {
-      self$`label_selector` <- `label_selector`
-      self$`match_label_keys` <- `match_label_keys`
-      self$`max_skew` <- `max_skew`
-      self$`min_domains` <- `min_domains`
-      self$`node_affinity_policy` <- `node_affinity_policy`
-      self$`node_taints_policy` <- `node_taints_policy`
-      self$`topology_key` <- `topology_key`
-      self$`when_unsatisfiable` <- `when_unsatisfiable`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["labelSelector"]] <- if (!is.null(self$`label_selector`)) self$`label_selector`$to_list() else NULL
-      out[["matchLabelKeys"]] <- self$`match_label_keys`
-      out[["maxSkew"]] <- self$`max_skew`
-      out[["minDomains"]] <- self$`min_domains`
-      out[["nodeAffinityPolicy"]] <- self$`node_affinity_policy`
-      out[["nodeTaintsPolicy"]] <- self$`node_taints_policy`
-      out[["topologyKey"]] <- self$`topology_key`
-      out[["whenUnsatisfiable"]] <- self$`when_unsatisfiable`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1TopologySpreadConstraint$from_list <- function(x) {
-  V1TopologySpreadConstraint$new(
-    `label_selector` = if (is.null(x[["labelSelector"]])) NULL else V1LabelSelector$from_list(x[["labelSelector"]]),
-    `match_label_keys` = x[["matchLabelKeys"]],
-    `max_skew` = x[["maxSkew"]],
-    `min_domains` = x[["minDomains"]],
-    `node_affinity_policy` = x[["nodeAffinityPolicy"]],
-    `node_taints_policy` = x[["nodeTaintsPolicy"]],
-    `topology_key` = x[["topologyKey"]],
-    `when_unsatisfiable` = x[["whenUnsatisfiable"]]
-  )
-}
-
-V1TopologySpreadConstraint$required_fields <- c("maxSkew", "topologyKey", "whenUnsatisfiable")
+V1TopologySpreadConstraint <- NULL
 

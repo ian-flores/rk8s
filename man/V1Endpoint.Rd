@@ -4,65 +4,31 @@
 \alias{V1Endpoint}
 \title{V1Endpoint}
 \description{
-V1Endpoint
-
-V1Endpoint
-}
-\details{
 Endpoint represents a single logical "backend" implementing a service.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1Endpoint-new}{\code{V1Endpoint$new()}}
-\item \href{#method-V1Endpoint-to_list}{\code{V1Endpoint$to_list()}}
-\item \href{#method-V1Endpoint-clone}{\code{V1Endpoint$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1Endpoint$new(addresses = NULL, conditions = NULL,
+  deprecated_topology = NULL, hints = NULL, hostname = NULL,
+  node_name = NULL, target_ref = NULL, zone = NULL)
+x <- V1Endpoint$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Endpoint-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Endpoint-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Endpoint$new(
-  addresses = NULL,
-  conditions = NULL,
-  deprecated_topology = NULL,
-  hints = NULL,
-  hostname = NULL,
-  node_name = NULL,
-  target_ref = NULL,
-  zone = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Endpoint-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Endpoint-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Endpoint$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Endpoint-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Endpoint-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Endpoint$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{addresses}}{List of strings. Required.}
+  \item{\code{conditions}}{\link{V1EndpointConditions}.}
+  \item{\code{deprecated_topology}}{Named list of strings.}
+  \item{\code{hints}}{\link{V1EndpointHints}.}
+  \item{\code{hostname}}{String.}
+  \item{\code{node_name}}{String.}
+  \item{\code{target_ref}}{\link{V1ObjectReference}.}
+  \item{\code{zone}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

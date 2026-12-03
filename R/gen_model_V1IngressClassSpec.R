@@ -3,35 +3,23 @@
 #' V1IngressClassSpec
 #'
 #' IngressClassSpec provides information about the class of an Ingress.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1IngressClassSpec$new(controller = NULL, parameters = NULL)
+#' x <- V1IngressClassSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{controller}}{String.}
+#'   \item{\code{parameters}}{\link{V1IngressClassParametersReference}.}
+#' }
 #' @name V1IngressClassSpec
 #' @noMd
-#' @export
-V1IngressClassSpec <- R6::R6Class(
-  "V1IngressClassSpec",
-  public = list(
-    `controller` = NULL,
-    `parameters` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`controller` = NULL, `parameters` = NULL) {
-      self$`controller` <- `controller`
-      self$`parameters` <- `parameters`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["controller"]] <- self$`controller`
-      out[["parameters"]] <- if (!is.null(self$`parameters`)) self$`parameters`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1IngressClassSpec$from_list <- function(x) {
-  V1IngressClassSpec$new(
-    `controller` = x[["controller"]],
-    `parameters` = if (is.null(x[["parameters"]])) NULL else V1IngressClassParametersReference$from_list(x[["parameters"]])
-  )
-}
+V1IngressClassSpec <- NULL
 

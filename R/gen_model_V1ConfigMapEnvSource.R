@@ -4,36 +4,24 @@
 #'
 #' ConfigMapEnvSource selects a ConfigMap to populate the environment variables with.
 #' 
-#' The contents of the target ConfigMap's Data field will represent the key-value pairs as environment variables.
+#' The contents of the target ConfigMap's Data field will represent the key-value pairs as environment variables. Keys in the BinaryData field are not currently propagated to container env vars.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ConfigMapEnvSource$new(name = NULL, optional = NULL)
+#' x <- V1ConfigMapEnvSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String.}
+#'   \item{\code{optional}}{Logical.}
+#' }
 #' @name V1ConfigMapEnvSource
 #' @noMd
-#' @export
-V1ConfigMapEnvSource <- R6::R6Class(
-  "V1ConfigMapEnvSource",
-  public = list(
-    `name` = NULL,
-    `optional` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `optional` = NULL) {
-      self$`name` <- `name`
-      self$`optional` <- `optional`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["optional"]] <- self$`optional`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ConfigMapEnvSource$from_list <- function(x) {
-  V1ConfigMapEnvSource$new(
-    `name` = x[["name"]],
-    `optional` = x[["optional"]]
-  )
-}
+V1ConfigMapEnvSource <- NULL
 

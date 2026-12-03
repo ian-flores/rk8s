@@ -3,37 +3,23 @@
 #' V1ScaleStatus
 #'
 #' ScaleStatus represents the current status of a scale subresource.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ScaleStatus$new(replicas = NULL, selector = NULL)
+#' x <- V1ScaleStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{replicas}}{Integer. Required.}
+#'   \item{\code{selector}}{String.}
+#' }
 #' @name V1ScaleStatus
 #' @noMd
-#' @export
-V1ScaleStatus <- R6::R6Class(
-  "V1ScaleStatus",
-  public = list(
-    `replicas` = NULL,
-    `selector` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`replicas` = NULL, `selector` = NULL) {
-      self$`replicas` <- `replicas`
-      self$`selector` <- `selector`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["replicas"]] <- self$`replicas`
-      out[["selector"]] <- self$`selector`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ScaleStatus$from_list <- function(x) {
-  V1ScaleStatus$new(
-    `replicas` = x[["replicas"]],
-    `selector` = x[["selector"]]
-  )
-}
-
-V1ScaleStatus$required_fields <- c("replicas")
+V1ScaleStatus <- NULL
 

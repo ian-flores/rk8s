@@ -4,65 +4,33 @@
 \alias{V1CronJobSpec}
 \title{V1CronJobSpec}
 \description{
-V1CronJobSpec
-
-V1CronJobSpec
-}
-\details{
 CronJobSpec describes how the job execution will look like and when it will actually run.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1CronJobSpec-new}{\code{V1CronJobSpec$new()}}
-\item \href{#method-V1CronJobSpec-to_list}{\code{V1CronJobSpec$to_list()}}
-\item \href{#method-V1CronJobSpec-clone}{\code{V1CronJobSpec$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1CronJobSpec$new(concurrency_policy = NULL,
+  failed_jobs_history_limit = NULL, job_template = NULL,
+  schedule = NULL, starting_deadline_seconds = NULL,
+  successful_jobs_history_limit = NULL, suspend = NULL,
+  time_zone = NULL)
+x <- V1CronJobSpec$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CronJobSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CronJobSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CronJobSpec$new(
-  concurrency_policy = NULL,
-  failed_jobs_history_limit = NULL,
-  job_template = NULL,
-  schedule = NULL,
-  starting_deadline_seconds = NULL,
-  successful_jobs_history_limit = NULL,
-  suspend = NULL,
-  time_zone = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CronJobSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CronJobSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CronJobSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CronJobSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CronJobSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CronJobSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{concurrency_policy}}{String.}
+  \item{\code{failed_jobs_history_limit}}{Integer.}
+  \item{\code{job_template}}{\link{V1JobTemplateSpec}. Required.}
+  \item{\code{schedule}}{String. Required.}
+  \item{\code{starting_deadline_seconds}}{Integer.}
+  \item{\code{successful_jobs_history_limit}}{Integer.}
+  \item{\code{suspend}}{Logical.}
+  \item{\code{time_zone}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

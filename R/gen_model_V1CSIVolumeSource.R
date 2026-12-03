@@ -3,49 +3,28 @@
 #' V1CSIVolumeSource
 #'
 #' Represents a source location of a volume to mount, managed by an external CSI driver
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CSIVolumeSource$new(driver = NULL, fs_type = NULL,
+#'   node_publish_secret_ref = NULL, read_only = NULL,
+#'   volume_attributes = NULL)
+#' x <- V1CSIVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{driver}}{String. Required.}
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{node_publish_secret_ref}}{\link{V1LocalObjectReference}.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{volume_attributes}}{Named list of strings.}
+#' }
 #' @name V1CSIVolumeSource
 #' @noMd
-#' @export
-V1CSIVolumeSource <- R6::R6Class(
-  "V1CSIVolumeSource",
-  public = list(
-    `driver` = NULL,
-    `fs_type` = NULL,
-    `node_publish_secret_ref` = NULL,
-    `read_only` = NULL,
-    `volume_attributes` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`driver` = NULL, `fs_type` = NULL, `node_publish_secret_ref` = NULL, `read_only` = NULL, `volume_attributes` = NULL) {
-      self$`driver` <- `driver`
-      self$`fs_type` <- `fs_type`
-      self$`node_publish_secret_ref` <- `node_publish_secret_ref`
-      self$`read_only` <- `read_only`
-      self$`volume_attributes` <- `volume_attributes`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["driver"]] <- self$`driver`
-      out[["fsType"]] <- self$`fs_type`
-      out[["nodePublishSecretRef"]] <- if (!is.null(self$`node_publish_secret_ref`)) self$`node_publish_secret_ref`$to_list() else NULL
-      out[["readOnly"]] <- self$`read_only`
-      out[["volumeAttributes"]] <- self$`volume_attributes`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CSIVolumeSource$from_list <- function(x) {
-  V1CSIVolumeSource$new(
-    `driver` = x[["driver"]],
-    `fs_type` = x[["fsType"]],
-    `node_publish_secret_ref` = if (is.null(x[["nodePublishSecretRef"]])) NULL else V1LocalObjectReference$from_list(x[["nodePublishSecretRef"]]),
-    `read_only` = x[["readOnly"]],
-    `volume_attributes` = x[["volumeAttributes"]]
-  )
-}
-
-V1CSIVolumeSource$required_fields <- c("driver")
+V1CSIVolumeSource <- NULL
 

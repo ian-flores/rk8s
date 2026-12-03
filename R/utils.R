@@ -92,3 +92,11 @@ parse_quantity <- function(x) {
     num * mult
   }, numeric(1), USE.NAMES = FALSE)
 }
+
+# The entries of `x` whose names aren't in `known`, or NULL. Generated
+# models keep these so fields from a newer Kubernetes survive a round trip.
+unknown_fields <- function(x, known) {
+  if (!is.list(x) || is.null(names(x))) return(NULL)
+  extra <- x[!(names(x) %in% known)]
+  if (length(extra)) extra else NULL
+}

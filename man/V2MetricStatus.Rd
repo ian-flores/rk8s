@@ -4,63 +4,28 @@
 \alias{V2MetricStatus}
 \title{V2MetricStatus}
 \description{
-V2MetricStatus
-
-V2MetricStatus
-}
-\details{
 MetricStatus describes the last-read state of a single metric.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V2MetricStatus-new}{\code{V2MetricStatus$new()}}
-\item \href{#method-V2MetricStatus-to_list}{\code{V2MetricStatus$to_list()}}
-\item \href{#method-V2MetricStatus-clone}{\code{V2MetricStatus$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V2MetricStatus$new(container_resource = NULL, external = NULL,
+  object = NULL, pods = NULL, resource = NULL, type = NULL)
+x <- V2MetricStatus$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V2MetricStatus-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V2MetricStatus-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V2MetricStatus$new(
-  container_resource = NULL,
-  external = NULL,
-  object = NULL,
-  pods = NULL,
-  resource = NULL,
-  type = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V2MetricStatus-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V2MetricStatus-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V2MetricStatus$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V2MetricStatus-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V2MetricStatus-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V2MetricStatus$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{container_resource}}{\link{V2ContainerResourceMetricStatus}.}
+  \item{\code{external}}{\link{V2ExternalMetricStatus}.}
+  \item{\code{object}}{\link{V2ObjectMetricStatus}.}
+  \item{\code{pods}}{\link{V2PodsMetricStatus}.}
+  \item{\code{resource}}{\link{V2ResourceMetricStatus}.}
+  \item{\code{type}}{String. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

@@ -4,56 +4,23 @@
 \alias{V1IngressServiceBackend}
 \title{V1IngressServiceBackend}
 \description{
-V1IngressServiceBackend
-
-V1IngressServiceBackend
-}
-\details{
 IngressServiceBackend references a Kubernetes Service as a Backend.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1IngressServiceBackend-new}{\code{V1IngressServiceBackend$new()}}
-\item \href{#method-V1IngressServiceBackend-to_list}{\code{V1IngressServiceBackend$to_list()}}
-\item \href{#method-V1IngressServiceBackend-clone}{\code{V1IngressServiceBackend$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1IngressServiceBackend$new(name = NULL, port = NULL)
+x <- V1IngressServiceBackend$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1IngressServiceBackend-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1IngressServiceBackend-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1IngressServiceBackend$new(name = NULL, port = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1IngressServiceBackend-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1IngressServiceBackend-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1IngressServiceBackend$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1IngressServiceBackend-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1IngressServiceBackend-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1IngressServiceBackend$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{name}}{String. Required.}
+  \item{\code{port}}{\link{V1ServiceBackendPort}.}
 }
 }
+

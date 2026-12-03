@@ -3,37 +3,23 @@
 #' V1SeccompProfile
 #'
 #' SeccompProfile defines a pod/container's seccomp profile settings. Only one profile source may be set.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SeccompProfile$new(localhost_profile = NULL, type = NULL)
+#' x <- V1SeccompProfile$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{localhost_profile}}{String.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1SeccompProfile
 #' @noMd
-#' @export
-V1SeccompProfile <- R6::R6Class(
-  "V1SeccompProfile",
-  public = list(
-    `localhost_profile` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`localhost_profile` = NULL, `type` = NULL) {
-      self$`localhost_profile` <- `localhost_profile`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["localhostProfile"]] <- self$`localhost_profile`
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SeccompProfile$from_list <- function(x) {
-  V1SeccompProfile$new(
-    `localhost_profile` = x[["localhostProfile"]],
-    `type` = x[["type"]]
-  )
-}
-
-V1SeccompProfile$required_fields <- c("type")
+V1SeccompProfile <- NULL
 

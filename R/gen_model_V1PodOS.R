@@ -3,33 +3,22 @@
 #' V1PodOS
 #'
 #' PodOS defines the OS parameters of a pod.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodOS$new(name = NULL)
+#' x <- V1PodOS$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1PodOS
 #' @noMd
-#' @export
-V1PodOS <- R6::R6Class(
-  "V1PodOS",
-  public = list(
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL) {
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodOS$from_list <- function(x) {
-  V1PodOS$new(
-    `name` = x[["name"]]
-  )
-}
-
-V1PodOS$required_fields <- c("name")
+V1PodOS <- NULL
 

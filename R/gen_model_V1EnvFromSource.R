@@ -2,40 +2,26 @@
 
 #' V1EnvFromSource
 #'
-#' EnvFromSource represents the source of a set of ConfigMaps
+#' EnvFromSource represents the source of a set of ConfigMaps or Secrets
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1EnvFromSource$new(config_map_ref = NULL, prefix = NULL,
+#'   secret_ref = NULL)
+#' x <- V1EnvFromSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{config_map_ref}}{\link{V1ConfigMapEnvSource}.}
+#'   \item{\code{prefix}}{String.}
+#'   \item{\code{secret_ref}}{\link{V1SecretEnvSource}.}
+#' }
 #' @name V1EnvFromSource
 #' @noMd
-#' @export
-V1EnvFromSource <- R6::R6Class(
-  "V1EnvFromSource",
-  public = list(
-    `config_map_ref` = NULL,
-    `prefix` = NULL,
-    `secret_ref` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`config_map_ref` = NULL, `prefix` = NULL, `secret_ref` = NULL) {
-      self$`config_map_ref` <- `config_map_ref`
-      self$`prefix` <- `prefix`
-      self$`secret_ref` <- `secret_ref`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["configMapRef"]] <- if (!is.null(self$`config_map_ref`)) self$`config_map_ref`$to_list() else NULL
-      out[["prefix"]] <- self$`prefix`
-      out[["secretRef"]] <- if (!is.null(self$`secret_ref`)) self$`secret_ref`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1EnvFromSource$from_list <- function(x) {
-  V1EnvFromSource$new(
-    `config_map_ref` = if (is.null(x[["configMapRef"]])) NULL else V1ConfigMapEnvSource$from_list(x[["configMapRef"]]),
-    `prefix` = x[["prefix"]],
-    `secret_ref` = if (is.null(x[["secretRef"]])) NULL else V1SecretEnvSource$from_list(x[["secretRef"]])
-  )
-}
+V1EnvFromSource <- NULL
 

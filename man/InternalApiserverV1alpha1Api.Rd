@@ -4,530 +4,123 @@
 \alias{InternalApiserverV1alpha1Api}
 \title{InternalApiserverV1alpha1Api}
 \description{
-InternalApiserverV1alpha1Api
+Typed client for the \code{InternalApiserverV1alpha1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-InternalApiserverV1alpha1Api
+\preformatted{
+api <- InternalApiserverV1alpha1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `InternalApiserverV1alpha1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-InternalApiserverV1alpha1Api-new}{\code{InternalApiserverV1alpha1Api$new()}}
-\item \href{#method-InternalApiserverV1alpha1Api-get_api_resources}{\code{InternalApiserverV1alpha1Api$get_api_resources()}}
-\item \href{#method-InternalApiserverV1alpha1Api-list_storage_version}{\code{InternalApiserverV1alpha1Api$list_storage_version()}}
-\item \href{#method-InternalApiserverV1alpha1Api-create_storage_version}{\code{InternalApiserverV1alpha1Api$create_storage_version()}}
-\item \href{#method-InternalApiserverV1alpha1Api-delete_collection_storage_version}{\code{InternalApiserverV1alpha1Api$delete_collection_storage_version()}}
-\item \href{#method-InternalApiserverV1alpha1Api-read_storage_version}{\code{InternalApiserverV1alpha1Api$read_storage_version()}}
-\item \href{#method-InternalApiserverV1alpha1Api-replace_storage_version}{\code{InternalApiserverV1alpha1Api$replace_storage_version()}}
-\item \href{#method-InternalApiserverV1alpha1Api-patch_storage_version}{\code{InternalApiserverV1alpha1Api$patch_storage_version()}}
-\item \href{#method-InternalApiserverV1alpha1Api-delete_storage_version}{\code{InternalApiserverV1alpha1Api$delete_storage_version()}}
-\item \href{#method-InternalApiserverV1alpha1Api-read_storage_version_status}{\code{InternalApiserverV1alpha1Api$read_storage_version_status()}}
-\item \href{#method-InternalApiserverV1alpha1Api-replace_storage_version_status}{\code{InternalApiserverV1alpha1Api$replace_storage_version_status()}}
-\item \href{#method-InternalApiserverV1alpha1Api-patch_storage_version_status}{\code{InternalApiserverV1alpha1Api$patch_storage_version_status()}}
-\item \href{#method-InternalApiserverV1alpha1Api-watch_storage_version_list}{\code{InternalApiserverV1alpha1Api$watch_storage_version_list()}}
-\item \href{#method-InternalApiserverV1alpha1Api-watch_storage_version}{\code{InternalApiserverV1alpha1Api$watch_storage_version()}}
-\item \href{#method-InternalApiserverV1alpha1Api-clone}{\code{InternalApiserverV1alpha1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getInternalApiserverV1alpha1APIResources
-get available resources
-listInternalApiserverV1alpha1StorageVersion
-list or watch objects of kind StorageVersion}
-}
-\if{html}{\out{</div>}}
+\subsection{list_storage_version()}{
+List or watch objects of kind StorageVersion
+\preformatted{
+api$list_storage_version(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-list_storage_version"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-list_storage_version}{}}}
-\subsection{Method \code{list_storage_version()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$list_storage_version(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createInternalApiserverV1alpha1StorageVersion
-create a StorageVersion}
-}
-\if{html}{\out{</div>}}
+\subsection{create_storage_version()}{
+Create a StorageVersion
+\preformatted{
+api$create_storage_version(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-create_storage_version"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-create_storage_version}{}}}
-\subsection{Method \code{create_storage_version()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$create_storage_version(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteInternalApiserverV1alpha1CollectionStorageVersion
-delete collection of StorageVersion}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_collection_storage_version()}{
+Delete collection of StorageVersion
+\preformatted{
+api$delete_collection_storage_version(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-delete_collection_storage_version"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-delete_collection_storage_version}{}}}
-\subsection{Method \code{delete_collection_storage_version()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$delete_collection_storage_version(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{read_storage_version()}{
+Read the specified StorageVersion
+\preformatted{
+api$read_storage_version(name, pretty = NULL)
+}
+}
+\subsection{replace_storage_version()}{
+Replace the specified StorageVersion
+\preformatted{
+api$replace_storage_version(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_storage_version()}{
+Partially update the specified StorageVersion
+\preformatted{
+api$patch_storage_version(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_storage_version()}{
+Delete a StorageVersion
+\preformatted{
+api$delete_storage_version(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readInternalApiserverV1alpha1StorageVersion
-read the specified StorageVersion}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-read_storage_version"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-read_storage_version}{}}}
-\subsection{Method \code{read_storage_version()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$read_storage_version(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceInternalApiserverV1alpha1StorageVersion
-replace the specified StorageVersion}
-}
-\if{html}{\out{</div>}}
+\subsection{read_storage_version_status()}{
+Read status of the specified StorageVersion
+\preformatted{
+api$read_storage_version_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-replace_storage_version"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-replace_storage_version}{}}}
-\subsection{Method \code{replace_storage_version()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$replace_storage_version(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchInternalApiserverV1alpha1StorageVersion
-partially update the specified StorageVersion}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_storage_version_status()}{
+Replace status of the specified StorageVersion
+\preformatted{
+api$replace_storage_version_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-patch_storage_version"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-patch_storage_version}{}}}
-\subsection{Method \code{patch_storage_version()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$patch_storage_version(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteInternalApiserverV1alpha1StorageVersion
-delete a StorageVersion}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_storage_version_status()}{
+Partially update status of the specified StorageVersion
+\preformatted{
+api$patch_storage_version_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-delete_storage_version"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-delete_storage_version}{}}}
-\subsection{Method \code{delete_storage_version()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$delete_storage_version(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readInternalApiserverV1alpha1StorageVersionStatus
-read status of the specified StorageVersion}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_storage_version_list()}{
+Watch individual changes to a list of StorageVersion. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_storage_version_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-read_storage_version_status"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-read_storage_version_status}{}}}
-\subsection{Method \code{read_storage_version_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$read_storage_version_status(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceInternalApiserverV1alpha1StorageVersionStatus
-replace status of the specified StorageVersion}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-replace_storage_version_status"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-replace_storage_version_status}{}}}
-\subsection{Method \code{replace_storage_version_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$replace_storage_version_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchInternalApiserverV1alpha1StorageVersionStatus
-partially update status of the specified StorageVersion}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-patch_storage_version_status"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-patch_storage_version_status}{}}}
-\subsection{Method \code{patch_storage_version_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$patch_storage_version_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-watchInternalApiserverV1alpha1StorageVersionList
-watch individual changes to a list of StorageVersion. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-watch_storage_version_list"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-watch_storage_version_list}{}}}
-\subsection{Method \code{watch_storage_version_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$watch_storage_version_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchInternalApiserverV1alpha1StorageVersion
-watch changes to an object of kind StorageVersion. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-watch_storage_version"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-watch_storage_version}{}}}
-\subsection{Method \code{watch_storage_version()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$watch_storage_version(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-InternalApiserverV1alpha1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-InternalApiserverV1alpha1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{InternalApiserverV1alpha1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_storage_version()}{
+Watch changes to an object of kind StorageVersion. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_storage_version(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
 }
+

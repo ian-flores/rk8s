@@ -3,35 +3,23 @@
 #' V1CustomResourceSubresources
 #'
 #' CustomResourceSubresources defines the status and scale subresources for CustomResources.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CustomResourceSubresources$new(scale = NULL, status = NULL)
+#' x <- V1CustomResourceSubresources$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{scale}}{\link{V1CustomResourceSubresourceScale}.}
+#'   \item{\code{status}}{\link{V1CustomResourceSubresourceStatus}.}
+#' }
 #' @name V1CustomResourceSubresources
 #' @noMd
-#' @export
-V1CustomResourceSubresources <- R6::R6Class(
-  "V1CustomResourceSubresources",
-  public = list(
-    `scale` = NULL,
-    `status` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`scale` = NULL, `status` = NULL) {
-      self$`scale` <- `scale`
-      self$`status` <- `status`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["scale"]] <- if (!is.null(self$`scale`)) self$`scale`$to_list() else NULL
-      out[["status"]] <- if (!is.null(self$`status`)) self$`status`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CustomResourceSubresources$from_list <- function(x) {
-  V1CustomResourceSubresources$new(
-    `scale` = if (is.null(x[["scale"]])) NULL else V1CustomResourceSubresourceScale$from_list(x[["scale"]]),
-    `status` = if (is.null(x[["status"]])) NULL else V1CustomResourceSubresourceStatus$from_list(x[["status"]])
-  )
-}
+V1CustomResourceSubresources <- NULL
 

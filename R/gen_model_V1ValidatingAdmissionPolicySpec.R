@@ -3,55 +3,33 @@
 #' V1ValidatingAdmissionPolicySpec
 #'
 #' ValidatingAdmissionPolicySpec is the specification of the desired behavior of the AdmissionPolicy.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ValidatingAdmissionPolicySpec$new(audit_annotations = NULL,
+#'   failure_policy = NULL, match_conditions = NULL,
+#'   match_constraints = NULL, param_kind = NULL, validations = NULL,
+#'   variables = NULL)
+#' x <- V1ValidatingAdmissionPolicySpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{audit_annotations}}{List of \link{V1AuditAnnotation}.}
+#'   \item{\code{failure_policy}}{String.}
+#'   \item{\code{match_conditions}}{List of \link{V1MatchCondition}.}
+#'   \item{\code{match_constraints}}{\link{V1MatchResources}.}
+#'   \item{\code{param_kind}}{\link{V1ParamKind}.}
+#'   \item{\code{validations}}{List of \link{V1Validation}.}
+#'   \item{\code{variables}}{List of \link{V1Variable}.}
+#' }
 #' @name V1ValidatingAdmissionPolicySpec
 #' @noMd
-#' @export
-V1ValidatingAdmissionPolicySpec <- R6::R6Class(
-  "V1ValidatingAdmissionPolicySpec",
-  public = list(
-    `audit_annotations` = NULL,
-    `failure_policy` = NULL,
-    `match_conditions` = NULL,
-    `match_constraints` = NULL,
-    `param_kind` = NULL,
-    `validations` = NULL,
-    `variables` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`audit_annotations` = NULL, `failure_policy` = NULL, `match_conditions` = NULL, `match_constraints` = NULL, `param_kind` = NULL, `validations` = NULL, `variables` = NULL) {
-      self$`audit_annotations` <- `audit_annotations`
-      self$`failure_policy` <- `failure_policy`
-      self$`match_conditions` <- `match_conditions`
-      self$`match_constraints` <- `match_constraints`
-      self$`param_kind` <- `param_kind`
-      self$`validations` <- `validations`
-      self$`variables` <- `variables`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["auditAnnotations"]] <- if (!is.null(self$`audit_annotations`)) lapply(self$`audit_annotations`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["failurePolicy"]] <- self$`failure_policy`
-      out[["matchConditions"]] <- if (!is.null(self$`match_conditions`)) lapply(self$`match_conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["matchConstraints"]] <- if (!is.null(self$`match_constraints`)) self$`match_constraints`$to_list() else NULL
-      out[["paramKind"]] <- if (!is.null(self$`param_kind`)) self$`param_kind`$to_list() else NULL
-      out[["validations"]] <- if (!is.null(self$`validations`)) lapply(self$`validations`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["variables"]] <- if (!is.null(self$`variables`)) lapply(self$`variables`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ValidatingAdmissionPolicySpec$from_list <- function(x) {
-  V1ValidatingAdmissionPolicySpec$new(
-    `audit_annotations` = if (is.null(x[["auditAnnotations"]])) NULL else lapply(x[["auditAnnotations"]], V1AuditAnnotation$from_list),
-    `failure_policy` = x[["failurePolicy"]],
-    `match_conditions` = if (is.null(x[["matchConditions"]])) NULL else lapply(x[["matchConditions"]], V1MatchCondition$from_list),
-    `match_constraints` = if (is.null(x[["matchConstraints"]])) NULL else V1MatchResources$from_list(x[["matchConstraints"]]),
-    `param_kind` = if (is.null(x[["paramKind"]])) NULL else V1ParamKind$from_list(x[["paramKind"]]),
-    `validations` = if (is.null(x[["validations"]])) NULL else lapply(x[["validations"]], V1Validation$from_list),
-    `variables` = if (is.null(x[["variables"]])) NULL else lapply(x[["variables"]], V1Variable$from_list)
-  )
-}
+V1ValidatingAdmissionPolicySpec <- NULL
 

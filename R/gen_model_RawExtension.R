@@ -9,7 +9,7 @@
 #' // Internal package:
 #' 
 #' 	type MyAPIObject struct \{
-#' 		runtime.TypeMeta `json:",inline"`
+#' 		runtime.TypeMeta `json:""`
 #' 		MyPlugin runtime.Object `json:"myPlugin"`
 #' 	\}
 #' 
@@ -20,7 +20,7 @@
 #' // External package:
 #' 
 #' 	type MyAPIObject struct \{
-#' 		runtime.TypeMeta `json:",inline"`
+#' 		runtime.TypeMeta `json:""`
 #' 		MyPlugin runtime.RawExtension `json:"myPlugin"`
 #' 	\}
 #' 
@@ -40,21 +40,22 @@
 #' 	\}
 #' 
 #' So what happens? Decode first uses json or yaml to unmarshal the serialized data into your external MyAPIObject. That causes the raw JSON to be stored, but not unpacked. The next step is to copy (using pkg/conversion) into the internal struct. The runtime package's DefaultScheme has conversion functions installed which will unpack the JSON stored in RawExtension, turning it into the correct object type, and storing it in the Object. (TODO: In the case where the object is of an unknown type, a runtime.Unknown object will be created and stored.)
+#'
+#' @section Constructor:
+#' \preformatted{
+#' RawExtension$new(value = NULL)
+#' x <- RawExtension$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{value}}{The value as sent on the wire (a string, number or list).}
+#' }
 #' @name RawExtension
 #' @noMd
-#' @export
-RawExtension <- R6::R6Class(
-  "RawExtension",
-  public = list(
-    #' @field value Underlying scalar / unstructured value.
-    value = NULL,
-    #' @description Construct.
-    #' @param value The underlying value.
-    initialize = function(value = NULL) { self$value <- value },
-    #' @description Return the underlying value (no key wrapping).
-    to_list = function() self$value
-  )
-)
+NULL
 
-RawExtension$from_list <- function(x) RawExtension$new(value = x)
+RawExtension <- NULL
 

@@ -4,56 +4,26 @@
 \alias{V1RoleList}
 \title{V1RoleList}
 \description{
-V1RoleList
-
-V1RoleList
-}
-\details{
 RoleList is a collection of Roles
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1RoleList-new}{\code{V1RoleList$new()}}
-\item \href{#method-V1RoleList-to_list}{\code{V1RoleList$to_list()}}
-\item \href{#method-V1RoleList-clone}{\code{V1RoleList$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1RoleList$new(api_version = NULL, items = NULL, kind = NULL,
+  metadata = NULL)
+x <- V1RoleList$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1RoleList-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1RoleList-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1RoleList$new(api_version = NULL, items = NULL, kind = NULL, metadata = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1RoleList-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1RoleList-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1RoleList$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1RoleList-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1RoleList-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1RoleList$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_version}}{String.}
+  \item{\code{items}}{List of \link{V1Role}. Required.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ListMeta}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

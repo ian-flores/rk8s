@@ -3,41 +3,24 @@
 #' V1EnvVar
 #'
 #' EnvVar represents an environment variable present in a Container.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1EnvVar$new(name = NULL, value = NULL, value_from = NULL)
+#' x <- V1EnvVar$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{value}}{String.}
+#'   \item{\code{value_from}}{\link{V1EnvVarSource}.}
+#' }
 #' @name V1EnvVar
 #' @noMd
-#' @export
-V1EnvVar <- R6::R6Class(
-  "V1EnvVar",
-  public = list(
-    `name` = NULL,
-    `value` = NULL,
-    `value_from` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `value` = NULL, `value_from` = NULL) {
-      self$`name` <- `name`
-      self$`value` <- `value`
-      self$`value_from` <- `value_from`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["value"]] <- self$`value`
-      out[["valueFrom"]] <- if (!is.null(self$`value_from`)) self$`value_from`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1EnvVar$from_list <- function(x) {
-  V1EnvVar$new(
-    `name` = x[["name"]],
-    `value` = x[["value"]],
-    `value_from` = if (is.null(x[["valueFrom"]])) NULL else V1EnvVarSource$from_list(x[["valueFrom"]])
-  )
-}
-
-V1EnvVar$required_fields <- c("name")
+V1EnvVar <- NULL
 

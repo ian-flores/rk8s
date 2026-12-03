@@ -4,61 +4,26 @@
 \alias{V1HorizontalPodAutoscalerList}
 \title{V1HorizontalPodAutoscalerList}
 \description{
-V1HorizontalPodAutoscalerList
-
-V1HorizontalPodAutoscalerList
-}
-\details{
 list of horizontal pod autoscaler objects.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1HorizontalPodAutoscalerList-new}{\code{V1HorizontalPodAutoscalerList$new()}}
-\item \href{#method-V1HorizontalPodAutoscalerList-to_list}{\code{V1HorizontalPodAutoscalerList$to_list()}}
-\item \href{#method-V1HorizontalPodAutoscalerList-clone}{\code{V1HorizontalPodAutoscalerList$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1HorizontalPodAutoscalerList$new(api_version = NULL, items = NULL,
+  kind = NULL, metadata = NULL)
+x <- V1HorizontalPodAutoscalerList$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1HorizontalPodAutoscalerList-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1HorizontalPodAutoscalerList-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1HorizontalPodAutoscalerList$new(
-  api_version = NULL,
-  items = NULL,
-  kind = NULL,
-  metadata = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1HorizontalPodAutoscalerList-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1HorizontalPodAutoscalerList-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1HorizontalPodAutoscalerList$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1HorizontalPodAutoscalerList-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1HorizontalPodAutoscalerList-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1HorizontalPodAutoscalerList$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_version}}{String.}
+  \item{\code{items}}{List of \link{V1HorizontalPodAutoscaler}. Required.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ListMeta}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

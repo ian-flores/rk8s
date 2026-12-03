@@ -3,35 +3,26 @@
 #' V1ExemptPriorityLevelConfiguration
 #'
 #' ExemptPriorityLevelConfiguration describes the configurable aspects of the handling of exempt requests. In the mandatory exempt configuration object the values in the fields here can be modified by authorized users, unlike the rest of the `spec`.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ExemptPriorityLevelConfiguration$new(lendable_percent = NULL,
+#'   nominal_concurrency_shares = NULL)
+#' x <- V1ExemptPriorityLevelConfiguration$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{lendable_percent}}{Integer.}
+#'   \item{\code{nominal_concurrency_shares}}{Integer.}
+#' }
 #' @name V1ExemptPriorityLevelConfiguration
 #' @noMd
-#' @export
-V1ExemptPriorityLevelConfiguration <- R6::R6Class(
-  "V1ExemptPriorityLevelConfiguration",
-  public = list(
-    `lendable_percent` = NULL,
-    `nominal_concurrency_shares` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`lendable_percent` = NULL, `nominal_concurrency_shares` = NULL) {
-      self$`lendable_percent` <- `lendable_percent`
-      self$`nominal_concurrency_shares` <- `nominal_concurrency_shares`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["lendablePercent"]] <- self$`lendable_percent`
-      out[["nominalConcurrencyShares"]] <- self$`nominal_concurrency_shares`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ExemptPriorityLevelConfiguration$from_list <- function(x) {
-  V1ExemptPriorityLevelConfiguration$new(
-    `lendable_percent` = x[["lendablePercent"]],
-    `nominal_concurrency_shares` = x[["nominalConcurrencyShares"]]
-  )
-}
+V1ExemptPriorityLevelConfiguration <- NULL
 

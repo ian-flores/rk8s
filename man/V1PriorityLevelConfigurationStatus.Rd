@@ -4,56 +4,25 @@
 \alias{V1PriorityLevelConfigurationStatus}
 \title{V1PriorityLevelConfigurationStatus}
 \description{
-V1PriorityLevelConfigurationStatus
-
-V1PriorityLevelConfigurationStatus
-}
-\details{
 PriorityLevelConfigurationStatus represents the current state of a "request-priority".
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1PriorityLevelConfigurationStatus-new}{\code{V1PriorityLevelConfigurationStatus$new()}}
-\item \href{#method-V1PriorityLevelConfigurationStatus-to_list}{\code{V1PriorityLevelConfigurationStatus$to_list()}}
-\item \href{#method-V1PriorityLevelConfigurationStatus-clone}{\code{V1PriorityLevelConfigurationStatus$clone()}}
+\details{
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1PriorityLevelConfigurationStatus$new(conditions = NULL)
+x <- V1PriorityLevelConfigurationStatus$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PriorityLevelConfigurationStatus-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PriorityLevelConfigurationStatus-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PriorityLevelConfigurationStatus$new(conditions = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PriorityLevelConfigurationStatus-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PriorityLevelConfigurationStatus-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PriorityLevelConfigurationStatus$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PriorityLevelConfigurationStatus-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PriorityLevelConfigurationStatus-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PriorityLevelConfigurationStatus$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+  \item{\code{conditions}}{List of \link{V1PriorityLevelConfigurationCondition}.}
 }
 }
-}
+

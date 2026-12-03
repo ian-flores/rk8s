@@ -3,35 +3,23 @@
 #' V1PodDNSConfigOption
 #'
 #' PodDNSConfigOption defines DNS resolver options of a pod.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodDNSConfigOption$new(name = NULL, value = NULL)
+#' x <- V1PodDNSConfigOption$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String.}
+#'   \item{\code{value}}{String.}
+#' }
 #' @name V1PodDNSConfigOption
 #' @noMd
-#' @export
-V1PodDNSConfigOption <- R6::R6Class(
-  "V1PodDNSConfigOption",
-  public = list(
-    `name` = NULL,
-    `value` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `value` = NULL) {
-      self$`name` <- `name`
-      self$`value` <- `value`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["value"]] <- self$`value`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodDNSConfigOption$from_list <- function(x) {
-  V1PodDNSConfigOption$new(
-    `name` = x[["name"]],
-    `value` = x[["value"]]
-  )
-}
+V1PodDNSConfigOption <- NULL
 

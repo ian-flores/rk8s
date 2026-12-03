@@ -3,47 +3,29 @@
 #' V1VolumeProjection
 #'
 #' Projection that may be projected along with other supported volume types. Exactly one of these fields must be set.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1VolumeProjection$new(cluster_trust_bundle = NULL, config_map = NULL,
+#'   downward_api = NULL, pod_certificate = NULL, secret = NULL,
+#'   service_account_token = NULL)
+#' x <- V1VolumeProjection$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{cluster_trust_bundle}}{\link{V1ClusterTrustBundleProjection}.}
+#'   \item{\code{config_map}}{\link{V1ConfigMapProjection}.}
+#'   \item{\code{downward_api}}{\link{V1DownwardAPIProjection}.}
+#'   \item{\code{pod_certificate}}{\link{V1PodCertificateProjection}.}
+#'   \item{\code{secret}}{\link{V1SecretProjection}.}
+#'   \item{\code{service_account_token}}{\link{V1ServiceAccountTokenProjection}.}
+#' }
 #' @name V1VolumeProjection
 #' @noMd
-#' @export
-V1VolumeProjection <- R6::R6Class(
-  "V1VolumeProjection",
-  public = list(
-    `cluster_trust_bundle` = NULL,
-    `config_map` = NULL,
-    `downward_api` = NULL,
-    `secret` = NULL,
-    `service_account_token` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`cluster_trust_bundle` = NULL, `config_map` = NULL, `downward_api` = NULL, `secret` = NULL, `service_account_token` = NULL) {
-      self$`cluster_trust_bundle` <- `cluster_trust_bundle`
-      self$`config_map` <- `config_map`
-      self$`downward_api` <- `downward_api`
-      self$`secret` <- `secret`
-      self$`service_account_token` <- `service_account_token`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["clusterTrustBundle"]] <- if (!is.null(self$`cluster_trust_bundle`)) self$`cluster_trust_bundle`$to_list() else NULL
-      out[["configMap"]] <- if (!is.null(self$`config_map`)) self$`config_map`$to_list() else NULL
-      out[["downwardAPI"]] <- if (!is.null(self$`downward_api`)) self$`downward_api`$to_list() else NULL
-      out[["secret"]] <- if (!is.null(self$`secret`)) self$`secret`$to_list() else NULL
-      out[["serviceAccountToken"]] <- if (!is.null(self$`service_account_token`)) self$`service_account_token`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1VolumeProjection$from_list <- function(x) {
-  V1VolumeProjection$new(
-    `cluster_trust_bundle` = if (is.null(x[["clusterTrustBundle"]])) NULL else V1ClusterTrustBundleProjection$from_list(x[["clusterTrustBundle"]]),
-    `config_map` = if (is.null(x[["configMap"]])) NULL else V1ConfigMapProjection$from_list(x[["configMap"]]),
-    `downward_api` = if (is.null(x[["downwardAPI"]])) NULL else V1DownwardAPIProjection$from_list(x[["downwardAPI"]]),
-    `secret` = if (is.null(x[["secret"]])) NULL else V1SecretProjection$from_list(x[["secret"]]),
-    `service_account_token` = if (is.null(x[["serviceAccountToken"]])) NULL else V1ServiceAccountTokenProjection$from_list(x[["serviceAccountToken"]])
-  )
-}
+V1VolumeProjection <- NULL
 

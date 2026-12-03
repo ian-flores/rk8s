@@ -3,45 +3,26 @@
 #' V1APIVersions
 #'
 #' APIVersions lists the versions that are available, to allow clients to discover the API at /api, which is the root path of the legacy v1 API.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1APIVersions$new(api_version = NULL, kind = NULL,
+#'   server_address_by_client_cid_rs = NULL, versions = NULL)
+#' x <- V1APIVersions$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{server_address_by_client_cid_rs}}{List of \link{V1ServerAddressByClientCIDR}. Required.}
+#'   \item{\code{versions}}{List of strings. Required.}
+#' }
 #' @name V1APIVersions
 #' @noMd
-#' @export
-V1APIVersions <- R6::R6Class(
-  "V1APIVersions",
-  public = list(
-    `api_version` = NULL,
-    `kind` = NULL,
-    `server_address_by_client_cid_rs` = NULL,
-    `versions` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `kind` = NULL, `server_address_by_client_cid_rs` = NULL, `versions` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`kind` <- `kind`
-      self$`server_address_by_client_cid_rs` <- `server_address_by_client_cid_rs`
-      self$`versions` <- `versions`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["kind"]] <- self$`kind`
-      out[["serverAddressByClientCIDRs"]] <- if (!is.null(self$`server_address_by_client_cid_rs`)) lapply(self$`server_address_by_client_cid_rs`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["versions"]] <- self$`versions`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1APIVersions$from_list <- function(x) {
-  V1APIVersions$new(
-    `api_version` = x[["apiVersion"]],
-    `kind` = x[["kind"]],
-    `server_address_by_client_cid_rs` = if (is.null(x[["serverAddressByClientCIDRs"]])) NULL else lapply(x[["serverAddressByClientCIDRs"]], V1ServerAddressByClientCIDR$from_list),
-    `versions` = x[["versions"]]
-  )
-}
-
-V1APIVersions$required_fields <- c("versions", "serverAddressByClientCIDRs")
+V1APIVersions <- NULL
 

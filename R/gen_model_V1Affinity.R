@@ -3,39 +3,25 @@
 #' V1Affinity
 #'
 #' Affinity is a group of affinity scheduling rules.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Affinity$new(node_affinity = NULL, pod_affinity = NULL,
+#'   pod_anti_affinity = NULL)
+#' x <- V1Affinity$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{node_affinity}}{\link{V1NodeAffinity}.}
+#'   \item{\code{pod_affinity}}{\link{V1PodAffinity}.}
+#'   \item{\code{pod_anti_affinity}}{\link{V1PodAntiAffinity}.}
+#' }
 #' @name V1Affinity
 #' @noMd
-#' @export
-V1Affinity <- R6::R6Class(
-  "V1Affinity",
-  public = list(
-    `node_affinity` = NULL,
-    `pod_affinity` = NULL,
-    `pod_anti_affinity` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`node_affinity` = NULL, `pod_affinity` = NULL, `pod_anti_affinity` = NULL) {
-      self$`node_affinity` <- `node_affinity`
-      self$`pod_affinity` <- `pod_affinity`
-      self$`pod_anti_affinity` <- `pod_anti_affinity`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["nodeAffinity"]] <- if (!is.null(self$`node_affinity`)) self$`node_affinity`$to_list() else NULL
-      out[["podAffinity"]] <- if (!is.null(self$`pod_affinity`)) self$`pod_affinity`$to_list() else NULL
-      out[["podAntiAffinity"]] <- if (!is.null(self$`pod_anti_affinity`)) self$`pod_anti_affinity`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Affinity$from_list <- function(x) {
-  V1Affinity$new(
-    `node_affinity` = if (is.null(x[["nodeAffinity"]])) NULL else V1NodeAffinity$from_list(x[["nodeAffinity"]]),
-    `pod_affinity` = if (is.null(x[["podAffinity"]])) NULL else V1PodAffinity$from_list(x[["podAffinity"]]),
-    `pod_anti_affinity` = if (is.null(x[["podAntiAffinity"]])) NULL else V1PodAntiAffinity$from_list(x[["podAntiAffinity"]])
-  )
-}
+V1Affinity <- NULL
 

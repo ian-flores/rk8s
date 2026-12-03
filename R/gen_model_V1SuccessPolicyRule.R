@@ -3,35 +3,26 @@
 #' V1SuccessPolicyRule
 #'
 #' SuccessPolicyRule describes rule for declaring a Job as succeeded. Each rule must have at least one of the "succeededIndexes" or "succeededCount" specified.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SuccessPolicyRule$new(succeeded_count = NULL,
+#'   succeeded_indexes = NULL)
+#' x <- V1SuccessPolicyRule$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{succeeded_count}}{Integer.}
+#'   \item{\code{succeeded_indexes}}{String.}
+#' }
 #' @name V1SuccessPolicyRule
 #' @noMd
-#' @export
-V1SuccessPolicyRule <- R6::R6Class(
-  "V1SuccessPolicyRule",
-  public = list(
-    `succeeded_count` = NULL,
-    `succeeded_indexes` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`succeeded_count` = NULL, `succeeded_indexes` = NULL) {
-      self$`succeeded_count` <- `succeeded_count`
-      self$`succeeded_indexes` <- `succeeded_indexes`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["succeededCount"]] <- self$`succeeded_count`
-      out[["succeededIndexes"]] <- self$`succeeded_indexes`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SuccessPolicyRule$from_list <- function(x) {
-  V1SuccessPolicyRule$new(
-    `succeeded_count` = x[["succeededCount"]],
-    `succeeded_indexes` = x[["succeededIndexes"]]
-  )
-}
+V1SuccessPolicyRule <- NULL
 

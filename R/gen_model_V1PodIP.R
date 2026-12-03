@@ -3,33 +3,22 @@
 #' V1PodIP
 #'
 #' PodIP represents a single IP address allocated to the pod.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodIP$new(ip = NULL)
+#' x <- V1PodIP$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{ip}}{String. Required.}
+#' }
 #' @name V1PodIP
 #' @noMd
-#' @export
-V1PodIP <- R6::R6Class(
-  "V1PodIP",
-  public = list(
-    `ip` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`ip` = NULL) {
-      self$`ip` <- `ip`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["ip"]] <- self$`ip`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodIP$from_list <- function(x) {
-  V1PodIP$new(
-    `ip` = x[["ip"]]
-  )
-}
-
-V1PodIP$required_fields <- c("ip")
+V1PodIP <- NULL
 

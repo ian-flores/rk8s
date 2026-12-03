@@ -3,43 +3,26 @@
 #' V1PersistentVolumeStatus
 #'
 #' PersistentVolumeStatus is the current status of a persistent volume.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PersistentVolumeStatus$new(last_phase_transition_time = NULL,
+#'   message = NULL, phase = NULL, reason = NULL)
+#' x <- V1PersistentVolumeStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{last_phase_transition_time}}{\link{V1Time}.}
+#'   \item{\code{message}}{String.}
+#'   \item{\code{phase}}{String.}
+#'   \item{\code{reason}}{String.}
+#' }
 #' @name V1PersistentVolumeStatus
 #' @noMd
-#' @export
-V1PersistentVolumeStatus <- R6::R6Class(
-  "V1PersistentVolumeStatus",
-  public = list(
-    `last_phase_transition_time` = NULL,
-    `message` = NULL,
-    `phase` = NULL,
-    `reason` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`last_phase_transition_time` = NULL, `message` = NULL, `phase` = NULL, `reason` = NULL) {
-      self$`last_phase_transition_time` <- `last_phase_transition_time`
-      self$`message` <- `message`
-      self$`phase` <- `phase`
-      self$`reason` <- `reason`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["lastPhaseTransitionTime"]] <- if (!is.null(self$`last_phase_transition_time`)) self$`last_phase_transition_time`$to_list() else NULL
-      out[["message"]] <- self$`message`
-      out[["phase"]] <- self$`phase`
-      out[["reason"]] <- self$`reason`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PersistentVolumeStatus$from_list <- function(x) {
-  V1PersistentVolumeStatus$new(
-    `last_phase_transition_time` = if (is.null(x[["lastPhaseTransitionTime"]])) NULL else V1Time$from_list(x[["lastPhaseTransitionTime"]]),
-    `message` = x[["message"]],
-    `phase` = x[["phase"]],
-    `reason` = x[["reason"]]
-  )
-}
+V1PersistentVolumeStatus <- NULL
 

@@ -3,43 +3,27 @@
 #' V1ListMeta
 #'
 #' ListMeta describes metadata that synthetic resources must have, including lists and various status objects. A resource may have only one of \{ObjectMeta, ListMeta\}.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ListMeta$new(continue = NULL, remaining_item_count = NULL,
+#'   resource_version = NULL, self_link = NULL, shard_info = NULL)
+#' x <- V1ListMeta$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{continue}}{String.}
+#'   \item{\code{remaining_item_count}}{Integer.}
+#'   \item{\code{resource_version}}{String.}
+#'   \item{\code{self_link}}{String.}
+#'   \item{\code{shard_info}}{\link{V1ShardInfo}.}
+#' }
 #' @name V1ListMeta
 #' @noMd
-#' @export
-V1ListMeta <- R6::R6Class(
-  "V1ListMeta",
-  public = list(
-    `continue` = NULL,
-    `remaining_item_count` = NULL,
-    `resource_version` = NULL,
-    `self_link` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`continue` = NULL, `remaining_item_count` = NULL, `resource_version` = NULL, `self_link` = NULL) {
-      self$`continue` <- `continue`
-      self$`remaining_item_count` <- `remaining_item_count`
-      self$`resource_version` <- `resource_version`
-      self$`self_link` <- `self_link`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["continue"]] <- self$`continue`
-      out[["remainingItemCount"]] <- self$`remaining_item_count`
-      out[["resourceVersion"]] <- self$`resource_version`
-      out[["selfLink"]] <- self$`self_link`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ListMeta$from_list <- function(x) {
-  V1ListMeta$new(
-    `continue` = x[["continue"]],
-    `remaining_item_count` = x[["remainingItemCount"]],
-    `resource_version` = x[["resourceVersion"]],
-    `self_link` = x[["selfLink"]]
-  )
-}
+V1ListMeta <- NULL
 

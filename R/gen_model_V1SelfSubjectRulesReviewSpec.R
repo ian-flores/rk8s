@@ -3,31 +3,22 @@
 #' V1SelfSubjectRulesReviewSpec
 #'
 #' SelfSubjectRulesReviewSpec defines the specification for SelfSubjectRulesReview.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SelfSubjectRulesReviewSpec$new(namespace = NULL)
+#' x <- V1SelfSubjectRulesReviewSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{namespace}}{String.}
+#' }
 #' @name V1SelfSubjectRulesReviewSpec
 #' @noMd
-#' @export
-V1SelfSubjectRulesReviewSpec <- R6::R6Class(
-  "V1SelfSubjectRulesReviewSpec",
-  public = list(
-    `namespace` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`namespace` = NULL) {
-      self$`namespace` <- `namespace`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["namespace"]] <- self$`namespace`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SelfSubjectRulesReviewSpec$from_list <- function(x) {
-  V1SelfSubjectRulesReviewSpec$new(
-    `namespace` = x[["namespace"]]
-  )
-}
+V1SelfSubjectRulesReviewSpec <- NULL
 

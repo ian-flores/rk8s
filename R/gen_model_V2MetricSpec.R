@@ -3,53 +3,28 @@
 #' V2MetricSpec
 #'
 #' MetricSpec specifies how to scale based on a single metric (only `type` and one other matching field should be set at once).
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2MetricSpec$new(container_resource = NULL, external = NULL,
+#'   object = NULL, pods = NULL, resource = NULL, type = NULL)
+#' x <- V2MetricSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{container_resource}}{\link{V2ContainerResourceMetricSource}.}
+#'   \item{\code{external}}{\link{V2ExternalMetricSource}.}
+#'   \item{\code{object}}{\link{V2ObjectMetricSource}.}
+#'   \item{\code{pods}}{\link{V2PodsMetricSource}.}
+#'   \item{\code{resource}}{\link{V2ResourceMetricSource}.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V2MetricSpec
 #' @noMd
-#' @export
-V2MetricSpec <- R6::R6Class(
-  "V2MetricSpec",
-  public = list(
-    `container_resource` = NULL,
-    `external` = NULL,
-    `object` = NULL,
-    `pods` = NULL,
-    `resource` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`container_resource` = NULL, `external` = NULL, `object` = NULL, `pods` = NULL, `resource` = NULL, `type` = NULL) {
-      self$`container_resource` <- `container_resource`
-      self$`external` <- `external`
-      self$`object` <- `object`
-      self$`pods` <- `pods`
-      self$`resource` <- `resource`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["containerResource"]] <- if (!is.null(self$`container_resource`)) self$`container_resource`$to_list() else NULL
-      out[["external"]] <- if (!is.null(self$`external`)) self$`external`$to_list() else NULL
-      out[["object"]] <- if (!is.null(self$`object`)) self$`object`$to_list() else NULL
-      out[["pods"]] <- if (!is.null(self$`pods`)) self$`pods`$to_list() else NULL
-      out[["resource"]] <- if (!is.null(self$`resource`)) self$`resource`$to_list() else NULL
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2MetricSpec$from_list <- function(x) {
-  V2MetricSpec$new(
-    `container_resource` = if (is.null(x[["containerResource"]])) NULL else V2ContainerResourceMetricSource$from_list(x[["containerResource"]]),
-    `external` = if (is.null(x[["external"]])) NULL else V2ExternalMetricSource$from_list(x[["external"]]),
-    `object` = if (is.null(x[["object"]])) NULL else V2ObjectMetricSource$from_list(x[["object"]]),
-    `pods` = if (is.null(x[["pods"]])) NULL else V2PodsMetricSource$from_list(x[["pods"]]),
-    `resource` = if (is.null(x[["resource"]])) NULL else V2ResourceMetricSource$from_list(x[["resource"]]),
-    `type` = x[["type"]]
-  )
-}
-
-V2MetricSpec$required_fields <- c("type")
+V2MetricSpec <- NULL
 

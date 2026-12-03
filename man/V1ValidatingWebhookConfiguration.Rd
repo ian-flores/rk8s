@@ -4,61 +4,26 @@
 \alias{V1ValidatingWebhookConfiguration}
 \title{V1ValidatingWebhookConfiguration}
 \description{
-V1ValidatingWebhookConfiguration
-
-V1ValidatingWebhookConfiguration
-}
-\details{
 ValidatingWebhookConfiguration describes the configuration of and admission webhook that accept or reject and object without changing it.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ValidatingWebhookConfiguration-new}{\code{V1ValidatingWebhookConfiguration$new()}}
-\item \href{#method-V1ValidatingWebhookConfiguration-to_list}{\code{V1ValidatingWebhookConfiguration$to_list()}}
-\item \href{#method-V1ValidatingWebhookConfiguration-clone}{\code{V1ValidatingWebhookConfiguration$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ValidatingWebhookConfiguration$new(api_version = NULL, kind = NULL,
+  metadata = NULL, webhooks = NULL)
+x <- V1ValidatingWebhookConfiguration$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingWebhookConfiguration-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingWebhookConfiguration-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingWebhookConfiguration$new(
-  api_version = NULL,
-  kind = NULL,
-  metadata = NULL,
-  webhooks = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingWebhookConfiguration-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingWebhookConfiguration-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingWebhookConfiguration$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingWebhookConfiguration-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingWebhookConfiguration-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingWebhookConfiguration$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_version}}{String.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ObjectMeta}.}
+  \item{\code{webhooks}}{List of \link{V1ValidatingWebhook}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

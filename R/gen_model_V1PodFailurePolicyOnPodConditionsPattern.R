@@ -3,37 +3,23 @@
 #' V1PodFailurePolicyOnPodConditionsPattern
 #'
 #' PodFailurePolicyOnPodConditionsPattern describes a pattern for matching an actual pod condition type.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodFailurePolicyOnPodConditionsPattern$new(status = NULL, type = NULL)
+#' x <- V1PodFailurePolicyOnPodConditionsPattern$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{status}}{String.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1PodFailurePolicyOnPodConditionsPattern
 #' @noMd
-#' @export
-V1PodFailurePolicyOnPodConditionsPattern <- R6::R6Class(
-  "V1PodFailurePolicyOnPodConditionsPattern",
-  public = list(
-    `status` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`status` = NULL, `type` = NULL) {
-      self$`status` <- `status`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["status"]] <- self$`status`
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodFailurePolicyOnPodConditionsPattern$from_list <- function(x) {
-  V1PodFailurePolicyOnPodConditionsPattern$new(
-    `status` = x[["status"]],
-    `type` = x[["type"]]
-  )
-}
-
-V1PodFailurePolicyOnPodConditionsPattern$required_fields <- c("type", "status")
+V1PodFailurePolicyOnPodConditionsPattern <- NULL
 

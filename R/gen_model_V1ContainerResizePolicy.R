@@ -3,37 +3,23 @@
 #' V1ContainerResizePolicy
 #'
 #' ContainerResizePolicy represents resource resize policy for the container.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ContainerResizePolicy$new(resource_name = NULL, restart_policy = NULL)
+#' x <- V1ContainerResizePolicy$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{resource_name}}{String. Required.}
+#'   \item{\code{restart_policy}}{String. Required.}
+#' }
 #' @name V1ContainerResizePolicy
 #' @noMd
-#' @export
-V1ContainerResizePolicy <- R6::R6Class(
-  "V1ContainerResizePolicy",
-  public = list(
-    `resource_name` = NULL,
-    `restart_policy` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`resource_name` = NULL, `restart_policy` = NULL) {
-      self$`resource_name` <- `resource_name`
-      self$`restart_policy` <- `restart_policy`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["resourceName"]] <- self$`resource_name`
-      out[["restartPolicy"]] <- self$`restart_policy`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ContainerResizePolicy$from_list <- function(x) {
-  V1ContainerResizePolicy$new(
-    `resource_name` = x[["resourceName"]],
-    `restart_policy` = x[["restartPolicy"]]
-  )
-}
-
-V1ContainerResizePolicy$required_fields <- c("resourceName", "restartPolicy")
+V1ContainerResizePolicy <- NULL
 

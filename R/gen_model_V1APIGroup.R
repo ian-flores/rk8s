@@ -3,53 +3,29 @@
 #' V1APIGroup
 #'
 #' APIGroup contains the name, the supported versions, and the preferred version of a group.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1APIGroup$new(api_version = NULL, kind = NULL, name = NULL,
+#'   preferred_version = NULL, server_address_by_client_cid_rs = NULL,
+#'   versions = NULL)
+#' x <- V1APIGroup$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{preferred_version}}{\link{V1GroupVersionForDiscovery}.}
+#'   \item{\code{server_address_by_client_cid_rs}}{List of \link{V1ServerAddressByClientCIDR}.}
+#'   \item{\code{versions}}{List of \link{V1GroupVersionForDiscovery}. Required.}
+#' }
 #' @name V1APIGroup
 #' @noMd
-#' @export
-V1APIGroup <- R6::R6Class(
-  "V1APIGroup",
-  public = list(
-    `api_version` = NULL,
-    `kind` = NULL,
-    `name` = NULL,
-    `preferred_version` = NULL,
-    `server_address_by_client_cid_rs` = NULL,
-    `versions` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `kind` = NULL, `name` = NULL, `preferred_version` = NULL, `server_address_by_client_cid_rs` = NULL, `versions` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`kind` <- `kind`
-      self$`name` <- `name`
-      self$`preferred_version` <- `preferred_version`
-      self$`server_address_by_client_cid_rs` <- `server_address_by_client_cid_rs`
-      self$`versions` <- `versions`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["kind"]] <- self$`kind`
-      out[["name"]] <- self$`name`
-      out[["preferredVersion"]] <- if (!is.null(self$`preferred_version`)) self$`preferred_version`$to_list() else NULL
-      out[["serverAddressByClientCIDRs"]] <- if (!is.null(self$`server_address_by_client_cid_rs`)) lapply(self$`server_address_by_client_cid_rs`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["versions"]] <- if (!is.null(self$`versions`)) lapply(self$`versions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1APIGroup$from_list <- function(x) {
-  V1APIGroup$new(
-    `api_version` = x[["apiVersion"]],
-    `kind` = x[["kind"]],
-    `name` = x[["name"]],
-    `preferred_version` = if (is.null(x[["preferredVersion"]])) NULL else V1GroupVersionForDiscovery$from_list(x[["preferredVersion"]]),
-    `server_address_by_client_cid_rs` = if (is.null(x[["serverAddressByClientCIDRs"]])) NULL else lapply(x[["serverAddressByClientCIDRs"]], V1ServerAddressByClientCIDR$from_list),
-    `versions` = if (is.null(x[["versions"]])) NULL else lapply(x[["versions"]], V1GroupVersionForDiscovery$from_list)
-  )
-}
-
-V1APIGroup$required_fields <- c("name", "versions")
+V1APIGroup <- NULL
 

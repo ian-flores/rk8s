@@ -3,37 +3,23 @@
 #' V1alpha1MatchCondition
 #'
 #' (no description)
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1alpha1MatchCondition$new(expression = NULL, name = NULL)
+#' x <- V1alpha1MatchCondition$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{expression}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1alpha1MatchCondition
 #' @noMd
-#' @export
-V1alpha1MatchCondition <- R6::R6Class(
-  "V1alpha1MatchCondition",
-  public = list(
-    `expression` = NULL,
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`expression` = NULL, `name` = NULL) {
-      self$`expression` <- `expression`
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["expression"]] <- self$`expression`
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1alpha1MatchCondition$from_list <- function(x) {
-  V1alpha1MatchCondition$new(
-    `expression` = x[["expression"]],
-    `name` = x[["name"]]
-  )
-}
-
-V1alpha1MatchCondition$required_fields <- c("name", "expression")
+V1alpha1MatchCondition <- NULL
 

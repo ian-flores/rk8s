@@ -3,21 +3,22 @@
 #' V1JSON
 #'
 #' JSON represents any valid JSON value. These types are supported: bool, int64, float64, string, interface\{\}, mapstringinterface\{\} and nil.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1JSON$new(value = NULL)
+#' x <- V1JSON$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{value}}{The value as sent on the wire (a string, number or list).}
+#' }
 #' @name V1JSON
 #' @noMd
-#' @export
-V1JSON <- R6::R6Class(
-  "V1JSON",
-  public = list(
-    #' @field value Underlying scalar / unstructured value.
-    value = NULL,
-    #' @description Construct.
-    #' @param value The underlying value.
-    initialize = function(value = NULL) { self$value <- value },
-    #' @description Return the underlying value (no key wrapping).
-    to_list = function() self$value
-  )
-)
+NULL
 
-V1JSON$from_list <- function(x) V1JSON$new(value = x)
+V1JSON <- NULL
 

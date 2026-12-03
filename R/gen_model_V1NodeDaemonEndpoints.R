@@ -3,31 +3,22 @@
 #' V1NodeDaemonEndpoints
 #'
 #' NodeDaemonEndpoints lists ports opened by daemons running on the Node.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NodeDaemonEndpoints$new(kubelet_endpoint = NULL)
+#' x <- V1NodeDaemonEndpoints$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{kubelet_endpoint}}{\link{V1DaemonEndpoint}.}
+#' }
 #' @name V1NodeDaemonEndpoints
 #' @noMd
-#' @export
-V1NodeDaemonEndpoints <- R6::R6Class(
-  "V1NodeDaemonEndpoints",
-  public = list(
-    `kubelet_endpoint` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`kubelet_endpoint` = NULL) {
-      self$`kubelet_endpoint` <- `kubelet_endpoint`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["kubeletEndpoint"]] <- if (!is.null(self$`kubelet_endpoint`)) self$`kubelet_endpoint`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NodeDaemonEndpoints$from_list <- function(x) {
-  V1NodeDaemonEndpoints$new(
-    `kubelet_endpoint` = if (is.null(x[["kubeletEndpoint"]])) NULL else V1DaemonEndpoint$from_list(x[["kubeletEndpoint"]])
-  )
-}
+V1NodeDaemonEndpoints <- NULL
 

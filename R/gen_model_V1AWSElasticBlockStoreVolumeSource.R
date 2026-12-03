@@ -5,45 +5,26 @@
 #' Represents a Persistent Disk resource in AWS.
 #' 
 #' An AWS EBS disk must exist before mounting to a container. The disk must also be in the same AWS zone as the kubelet. An AWS EBS disk can only be mounted as read/write once. AWS EBS volumes support ownership management and SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1AWSElasticBlockStoreVolumeSource$new(fs_type = NULL, partition = NULL,
+#'   read_only = NULL, volume_id = NULL)
+#' x <- V1AWSElasticBlockStoreVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{partition}}{Integer.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{volume_id}}{String. Required.}
+#' }
 #' @name V1AWSElasticBlockStoreVolumeSource
 #' @noMd
-#' @export
-V1AWSElasticBlockStoreVolumeSource <- R6::R6Class(
-  "V1AWSElasticBlockStoreVolumeSource",
-  public = list(
-    `fs_type` = NULL,
-    `partition` = NULL,
-    `read_only` = NULL,
-    `volume_id` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`fs_type` = NULL, `partition` = NULL, `read_only` = NULL, `volume_id` = NULL) {
-      self$`fs_type` <- `fs_type`
-      self$`partition` <- `partition`
-      self$`read_only` <- `read_only`
-      self$`volume_id` <- `volume_id`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["fsType"]] <- self$`fs_type`
-      out[["partition"]] <- self$`partition`
-      out[["readOnly"]] <- self$`read_only`
-      out[["volumeID"]] <- self$`volume_id`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1AWSElasticBlockStoreVolumeSource$from_list <- function(x) {
-  V1AWSElasticBlockStoreVolumeSource$new(
-    `fs_type` = x[["fsType"]],
-    `partition` = x[["partition"]],
-    `read_only` = x[["readOnly"]],
-    `volume_id` = x[["volumeID"]]
-  )
-}
-
-V1AWSElasticBlockStoreVolumeSource$required_fields <- c("volumeID")
+V1AWSElasticBlockStoreVolumeSource <- NULL
 

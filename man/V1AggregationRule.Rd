@@ -4,56 +4,22 @@
 \alias{V1AggregationRule}
 \title{V1AggregationRule}
 \description{
-V1AggregationRule
-
-V1AggregationRule
-}
-\details{
 AggregationRule describes how to locate ClusterRoles to aggregate into the ClusterRole
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1AggregationRule-new}{\code{V1AggregationRule$new()}}
-\item \href{#method-V1AggregationRule-to_list}{\code{V1AggregationRule$to_list()}}
-\item \href{#method-V1AggregationRule-clone}{\code{V1AggregationRule$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1AggregationRule$new(cluster_role_selectors = NULL)
+x <- V1AggregationRule$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1AggregationRule-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1AggregationRule-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1AggregationRule$new(cluster_role_selectors = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1AggregationRule-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1AggregationRule-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1AggregationRule$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1AggregationRule-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1AggregationRule-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1AggregationRule$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+  \item{\code{cluster_role_selectors}}{List of \link{V1LabelSelector}.}
 }
 }
-}
+

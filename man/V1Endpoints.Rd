@@ -4,14 +4,10 @@
 \alias{V1Endpoints}
 \title{V1Endpoints}
 \description{
-V1Endpoints
-
-V1Endpoints
+Endpoints is a collection of endpoints that implement the actual service. Example:
 }
 \details{
-Endpoints is a collection of endpoints that implement the actual service. Example:
-
-	 Name: "mysvc",
+Name: "mysvc",
 	 Subsets: 
 	   \{
 	     Addresses: [\{"ip": "10.10.1.1"\}, \{"ip": "10.10.2.2"\},
@@ -22,55 +18,29 @@ Endpoints is a collection of endpoints that implement the actual service. Exampl
 	     Ports: \{"name": "a", "port": 93\}, \{"name": "b", "port": 76\}
 	   \},
 	]
+
+Endpoints is a legacy API and does not contain information about all Service features. Use discoveryv1.EndpointSlice for complete information about Service endpoints.
+
+Deprecated: This API is deprecated in v1.33+. Use discoveryv1.EndpointSlice.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1Endpoints-new}{\code{V1Endpoints$new()}}
-\item \href{#method-V1Endpoints-to_list}{\code{V1Endpoints$to_list()}}
-\item \href{#method-V1Endpoints-clone}{\code{V1Endpoints$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1Endpoints$new(api_version = NULL, kind = NULL, metadata = NULL,
+  subsets = NULL)
+x <- V1Endpoints$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Endpoints-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Endpoints-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Endpoints$new(
-  api_version = NULL,
-  kind = NULL,
-  metadata = NULL,
-  subsets = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Endpoints-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Endpoints-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Endpoints$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Endpoints-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Endpoints-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Endpoints$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_version}}{String.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ObjectMeta}.}
+  \item{\code{subsets}}{List of \link{V1EndpointSubset}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

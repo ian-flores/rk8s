@@ -5,35 +5,23 @@
 #' SecretEnvSource selects a Secret to populate the environment variables with.
 #' 
 #' The contents of the target Secret's Data field will represent the key-value pairs as environment variables.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SecretEnvSource$new(name = NULL, optional = NULL)
+#' x <- V1SecretEnvSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String.}
+#'   \item{\code{optional}}{Logical.}
+#' }
 #' @name V1SecretEnvSource
 #' @noMd
-#' @export
-V1SecretEnvSource <- R6::R6Class(
-  "V1SecretEnvSource",
-  public = list(
-    `name` = NULL,
-    `optional` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `optional` = NULL) {
-      self$`name` <- `name`
-      self$`optional` <- `optional`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["optional"]] <- self$`optional`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SecretEnvSource$from_list <- function(x) {
-  V1SecretEnvSource$new(
-    `name` = x[["name"]],
-    `optional` = x[["optional"]]
-  )
-}
+V1SecretEnvSource <- NULL
 

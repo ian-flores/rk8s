@@ -4,70 +4,23 @@
 \alias{ApisApi}
 \title{ApisApi}
 \description{
-ApisApi
+Typed client for the \code{Apis} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-ApisApi
+\preformatted{
+api <- ApisApi$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `Apis` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-ApisApi-new}{\code{ApisApi$new()}}
-\item \href{#method-ApisApi-get_api_versions}{\code{ApisApi$get_api_versions()}}
-\item \href{#method-ApisApi-clone}{\code{ApisApi$clone()}}
+
+\subsection{get_api_versions()}{
+Get available API versions
+\preformatted{
+api$get_api_versions()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApisApi-new"></a>}}
-\if{latex}{\out{\hypertarget{method-ApisApi-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApisApi$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getAPIVersions
-get available API versions}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApisApi-get_api_versions"></a>}}
-\if{latex}{\out{\hypertarget{method-ApisApi-get_api_versions}{}}}
-\subsection{Method \code{get_api_versions()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApisApi$get_api_versions()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApisApi-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-ApisApi-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApisApi$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

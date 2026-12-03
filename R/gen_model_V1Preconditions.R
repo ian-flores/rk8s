@@ -3,35 +3,23 @@
 #' V1Preconditions
 #'
 #' Preconditions must be fulfilled before an operation (update, delete, etc.) is carried out.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Preconditions$new(resource_version = NULL, uid = NULL)
+#' x <- V1Preconditions$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{resource_version}}{String.}
+#'   \item{\code{uid}}{String.}
+#' }
 #' @name V1Preconditions
 #' @noMd
-#' @export
-V1Preconditions <- R6::R6Class(
-  "V1Preconditions",
-  public = list(
-    `resource_version` = NULL,
-    `uid` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`resource_version` = NULL, `uid` = NULL) {
-      self$`resource_version` <- `resource_version`
-      self$`uid` <- `uid`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["resourceVersion"]] <- self$`resource_version`
-      out[["uid"]] <- self$`uid`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Preconditions$from_list <- function(x) {
-  V1Preconditions$new(
-    `resource_version` = x[["resourceVersion"]],
-    `uid` = x[["uid"]]
-  )
-}
+V1Preconditions <- NULL
 

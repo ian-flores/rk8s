@@ -3,31 +3,22 @@
 #' V1LoadBalancerStatus
 #'
 #' LoadBalancerStatus represents the status of a load-balancer.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1LoadBalancerStatus$new(ingress = NULL)
+#' x <- V1LoadBalancerStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{ingress}}{List of \link{V1LoadBalancerIngress}.}
+#' }
 #' @name V1LoadBalancerStatus
 #' @noMd
-#' @export
-V1LoadBalancerStatus <- R6::R6Class(
-  "V1LoadBalancerStatus",
-  public = list(
-    `ingress` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`ingress` = NULL) {
-      self$`ingress` <- `ingress`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["ingress"]] <- if (!is.null(self$`ingress`)) lapply(self$`ingress`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1LoadBalancerStatus$from_list <- function(x) {
-  V1LoadBalancerStatus$new(
-    `ingress` = if (is.null(x[["ingress"]])) NULL else lapply(x[["ingress"]], V1LoadBalancerIngress$from_list)
-  )
-}
+V1LoadBalancerStatus <- NULL
 

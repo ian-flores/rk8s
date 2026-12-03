@@ -3,37 +3,23 @@
 #' V1ObjectFieldSelector
 #'
 #' ObjectFieldSelector selects an APIVersioned field of an object.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ObjectFieldSelector$new(api_version = NULL, field_path = NULL)
+#' x <- V1ObjectFieldSelector$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{field_path}}{String. Required.}
+#' }
 #' @name V1ObjectFieldSelector
 #' @noMd
-#' @export
-V1ObjectFieldSelector <- R6::R6Class(
-  "V1ObjectFieldSelector",
-  public = list(
-    `api_version` = NULL,
-    `field_path` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `field_path` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`field_path` <- `field_path`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["fieldPath"]] <- self$`field_path`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ObjectFieldSelector$from_list <- function(x) {
-  V1ObjectFieldSelector$new(
-    `api_version` = x[["apiVersion"]],
-    `field_path` = x[["fieldPath"]]
-  )
-}
-
-V1ObjectFieldSelector$required_fields <- c("fieldPath")
+V1ObjectFieldSelector <- NULL
 

@@ -2,52 +2,30 @@
 
 #' V1SubjectAccessReviewSpec
 #'
-#' SubjectAccessReviewSpec is a description of the access request.  Exactly one of ResourceAuthorizationAttributes and NonResourceAuthorizationAttributes must be set
+#' SubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SubjectAccessReviewSpec$new(extra = NULL, groups = NULL,
+#'   non_resource_attributes = NULL, resource_attributes = NULL,
+#'   uid = NULL, user = NULL)
+#' x <- V1SubjectAccessReviewSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{extra}}{Named list of list of stringss.}
+#'   \item{\code{groups}}{List of strings.}
+#'   \item{\code{non_resource_attributes}}{\link{V1NonResourceAttributes}.}
+#'   \item{\code{resource_attributes}}{\link{V1ResourceAttributes}.}
+#'   \item{\code{uid}}{String.}
+#'   \item{\code{user}}{String.}
+#' }
 #' @name V1SubjectAccessReviewSpec
 #' @noMd
-#' @export
-V1SubjectAccessReviewSpec <- R6::R6Class(
-  "V1SubjectAccessReviewSpec",
-  public = list(
-    `extra` = NULL,
-    `groups` = NULL,
-    `non_resource_attributes` = NULL,
-    `resource_attributes` = NULL,
-    `uid` = NULL,
-    `user` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`extra` = NULL, `groups` = NULL, `non_resource_attributes` = NULL, `resource_attributes` = NULL, `uid` = NULL, `user` = NULL) {
-      self$`extra` <- `extra`
-      self$`groups` <- `groups`
-      self$`non_resource_attributes` <- `non_resource_attributes`
-      self$`resource_attributes` <- `resource_attributes`
-      self$`uid` <- `uid`
-      self$`user` <- `user`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["extra"]] <- self$`extra`
-      out[["groups"]] <- self$`groups`
-      out[["nonResourceAttributes"]] <- if (!is.null(self$`non_resource_attributes`)) self$`non_resource_attributes`$to_list() else NULL
-      out[["resourceAttributes"]] <- if (!is.null(self$`resource_attributes`)) self$`resource_attributes`$to_list() else NULL
-      out[["uid"]] <- self$`uid`
-      out[["user"]] <- self$`user`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SubjectAccessReviewSpec$from_list <- function(x) {
-  V1SubjectAccessReviewSpec$new(
-    `extra` = x[["extra"]],
-    `groups` = x[["groups"]],
-    `non_resource_attributes` = if (is.null(x[["nonResourceAttributes"]])) NULL else V1NonResourceAttributes$from_list(x[["nonResourceAttributes"]]),
-    `resource_attributes` = if (is.null(x[["resourceAttributes"]])) NULL else V1ResourceAttributes$from_list(x[["resourceAttributes"]]),
-    `uid` = x[["uid"]],
-    `user` = x[["user"]]
-  )
-}
+V1SubjectAccessReviewSpec <- NULL
 

@@ -3,35 +3,23 @@
 #' V1UncountedTerminatedPods
 #'
 #' UncountedTerminatedPods holds UIDs of Pods that have terminated but haven't been accounted in Job status counters.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1UncountedTerminatedPods$new(failed = NULL, succeeded = NULL)
+#' x <- V1UncountedTerminatedPods$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{failed}}{List of strings.}
+#'   \item{\code{succeeded}}{List of strings.}
+#' }
 #' @name V1UncountedTerminatedPods
 #' @noMd
-#' @export
-V1UncountedTerminatedPods <- R6::R6Class(
-  "V1UncountedTerminatedPods",
-  public = list(
-    `failed` = NULL,
-    `succeeded` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`failed` = NULL, `succeeded` = NULL) {
-      self$`failed` <- `failed`
-      self$`succeeded` <- `succeeded`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["failed"]] <- self$`failed`
-      out[["succeeded"]] <- self$`succeeded`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1UncountedTerminatedPods$from_list <- function(x) {
-  V1UncountedTerminatedPods$new(
-    `failed` = x[["failed"]],
-    `succeeded` = x[["succeeded"]]
-  )
-}
+V1UncountedTerminatedPods <- NULL
 

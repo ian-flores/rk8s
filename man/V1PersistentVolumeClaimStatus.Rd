@@ -4,65 +4,34 @@
 \alias{V1PersistentVolumeClaimStatus}
 \title{V1PersistentVolumeClaimStatus}
 \description{
-V1PersistentVolumeClaimStatus
-
-V1PersistentVolumeClaimStatus
-}
-\details{
 PersistentVolumeClaimStatus is the current status of a persistent volume claim.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1PersistentVolumeClaimStatus-new}{\code{V1PersistentVolumeClaimStatus$new()}}
-\item \href{#method-V1PersistentVolumeClaimStatus-to_list}{\code{V1PersistentVolumeClaimStatus$to_list()}}
-\item \href{#method-V1PersistentVolumeClaimStatus-clone}{\code{V1PersistentVolumeClaimStatus$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1PersistentVolumeClaimStatus$new(access_modes = NULL,
+  allocated_resource_statuses = NULL, allocated_resources = NULL,
+  capacity = NULL, conditions = NULL,
+  current_volume_attributes_class_name = NULL, health_status = NULL,
+  modify_volume_status = NULL, phase = NULL)
+x <- V1PersistentVolumeClaimStatus$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PersistentVolumeClaimStatus-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PersistentVolumeClaimStatus-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PersistentVolumeClaimStatus$new(
-  access_modes = NULL,
-  allocated_resource_statuses = NULL,
-  allocated_resources = NULL,
-  capacity = NULL,
-  conditions = NULL,
-  current_volume_attributes_class_name = NULL,
-  modify_volume_status = NULL,
-  phase = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PersistentVolumeClaimStatus-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PersistentVolumeClaimStatus-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PersistentVolumeClaimStatus$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PersistentVolumeClaimStatus-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PersistentVolumeClaimStatus-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PersistentVolumeClaimStatus$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{access_modes}}{List of strings.}
+  \item{\code{allocated_resource_statuses}}{Named list of strings.}
+  \item{\code{allocated_resources}}{Named list of \link{Quantity}.}
+  \item{\code{capacity}}{Named list of \link{Quantity}.}
+  \item{\code{conditions}}{List of \link{V1PersistentVolumeClaimCondition}.}
+  \item{\code{current_volume_attributes_class_name}}{String.}
+  \item{\code{health_status}}{\link{V1VolumeHealthStatus}.}
+  \item{\code{modify_volume_status}}{\link{V1ModifyVolumeStatus}.}
+  \item{\code{phase}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

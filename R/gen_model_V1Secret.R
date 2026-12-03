@@ -3,55 +3,29 @@
 #' V1Secret
 #'
 #' Secret holds secret data of a certain type. The total bytes of the values in the Data field must be less than MaxSecretSize bytes.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Secret$new(api_version = NULL, data = NULL, immutable = NULL,
+#'   kind = NULL, metadata = NULL, string_data = NULL, type = NULL)
+#' x <- V1Secret$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{data}}{Named list of strings.}
+#'   \item{\code{immutable}}{Logical.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#'   \item{\code{string_data}}{Named list of strings.}
+#'   \item{\code{type}}{String.}
+#' }
 #' @name V1Secret
 #' @noMd
-#' @export
-V1Secret <- R6::R6Class(
-  "V1Secret",
-  public = list(
-    `api_version` = NULL,
-    `data` = NULL,
-    `immutable` = NULL,
-    `kind` = NULL,
-    `metadata` = NULL,
-    `string_data` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `data` = NULL, `immutable` = NULL, `kind` = NULL, `metadata` = NULL, `string_data` = NULL, `type` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`data` <- `data`
-      self$`immutable` <- `immutable`
-      self$`kind` <- `kind`
-      self$`metadata` <- `metadata`
-      self$`string_data` <- `string_data`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["data"]] <- self$`data`
-      out[["immutable"]] <- self$`immutable`
-      out[["kind"]] <- self$`kind`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["stringData"]] <- self$`string_data`
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Secret$from_list <- function(x) {
-  V1Secret$new(
-    `api_version` = x[["apiVersion"]],
-    `data` = x[["data"]],
-    `immutable` = x[["immutable"]],
-    `kind` = x[["kind"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]]),
-    `string_data` = x[["stringData"]],
-    `type` = x[["type"]]
-  )
-}
+V1Secret <- NULL
 

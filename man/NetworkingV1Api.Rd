@@ -4,1494 +4,510 @@
 \alias{NetworkingV1Api}
 \title{NetworkingV1Api}
 \description{
-NetworkingV1Api
+Typed client for the \code{NetworkingV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-NetworkingV1Api
+\preformatted{
+api <- NetworkingV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `NetworkingV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-NetworkingV1Api-new}{\code{NetworkingV1Api$new()}}
-\item \href{#method-NetworkingV1Api-get_api_resources}{\code{NetworkingV1Api$get_api_resources()}}
-\item \href{#method-NetworkingV1Api-list_ingress_class}{\code{NetworkingV1Api$list_ingress_class()}}
-\item \href{#method-NetworkingV1Api-create_ingress_class}{\code{NetworkingV1Api$create_ingress_class()}}
-\item \href{#method-NetworkingV1Api-delete_collection_ingress_class}{\code{NetworkingV1Api$delete_collection_ingress_class()}}
-\item \href{#method-NetworkingV1Api-read_ingress_class}{\code{NetworkingV1Api$read_ingress_class()}}
-\item \href{#method-NetworkingV1Api-replace_ingress_class}{\code{NetworkingV1Api$replace_ingress_class()}}
-\item \href{#method-NetworkingV1Api-patch_ingress_class}{\code{NetworkingV1Api$patch_ingress_class()}}
-\item \href{#method-NetworkingV1Api-delete_ingress_class}{\code{NetworkingV1Api$delete_ingress_class()}}
-\item \href{#method-NetworkingV1Api-list_ingress_for_all_namespaces}{\code{NetworkingV1Api$list_ingress_for_all_namespaces()}}
-\item \href{#method-NetworkingV1Api-list_namespaced_ingress}{\code{NetworkingV1Api$list_namespaced_ingress()}}
-\item \href{#method-NetworkingV1Api-create_namespaced_ingress}{\code{NetworkingV1Api$create_namespaced_ingress()}}
-\item \href{#method-NetworkingV1Api-delete_collection_namespaced_ingress}{\code{NetworkingV1Api$delete_collection_namespaced_ingress()}}
-\item \href{#method-NetworkingV1Api-read_namespaced_ingress}{\code{NetworkingV1Api$read_namespaced_ingress()}}
-\item \href{#method-NetworkingV1Api-replace_namespaced_ingress}{\code{NetworkingV1Api$replace_namespaced_ingress()}}
-\item \href{#method-NetworkingV1Api-patch_namespaced_ingress}{\code{NetworkingV1Api$patch_namespaced_ingress()}}
-\item \href{#method-NetworkingV1Api-delete_namespaced_ingress}{\code{NetworkingV1Api$delete_namespaced_ingress()}}
-\item \href{#method-NetworkingV1Api-read_namespaced_ingress_status}{\code{NetworkingV1Api$read_namespaced_ingress_status()}}
-\item \href{#method-NetworkingV1Api-replace_namespaced_ingress_status}{\code{NetworkingV1Api$replace_namespaced_ingress_status()}}
-\item \href{#method-NetworkingV1Api-patch_namespaced_ingress_status}{\code{NetworkingV1Api$patch_namespaced_ingress_status()}}
-\item \href{#method-NetworkingV1Api-list_namespaced_network_policy}{\code{NetworkingV1Api$list_namespaced_network_policy()}}
-\item \href{#method-NetworkingV1Api-create_namespaced_network_policy}{\code{NetworkingV1Api$create_namespaced_network_policy()}}
-\item \href{#method-NetworkingV1Api-delete_collection_namespaced_network_policy}{\code{NetworkingV1Api$delete_collection_namespaced_network_policy()}}
-\item \href{#method-NetworkingV1Api-read_namespaced_network_policy}{\code{NetworkingV1Api$read_namespaced_network_policy()}}
-\item \href{#method-NetworkingV1Api-replace_namespaced_network_policy}{\code{NetworkingV1Api$replace_namespaced_network_policy()}}
-\item \href{#method-NetworkingV1Api-patch_namespaced_network_policy}{\code{NetworkingV1Api$patch_namespaced_network_policy()}}
-\item \href{#method-NetworkingV1Api-delete_namespaced_network_policy}{\code{NetworkingV1Api$delete_namespaced_network_policy()}}
-\item \href{#method-NetworkingV1Api-list_network_policy_for_all_namespaces}{\code{NetworkingV1Api$list_network_policy_for_all_namespaces()}}
-\item \href{#method-NetworkingV1Api-watch_ingress_class_list}{\code{NetworkingV1Api$watch_ingress_class_list()}}
-\item \href{#method-NetworkingV1Api-watch_ingress_class}{\code{NetworkingV1Api$watch_ingress_class()}}
-\item \href{#method-NetworkingV1Api-watch_ingress_list_for_all_namespaces}{\code{NetworkingV1Api$watch_ingress_list_for_all_namespaces()}}
-\item \href{#method-NetworkingV1Api-watch_namespaced_ingress_list}{\code{NetworkingV1Api$watch_namespaced_ingress_list()}}
-\item \href{#method-NetworkingV1Api-watch_namespaced_ingress}{\code{NetworkingV1Api$watch_namespaced_ingress()}}
-\item \href{#method-NetworkingV1Api-watch_namespaced_network_policy_list}{\code{NetworkingV1Api$watch_namespaced_network_policy_list()}}
-\item \href{#method-NetworkingV1Api-watch_namespaced_network_policy}{\code{NetworkingV1Api$watch_namespaced_network_policy()}}
-\item \href{#method-NetworkingV1Api-watch_network_policy_list_for_all_namespaces}{\code{NetworkingV1Api$watch_network_policy_list_for_all_namespaces()}}
-\item \href{#method-NetworkingV1Api-clone}{\code{NetworkingV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getNetworkingV1APIResources
-get available resources
-listNetworkingV1IngressClass
-list or watch objects of kind IngressClass}
-}
-\if{html}{\out{</div>}}
+\subsection{list_ingress_class()}{
+List or watch objects of kind IngressClass
+\preformatted{
+api$list_ingress_class(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-list_ingress_class"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-list_ingress_class}{}}}
-\subsection{Method \code{list_ingress_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$list_ingress_class(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createNetworkingV1IngressClass
-create an IngressClass}
-}
-\if{html}{\out{</div>}}
+\subsection{create_ingress_class()}{
+Create an IngressClass
+\preformatted{
+api$create_ingress_class(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-create_ingress_class"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-create_ingress_class}{}}}
-\subsection{Method \code{create_ingress_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$create_ingress_class(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteNetworkingV1CollectionIngressClass
-delete collection of IngressClass}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_collection_ingress_class()}{
+Delete collection of IngressClass
+\preformatted{
+api$delete_collection_ingress_class(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-delete_collection_ingress_class"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-delete_collection_ingress_class}{}}}
-\subsection{Method \code{delete_collection_ingress_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$delete_collection_ingress_class(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{read_ingress_class()}{
+Read the specified IngressClass
+\preformatted{
+api$read_ingress_class(name, pretty = NULL)
+}
+}
+\subsection{replace_ingress_class()}{
+Replace the specified IngressClass
+\preformatted{
+api$replace_ingress_class(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_ingress_class()}{
+Partially update the specified IngressClass
+\preformatted{
+api$patch_ingress_class(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_ingress_class()}{
+Delete an IngressClass
+\preformatted{
+api$delete_ingress_class(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readNetworkingV1IngressClass
-read the specified IngressClass}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-read_ingress_class"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-read_ingress_class}{}}}
-\subsection{Method \code{read_ingress_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$read_ingress_class(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceNetworkingV1IngressClass
-replace the specified IngressClass}
-}
-\if{html}{\out{</div>}}
+\subsection{list_ingress_for_all_namespaces()}{
+List or watch objects of kind Ingress
+\preformatted{
+api$list_ingress_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-replace_ingress_class"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-replace_ingress_class}{}}}
-\subsection{Method \code{replace_ingress_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$replace_ingress_class(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchNetworkingV1IngressClass
-partially update the specified IngressClass}
-}
-\if{html}{\out{</div>}}
+\subsection{list_ip_address()}{
+List or watch objects of kind IPAddress. Added in Kubernetes 1.33.
+\preformatted{
+api$list_ip_address(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-patch_ingress_class"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-patch_ingress_class}{}}}
-\subsection{Method \code{patch_ingress_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$patch_ingress_class(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteNetworkingV1IngressClass
-delete an IngressClass}
-}
-\if{html}{\out{</div>}}
+\subsection{create_ip_address()}{
+Create an IPAddress. Added in Kubernetes 1.33.
+\preformatted{
+api$create_ip_address(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-delete_ingress_class"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-delete_ingress_class}{}}}
-\subsection{Method \code{delete_ingress_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$delete_ingress_class(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_collection_ip_address()}{
+Delete collection of IPAddress. Added in Kubernetes 1.33.
+\preformatted{
+api$delete_collection_ip_address(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+}
+}
+\subsection{read_ip_address()}{
+Read the specified IPAddress. Added in Kubernetes 1.33.
+\preformatted{
+api$read_ip_address(name, pretty = NULL)
+}
+}
+\subsection{replace_ip_address()}{
+Replace the specified IPAddress. Added in Kubernetes 1.33.
+\preformatted{
+api$replace_ip_address(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_ip_address()}{
+Partially update the specified IPAddress. Added in Kubernetes 1.33.
+\preformatted{
+api$patch_ip_address(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_ip_address()}{
+Delete an IPAddress. Added in Kubernetes 1.33.
+\preformatted{
+api$delete_ip_address(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listNetworkingV1IngressForAllNamespaces
-list or watch objects of kind Ingress}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-list_ingress_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-list_ingress_for_all_namespaces}{}}}
-\subsection{Method \code{list_ingress_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$list_ingress_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listNetworkingV1NamespacedIngress
-list or watch objects of kind Ingress}
-}
-\if{html}{\out{</div>}}
+\subsection{list_namespaced_ingress()}{
+List or watch objects of kind Ingress
+\preformatted{
+api$list_namespaced_ingress(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-list_namespaced_ingress"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-list_namespaced_ingress}{}}}
-\subsection{Method \code{list_namespaced_ingress()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$list_namespaced_ingress(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createNetworkingV1NamespacedIngress
-create an Ingress}
-}
-\if{html}{\out{</div>}}
+\subsection{create_namespaced_ingress()}{
+Create an Ingress
+\preformatted{
+api$create_namespaced_ingress(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-create_namespaced_ingress"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-create_namespaced_ingress}{}}}
-\subsection{Method \code{create_namespaced_ingress()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$create_namespaced_ingress(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteNetworkingV1CollectionNamespacedIngress
-delete collection of Ingress}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-delete_collection_namespaced_ingress"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-delete_collection_namespaced_ingress}{}}}
-\subsection{Method \code{delete_collection_namespaced_ingress()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$delete_collection_namespaced_ingress(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{delete_collection_namespaced_ingress()}{
+Delete collection of Ingress
+\preformatted{
+api$delete_collection_namespaced_ingress(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readNetworkingV1NamespacedIngress
-read the specified Ingress}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-read_namespaced_ingress"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-read_namespaced_ingress}{}}}
-\subsection{Method \code{read_namespaced_ingress()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$read_namespaced_ingress(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceNetworkingV1NamespacedIngress
-replace the specified Ingress}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_ingress()}{
+Read the specified Ingress
+\preformatted{
+api$read_namespaced_ingress(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-replace_namespaced_ingress"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-replace_namespaced_ingress}{}}}
-\subsection{Method \code{replace_namespaced_ingress()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$replace_namespaced_ingress(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchNetworkingV1NamespacedIngress
-partially update the specified Ingress}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_ingress()}{
+Replace the specified Ingress
+\preformatted{
+api$replace_namespaced_ingress(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-patch_namespaced_ingress"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-patch_namespaced_ingress}{}}}
-\subsection{Method \code{patch_namespaced_ingress()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$patch_namespaced_ingress(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteNetworkingV1NamespacedIngress
-delete an Ingress}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_ingress()}{
+Partially update the specified Ingress
+\preformatted{
+api$patch_namespaced_ingress(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-delete_namespaced_ingress"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-delete_namespaced_ingress}{}}}
-\subsection{Method \code{delete_namespaced_ingress()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$delete_namespaced_ingress(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_namespaced_ingress()}{
+Delete an Ingress
+\preformatted{
+api$delete_namespaced_ingress(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{read_namespaced_ingress_status()}{
+Read status of the specified Ingress
+\preformatted{
+api$read_namespaced_ingress_status(name, namespace, pretty = NULL)
+}
+}
+\subsection{replace_namespaced_ingress_status()}{
+Replace status of the specified Ingress
+\preformatted{
+api$replace_namespaced_ingress_status(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_ingress_status()}{
+Partially update status of the specified Ingress
+\preformatted{
+api$patch_namespaced_ingress_status(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{list_namespaced_network_policy()}{
+List or watch objects of kind NetworkPolicy
+\preformatted{
+api$list_namespaced_network_policy(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_network_policy()}{
+Create a NetworkPolicy
+\preformatted{
+api$create_namespaced_network_policy(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_network_policy()}{
+Delete collection of NetworkPolicy
+\preformatted{
+api$delete_collection_namespaced_network_policy(namespace,
+  pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readNetworkingV1NamespacedIngressStatus
-read status of the specified Ingress}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-read_namespaced_ingress_status"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-read_namespaced_ingress_status}{}}}
-\subsection{Method \code{read_namespaced_ingress_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$read_namespaced_ingress_status(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceNetworkingV1NamespacedIngressStatus
-replace status of the specified Ingress}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_network_policy()}{
+Read the specified NetworkPolicy
+\preformatted{
+api$read_namespaced_network_policy(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-replace_namespaced_ingress_status"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-replace_namespaced_ingress_status}{}}}
-\subsection{Method \code{replace_namespaced_ingress_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$replace_namespaced_ingress_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchNetworkingV1NamespacedIngressStatus
-partially update status of the specified Ingress}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_network_policy()}{
+Replace the specified NetworkPolicy
+\preformatted{
+api$replace_namespaced_network_policy(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-patch_namespaced_ingress_status"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-patch_namespaced_ingress_status}{}}}
-\subsection{Method \code{patch_namespaced_ingress_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$patch_namespaced_ingress_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listNetworkingV1NamespacedNetworkPolicy
-list or watch objects of kind NetworkPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_network_policy()}{
+Partially update the specified NetworkPolicy
+\preformatted{
+api$patch_namespaced_network_policy(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-list_namespaced_network_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-list_namespaced_network_policy}{}}}
-\subsection{Method \code{list_namespaced_network_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$list_namespaced_network_policy(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createNetworkingV1NamespacedNetworkPolicy
-create a NetworkPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_namespaced_network_policy()}{
+Delete a NetworkPolicy
+\preformatted{
+api$delete_namespaced_network_policy(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-create_namespaced_network_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-create_namespaced_network_policy}{}}}
-\subsection{Method \code{create_namespaced_network_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$create_namespaced_network_policy(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteNetworkingV1CollectionNamespacedNetworkPolicy
-delete collection of NetworkPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{list_network_policy_for_all_namespaces()}{
+List or watch objects of kind NetworkPolicy
+\preformatted{
+api$list_network_policy_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-delete_collection_namespaced_network_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-delete_collection_namespaced_network_policy}{}}}
-\subsection{Method \code{delete_collection_namespaced_network_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$delete_collection_namespaced_network_policy(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{list_service_cidr()}{
+List or watch objects of kind ServiceCIDR. Added in Kubernetes 1.33.
+\preformatted{
+api$list_service_cidr(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_service_cidr()}{
+Create a ServiceCIDR. Added in Kubernetes 1.33.
+\preformatted{
+api$create_service_cidr(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_service_cidr()}{
+Delete collection of ServiceCIDR. Added in Kubernetes 1.33.
+\preformatted{
+api$delete_collection_service_cidr(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+}
+}
+\subsection{read_service_cidr()}{
+Read the specified ServiceCIDR. Added in Kubernetes 1.33.
+\preformatted{
+api$read_service_cidr(name, pretty = NULL)
+}
+}
+\subsection{replace_service_cidr()}{
+Replace the specified ServiceCIDR. Added in Kubernetes 1.33.
+\preformatted{
+api$replace_service_cidr(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_service_cidr()}{
+Partially update the specified ServiceCIDR. Added in Kubernetes 1.33.
+\preformatted{
+api$patch_service_cidr(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_service_cidr()}{
+Delete a ServiceCIDR. Added in Kubernetes 1.33.
+\preformatted{
+api$delete_service_cidr(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readNetworkingV1NamespacedNetworkPolicy
-read the specified NetworkPolicy}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-read_namespaced_network_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-read_namespaced_network_policy}{}}}
-\subsection{Method \code{read_namespaced_network_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$read_namespaced_network_policy(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceNetworkingV1NamespacedNetworkPolicy
-replace the specified NetworkPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{read_service_cidr_status()}{
+Read status of the specified ServiceCIDR. Added in Kubernetes 1.33.
+\preformatted{
+api$read_service_cidr_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-replace_namespaced_network_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-replace_namespaced_network_policy}{}}}
-\subsection{Method \code{replace_namespaced_network_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$replace_namespaced_network_policy(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchNetworkingV1NamespacedNetworkPolicy
-partially update the specified NetworkPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_service_cidr_status()}{
+Replace status of the specified ServiceCIDR. Added in Kubernetes 1.33.
+\preformatted{
+api$replace_service_cidr_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-patch_namespaced_network_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-patch_namespaced_network_policy}{}}}
-\subsection{Method \code{patch_namespaced_network_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$patch_namespaced_network_policy(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteNetworkingV1NamespacedNetworkPolicy
-delete a NetworkPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_service_cidr_status()}{
+Partially update status of the specified ServiceCIDR. Added in Kubernetes 1.33.
+\preformatted{
+api$patch_service_cidr_status(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-delete_namespaced_network_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-delete_namespaced_network_policy}{}}}
-\subsection{Method \code{delete_namespaced_network_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$delete_namespaced_network_policy(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listNetworkingV1NetworkPolicyForAllNamespaces
-list or watch objects of kind NetworkPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_ingress_class_list()}{
+Watch individual changes to a list of IngressClass. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_ingress_class_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-list_network_policy_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-list_network_policy_for_all_namespaces}{}}}
-\subsection{Method \code{list_network_policy_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$list_network_policy_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchNetworkingV1IngressClassList
-watch individual changes to a list of IngressClass. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_ingress_class()}{
+Watch changes to an object of kind IngressClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_ingress_class(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-watch_ingress_class_list"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-watch_ingress_class_list}{}}}
-\subsection{Method \code{watch_ingress_class_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$watch_ingress_class_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchNetworkingV1IngressClass
-watch changes to an object of kind IngressClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_ingress_list_for_all_namespaces()}{
+Watch individual changes to a list of Ingress. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_ingress_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-watch_ingress_class"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-watch_ingress_class}{}}}
-\subsection{Method \code{watch_ingress_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$watch_ingress_class(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchNetworkingV1IngressListForAllNamespaces
-watch individual changes to a list of Ingress. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_ip_address_list()}{
+Watch individual changes to a list of IPAddress. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.33.
+\preformatted{
+api$watch_ip_address_list(allow_watch_bookmarks = NULL, continue = NULL,
+  field_selector = NULL, label_selector = NULL, limit = NULL,
+  pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-watch_ingress_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-watch_ingress_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_ingress_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$watch_ingress_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchNetworkingV1NamespacedIngressList
-watch individual changes to a list of Ingress. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_ip_address()}{
+Watch changes to an object of kind IPAddress. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.33.
+\preformatted{
+api$watch_ip_address(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-watch_namespaced_ingress_list"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-watch_namespaced_ingress_list}{}}}
-\subsection{Method \code{watch_namespaced_ingress_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$watch_namespaced_ingress_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchNetworkingV1NamespacedIngress
-watch changes to an object of kind Ingress. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_namespaced_ingress_list()}{
+Watch individual changes to a list of Ingress. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_ingress_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-watch_namespaced_ingress"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-watch_namespaced_ingress}{}}}
-\subsection{Method \code{watch_namespaced_ingress()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$watch_namespaced_ingress(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchNetworkingV1NamespacedNetworkPolicyList
-watch individual changes to a list of NetworkPolicy. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_namespaced_ingress()}{
+Watch changes to an object of kind Ingress. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_ingress(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-watch_namespaced_network_policy_list"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-watch_namespaced_network_policy_list}{}}}
-\subsection{Method \code{watch_namespaced_network_policy_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$watch_namespaced_network_policy_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchNetworkingV1NamespacedNetworkPolicy
-watch changes to an object of kind NetworkPolicy. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_namespaced_network_policy_list()}{
+Watch individual changes to a list of NetworkPolicy. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_network_policy_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-watch_namespaced_network_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-watch_namespaced_network_policy}{}}}
-\subsection{Method \code{watch_namespaced_network_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$watch_namespaced_network_policy(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchNetworkingV1NetworkPolicyListForAllNamespaces
-watch individual changes to a list of NetworkPolicy. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_namespaced_network_policy()}{
+Watch changes to an object of kind NetworkPolicy. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_network_policy(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-watch_network_policy_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-watch_network_policy_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_network_policy_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$watch_network_policy_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_network_policy_list_for_all_namespaces()}{
+Watch individual changes to a list of NetworkPolicy. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_network_policy_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-NetworkingV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-NetworkingV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{NetworkingV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{watch_service_cidr_list()}{
+Watch individual changes to a list of ServiceCIDR. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.33.
+\preformatted{
+api$watch_service_cidr_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
 }
-\if{html}{\out{</div>}}
+\subsection{watch_service_cidr()}{
+Watch changes to an object of kind ServiceCIDR. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.33.
+\preformatted{
+api$watch_service_cidr(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
 }
+

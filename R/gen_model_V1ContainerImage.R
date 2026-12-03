@@ -3,35 +3,23 @@
 #' V1ContainerImage
 #'
 #' Describe a container image
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ContainerImage$new(names = NULL, size_bytes = NULL)
+#' x <- V1ContainerImage$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{names}}{List of strings.}
+#'   \item{\code{size_bytes}}{Integer.}
+#' }
 #' @name V1ContainerImage
 #' @noMd
-#' @export
-V1ContainerImage <- R6::R6Class(
-  "V1ContainerImage",
-  public = list(
-    `names` = NULL,
-    `size_bytes` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`names` = NULL, `size_bytes` = NULL) {
-      self$`names` <- `names`
-      self$`size_bytes` <- `size_bytes`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["names"]] <- self$`names`
-      out[["sizeBytes"]] <- self$`size_bytes`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ContainerImage$from_list <- function(x) {
-  V1ContainerImage$new(
-    `names` = x[["names"]],
-    `size_bytes` = x[["sizeBytes"]]
-  )
-}
+V1ContainerImage <- NULL
 

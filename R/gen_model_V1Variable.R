@@ -3,37 +3,25 @@
 #' V1Variable
 #'
 #' Variable is the definition of a variable that is used for composition. A variable is defined as a named expression.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Variable$new(expression = NULL, name = NULL)
+#' x <- V1Variable$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{expression}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1Variable
 #' @noMd
-#' @export
-V1Variable <- R6::R6Class(
-  "V1Variable",
-  public = list(
-    `expression` = NULL,
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`expression` = NULL, `name` = NULL) {
-      self$`expression` <- `expression`
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["expression"]] <- self$`expression`
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Variable$from_list <- function(x) {
-  V1Variable$new(
-    `expression` = x[["expression"]],
-    `name` = x[["name"]]
-  )
-}
-
-V1Variable$required_fields <- c("name", "expression")
+V1Variable <- NULL
 

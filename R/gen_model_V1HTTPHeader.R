@@ -3,37 +3,23 @@
 #' V1HTTPHeader
 #'
 #' HTTPHeader describes a custom header to be used in HTTP probes
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1HTTPHeader$new(name = NULL, value = NULL)
+#' x <- V1HTTPHeader$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{value}}{String. Required.}
+#' }
 #' @name V1HTTPHeader
 #' @noMd
-#' @export
-V1HTTPHeader <- R6::R6Class(
-  "V1HTTPHeader",
-  public = list(
-    `name` = NULL,
-    `value` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `value` = NULL) {
-      self$`name` <- `name`
-      self$`value` <- `value`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["value"]] <- self$`value`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1HTTPHeader$from_list <- function(x) {
-  V1HTTPHeader$new(
-    `name` = x[["name"]],
-    `value` = x[["value"]]
-  )
-}
-
-V1HTTPHeader$required_fields <- c("name", "value")
+V1HTTPHeader <- NULL
 

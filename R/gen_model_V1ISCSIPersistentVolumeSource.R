@@ -3,73 +3,35 @@
 #' V1ISCSIPersistentVolumeSource
 #'
 #' ISCSIPersistentVolumeSource represents an ISCSI disk. ISCSI volumes can only be mounted as read/write once. ISCSI volumes support ownership management and SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ISCSIPersistentVolumeSource$new(chap_auth_discovery = NULL,
+#'   chap_auth_session = NULL, fs_type = NULL, initiator_name = NULL,
+#'   iqn = NULL, iscsi_interface = NULL, lun = NULL, portals = NULL,
+#'   read_only = NULL, secret_ref = NULL, target_portal = NULL)
+#' x <- V1ISCSIPersistentVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{chap_auth_discovery}}{Logical.}
+#'   \item{\code{chap_auth_session}}{Logical.}
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{initiator_name}}{String.}
+#'   \item{\code{iqn}}{String. Required.}
+#'   \item{\code{iscsi_interface}}{String.}
+#'   \item{\code{lun}}{Integer. Required.}
+#'   \item{\code{portals}}{List of strings.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{secret_ref}}{\link{V1SecretReference}.}
+#'   \item{\code{target_portal}}{String. Required.}
+#' }
 #' @name V1ISCSIPersistentVolumeSource
 #' @noMd
-#' @export
-V1ISCSIPersistentVolumeSource <- R6::R6Class(
-  "V1ISCSIPersistentVolumeSource",
-  public = list(
-    `chap_auth_discovery` = NULL,
-    `chap_auth_session` = NULL,
-    `fs_type` = NULL,
-    `initiator_name` = NULL,
-    `iqn` = NULL,
-    `iscsi_interface` = NULL,
-    `lun` = NULL,
-    `portals` = NULL,
-    `read_only` = NULL,
-    `secret_ref` = NULL,
-    `target_portal` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`chap_auth_discovery` = NULL, `chap_auth_session` = NULL, `fs_type` = NULL, `initiator_name` = NULL, `iqn` = NULL, `iscsi_interface` = NULL, `lun` = NULL, `portals` = NULL, `read_only` = NULL, `secret_ref` = NULL, `target_portal` = NULL) {
-      self$`chap_auth_discovery` <- `chap_auth_discovery`
-      self$`chap_auth_session` <- `chap_auth_session`
-      self$`fs_type` <- `fs_type`
-      self$`initiator_name` <- `initiator_name`
-      self$`iqn` <- `iqn`
-      self$`iscsi_interface` <- `iscsi_interface`
-      self$`lun` <- `lun`
-      self$`portals` <- `portals`
-      self$`read_only` <- `read_only`
-      self$`secret_ref` <- `secret_ref`
-      self$`target_portal` <- `target_portal`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["chapAuthDiscovery"]] <- self$`chap_auth_discovery`
-      out[["chapAuthSession"]] <- self$`chap_auth_session`
-      out[["fsType"]] <- self$`fs_type`
-      out[["initiatorName"]] <- self$`initiator_name`
-      out[["iqn"]] <- self$`iqn`
-      out[["iscsiInterface"]] <- self$`iscsi_interface`
-      out[["lun"]] <- self$`lun`
-      out[["portals"]] <- self$`portals`
-      out[["readOnly"]] <- self$`read_only`
-      out[["secretRef"]] <- if (!is.null(self$`secret_ref`)) self$`secret_ref`$to_list() else NULL
-      out[["targetPortal"]] <- self$`target_portal`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ISCSIPersistentVolumeSource$from_list <- function(x) {
-  V1ISCSIPersistentVolumeSource$new(
-    `chap_auth_discovery` = x[["chapAuthDiscovery"]],
-    `chap_auth_session` = x[["chapAuthSession"]],
-    `fs_type` = x[["fsType"]],
-    `initiator_name` = x[["initiatorName"]],
-    `iqn` = x[["iqn"]],
-    `iscsi_interface` = x[["iscsiInterface"]],
-    `lun` = x[["lun"]],
-    `portals` = x[["portals"]],
-    `read_only` = x[["readOnly"]],
-    `secret_ref` = if (is.null(x[["secretRef"]])) NULL else V1SecretReference$from_list(x[["secretRef"]]),
-    `target_portal` = x[["targetPortal"]]
-  )
-}
-
-V1ISCSIPersistentVolumeSource$required_fields <- c("targetPortal", "iqn", "lun")
+V1ISCSIPersistentVolumeSource <- NULL
 

@@ -3,87 +3,41 @@
 #' V1ObjectMeta
 #'
 #' ObjectMeta is metadata that all persisted resources must have, which includes all objects users must create.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ObjectMeta$new(annotations = NULL, creation_timestamp = NULL,
+#'   deletion_grace_period_seconds = NULL, deletion_timestamp = NULL,
+#'   finalizers = NULL, generate_name = NULL, generation = NULL,
+#'   labels = NULL, managed_fields = NULL, name = NULL, namespace = NULL,
+#'   owner_references = NULL, resource_version = NULL, self_link = NULL,
+#'   uid = NULL)
+#' x <- V1ObjectMeta$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{annotations}}{Named list of strings.}
+#'   \item{\code{creation_timestamp}}{\link{V1Time}.}
+#'   \item{\code{deletion_grace_period_seconds}}{Integer.}
+#'   \item{\code{deletion_timestamp}}{\link{V1Time}.}
+#'   \item{\code{finalizers}}{List of strings.}
+#'   \item{\code{generate_name}}{String.}
+#'   \item{\code{generation}}{Integer.}
+#'   \item{\code{labels}}{Named list of strings.}
+#'   \item{\code{managed_fields}}{List of \link{V1ManagedFieldsEntry}.}
+#'   \item{\code{name}}{String.}
+#'   \item{\code{namespace}}{String.}
+#'   \item{\code{owner_references}}{List of \link{V1OwnerReference}.}
+#'   \item{\code{resource_version}}{String.}
+#'   \item{\code{self_link}}{String.}
+#'   \item{\code{uid}}{String.}
+#' }
 #' @name V1ObjectMeta
 #' @noMd
-#' @export
-V1ObjectMeta <- R6::R6Class(
-  "V1ObjectMeta",
-  public = list(
-    `annotations` = NULL,
-    `creation_timestamp` = NULL,
-    `deletion_grace_period_seconds` = NULL,
-    `deletion_timestamp` = NULL,
-    `finalizers` = NULL,
-    `generate_name` = NULL,
-    `generation` = NULL,
-    `labels` = NULL,
-    `managed_fields` = NULL,
-    `name` = NULL,
-    `namespace` = NULL,
-    `owner_references` = NULL,
-    `resource_version` = NULL,
-    `self_link` = NULL,
-    `uid` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`annotations` = NULL, `creation_timestamp` = NULL, `deletion_grace_period_seconds` = NULL, `deletion_timestamp` = NULL, `finalizers` = NULL, `generate_name` = NULL, `generation` = NULL, `labels` = NULL, `managed_fields` = NULL, `name` = NULL, `namespace` = NULL, `owner_references` = NULL, `resource_version` = NULL, `self_link` = NULL, `uid` = NULL) {
-      self$`annotations` <- `annotations`
-      self$`creation_timestamp` <- `creation_timestamp`
-      self$`deletion_grace_period_seconds` <- `deletion_grace_period_seconds`
-      self$`deletion_timestamp` <- `deletion_timestamp`
-      self$`finalizers` <- `finalizers`
-      self$`generate_name` <- `generate_name`
-      self$`generation` <- `generation`
-      self$`labels` <- `labels`
-      self$`managed_fields` <- `managed_fields`
-      self$`name` <- `name`
-      self$`namespace` <- `namespace`
-      self$`owner_references` <- `owner_references`
-      self$`resource_version` <- `resource_version`
-      self$`self_link` <- `self_link`
-      self$`uid` <- `uid`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["annotations"]] <- self$`annotations`
-      out[["creationTimestamp"]] <- if (!is.null(self$`creation_timestamp`)) self$`creation_timestamp`$to_list() else NULL
-      out[["deletionGracePeriodSeconds"]] <- self$`deletion_grace_period_seconds`
-      out[["deletionTimestamp"]] <- if (!is.null(self$`deletion_timestamp`)) self$`deletion_timestamp`$to_list() else NULL
-      out[["finalizers"]] <- self$`finalizers`
-      out[["generateName"]] <- self$`generate_name`
-      out[["generation"]] <- self$`generation`
-      out[["labels"]] <- self$`labels`
-      out[["managedFields"]] <- if (!is.null(self$`managed_fields`)) lapply(self$`managed_fields`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["name"]] <- self$`name`
-      out[["namespace"]] <- self$`namespace`
-      out[["ownerReferences"]] <- if (!is.null(self$`owner_references`)) lapply(self$`owner_references`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["resourceVersion"]] <- self$`resource_version`
-      out[["selfLink"]] <- self$`self_link`
-      out[["uid"]] <- self$`uid`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ObjectMeta$from_list <- function(x) {
-  V1ObjectMeta$new(
-    `annotations` = x[["annotations"]],
-    `creation_timestamp` = if (is.null(x[["creationTimestamp"]])) NULL else V1Time$from_list(x[["creationTimestamp"]]),
-    `deletion_grace_period_seconds` = x[["deletionGracePeriodSeconds"]],
-    `deletion_timestamp` = if (is.null(x[["deletionTimestamp"]])) NULL else V1Time$from_list(x[["deletionTimestamp"]]),
-    `finalizers` = x[["finalizers"]],
-    `generate_name` = x[["generateName"]],
-    `generation` = x[["generation"]],
-    `labels` = x[["labels"]],
-    `managed_fields` = if (is.null(x[["managedFields"]])) NULL else lapply(x[["managedFields"]], V1ManagedFieldsEntry$from_list),
-    `name` = x[["name"]],
-    `namespace` = x[["namespace"]],
-    `owner_references` = if (is.null(x[["ownerReferences"]])) NULL else lapply(x[["ownerReferences"]], V1OwnerReference$from_list),
-    `resource_version` = x[["resourceVersion"]],
-    `self_link` = x[["selfLink"]],
-    `uid` = x[["uid"]]
-  )
-}
+V1ObjectMeta <- NULL
 

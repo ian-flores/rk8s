@@ -3,37 +3,23 @@
 #' V1TokenRequestStatus
 #'
 #' TokenRequestStatus is the result of a token request.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1TokenRequestStatus$new(expiration_timestamp = NULL, token = NULL)
+#' x <- V1TokenRequestStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{expiration_timestamp}}{\link{V1Time}.}
+#'   \item{\code{token}}{String.}
+#' }
 #' @name V1TokenRequestStatus
 #' @noMd
-#' @export
-V1TokenRequestStatus <- R6::R6Class(
-  "V1TokenRequestStatus",
-  public = list(
-    `expiration_timestamp` = NULL,
-    `token` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`expiration_timestamp` = NULL, `token` = NULL) {
-      self$`expiration_timestamp` <- `expiration_timestamp`
-      self$`token` <- `token`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["expirationTimestamp"]] <- if (!is.null(self$`expiration_timestamp`)) self$`expiration_timestamp`$to_list() else NULL
-      out[["token"]] <- self$`token`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1TokenRequestStatus$from_list <- function(x) {
-  V1TokenRequestStatus$new(
-    `expiration_timestamp` = if (is.null(x[["expirationTimestamp"]])) NULL else V1Time$from_list(x[["expirationTimestamp"]]),
-    `token` = x[["token"]]
-  )
-}
-
-V1TokenRequestStatus$required_fields <- c("token", "expirationTimestamp")
+V1TokenRequestStatus <- NULL
 

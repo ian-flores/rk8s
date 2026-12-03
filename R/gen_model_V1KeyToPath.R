@@ -3,41 +3,25 @@
 #' V1KeyToPath
 #'
 #' Maps a string key to a path within a volume.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1KeyToPath$new(key = NULL, mode = NULL, path = NULL, user = NULL)
+#' x <- V1KeyToPath$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{key}}{String. Required.}
+#'   \item{\code{mode}}{Integer.}
+#'   \item{\code{path}}{String. Required.}
+#'   \item{\code{user}}{Integer.}
+#' }
 #' @name V1KeyToPath
 #' @noMd
-#' @export
-V1KeyToPath <- R6::R6Class(
-  "V1KeyToPath",
-  public = list(
-    `key` = NULL,
-    `mode` = NULL,
-    `path` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`key` = NULL, `mode` = NULL, `path` = NULL) {
-      self$`key` <- `key`
-      self$`mode` <- `mode`
-      self$`path` <- `path`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["key"]] <- self$`key`
-      out[["mode"]] <- self$`mode`
-      out[["path"]] <- self$`path`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1KeyToPath$from_list <- function(x) {
-  V1KeyToPath$new(
-    `key` = x[["key"]],
-    `mode` = x[["mode"]],
-    `path` = x[["path"]]
-  )
-}
-
-V1KeyToPath$required_fields <- c("key", "path")
+V1KeyToPath <- NULL
 

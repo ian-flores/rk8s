@@ -3,45 +3,26 @@
 #' RbacV1Subject
 #'
 #' Subject contains a reference to the object or user identities a role binding applies to.  This can either hold a direct API object reference, or a value for non-objects such as user and group names.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' RbacV1Subject$new(api_group = NULL, kind = NULL, name = NULL,
+#'   namespace = NULL)
+#' x <- RbacV1Subject$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_group}}{String.}
+#'   \item{\code{kind}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{namespace}}{String.}
+#' }
 #' @name RbacV1Subject
 #' @noMd
-#' @export
-RbacV1Subject <- R6::R6Class(
-  "RbacV1Subject",
-  public = list(
-    `api_group` = NULL,
-    `kind` = NULL,
-    `name` = NULL,
-    `namespace` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_group` = NULL, `kind` = NULL, `name` = NULL, `namespace` = NULL) {
-      self$`api_group` <- `api_group`
-      self$`kind` <- `kind`
-      self$`name` <- `name`
-      self$`namespace` <- `namespace`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiGroup"]] <- self$`api_group`
-      out[["kind"]] <- self$`kind`
-      out[["name"]] <- self$`name`
-      out[["namespace"]] <- self$`namespace`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-RbacV1Subject$from_list <- function(x) {
-  RbacV1Subject$new(
-    `api_group` = x[["apiGroup"]],
-    `kind` = x[["kind"]],
-    `name` = x[["name"]],
-    `namespace` = x[["namespace"]]
-  )
-}
-
-RbacV1Subject$required_fields <- c("kind", "name")
+RbacV1Subject <- NULL
 

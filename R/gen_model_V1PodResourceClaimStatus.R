@@ -3,37 +3,25 @@
 #' V1PodResourceClaimStatus
 #'
 #' PodResourceClaimStatus is stored in the PodStatus for each PodResourceClaim which references a ResourceClaimTemplate. It stores the generated name for the corresponding ResourceClaim.
+#'
+#' Added in Kubernetes 1.28; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodResourceClaimStatus$new(name = NULL, resource_claim_name = NULL)
+#' x <- V1PodResourceClaimStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{resource_claim_name}}{String.}
+#' }
 #' @name V1PodResourceClaimStatus
 #' @noMd
-#' @export
-V1PodResourceClaimStatus <- R6::R6Class(
-  "V1PodResourceClaimStatus",
-  public = list(
-    `name` = NULL,
-    `resource_claim_name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `resource_claim_name` = NULL) {
-      self$`name` <- `name`
-      self$`resource_claim_name` <- `resource_claim_name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["resourceClaimName"]] <- self$`resource_claim_name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodResourceClaimStatus$from_list <- function(x) {
-  V1PodResourceClaimStatus$new(
-    `name` = x[["name"]],
-    `resource_claim_name` = x[["resourceClaimName"]]
-  )
-}
-
-V1PodResourceClaimStatus$required_fields <- c("name")
+V1PodResourceClaimStatus <- NULL
 

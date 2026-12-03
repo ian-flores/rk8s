@@ -4,56 +4,23 @@
 \alias{V1WeightedPodAffinityTerm}
 \title{V1WeightedPodAffinityTerm}
 \description{
-V1WeightedPodAffinityTerm
-
-V1WeightedPodAffinityTerm
-}
-\details{
 The weights of all of the matched WeightedPodAffinityTerm fields are added per-node to find the most preferred node(s)
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1WeightedPodAffinityTerm-new}{\code{V1WeightedPodAffinityTerm$new()}}
-\item \href{#method-V1WeightedPodAffinityTerm-to_list}{\code{V1WeightedPodAffinityTerm$to_list()}}
-\item \href{#method-V1WeightedPodAffinityTerm-clone}{\code{V1WeightedPodAffinityTerm$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1WeightedPodAffinityTerm$new(pod_affinity_term = NULL, weight = NULL)
+x <- V1WeightedPodAffinityTerm$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1WeightedPodAffinityTerm-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1WeightedPodAffinityTerm-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1WeightedPodAffinityTerm$new(pod_affinity_term = NULL, weight = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1WeightedPodAffinityTerm-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1WeightedPodAffinityTerm-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1WeightedPodAffinityTerm$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1WeightedPodAffinityTerm-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1WeightedPodAffinityTerm-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1WeightedPodAffinityTerm$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{pod_affinity_term}}{\link{V1PodAffinityTerm}. Required.}
+  \item{\code{weight}}{Integer. Required.}
 }
 }
+

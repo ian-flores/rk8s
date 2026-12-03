@@ -3,41 +3,25 @@
 #' V1PortworxVolumeSource
 #'
 #' PortworxVolumeSource represents a Portworx volume resource.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PortworxVolumeSource$new(fs_type = NULL, read_only = NULL,
+#'   volume_id = NULL)
+#' x <- V1PortworxVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{volume_id}}{String. Required.}
+#' }
 #' @name V1PortworxVolumeSource
 #' @noMd
-#' @export
-V1PortworxVolumeSource <- R6::R6Class(
-  "V1PortworxVolumeSource",
-  public = list(
-    `fs_type` = NULL,
-    `read_only` = NULL,
-    `volume_id` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`fs_type` = NULL, `read_only` = NULL, `volume_id` = NULL) {
-      self$`fs_type` <- `fs_type`
-      self$`read_only` <- `read_only`
-      self$`volume_id` <- `volume_id`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["fsType"]] <- self$`fs_type`
-      out[["readOnly"]] <- self$`read_only`
-      out[["volumeID"]] <- self$`volume_id`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PortworxVolumeSource$from_list <- function(x) {
-  V1PortworxVolumeSource$new(
-    `fs_type` = x[["fsType"]],
-    `read_only` = x[["readOnly"]],
-    `volume_id` = x[["volumeID"]]
-  )
-}
-
-V1PortworxVolumeSource$required_fields <- c("volumeID")
+V1PortworxVolumeSource <- NULL
 

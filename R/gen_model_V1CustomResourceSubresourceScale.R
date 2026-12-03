@@ -3,41 +3,25 @@
 #' V1CustomResourceSubresourceScale
 #'
 #' CustomResourceSubresourceScale defines how to serve the scale subresource for CustomResources.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CustomResourceSubresourceScale$new(label_selector_path = NULL,
+#'   spec_replicas_path = NULL, status_replicas_path = NULL)
+#' x <- V1CustomResourceSubresourceScale$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{label_selector_path}}{String.}
+#'   \item{\code{spec_replicas_path}}{String. Required.}
+#'   \item{\code{status_replicas_path}}{String. Required.}
+#' }
 #' @name V1CustomResourceSubresourceScale
 #' @noMd
-#' @export
-V1CustomResourceSubresourceScale <- R6::R6Class(
-  "V1CustomResourceSubresourceScale",
-  public = list(
-    `label_selector_path` = NULL,
-    `spec_replicas_path` = NULL,
-    `status_replicas_path` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`label_selector_path` = NULL, `spec_replicas_path` = NULL, `status_replicas_path` = NULL) {
-      self$`label_selector_path` <- `label_selector_path`
-      self$`spec_replicas_path` <- `spec_replicas_path`
-      self$`status_replicas_path` <- `status_replicas_path`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["labelSelectorPath"]] <- self$`label_selector_path`
-      out[["specReplicasPath"]] <- self$`spec_replicas_path`
-      out[["statusReplicasPath"]] <- self$`status_replicas_path`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CustomResourceSubresourceScale$from_list <- function(x) {
-  V1CustomResourceSubresourceScale$new(
-    `label_selector_path` = x[["labelSelectorPath"]],
-    `spec_replicas_path` = x[["specReplicasPath"]],
-    `status_replicas_path` = x[["statusReplicasPath"]]
-  )
-}
-
-V1CustomResourceSubresourceScale$required_fields <- c("specReplicasPath", "statusReplicasPath")
+V1CustomResourceSubresourceScale <- NULL
 

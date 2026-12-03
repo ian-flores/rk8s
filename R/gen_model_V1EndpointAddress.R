@@ -2,46 +2,27 @@
 
 #' V1EndpointAddress
 #'
-#' EndpointAddress is a tuple that describes single IP address.
+#' EndpointAddress is a tuple that describes single IP address. Deprecated: This API is deprecated in v1.33+.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1EndpointAddress$new(hostname = NULL, ip = NULL, node_name = NULL,
+#'   target_ref = NULL)
+#' x <- V1EndpointAddress$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{hostname}}{String.}
+#'   \item{\code{ip}}{String. Required.}
+#'   \item{\code{node_name}}{String.}
+#'   \item{\code{target_ref}}{\link{V1ObjectReference}.}
+#' }
 #' @name V1EndpointAddress
 #' @noMd
-#' @export
-V1EndpointAddress <- R6::R6Class(
-  "V1EndpointAddress",
-  public = list(
-    `hostname` = NULL,
-    `ip` = NULL,
-    `node_name` = NULL,
-    `target_ref` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`hostname` = NULL, `ip` = NULL, `node_name` = NULL, `target_ref` = NULL) {
-      self$`hostname` <- `hostname`
-      self$`ip` <- `ip`
-      self$`node_name` <- `node_name`
-      self$`target_ref` <- `target_ref`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["hostname"]] <- self$`hostname`
-      out[["ip"]] <- self$`ip`
-      out[["nodeName"]] <- self$`node_name`
-      out[["targetRef"]] <- if (!is.null(self$`target_ref`)) self$`target_ref`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1EndpointAddress$from_list <- function(x) {
-  V1EndpointAddress$new(
-    `hostname` = x[["hostname"]],
-    `ip` = x[["ip"]],
-    `node_name` = x[["nodeName"]],
-    `target_ref` = if (is.null(x[["targetRef"]])) NULL else V1ObjectReference$from_list(x[["targetRef"]])
-  )
-}
-
-V1EndpointAddress$required_fields <- c("ip")
+V1EndpointAddress <- NULL
 

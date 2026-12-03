@@ -10,19 +10,28 @@ permissions: read-all
 
 jobs:
   integration:
+    name: integration (Kubernetes ${{ matrix.k8s }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every Kubernetes release upstream still maintains (see
+        # tools/gen/README.md), at the newest kind node image of each.
+        # The weekly k8s-release workflow keeps this line current with
+        # tools/gen/update-k8s-matrix.sh.
+        k8s: ['1.35.8', '1.36.4', '1.37.0']
     env:
       RK8S_E2E: "1"
     steps:
       - uses: actions/checkout@v4
 
       - name: Create kind cluster
-        uses: helm/kind-action@v1.10.0
+        uses: helm/kind-action@v1.15.2
         with:
+          # kind 0.33 is needed for Kubernetes 1.37 node images.
+          version: v0.33.0
           cluster_name: rk8s-it
-          # kind v0.23 -> Kubernetes 1.30; pin so the integration suite is
-          # reproducible. Bump in lockstep with tools/gen/spec/swagger.json.
-          node_image: kindest/node:v1.30.4
+          node_image: kindest/node:v${{ matrix.k8s }}
 
       - uses: r-lib/actions/setup-r@v2
         with:

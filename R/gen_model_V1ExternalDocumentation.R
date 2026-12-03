@@ -3,35 +3,23 @@
 #' V1ExternalDocumentation
 #'
 #' ExternalDocumentation allows referencing an external resource for extended documentation.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ExternalDocumentation$new(description = NULL, url = NULL)
+#' x <- V1ExternalDocumentation$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{description}}{String.}
+#'   \item{\code{url}}{String.}
+#' }
 #' @name V1ExternalDocumentation
 #' @noMd
-#' @export
-V1ExternalDocumentation <- R6::R6Class(
-  "V1ExternalDocumentation",
-  public = list(
-    `description` = NULL,
-    `url` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`description` = NULL, `url` = NULL) {
-      self$`description` <- `description`
-      self$`url` <- `url`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["description"]] <- self$`description`
-      out[["url"]] <- self$`url`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ExternalDocumentation$from_list <- function(x) {
-  V1ExternalDocumentation$new(
-    `description` = x[["description"]],
-    `url` = x[["url"]]
-  )
-}
+V1ExternalDocumentation <- NULL
 

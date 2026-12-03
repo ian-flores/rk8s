@@ -3,35 +3,23 @@
 #' V1ContainerStateWaiting
 #'
 #' ContainerStateWaiting is a waiting state of a container.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ContainerStateWaiting$new(message = NULL, reason = NULL)
+#' x <- V1ContainerStateWaiting$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{message}}{String.}
+#'   \item{\code{reason}}{String.}
+#' }
 #' @name V1ContainerStateWaiting
 #' @noMd
-#' @export
-V1ContainerStateWaiting <- R6::R6Class(
-  "V1ContainerStateWaiting",
-  public = list(
-    `message` = NULL,
-    `reason` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`message` = NULL, `reason` = NULL) {
-      self$`message` <- `message`
-      self$`reason` <- `reason`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["message"]] <- self$`message`
-      out[["reason"]] <- self$`reason`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ContainerStateWaiting$from_list <- function(x) {
-  V1ContainerStateWaiting$new(
-    `message` = x[["message"]],
-    `reason` = x[["reason"]]
-  )
-}
+V1ContainerStateWaiting <- NULL
 

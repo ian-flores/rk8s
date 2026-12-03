@@ -3,37 +3,25 @@
 #' V1AuditAnnotation
 #'
 #' AuditAnnotation describes how to produce an audit annotation for an API request.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1AuditAnnotation$new(key = NULL, value_expression = NULL)
+#' x <- V1AuditAnnotation$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{key}}{String. Required.}
+#'   \item{\code{value_expression}}{String. Required.}
+#' }
 #' @name V1AuditAnnotation
 #' @noMd
-#' @export
-V1AuditAnnotation <- R6::R6Class(
-  "V1AuditAnnotation",
-  public = list(
-    `key` = NULL,
-    `value_expression` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`key` = NULL, `value_expression` = NULL) {
-      self$`key` <- `key`
-      self$`value_expression` <- `value_expression`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["key"]] <- self$`key`
-      out[["valueExpression"]] <- self$`value_expression`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1AuditAnnotation$from_list <- function(x) {
-  V1AuditAnnotation$new(
-    `key` = x[["key"]],
-    `value_expression` = x[["valueExpression"]]
-  )
-}
-
-V1AuditAnnotation$required_fields <- c("key", "valueExpression")
+V1AuditAnnotation <- NULL
 

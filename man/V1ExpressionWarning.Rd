@@ -4,56 +4,26 @@
 \alias{V1ExpressionWarning}
 \title{V1ExpressionWarning}
 \description{
-V1ExpressionWarning
-
-V1ExpressionWarning
-}
-\details{
 ExpressionWarning is a warning information that targets a specific expression.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ExpressionWarning-new}{\code{V1ExpressionWarning$new()}}
-\item \href{#method-V1ExpressionWarning-to_list}{\code{V1ExpressionWarning$to_list()}}
-\item \href{#method-V1ExpressionWarning-clone}{\code{V1ExpressionWarning$clone()}}
+\details{
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1ExpressionWarning$new(field_ref = NULL, warning = NULL)
+x <- V1ExpressionWarning$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ExpressionWarning-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ExpressionWarning-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ExpressionWarning$new(field_ref = NULL, warning = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ExpressionWarning-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ExpressionWarning-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ExpressionWarning$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ExpressionWarning-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ExpressionWarning-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ExpressionWarning$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{field_ref}}{String. Required.}
+  \item{\code{warning}}{String. Required.}
 }
 }
+

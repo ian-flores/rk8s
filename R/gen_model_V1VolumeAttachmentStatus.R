@@ -3,45 +3,26 @@
 #' V1VolumeAttachmentStatus
 #'
 #' VolumeAttachmentStatus is the status of a VolumeAttachment request.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1VolumeAttachmentStatus$new(attach_error = NULL, attached = NULL,
+#'   attachment_metadata = NULL, detach_error = NULL)
+#' x <- V1VolumeAttachmentStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{attach_error}}{\link{V1VolumeError}.}
+#'   \item{\code{attached}}{Logical. Required.}
+#'   \item{\code{attachment_metadata}}{Named list of strings.}
+#'   \item{\code{detach_error}}{\link{V1VolumeError}.}
+#' }
 #' @name V1VolumeAttachmentStatus
 #' @noMd
-#' @export
-V1VolumeAttachmentStatus <- R6::R6Class(
-  "V1VolumeAttachmentStatus",
-  public = list(
-    `attach_error` = NULL,
-    `attached` = NULL,
-    `attachment_metadata` = NULL,
-    `detach_error` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`attach_error` = NULL, `attached` = NULL, `attachment_metadata` = NULL, `detach_error` = NULL) {
-      self$`attach_error` <- `attach_error`
-      self$`attached` <- `attached`
-      self$`attachment_metadata` <- `attachment_metadata`
-      self$`detach_error` <- `detach_error`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["attachError"]] <- if (!is.null(self$`attach_error`)) self$`attach_error`$to_list() else NULL
-      out[["attached"]] <- self$`attached`
-      out[["attachmentMetadata"]] <- self$`attachment_metadata`
-      out[["detachError"]] <- if (!is.null(self$`detach_error`)) self$`detach_error`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1VolumeAttachmentStatus$from_list <- function(x) {
-  V1VolumeAttachmentStatus$new(
-    `attach_error` = if (is.null(x[["attachError"]])) NULL else V1VolumeError$from_list(x[["attachError"]]),
-    `attached` = x[["attached"]],
-    `attachment_metadata` = x[["attachmentMetadata"]],
-    `detach_error` = if (is.null(x[["detachError"]])) NULL else V1VolumeError$from_list(x[["detachError"]])
-  )
-}
-
-V1VolumeAttachmentStatus$required_fields <- c("attached")
+V1VolumeAttachmentStatus <- NULL
 

@@ -4,61 +4,26 @@
 \alias{V1LifecycleHandler}
 \title{V1LifecycleHandler}
 \description{
-V1LifecycleHandler
-
-V1LifecycleHandler
-}
-\details{
 LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1LifecycleHandler-new}{\code{V1LifecycleHandler$new()}}
-\item \href{#method-V1LifecycleHandler-to_list}{\code{V1LifecycleHandler$to_list()}}
-\item \href{#method-V1LifecycleHandler-clone}{\code{V1LifecycleHandler$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1LifecycleHandler$new(exec = NULL, http_get = NULL, sleep = NULL,
+  tcp_socket = NULL)
+x <- V1LifecycleHandler$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LifecycleHandler-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LifecycleHandler-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LifecycleHandler$new(
-  exec = NULL,
-  http_get = NULL,
-  sleep = NULL,
-  tcp_socket = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LifecycleHandler-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LifecycleHandler-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LifecycleHandler$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LifecycleHandler-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LifecycleHandler-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LifecycleHandler$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{exec}}{\link{V1ExecAction}.}
+  \item{\code{http_get}}{\link{V1HTTPGetAction}.}
+  \item{\code{sleep}}{\link{V1SleepAction}.}
+  \item{\code{tcp_socket}}{\link{V1TCPSocketAction}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

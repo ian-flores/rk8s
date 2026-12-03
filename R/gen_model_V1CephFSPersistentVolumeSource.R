@@ -3,53 +3,28 @@
 #' V1CephFSPersistentVolumeSource
 #'
 #' Represents a Ceph Filesystem mount that lasts the lifetime of a pod Cephfs volumes do not support ownership management or SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CephFSPersistentVolumeSource$new(monitors = NULL, path = NULL,
+#'   read_only = NULL, secret_file = NULL, secret_ref = NULL, user = NULL)
+#' x <- V1CephFSPersistentVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{monitors}}{List of strings. Required.}
+#'   \item{\code{path}}{String.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{secret_file}}{String.}
+#'   \item{\code{secret_ref}}{\link{V1SecretReference}.}
+#'   \item{\code{user}}{String.}
+#' }
 #' @name V1CephFSPersistentVolumeSource
 #' @noMd
-#' @export
-V1CephFSPersistentVolumeSource <- R6::R6Class(
-  "V1CephFSPersistentVolumeSource",
-  public = list(
-    `monitors` = NULL,
-    `path` = NULL,
-    `read_only` = NULL,
-    `secret_file` = NULL,
-    `secret_ref` = NULL,
-    `user` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`monitors` = NULL, `path` = NULL, `read_only` = NULL, `secret_file` = NULL, `secret_ref` = NULL, `user` = NULL) {
-      self$`monitors` <- `monitors`
-      self$`path` <- `path`
-      self$`read_only` <- `read_only`
-      self$`secret_file` <- `secret_file`
-      self$`secret_ref` <- `secret_ref`
-      self$`user` <- `user`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["monitors"]] <- self$`monitors`
-      out[["path"]] <- self$`path`
-      out[["readOnly"]] <- self$`read_only`
-      out[["secretFile"]] <- self$`secret_file`
-      out[["secretRef"]] <- if (!is.null(self$`secret_ref`)) self$`secret_ref`$to_list() else NULL
-      out[["user"]] <- self$`user`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CephFSPersistentVolumeSource$from_list <- function(x) {
-  V1CephFSPersistentVolumeSource$new(
-    `monitors` = x[["monitors"]],
-    `path` = x[["path"]],
-    `read_only` = x[["readOnly"]],
-    `secret_file` = x[["secretFile"]],
-    `secret_ref` = if (is.null(x[["secretRef"]])) NULL else V1SecretReference$from_list(x[["secretRef"]]),
-    `user` = x[["user"]]
-  )
-}
-
-V1CephFSPersistentVolumeSource$required_fields <- c("monitors")
+V1CephFSPersistentVolumeSource <- NULL
 

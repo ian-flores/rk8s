@@ -4,56 +4,23 @@
 \alias{V1ContainerResizePolicy}
 \title{V1ContainerResizePolicy}
 \description{
-V1ContainerResizePolicy
-
-V1ContainerResizePolicy
-}
-\details{
 ContainerResizePolicy represents resource resize policy for the container.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ContainerResizePolicy-new}{\code{V1ContainerResizePolicy$new()}}
-\item \href{#method-V1ContainerResizePolicy-to_list}{\code{V1ContainerResizePolicy$to_list()}}
-\item \href{#method-V1ContainerResizePolicy-clone}{\code{V1ContainerResizePolicy$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ContainerResizePolicy$new(resource_name = NULL, restart_policy = NULL)
+x <- V1ContainerResizePolicy$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ContainerResizePolicy-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ContainerResizePolicy-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ContainerResizePolicy$new(resource_name = NULL, restart_policy = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ContainerResizePolicy-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ContainerResizePolicy-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ContainerResizePolicy$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ContainerResizePolicy-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ContainerResizePolicy-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ContainerResizePolicy$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{resource_name}}{String. Required.}
+  \item{\code{restart_policy}}{String. Required.}
 }
 }
+

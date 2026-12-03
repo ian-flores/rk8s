@@ -4,61 +4,27 @@
 \alias{V1ListMeta}
 \title{V1ListMeta}
 \description{
-V1ListMeta
-
-V1ListMeta
-}
-\details{
 ListMeta describes metadata that synthetic resources must have, including lists and various status objects. A resource may have only one of \{ObjectMeta, ListMeta\}.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ListMeta-new}{\code{V1ListMeta$new()}}
-\item \href{#method-V1ListMeta-to_list}{\code{V1ListMeta$to_list()}}
-\item \href{#method-V1ListMeta-clone}{\code{V1ListMeta$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ListMeta$new(continue = NULL, remaining_item_count = NULL,
+  resource_version = NULL, self_link = NULL, shard_info = NULL)
+x <- V1ListMeta$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ListMeta-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ListMeta-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ListMeta$new(
-  continue = NULL,
-  remaining_item_count = NULL,
-  resource_version = NULL,
-  self_link = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ListMeta-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ListMeta-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ListMeta$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ListMeta-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ListMeta-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ListMeta$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{continue}}{String.}
+  \item{\code{remaining_item_count}}{Integer.}
+  \item{\code{resource_version}}{String.}
+  \item{\code{self_link}}{String.}
+  \item{\code{shard_info}}{\link{V1ShardInfo}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

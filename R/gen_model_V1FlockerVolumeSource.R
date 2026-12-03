@@ -3,35 +3,23 @@
 #' V1FlockerVolumeSource
 #'
 #' Represents a Flocker volume mounted by the Flocker agent. One and only one of datasetName and datasetUUID should be set. Flocker volumes do not support ownership management or SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1FlockerVolumeSource$new(dataset_name = NULL, dataset_uuid = NULL)
+#' x <- V1FlockerVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{dataset_name}}{String.}
+#'   \item{\code{dataset_uuid}}{String.}
+#' }
 #' @name V1FlockerVolumeSource
 #' @noMd
-#' @export
-V1FlockerVolumeSource <- R6::R6Class(
-  "V1FlockerVolumeSource",
-  public = list(
-    `dataset_name` = NULL,
-    `dataset_uuid` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`dataset_name` = NULL, `dataset_uuid` = NULL) {
-      self$`dataset_name` <- `dataset_name`
-      self$`dataset_uuid` <- `dataset_uuid`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["datasetName"]] <- self$`dataset_name`
-      out[["datasetUUID"]] <- self$`dataset_uuid`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1FlockerVolumeSource$from_list <- function(x) {
-  V1FlockerVolumeSource$new(
-    `dataset_name` = x[["datasetName"]],
-    `dataset_uuid` = x[["datasetUUID"]]
-  )
-}
+V1FlockerVolumeSource <- NULL
 

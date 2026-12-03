@@ -3,33 +3,24 @@
 #' V1SelectableField
 #'
 #' SelectableField specifies the JSON path of a field that may be used with field selectors.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SelectableField$new(json_path = NULL)
+#' x <- V1SelectableField$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{json_path}}{String. Required.}
+#' }
 #' @name V1SelectableField
 #' @noMd
-#' @export
-V1SelectableField <- R6::R6Class(
-  "V1SelectableField",
-  public = list(
-    `json_path` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`json_path` = NULL) {
-      self$`json_path` <- `json_path`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["jsonPath"]] <- self$`json_path`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SelectableField$from_list <- function(x) {
-  V1SelectableField$new(
-    `json_path` = x[["jsonPath"]]
-  )
-}
-
-V1SelectableField$required_fields <- c("jsonPath")
+V1SelectableField <- NULL
 

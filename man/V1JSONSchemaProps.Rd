@@ -4,101 +4,81 @@
 \alias{V1JSONSchemaProps}
 \title{V1JSONSchemaProps}
 \description{
-V1JSONSchemaProps
-
-V1JSONSchemaProps
-}
-\details{
 JSONSchemaProps is a JSON-Schema following Specification Draft 4 (http://json-schema.org/).
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1JSONSchemaProps-new}{\code{V1JSONSchemaProps$new()}}
-\item \href{#method-V1JSONSchemaProps-to_list}{\code{V1JSONSchemaProps$to_list()}}
-\item \href{#method-V1JSONSchemaProps-clone}{\code{V1JSONSchemaProps$clone()}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1JSONSchemaProps-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1JSONSchemaProps-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1JSONSchemaProps$new(
-  `_ref` = NULL,
-  `_schema` = NULL,
-  additional_items = NULL,
-  additional_properties = NULL,
-  all_of = NULL,
-  any_of = NULL,
-  default = NULL,
-  definitions = NULL,
-  dependencies = NULL,
-  description = NULL,
-  enum = NULL,
-  example = NULL,
-  exclusive_maximum = NULL,
-  exclusive_minimum = NULL,
-  external_docs = NULL,
-  format = NULL,
-  id = NULL,
-  items = NULL,
-  max_items = NULL,
-  max_length = NULL,
-  max_properties = NULL,
-  maximum = NULL,
-  min_items = NULL,
-  min_length = NULL,
-  min_properties = NULL,
-  minimum = NULL,
-  multiple_of = NULL,
-  not = NULL,
-  nullable = NULL,
-  one_of = NULL,
-  pattern = NULL,
-  pattern_properties = NULL,
-  properties = NULL,
-  required = NULL,
-  title = NULL,
-  type = NULL,
-  unique_items = NULL,
+\section{Constructor}{
+
+\preformatted{
+V1JSONSchemaProps$new(_ref = NULL, _schema = NULL,
+  additional_items = NULL, additional_properties = NULL, all_of = NULL,
+  any_of = NULL, default = NULL, definitions = NULL,
+  dependencies = NULL, description = NULL, enum = NULL, example = NULL,
+  exclusive_maximum = NULL, exclusive_minimum = NULL,
+  external_docs = NULL, format = NULL, id = NULL, items = NULL,
+  max_items = NULL, max_length = NULL, max_properties = NULL,
+  maximum = NULL, min_items = NULL, min_length = NULL,
+  min_properties = NULL, minimum = NULL, multiple_of = NULL, not = NULL,
+  nullable = NULL, one_of = NULL, pattern = NULL,
+  pattern_properties = NULL, properties = NULL, required = NULL,
+  title = NULL, type = NULL, unique_items = NULL,
   x_kubernetes_embedded_resource = NULL,
-  x_kubernetes_int_or_string = NULL,
-  x_kubernetes_list_map_keys = NULL,
-  x_kubernetes_list_type = NULL,
-  x_kubernetes_map_type = NULL,
+  x_kubernetes_int_or_string = NULL, x_kubernetes_list_map_keys = NULL,
+  x_kubernetes_list_type = NULL, x_kubernetes_map_type = NULL,
   x_kubernetes_preserve_unknown_fields = NULL,
-  x_kubernetes_validations = NULL
-)}\if{html}{\out{</div>}}
+  x_kubernetes_validations = NULL)
+x <- V1JSONSchemaProps$from_list(list(...))
+x$to_list()
+}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1JSONSchemaProps-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1JSONSchemaProps-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1JSONSchemaProps$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1JSONSchemaProps-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1JSONSchemaProps-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1JSONSchemaProps$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{_ref}}{String.}
+  \item{\code{_schema}}{String.}
+  \item{\code{additional_items}}{\link{V1JSONSchemaPropsOrBool}.}
+  \item{\code{additional_properties}}{\link{V1JSONSchemaPropsOrBool}.}
+  \item{\code{all_of}}{List of \link{V1JSONSchemaProps}.}
+  \item{\code{any_of}}{List of \link{V1JSONSchemaProps}.}
+  \item{\code{default}}{\link{V1JSON}.}
+  \item{\code{definitions}}{Named list of \link{V1JSONSchemaProps}.}
+  \item{\code{dependencies}}{Named list of \link{V1JSONSchemaPropsOrStringArray}.}
+  \item{\code{description}}{String.}
+  \item{\code{enum}}{List of \link{V1JSON}.}
+  \item{\code{example}}{\link{V1JSON}.}
+  \item{\code{exclusive_maximum}}{Logical.}
+  \item{\code{exclusive_minimum}}{Logical.}
+  \item{\code{external_docs}}{\link{V1ExternalDocumentation}.}
+  \item{\code{format}}{String.}
+  \item{\code{id}}{String.}
+  \item{\code{items}}{\link{V1JSONSchemaPropsOrArray}.}
+  \item{\code{max_items}}{Integer.}
+  \item{\code{max_length}}{Integer.}
+  \item{\code{max_properties}}{Integer.}
+  \item{\code{maximum}}{Number.}
+  \item{\code{min_items}}{Integer.}
+  \item{\code{min_length}}{Integer.}
+  \item{\code{min_properties}}{Integer.}
+  \item{\code{minimum}}{Number.}
+  \item{\code{multiple_of}}{Number.}
+  \item{\code{not}}{\link{V1JSONSchemaProps}.}
+  \item{\code{nullable}}{Logical.}
+  \item{\code{one_of}}{List of \link{V1JSONSchemaProps}.}
+  \item{\code{pattern}}{String.}
+  \item{\code{pattern_properties}}{Named list of \link{V1JSONSchemaProps}.}
+  \item{\code{properties}}{Named list of \link{V1JSONSchemaProps}.}
+  \item{\code{required}}{List of strings.}
+  \item{\code{title}}{String.}
+  \item{\code{type}}{String.}
+  \item{\code{unique_items}}{Logical.}
+  \item{\code{x_kubernetes_embedded_resource}}{Logical.}
+  \item{\code{x_kubernetes_int_or_string}}{Logical.}
+  \item{\code{x_kubernetes_list_map_keys}}{List of strings.}
+  \item{\code{x_kubernetes_list_type}}{String.}
+  \item{\code{x_kubernetes_map_type}}{String.}
+  \item{\code{x_kubernetes_preserve_unknown_fields}}{Logical.}
+  \item{\code{x_kubernetes_validations}}{List of \link{V1ValidationRule}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

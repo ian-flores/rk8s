@@ -3,45 +3,26 @@
 #' V1CSINodeDriver
 #'
 #' CSINodeDriver holds information about the specification of one CSI driver installed on a node
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CSINodeDriver$new(allocatable = NULL, name = NULL, node_id = NULL,
+#'   topology_keys = NULL)
+#' x <- V1CSINodeDriver$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{allocatable}}{\link{V1VolumeNodeResources}.}
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{node_id}}{String. Required.}
+#'   \item{\code{topology_keys}}{List of strings.}
+#' }
 #' @name V1CSINodeDriver
 #' @noMd
-#' @export
-V1CSINodeDriver <- R6::R6Class(
-  "V1CSINodeDriver",
-  public = list(
-    `allocatable` = NULL,
-    `name` = NULL,
-    `node_id` = NULL,
-    `topology_keys` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`allocatable` = NULL, `name` = NULL, `node_id` = NULL, `topology_keys` = NULL) {
-      self$`allocatable` <- `allocatable`
-      self$`name` <- `name`
-      self$`node_id` <- `node_id`
-      self$`topology_keys` <- `topology_keys`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["allocatable"]] <- if (!is.null(self$`allocatable`)) self$`allocatable`$to_list() else NULL
-      out[["name"]] <- self$`name`
-      out[["nodeID"]] <- self$`node_id`
-      out[["topologyKeys"]] <- self$`topology_keys`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CSINodeDriver$from_list <- function(x) {
-  V1CSINodeDriver$new(
-    `allocatable` = if (is.null(x[["allocatable"]])) NULL else V1VolumeNodeResources$from_list(x[["allocatable"]]),
-    `name` = x[["name"]],
-    `node_id` = x[["nodeID"]],
-    `topology_keys` = x[["topologyKeys"]]
-  )
-}
-
-V1CSINodeDriver$required_fields <- c("name", "nodeID")
+V1CSINodeDriver <- NULL
 

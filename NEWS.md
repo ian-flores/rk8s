@@ -53,6 +53,37 @@
   its owner, or is cluster-scoped with a namespaced owner. Kubernetes
   would have garbage-collected such an object.
 
+## Kubernetes versions
+
+* rk8s supports the Kubernetes releases upstream still maintains (1.35,
+  1.36 and 1.37 today), and the integration tests run on each.
+* The generated classes now come from Kubernetes 1.37 (were 1.31). This
+  adds the classes of APIs added since, such as `resource.k8s.io/v1`
+  (`ResourceV1Api`), and removes 117 classes of nine alpha and beta API
+  versions that Kubernetes itself has dropped, such as
+  `flowcontrol.apiserver.k8s.io/v1beta3` and `networking.k8s.io/v1beta1`.
+  No stable class was removed or renamed.
+* Generated model classes are built when first used rather than when the
+  package is installed, which cuts the installed size from about 25 MB to
+  about 9 MB. Their help pages now list each field and its type, and
+  `?rk8s_models` describes how they work.
+* Generated model classes keep fields they don't know: `$from_list()`
+  stores them and `$to_list()` writes them back. Previously, reading an
+  object from a cluster newer than the classes and writing it back
+  dropped every field added since, which `replace` calls then removed on
+  the server.
+* Generated models with nothing set now serialize as `{}` instead of `[]`,
+  so objects with empty fields such as `securityContext: {}` (common in
+  pods read from the API) can be written back.
+* New `kube_version(k)` reports the cluster's Kubernetes version and the
+  release the generated classes come from.
+* Generated class names are locked once released (`tools/gen/names.tsv`),
+  so a new API group with a same-named type no longer renames an existing
+  class.
+* The help pages of generated classes and methods added after Kubernetes
+  1.27 say which release added them, so you can tell what an older
+  cluster serves.
+
 ## Windows
 
 * On Windows, R's curl uses Schannel, which ignores the cluster CA from the

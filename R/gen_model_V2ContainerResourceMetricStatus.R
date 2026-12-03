@@ -3,41 +3,25 @@
 #' V2ContainerResourceMetricStatus
 #'
 #' ContainerResourceMetricStatus indicates the current value of a resource metric known to Kubernetes, as specified in requests and limits, describing a single container in each pod in the current scale target (e.g. CPU or memory).  Such metrics are built in to Kubernetes, and have special scaling options on top of those available to normal per-pod metrics using the "pods" source.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2ContainerResourceMetricStatus$new(container = NULL, current = NULL,
+#'   name = NULL)
+#' x <- V2ContainerResourceMetricStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{container}}{String. Required.}
+#'   \item{\code{current}}{\link{V2MetricValueStatus}. Required.}
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V2ContainerResourceMetricStatus
 #' @noMd
-#' @export
-V2ContainerResourceMetricStatus <- R6::R6Class(
-  "V2ContainerResourceMetricStatus",
-  public = list(
-    `container` = NULL,
-    `current` = NULL,
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`container` = NULL, `current` = NULL, `name` = NULL) {
-      self$`container` <- `container`
-      self$`current` <- `current`
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["container"]] <- self$`container`
-      out[["current"]] <- if (!is.null(self$`current`)) self$`current`$to_list() else NULL
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2ContainerResourceMetricStatus$from_list <- function(x) {
-  V2ContainerResourceMetricStatus$new(
-    `container` = x[["container"]],
-    `current` = if (is.null(x[["current"]])) NULL else V2MetricValueStatus$from_list(x[["current"]]),
-    `name` = x[["name"]]
-  )
-}
-
-V2ContainerResourceMetricStatus$required_fields <- c("name", "current", "container")
+V2ContainerResourceMetricStatus <- NULL
 

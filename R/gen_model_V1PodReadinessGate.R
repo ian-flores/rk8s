@@ -3,33 +3,22 @@
 #' V1PodReadinessGate
 #'
 #' PodReadinessGate contains the reference to a pod condition
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodReadinessGate$new(condition_type = NULL)
+#' x <- V1PodReadinessGate$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{condition_type}}{String. Required.}
+#' }
 #' @name V1PodReadinessGate
 #' @noMd
-#' @export
-V1PodReadinessGate <- R6::R6Class(
-  "V1PodReadinessGate",
-  public = list(
-    `condition_type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`condition_type` = NULL) {
-      self$`condition_type` <- `condition_type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["conditionType"]] <- self$`condition_type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodReadinessGate$from_list <- function(x) {
-  V1PodReadinessGate$new(
-    `condition_type` = x[["conditionType"]]
-  )
-}
-
-V1PodReadinessGate$required_fields <- c("conditionType")
+V1PodReadinessGate <- NULL
 

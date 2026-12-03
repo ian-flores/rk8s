@@ -3,61 +3,31 @@
 #' V1CertificateSigningRequestSpec
 #'
 #' CertificateSigningRequestSpec contains the certificate request.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CertificateSigningRequestSpec$new(expiration_seconds = NULL,
+#'   extra = NULL, groups = NULL, request = NULL, signer_name = NULL,
+#'   uid = NULL, usages = NULL, username = NULL)
+#' x <- V1CertificateSigningRequestSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{expiration_seconds}}{Integer.}
+#'   \item{\code{extra}}{Named list of list of stringss.}
+#'   \item{\code{groups}}{List of strings.}
+#'   \item{\code{request}}{String. Required.}
+#'   \item{\code{signer_name}}{String. Required.}
+#'   \item{\code{uid}}{String.}
+#'   \item{\code{usages}}{List of strings.}
+#'   \item{\code{username}}{String.}
+#' }
 #' @name V1CertificateSigningRequestSpec
 #' @noMd
-#' @export
-V1CertificateSigningRequestSpec <- R6::R6Class(
-  "V1CertificateSigningRequestSpec",
-  public = list(
-    `expiration_seconds` = NULL,
-    `extra` = NULL,
-    `groups` = NULL,
-    `request` = NULL,
-    `signer_name` = NULL,
-    `uid` = NULL,
-    `usages` = NULL,
-    `username` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`expiration_seconds` = NULL, `extra` = NULL, `groups` = NULL, `request` = NULL, `signer_name` = NULL, `uid` = NULL, `usages` = NULL, `username` = NULL) {
-      self$`expiration_seconds` <- `expiration_seconds`
-      self$`extra` <- `extra`
-      self$`groups` <- `groups`
-      self$`request` <- `request`
-      self$`signer_name` <- `signer_name`
-      self$`uid` <- `uid`
-      self$`usages` <- `usages`
-      self$`username` <- `username`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["expirationSeconds"]] <- self$`expiration_seconds`
-      out[["extra"]] <- self$`extra`
-      out[["groups"]] <- self$`groups`
-      out[["request"]] <- self$`request`
-      out[["signerName"]] <- self$`signer_name`
-      out[["uid"]] <- self$`uid`
-      out[["usages"]] <- self$`usages`
-      out[["username"]] <- self$`username`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CertificateSigningRequestSpec$from_list <- function(x) {
-  V1CertificateSigningRequestSpec$new(
-    `expiration_seconds` = x[["expirationSeconds"]],
-    `extra` = x[["extra"]],
-    `groups` = x[["groups"]],
-    `request` = x[["request"]],
-    `signer_name` = x[["signerName"]],
-    `uid` = x[["uid"]],
-    `usages` = x[["usages"]],
-    `username` = x[["username"]]
-  )
-}
-
-V1CertificateSigningRequestSpec$required_fields <- c("request", "signerName")
+V1CertificateSigningRequestSpec <- NULL
 

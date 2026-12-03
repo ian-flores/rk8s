@@ -3,51 +3,29 @@
 #' V1alpha1NamedRuleWithOperations
 #'
 #' NamedRuleWithOperations is a tuple of Operations and Resources with ResourceNames.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1alpha1NamedRuleWithOperations$new(api_groups = NULL,
+#'   api_versions = NULL, operations = NULL, resource_names = NULL,
+#'   resources = NULL, scope = NULL)
+#' x <- V1alpha1NamedRuleWithOperations$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_groups}}{List of strings.}
+#'   \item{\code{api_versions}}{List of strings.}
+#'   \item{\code{operations}}{List of strings.}
+#'   \item{\code{resource_names}}{List of strings.}
+#'   \item{\code{resources}}{List of strings.}
+#'   \item{\code{scope}}{String.}
+#' }
 #' @name V1alpha1NamedRuleWithOperations
 #' @noMd
-#' @export
-V1alpha1NamedRuleWithOperations <- R6::R6Class(
-  "V1alpha1NamedRuleWithOperations",
-  public = list(
-    `api_groups` = NULL,
-    `api_versions` = NULL,
-    `operations` = NULL,
-    `resource_names` = NULL,
-    `resources` = NULL,
-    `scope` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_groups` = NULL, `api_versions` = NULL, `operations` = NULL, `resource_names` = NULL, `resources` = NULL, `scope` = NULL) {
-      self$`api_groups` <- `api_groups`
-      self$`api_versions` <- `api_versions`
-      self$`operations` <- `operations`
-      self$`resource_names` <- `resource_names`
-      self$`resources` <- `resources`
-      self$`scope` <- `scope`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiGroups"]] <- self$`api_groups`
-      out[["apiVersions"]] <- self$`api_versions`
-      out[["operations"]] <- self$`operations`
-      out[["resourceNames"]] <- self$`resource_names`
-      out[["resources"]] <- self$`resources`
-      out[["scope"]] <- self$`scope`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1alpha1NamedRuleWithOperations$from_list <- function(x) {
-  V1alpha1NamedRuleWithOperations$new(
-    `api_groups` = x[["apiGroups"]],
-    `api_versions` = x[["apiVersions"]],
-    `operations` = x[["operations"]],
-    `resource_names` = x[["resourceNames"]],
-    `resources` = x[["resources"]],
-    `scope` = x[["scope"]]
-  )
-}
+V1alpha1NamedRuleWithOperations <- NULL
 

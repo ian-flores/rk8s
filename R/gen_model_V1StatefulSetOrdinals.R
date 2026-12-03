@@ -3,31 +3,22 @@
 #' V1StatefulSetOrdinals
 #'
 #' StatefulSetOrdinals describes the policy used for replica ordinal assignment in this StatefulSet.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1StatefulSetOrdinals$new(start = NULL)
+#' x <- V1StatefulSetOrdinals$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{start}}{Integer.}
+#' }
 #' @name V1StatefulSetOrdinals
 #' @noMd
-#' @export
-V1StatefulSetOrdinals <- R6::R6Class(
-  "V1StatefulSetOrdinals",
-  public = list(
-    `start` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`start` = NULL) {
-      self$`start` <- `start`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["start"]] <- self$`start`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1StatefulSetOrdinals$from_list <- function(x) {
-  V1StatefulSetOrdinals$new(
-    `start` = x[["start"]]
-  )
-}
+V1StatefulSetOrdinals <- NULL
 

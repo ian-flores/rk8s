@@ -4,62 +4,27 @@
 \alias{V1StorageOSPersistentVolumeSource}
 \title{V1StorageOSPersistentVolumeSource}
 \description{
-V1StorageOSPersistentVolumeSource
-
-V1StorageOSPersistentVolumeSource
-}
-\details{
 Represents a StorageOS persistent volume resource.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1StorageOSPersistentVolumeSource-new}{\code{V1StorageOSPersistentVolumeSource$new()}}
-\item \href{#method-V1StorageOSPersistentVolumeSource-to_list}{\code{V1StorageOSPersistentVolumeSource$to_list()}}
-\item \href{#method-V1StorageOSPersistentVolumeSource-clone}{\code{V1StorageOSPersistentVolumeSource$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1StorageOSPersistentVolumeSource$new(fs_type = NULL, read_only = NULL,
+  secret_ref = NULL, volume_name = NULL, volume_namespace = NULL)
+x <- V1StorageOSPersistentVolumeSource$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1StorageOSPersistentVolumeSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1StorageOSPersistentVolumeSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1StorageOSPersistentVolumeSource$new(
-  fs_type = NULL,
-  read_only = NULL,
-  secret_ref = NULL,
-  volume_name = NULL,
-  volume_namespace = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1StorageOSPersistentVolumeSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1StorageOSPersistentVolumeSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1StorageOSPersistentVolumeSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1StorageOSPersistentVolumeSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1StorageOSPersistentVolumeSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1StorageOSPersistentVolumeSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{fs_type}}{String.}
+  \item{\code{read_only}}{Logical.}
+  \item{\code{secret_ref}}{\link{V1ObjectReference}.}
+  \item{\code{volume_name}}{String.}
+  \item{\code{volume_namespace}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

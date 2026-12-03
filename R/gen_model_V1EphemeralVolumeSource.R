@@ -3,31 +3,22 @@
 #' V1EphemeralVolumeSource
 #'
 #' Represents an ephemeral volume that is handled by a normal storage driver.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1EphemeralVolumeSource$new(volume_claim_template = NULL)
+#' x <- V1EphemeralVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{volume_claim_template}}{\link{V1PersistentVolumeClaimTemplate}.}
+#' }
 #' @name V1EphemeralVolumeSource
 #' @noMd
-#' @export
-V1EphemeralVolumeSource <- R6::R6Class(
-  "V1EphemeralVolumeSource",
-  public = list(
-    `volume_claim_template` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`volume_claim_template` = NULL) {
-      self$`volume_claim_template` <- `volume_claim_template`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["volumeClaimTemplate"]] <- if (!is.null(self$`volume_claim_template`)) self$`volume_claim_template`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1EphemeralVolumeSource$from_list <- function(x) {
-  V1EphemeralVolumeSource$new(
-    `volume_claim_template` = if (is.null(x[["volumeClaimTemplate"]])) NULL else V1PersistentVolumeClaimTemplate$from_list(x[["volumeClaimTemplate"]])
-  )
-}
+V1EphemeralVolumeSource <- NULL
 

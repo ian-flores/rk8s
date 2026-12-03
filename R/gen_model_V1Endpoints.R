@@ -15,43 +15,30 @@
 #' 	     Ports: \{"name": "a", "port": 93\}, \{"name": "b", "port": 76\}
 #' 	   \},
 #' 	]
+#' 
+#' Endpoints is a legacy API and does not contain information about all Service features. Use discoveryv1.EndpointSlice for complete information about Service endpoints.
+#' 
+#' Deprecated: This API is deprecated in v1.33+. Use discoveryv1.EndpointSlice.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Endpoints$new(api_version = NULL, kind = NULL, metadata = NULL,
+#'   subsets = NULL)
+#' x <- V1Endpoints$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#'   \item{\code{subsets}}{List of \link{V1EndpointSubset}.}
+#' }
 #' @name V1Endpoints
 #' @noMd
-#' @export
-V1Endpoints <- R6::R6Class(
-  "V1Endpoints",
-  public = list(
-    `api_version` = NULL,
-    `kind` = NULL,
-    `metadata` = NULL,
-    `subsets` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `kind` = NULL, `metadata` = NULL, `subsets` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`kind` <- `kind`
-      self$`metadata` <- `metadata`
-      self$`subsets` <- `subsets`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["kind"]] <- self$`kind`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["subsets"]] <- if (!is.null(self$`subsets`)) lapply(self$`subsets`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Endpoints$from_list <- function(x) {
-  V1Endpoints$new(
-    `api_version` = x[["apiVersion"]],
-    `kind` = x[["kind"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]]),
-    `subsets` = if (is.null(x[["subsets"]])) NULL else lapply(x[["subsets"]], V1EndpointSubset$from_list)
-  )
-}
+V1Endpoints <- NULL
 

@@ -3,53 +3,28 @@
 #' V1ServicePort
 #'
 #' ServicePort contains information on service's port.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ServicePort$new(app_protocol = NULL, name = NULL, node_port = NULL,
+#'   port = NULL, protocol = NULL, target_port = NULL)
+#' x <- V1ServicePort$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{app_protocol}}{String.}
+#'   \item{\code{name}}{String.}
+#'   \item{\code{node_port}}{Integer.}
+#'   \item{\code{port}}{Integer. Required.}
+#'   \item{\code{protocol}}{String.}
+#'   \item{\code{target_port}}{\link{IntOrString}.}
+#' }
 #' @name V1ServicePort
 #' @noMd
-#' @export
-V1ServicePort <- R6::R6Class(
-  "V1ServicePort",
-  public = list(
-    `app_protocol` = NULL,
-    `name` = NULL,
-    `node_port` = NULL,
-    `port` = NULL,
-    `protocol` = NULL,
-    `target_port` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`app_protocol` = NULL, `name` = NULL, `node_port` = NULL, `port` = NULL, `protocol` = NULL, `target_port` = NULL) {
-      self$`app_protocol` <- `app_protocol`
-      self$`name` <- `name`
-      self$`node_port` <- `node_port`
-      self$`port` <- `port`
-      self$`protocol` <- `protocol`
-      self$`target_port` <- `target_port`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["appProtocol"]] <- self$`app_protocol`
-      out[["name"]] <- self$`name`
-      out[["nodePort"]] <- self$`node_port`
-      out[["port"]] <- self$`port`
-      out[["protocol"]] <- self$`protocol`
-      out[["targetPort"]] <- if (!is.null(self$`target_port`)) self$`target_port`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ServicePort$from_list <- function(x) {
-  V1ServicePort$new(
-    `app_protocol` = x[["appProtocol"]],
-    `name` = x[["name"]],
-    `node_port` = x[["nodePort"]],
-    `port` = x[["port"]],
-    `protocol` = x[["protocol"]],
-    `target_port` = if (is.null(x[["targetPort"]])) NULL else IntOrString$from_list(x[["targetPort"]])
-  )
-}
-
-V1ServicePort$required_fields <- c("port")
+V1ServicePort <- NULL
 

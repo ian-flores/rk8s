@@ -3,53 +3,28 @@
 #' V1LimitRangeItem
 #'
 #' LimitRangeItem defines a min/max usage limit for any resource that matches on kind.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1LimitRangeItem$new(default = NULL, default_request = NULL, max = NULL,
+#'   max_limit_request_ratio = NULL, min = NULL, type = NULL)
+#' x <- V1LimitRangeItem$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{default}}{Named list of \link{Quantity}.}
+#'   \item{\code{default_request}}{Named list of \link{Quantity}.}
+#'   \item{\code{max}}{Named list of \link{Quantity}.}
+#'   \item{\code{max_limit_request_ratio}}{Named list of \link{Quantity}.}
+#'   \item{\code{min}}{Named list of \link{Quantity}.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1LimitRangeItem
 #' @noMd
-#' @export
-V1LimitRangeItem <- R6::R6Class(
-  "V1LimitRangeItem",
-  public = list(
-    `default` = NULL,
-    `default_request` = NULL,
-    `max` = NULL,
-    `max_limit_request_ratio` = NULL,
-    `min` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`default` = NULL, `default_request` = NULL, `max` = NULL, `max_limit_request_ratio` = NULL, `min` = NULL, `type` = NULL) {
-      self$`default` <- `default`
-      self$`default_request` <- `default_request`
-      self$`max` <- `max`
-      self$`max_limit_request_ratio` <- `max_limit_request_ratio`
-      self$`min` <- `min`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["default"]] <- if (!is.null(self$`default`)) lapply(self$`default`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["defaultRequest"]] <- if (!is.null(self$`default_request`)) lapply(self$`default_request`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["max"]] <- if (!is.null(self$`max`)) lapply(self$`max`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["maxLimitRequestRatio"]] <- if (!is.null(self$`max_limit_request_ratio`)) lapply(self$`max_limit_request_ratio`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["min"]] <- if (!is.null(self$`min`)) lapply(self$`min`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1LimitRangeItem$from_list <- function(x) {
-  V1LimitRangeItem$new(
-    `default` = if (is.null(x[["default"]])) NULL else lapply(x[["default"]], Quantity$from_list),
-    `default_request` = if (is.null(x[["defaultRequest"]])) NULL else lapply(x[["defaultRequest"]], Quantity$from_list),
-    `max` = if (is.null(x[["max"]])) NULL else lapply(x[["max"]], Quantity$from_list),
-    `max_limit_request_ratio` = if (is.null(x[["maxLimitRequestRatio"]])) NULL else lapply(x[["maxLimitRequestRatio"]], Quantity$from_list),
-    `min` = if (is.null(x[["min"]])) NULL else lapply(x[["min"]], Quantity$from_list),
-    `type` = x[["type"]]
-  )
-}
-
-V1LimitRangeItem$required_fields <- c("type")
+V1LimitRangeItem <- NULL
 
