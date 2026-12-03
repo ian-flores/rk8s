@@ -67,19 +67,24 @@ model_to_list <- function(self, spec) {
   for (i in seq_along(spec$json)) {
     value <- self[[spec$r[i]]]
     if (is.null(value)) next
+    # NULLs are dropped from the values set here; nested models drop their
+    # own, and leave their unknown fields as they are.
     out[[spec$json[i]]] <- switch(spec$kind[i],
-      p = value,
+      p = drop_nulls_deep(value),
       # As lists, so they stay JSON arrays and objects: the request body is
       # written with auto_unbox, which turns c("sleep") into "sleep" and
       # drops the names of c(app = "web").
-      a = as.list(unname(value)),
-      o = as.list(value),
+      a = drop_nulls_deep(as.list(unname(value))),
+      o = drop_nulls_deep(as.list(value)),
       m = value$to_list(),
-      l = lapply(value, function(x) if (is.null(x)) NULL else x$to_list())
+      l = Filter(Negate(is.null),
+                 lapply(value, function(x) if (is.null(x)) NULL else x$to_list()))
     )
   }
+  # Fields this release doesn't know are written back exactly as read,
+  # explicit nulls included.
   if (length(self$.unknown)) out <- c(out, self$.unknown)
-  drop_nulls_deep(out)
+  out
 }
 
 model_from_list <- function(generator, spec, x, ns) {

@@ -118,6 +118,12 @@ the body - used by \link{Watch} and log-streaming.}
 \if{latex}{\out{\hypertarget{method-ApiClient-select_path}{}}}
 \subsection{Method \code{select_path()}}{
 Substitute \code{{name}} placeholders in a path template.
+Each value is percent-encoded as one path segment, and a value that
+is empty, \code{"."} or \code{".."}, or contains \code{"/"}, is an error, so it
+cannot reach a different endpoint. The exceptions are \code{path} (the
+path behind a \code{proxy} operation) and \code{logpath} (a node log file),
+which may contain \code{"/"}: each of their segments is encoded and
+checked for \code{"."} and \code{".."}, and the slashes are kept.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{ApiClient$select_path(path_template, path_params = list())}\if{html}{\out{</div>}}
 }

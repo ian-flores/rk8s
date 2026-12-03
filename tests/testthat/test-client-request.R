@@ -20,7 +20,7 @@ test_that("call_api builds URL, path params, query params, and Authorization", {
                "^https://example\\.test:6443/api/v1/namespaces/kube-system/pods/kube-proxy-abc\\?")
   parts <- strsplit(req$url, "?", fixed = TRUE)[[1]]
   expect_equal(URLdecode(parts[2]), "labelSelector=app=proxy")
-  # Don't poke inside the httr2 `req` for the Authorization header — its
+  # Don't poke inside the httr2 `req` for the Authorization header -- its
   # storage shape changed between 1.0 and 1.1 (now wrapped with
   # `obfuscated()` to keep tokens out of printed reqs). Verify the bearer
   # token round-trips through Configuration instead, which is the same
@@ -36,10 +36,15 @@ test_that("path parameters are URL-encoded", {
   req <- ac$call_api(
     resource_path = "/api/v1/namespaces/{namespace}/pods",
     method = "GET",
-    path_params = list(namespace = "my namespace/with slashes"),
+    path_params = list(namespace = "my namespace?x"),
     stream = TRUE
   )
-  expect_match(req$url, "/namespaces/my%20namespace%2Fwith%20slashes/pods")
+  expect_match(req$url, "/namespaces/my%20namespace%3Fx/pods")
+  # The API server decodes %2F back into "/" when it routes a request, so a
+  # slash is refused rather than encoded.
+  expect_error(ac$call_api("/api/v1/namespaces/{namespace}/pods",
+                           path_params = list(namespace = "a/b"), stream = TRUE),
+               "Invalid namespace")
 })
 
 test_that("ApiException carries status, reason, and parsed metav1.Status body", {

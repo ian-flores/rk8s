@@ -20,7 +20,9 @@ them when the manifest has several documents.
 \description{
 POSTs each document of a manifest to its collection. Fails with a 409
 (\code{AlreadyExists}) error when the object exists; use \code{\link[=kube_apply]{kube_apply()}} to
-create-or-update.
+create-or-update. A copy of an object read with \code{\link[=kube_get]{kube_get()}} can be
+created: its \code{metadata$managedFields}, \code{resourceVersion} and \code{uid} are
+dropped.
 }
 \examples{
 \dontrun{

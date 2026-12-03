@@ -57,8 +57,19 @@ exec_plugin_run <- function(spec, cluster = NULL) {
   args <- as.character(unlist(spec$args %||% character()))
   api_version <- spec$apiVersion %||% "client.authentication.k8s.io/v1"
 
+  # interactiveMode (client-go semantics): "Never" never gets the terminal,
+  # "IfAvailable" (the default) gets it when R runs interactively on one,
+  # and "Always" is an error without one.
+  mode <- spec$interactiveMode %||% "IfAvailable"
+  tty <- exec_stdin_is_tty()
+  if (identical(mode, "Always") && !tty) {
+    exec_stop(exec_failure_message(spec, paste0(
+      "needs an interactive terminal (interactiveMode: Always), but R is ",
+      "not running interactively on one")), call. = FALSE)
+  }
+  interactive <- tty && !identical(mode, "Never")
   info <- list(apiVersion = api_version, kind = "ExecCredential",
-               spec = list(interactive = FALSE))
+               spec = list(interactive = interactive))
   if (isTRUE(spec$provideClusterInfo) && !is.null(cluster)) {
     info$spec$cluster <- cluster
   }
@@ -78,12 +89,10 @@ exec_plugin_run <- function(spec, cluster = NULL) {
          call. = FALSE)
   }
 
-  err_file <- tempfile("rk8s-exec-stderr-")
-  on.exit(unlink(err_file), add = TRUE)
-  out <- suppressWarnings(system2(cmd, args = shQuote(args), stdout = TRUE,
-                                  stderr = err_file, stdin = ""))
-  status <- attr(out, "status") %||% 0L
-  err <- if (file.exists(err_file)) readLines(err_file, warn = FALSE) else character()
+  run <- exec_run_command(cmd, args, interactive)
+  out <- run$stdout
+  status <- run$status
+  err <- run$stderr
   if (status != 0) {
     exec_stop(exec_failure_message(spec, sprintf("exited with status %d", status), err),
          call. = FALSE)
@@ -101,6 +110,38 @@ exec_plugin_run <- function(spec, cluster = NULL) {
                                             creds$kind %||% "")), call. = FALSE)
   }
   creds
+}
+
+# Is R running interactively with a terminal on stdin? (A function of its
+# own so tests can pretend.)
+exec_stdin_is_tty <- function() interactive() && isatty(stdin())
+
+# Run the plugin. Its stderr is shown as it arrives (login prompts and
+# device-code instructions must reach the user while the plugin waits) and
+# also kept for error messages; stdout is collected. An interactive plugin
+# gets R's stdin, others get none. Without processx (Suggests), the plugin
+# runs as before: stderr is only collected (and shown if the plugin fails).
+exec_run_command <- function(cmd, args, interactive) {
+  if (requireNamespace("processx", quietly = TRUE)) {
+    res <- processx::run(
+      cmd, args, error_on_status = FALSE,
+      stdin = if (interactive) "" else NULL,
+      stderr_callback = function(x, proc) cat(x, file = stderr()))
+    lines <- function(x) {
+      if (!nzchar(x)) return(character())
+      strsplit(sub("\n$", "", x), "\r?\n")[[1]]
+    }
+    return(list(stdout = lines(res$stdout), stderr = lines(res$stderr),
+                status = res$status))
+  }
+  err_file <- tempfile("rk8s-exec-stderr-")
+  on.exit(unlink(err_file), add = TRUE)
+  out <- suppressWarnings(system2(cmd, args = shQuote(args), stdout = TRUE,
+                                  stderr = err_file, stdin = ""))
+  list(stdout = out,
+       stderr = if (file.exists(err_file)) readLines(err_file, warn = FALSE)
+                else character(),
+       status = attr(out, "status") %||% 0L)
 }
 
 exec_failure_message <- function(spec, what, detail = character()) {
@@ -155,10 +196,17 @@ parse_rfc3339 <- function(x) {
 # file. Returns NULL when `pem` is NULL/empty.
 write_secret_pem <- function(pem, suffix) {
   if (is.null(pem) || !nzchar(pem)) return(NULL)
+  write_secret_file(charToRaw(pem), suffix)
+}
+
+# Write bytes (a key, certificate or CA) to a new temp file that only the
+# owner can read: the file is created and made 0600 before anything is
+# written to it.
+write_secret_file <- function(bytes, suffix) {
   path <- tempfile("rk8s-", fileext = paste0("-", suffix))
   file.create(path)
   Sys.chmod(path, "0600")
-  writeLines(pem, path, sep = "")
+  writeBin(bytes, path)
   path
 }
 

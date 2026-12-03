@@ -8,35 +8,64 @@
 #   GET /readyz  -> 200 "ok" once the manager is running (or standing by
 #                   for the leader lease), 503 "not ready" before that.
 #   anything else -> 404.
+#
+# poll() never blocks: connections are accepted and read without blocking,
+# kept between polls until their request head has arrived, and dropped if
+# it hasn't within `request_timeout` seconds. A client that connects and
+# sends nothing (a port scanner, a stuck probe) costs the loop nothing.
 HealthServer <- R6::R6Class(
   "HealthServer",
   public = list(
     port = NULL,
+    request_timeout = 2,
 
-    initialize = function(port) {
+    initialize = function(port, request_timeout = 2) {
       self$port <- as.integer(port)
+      self$request_timeout <- request_timeout
       private$srv <- serverSocket(self$port)
+      private$pending <- list()
     },
 
-    # Answer every request that is waiting, without blocking when none is.
+    # Answer every request whose head has arrived, without blocking.
     poll = function(ready = TRUE) {
       if (is.null(private$srv)) return(invisible(0L))
-      n <- 0L
       repeat {
-        pending <- tryCatch(socketSelect(list(private$srv), timeout = 0),
+        waiting <- tryCatch(socketSelect(list(private$srv), timeout = 0),
                             error = function(e) FALSE)
-        if (!isTRUE(pending[1])) break
+        if (!isTRUE(waiting[1])) break
         con <- tryCatch(
-          socketAccept(private$srv, blocking = TRUE, open = "r+b", timeout = 2),
+          socketAccept(private$srv, blocking = FALSE, open = "r+b"),
           error = function(e) NULL)
         if (is.null(con)) break
-        tryCatch(private$answer(con, isTRUE(ready)), error = function(e) NULL)
-        n <- n + 1L
+        private$pending[[length(private$pending) + 1L]] <-
+          list(con = con, buf = raw(0), since = as.numeric(Sys.time()))
       }
+      n <- 0L
+      keep <- list()
+      for (p in private$pending) {
+        chunk <- tryCatch(readBin(p$con, raw(), 8192L), error = function(e) NULL)
+        if (is.null(chunk)) { try(close(p$con), silent = TRUE); next }
+        p$buf <- c(p$buf, chunk)
+        head <- rawToChar(p$buf[p$buf != as.raw(0L)])
+        if (grepl("\r?\n\r?\n", head)) {
+          tryCatch(private$answer(p$con, head, isTRUE(ready)),
+                   error = function(e) NULL)
+          try(close(p$con), silent = TRUE)
+          n <- n + 1L
+        } else if (as.numeric(Sys.time()) - p$since > self$request_timeout ||
+                   length(p$buf) > 65536L) {
+          try(close(p$con), silent = TRUE)
+        } else {
+          keep[[length(keep) + 1L]] <- p
+        }
+      }
+      private$pending <- keep
       invisible(n)
     },
 
     close = function() {
+      for (p in private$pending) try(close(p$con), silent = TRUE)
+      private$pending <- list()
       if (!is.null(private$srv)) try(close(private$srv), silent = TRUE)
       private$srv <- NULL
       invisible(self)
@@ -45,18 +74,11 @@ HealthServer <- R6::R6Class(
 
   private = list(
     srv = NULL,
+    pending = NULL,   # connections whose request head hasn't fully arrived
 
-    answer = function(con, ready) {
-      on.exit(try(close(con), silent = TRUE), add = TRUE)
-      line <- readLines(con, n = 1, warn = FALSE)
-      # Read the rest of the request headers; closing with unread input can
-      # make the TCP stack reset the connection before the client reads the
-      # response.
-      for (i in seq_len(50)) {
-        h <- readLines(con, n = 1, warn = FALSE)
-        if (!length(h) || !nzchar(sub("\r$", "", h))) break
-      }
-      path <- if (length(line)) sub("^[A-Z]+ ([^ ?]*).*$", "\\1", line) else ""
+    answer = function(con, head, ready) {
+      line <- strsplit(head, "\r?\n")[[1]][1]
+      path <- sub("^[A-Z]+ ([^ ?]*).*$", "\\1", line)
       res <- switch(path,
         "/healthz" = list(200L, "OK", "ok"),
         "/readyz"  = if (ready) list(200L, "OK", "ok")

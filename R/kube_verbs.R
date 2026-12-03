@@ -134,8 +134,10 @@ kube_resources <- function(k, refresh = FALSE) {
 #'
 #' For a `v1` ConfigMap or Secret, every `data` and `stringData` value is
 #' converted to a string before sending (`TRUE` -> `"true"`, `3` -> `"3"`;
-#' YAML 1.1 `yes`/`no` read as logicals become `"true"`/`"false"`). An `NA`
-#' value is an error naming the key.
+#' YAML 1.1 `yes`/`no` read as logicals become `"true"`/`"false"`). In YAML
+#' manifests, values that look like numbers keep their text exactly (`1.10`
+#' stays `"1.10"`, `0755` stays `"0755"`). An `NA` value is an error naming
+#' the key.
 #'
 #' @param k A [Kube] session.
 #' @param manifest Path, string, list, or model object.
@@ -144,6 +146,11 @@ kube_resources <- function(k, refresh = FALSE) {
 #' @param force If `TRUE`, take ownership of fields another field manager
 #'   owns (server-side apply `force`) instead of failing with a 409
 #'   conflict. Your values win; the other manager loses those fields.
+#' An object read with [kube_get()] can be changed and applied back: its
+#' `metadata$managedFields` (which server-side apply refuses) are dropped.
+#' Its `resourceVersion` is kept, so the apply fails with a 409 conflict if
+#' the object changed in the meantime; remove it to apply regardless.
+#'
 #' @return Invisibly, the server's version of the object (class
 #'   `rk8s_object`), or a list of them when the manifest has several
 #'   documents.
@@ -199,7 +206,9 @@ kube_apply <- function(k, manifest, namespace = k$namespace,
 #'
 #' POSTs each document of a manifest to its collection. Fails with a 409
 #' (`AlreadyExists`) error when the object exists; use [kube_apply()] to
-#' create-or-update.
+#' create-or-update. A copy of an object read with [kube_get()] can be
+#' created: its `metadata$managedFields`, `resourceVersion` and `uid` are
+#' dropped.
 #'
 #' @inheritParams kube_apply
 #' @return Invisibly, the created object (class `rk8s_object`), or a list of
@@ -404,7 +413,8 @@ kube_logs <- function(k, pod, namespace = k$namespace, container = NULL,
     previous = if (isTRUE(previous)) "true" else NULL,
     follow = if (isTRUE(follow)) "true" else NULL
   ))
-  path <- sprintf("/api/v1/namespaces/%s/pods/%s/log", namespace, pod)
+  path <- sprintf("/api/v1/namespaces/%s/pods/%s/log",
+                  path_segment(namespace, "namespace"), path_segment(pod))
   if (!isTRUE(follow)) {
     return(k$client$call_api(path, method = "GET", query_params = q,
                               accept = "text/plain", response_type = "text"))
@@ -560,9 +570,10 @@ one_or_many <- function(out) if (length(out) == 1L) out[[1]] else out
 object_path <- function(k, info, namespace, name) {
   if (isTRUE(info$namespaced)) {
     sprintf("%s/namespaces/%s/%s/%s", info$base_path,
-            namespace %||% k$namespace, info$name, name)
+            path_segment(namespace %||% k$namespace, "namespace"), info$name,
+            path_segment(name))
   } else {
-    sprintf("%s/%s/%s", info$base_path, info$name, name)
+    sprintf("%s/%s/%s", info$base_path, info$name, path_segment(name))
   }
 }
 
@@ -575,8 +586,22 @@ prepare_docs <- function(manifest, verb) {
     if (is.null(doc$apiVersion) || is.null(doc$kind)) {
       stop(verb, ": every document needs apiVersion and kind", call. = FALSE)
     }
-    coerce_config_data(doc)
+    coerce_config_data(strip_server_fields(doc, verb))
   })
+}
+
+# An object read from the cluster (kube_get()) carries metadata the server
+# owns. Server-side apply rejects a body with managedFields ("metadata.
+# managedFields must be nil"), and create rejects a resourceVersion
+# ("resourceVersion should not be set on objects to be created"), so drop
+# those. An apply keeps resourceVersion: it makes the apply fail with a
+# conflict if the object changed since it was read.
+strip_server_fields <- function(doc, verb) {
+  if (!is.list(doc$metadata)) return(doc)
+  drop <- c("managedFields",
+            if (identical(verb, "kube_create")) c("resourceVersion", "uid"))
+  for (f in drop) doc$metadata[[f]] <- NULL
+  doc
 }
 
 # ConfigMap and Secret `data` / `stringData` must be string -> string maps.
@@ -619,11 +644,43 @@ coerce_config_data <- function(doc) {
 # * YAML 1.1 booleans (yes/no/on/off/y/n) are logicals as values, but stay
 #   strings as map keys (the yaml package would otherwise turn a key `off`
 #   into "FALSE").
+# * in a v1 ConfigMap or Secret, `data` and `stringData` values that look
+#   like numbers keep their text: `1.10` stays "1.10" and `0755` stays
+#   "0755" (read as numbers they would come back as "1.1" and "493").
 yaml_load_k8s <- function(text) {
+  # Hold back warnings (such as "out of integer range") until we know
+  # whether the values they are about are kept as text.
+  warns <- list()
+  doc <- withCallingHandlers(yaml_parse_k8s(text), warning = function(w) {
+    warns[[length(warns) + 1L]] <<- w
+    invokeRestart("muffleWarning")
+  })
+  if (is.list(doc) && identical(doc$apiVersion, "v1") &&
+      isTRUE(doc$kind %in% c("ConfigMap", "Secret")) &&
+      (!is.null(doc$data) || !is.null(doc$stringData))) {
+    as_text <- yaml_parse_k8s(text, numbers_as_text = TRUE)
+    for (field in c("data", "stringData")) {
+      if (!is.null(doc[[field]])) doc[[field]] <- as_text[[field]]
+    }
+  } else {
+    for (w in warns) warning(w)
+  }
+  doc
+}
+
+yaml_parse_k8s <- function(text, numbers_as_text = FALSE) {
   mark <- function(x) structure(x, class = "rk8s_yaml_bool")
-  doc <- yaml::yaml.load(text, handlers = list(
-    seq = function(x) as.list(x), "bool#yes" = mark, "bool#no" = mark))
-  unmark_yaml_bools(doc)
+  handlers <- list(seq = function(x) as.list(x), "bool#yes" = mark,
+                   "bool#no" = mark)
+  if (numbers_as_text) {
+    # The yaml package hands these handlers the scalar's text.
+    for (tag in c("int", "int#hex", "int#oct", "int#base60", "float",
+                  "float#fix", "float#exp", "float#base60", "float#nan",
+                  "float#inf", "float#neginf")) {
+      handlers[[tag]] <- function(x) x
+    }
+  }
+  unmark_yaml_bools(yaml::yaml.load(text, handlers = handlers))
 }
 
 unmark_yaml_bools <- function(x) {

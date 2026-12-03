@@ -1,6 +1,8 @@
 # Reconciles with workers > 1 run in other R processes, which load the
 # installed rk8s; skip unless it has this feature.
 skip_without_workers <- function() {
+  # Starts several R worker processes; too heavy for CRAN's machines.
+  skip_on_cran()
   skip_if_not_installed("mirai")
   skip_if_not_installed("callr")
   skip_if_not(callr::r(function() {

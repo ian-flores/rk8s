@@ -406,3 +406,31 @@ test_that("a 409 apply conflict mentions force = TRUE; force sends force=true", 
   kube_apply(f$k, cm, force = TRUE)
   expect_match(last_req(f, "PATCH")$query, "force=true")
 })
+
+test_that("an object from kube_get() can be applied and created again", {
+  api <- local_verbs_api()
+  api$seed("v1", "configmaps", list(apiVersion = "v1", kind = "ConfigMap",
+    metadata = list(name = "c", namespace = "default", resourceVersion = "7",
+                    uid = "u-1", managedFields = list(list(
+                      manager = "kubectl", operation = "Apply", apiVersion = "v1",
+                      fieldsType = "FieldsV1", fieldsV1 = list(a = 1)))),
+    data = list(a = "1")))
+  obj <- kube_get(api$k, "configmap/c")
+  expect_false(is.null(obj$metadata$managedFields))
+  obj$data$a <- "2"
+  kube_apply(api$k, obj)
+  copy <- obj
+  copy$metadata$name <- "c2"
+  kube_create(api$k, copy)
+  bodies <- lapply(Filter(function(r) r$method %in% c("PATCH", "POST"),
+                          api$requests()),
+                   function(r) jsonlite::fromJSON(r$body, simplifyVector = FALSE))
+  expect_length(bodies, 2L)
+  # The API server refuses managedFields in an apply ("must be nil") and a
+  # resourceVersion in a create.
+  expect_null(bodies[[1]]$metadata$managedFields)
+  expect_equal(bodies[[1]]$metadata$resourceVersion, "7")   # kept: a precondition
+  expect_null(bodies[[2]]$metadata$managedFields)
+  expect_null(bodies[[2]]$metadata$resourceVersion)
+  expect_null(bodies[[2]]$metadata$uid)
+})

@@ -47,14 +47,19 @@ pod_port_forward_open <- function(client, namespace, name, ports) {
 
 #' Forward a pod port to a local TCP listener (kubectl-style)
 #'
-#' Stands up a local TCP server bound to `127.0.0.1` in a `callr` child
+#' Stands up a local TCP listener on the loopback interface (`127.0.0.1`
+#' only, like kubectl; other hosts cannot connect) in a `callr` child
 #' process and bridges every accepted connection to a port on a pod. Each
 #' local connection gets its own port-forward WebSocket, so one failed
 #' upstream connection (pod restarting, remote port closed, token rejected)
 #' only drops that local connection: the failure is written to the bridge's
-#' log (`$log()`) and the bridge keeps accepting. Connections are served one
-#' at a time. Returns once the listener is up; the bridge lives until you
-#' call `$close()` (or the bridge object is garbage collected, or R exits).
+#' log (`$log()`) and the bridge keeps accepting. Connections are served
+#' at the same time (a browser's parallel requests work), and each stays
+#' open, however long it is idle, until the local client closes it or the
+#' pod side fails. The listener is a small piece of C code in rk8s, since
+#' R itself can only listen on every interface. Returns once the listener is up; the bridge lives until
+#' you call `$close()` (or the bridge object is garbage collected, or R
+#' exits).
 #' [kube_port_forward()] is the same call on a `Kube` session.
 #'
 #' Before starting the child, the pod is fetched (a missing pod raises the
@@ -108,18 +113,12 @@ pod_port_forward <- function(client, namespace, name, remote_port,
   check_pod_ready(client, namespace, name, what = "port-forward")
   check_subresource_access(client, namespace, name, "portforward")
 
-  # Reserve a free port in this process before handing off, so we can return
-  # it to the caller synchronously. We close it right before the child binds
-  # - small window of TOCTOU which is acceptable for ephemeral dev use.
-  port <- if (local_port == 0L) pick_free_port() else local_port
-  if (local_port != 0L) {
-    fd <- tryCatch(suppressWarnings(serverSocket(port)),
-                   error = function(e) NULL)
-    if (is.null(fd)) {
-      stop("local port ", port, " is already in use; pick another ",
-           "`local_port`, or 0 for a random one.", call. = FALSE)
-    }
-    close.connection(fd)
+  # A port taken by something else is reported here rather than in the
+  # child. With local_port = 0 the child binds a free port itself and
+  # reports it, so there is no window in which another process can take it.
+  if (local_port != 0L && !loopback_port_free(local_port)) {
+    stop("local port ", local_port, " is already in use; pick another ",
+         "`local_port`, or 0 for a random one.", call. = FALSE)
   }
 
   log_path <- tempfile("rk8s-pf-", fileext = ".log")
@@ -127,7 +126,7 @@ pod_port_forward <- function(client, namespace, name, remote_port,
     func = .pod_port_forward_child,
     args = list(cfg_list = config_to_list(cfg), token = cfg$bearer_token(),
                 namespace = namespace, name = name,
-                remote_port = remote_port, local_port = port),
+                remote_port = remote_port, local_port = local_port),
     supervise = TRUE,
     stdout = log_path,
     stderr = "2>&1"
@@ -143,7 +142,34 @@ pod_port_forward <- function(client, namespace, name, remote_port,
   guard <- new.env(parent = emptyenv())
   reg.finalizer(guard, function(e) stop_child(), onexit = TRUE)
 
-  bridge <- structure(
+  # Wait for the child to report its listener (it logs the line once the
+  # port is bound), so the caller can connect immediately. Bail out fast if
+  # the child died.
+  deadline <- Sys.time() + 10
+  want <- if (local_port == 0L) "a free port" else local_port
+  repeat {
+    hit <- grep(" listening on 127\\.0\\.0\\.1:[0-9]+ ", log_tail(log_path, 50),
+                value = TRUE)
+    if (length(hit)) {
+      port <- as.integer(sub("^.* listening on 127\\.0\\.0\\.1:([0-9]+) .*$",
+                             "\\1", hit[1]))
+      break
+    }
+    if (!proc$is_alive()) {
+      stop("port-forward child exited before binding 127.0.0.1:", want,
+           ". Last lines of its log (", log_path, "):\n",
+           paste(log_tail(log_path, 20), collapse = "\n"), call. = FALSE)
+    }
+    if (Sys.time() > deadline) {
+      stop_child()
+      stop("Timed out waiting for local port-forward listener on ", want,
+           ". Last lines of its log (", log_path, "):\n",
+           paste(log_tail(log_path, 20), collapse = "\n"), call. = FALSE)
+    }
+    Sys.sleep(0.05)
+  }
+
+  structure(
     list(
       port = port,
       remote_port = remote_port,
@@ -155,28 +181,6 @@ pod_port_forward <- function(client, namespace, name, remote_port,
     ),
     class = "PortForwardBridge"
   )
-
-  # Wait for the child to report its listener (a line in its log; probing
-  # the port would count as a client and open a pod connection), so the
-  # caller can connect immediately. Bail out fast if the child died.
-  deadline <- Sys.time() + 10
-  repeat {
-    if (any(grepl(" listening on 127.0.0.1:", log_tail(log_path, 50),
-                  fixed = TRUE))) break
-    if (!proc$is_alive()) {
-      stop("port-forward child exited before binding 127.0.0.1:", port,
-           ". Last lines of its log (", log_path, "):\n",
-           paste(log_tail(log_path, 20), collapse = "\n"), call. = FALSE)
-    }
-    if (Sys.time() > deadline) {
-      stop_child()
-      stop("Timed out waiting for local port-forward listener on ", port,
-           ". Last lines of its log (", log_path, "):\n",
-           paste(log_tail(log_path, 20), collapse = "\n"), call. = FALSE)
-    }
-    Sys.sleep(0.05)
-  }
-  bridge
 }
 
 #' Forward a pod port to a local port (session verb)
@@ -288,18 +292,29 @@ log_tail <- function(path, n = 20) {
   utils::tail(lines, n)
 }
 
-# Pick an ephemeral port that's currently free on 127.0.0.1. Tries a few
-# random picks before giving up.
+# Pick an ephemeral port that's currently free, on every interface (for
+# serverSocket() users such as the health server) and on 127.0.0.1. Tries a
+# few random picks before giving up.
 pick_free_port <- function(retries = 50) {
   for (i in seq_len(retries)) {
     p <- sample(49152:65535, 1)
     fd <- tryCatch(serverSocket(p), error = function(e) NULL)
     if (!is.null(fd)) {
       close.connection(fd)
-      return(p)
+      if (loopback_port_free(p)) return(p)
     }
   }
   stop("Could not allocate a local port for port-forward", call. = FALSE)
+}
+
+# Can a listener bind 127.0.0.1:port right now? Binds and releases at once.
+# (serverSocket() binds every interface, and on macOS that succeeds even
+# while another process listens on 127.0.0.1.)
+loopback_port_free <- function(port) {
+  l <- tryCatch(lb_listen(port), rk8s_socket_error = function(e) NULL)
+  if (is.null(l)) return(FALSE)
+  lb_close(l$fd)
+  TRUE
 }
 
 # Runs in the callr child process. callr ships only this function's body
@@ -316,9 +331,13 @@ pf_log <- function(...) {
   message(format(Sys.time(), "%Y-%m-%d %H:%M:%OS3"), " ", ...)
 }
 
-# Binds the local listener and, for each accepted connection, opens a fresh
-# port-forward WebSocket and bridges the two until both sides go quiet. A
-# failed upstream is logged and only that local connection is dropped.
+# Listens on 127.0.0.1 only (src/loopback.c: base R's serverSocket() binds
+# every interface, which would let other hosts reach the pod with the user's
+# credentials) and bridges every accepted connection to the pod over its
+# own port-forward WebSocket. Connections are served at the same time, from
+# one loop. A connection ends when the local client closes it or the pod
+# side fails; an idle one stays open. A failed upstream is logged and only
+# that local connection is dropped.
 pf_child_loop <- function(cfg_list, token, namespace, name, remote_port,
                           local_port) {
   base <- config_from_list(cfg_list)
@@ -342,107 +361,92 @@ pf_child_loop <- function(cfg_list, token, namespace, name, remote_port,
     ApiClient$new(cfg)
   }
 
-  server <- serverSocket(local_port)
-  on.exit(try(close.connection(server), silent = TRUE), add = TRUE)
-  pf_log("listening on 127.0.0.1:", local_port, " -> pod ", namespace, "/",
+  srv <- lb_listen(local_port)
+  on.exit(try(lb_close(srv$fd), silent = TRUE), add = TRUE)
+  pf_log("listening on 127.0.0.1:", srv$port, " -> pod ", namespace, "/",
          name, ":", remote_port)
 
+  conns <- list()
   n <- 0L
   repeat {
-    ready <- tryCatch(socketSelect(list(server), timeout = 1),
-                       error = function(e) NULL)
-    if (is.null(ready) || !isOpen(server)) break
-    if (!isTRUE(ready[[1]])) next
-
-    # Open the accepted connection in non-blocking mode so readBin returns
-    # immediately with whatever the kernel has buffered (even raw(0)). With
-    # blocking=TRUE, R's connection layer adds enough latency between the
-    # buffered data being queued and a subsequent readBin returning it that
-    # the local round trip can stretch into seconds for short HTTP exchanges.
-    local <- tryCatch(
-      socketAccept(server, blocking = FALSE, open = "a+b", timeout = 5),
-      error = function(e) NULL
-    )
-    if (is.null(local)) next
-    n <- n + 1L
-    session <- tryCatch(
-      PodPortForwardSession$new(conn_client(), namespace, name, remote_port,
-                                check_pod = FALSE),
-      error = function(e) {
-        pf_log("connection ", n, ": could not open the upstream stream: ",
-               conditionMessage(e))
-        NULL
-      })
-    if (is.null(session)) {
-      try(close.connection(local), silent = TRUE)
-      next
+    # Wait for a new connection only while there is nothing else to do.
+    fd <- lb_accept(srv$fd, if (length(conns)) 0L else 50L)
+    if (!is.na(fd)) {
+      n <- n + 1L
+      conn <- pf_open_conn(fd, n, conn_client, namespace, name, remote_port)
+      if (!is.null(conn)) conns[[as.character(n)]] <- conn
     }
-    tryCatch(bridge_one(session, remote_port, local), error = function(e) {
-      pf_log("connection ", n, ": ", conditionMessage(e))
-    })
-    err <- session$errors[[1]]
-    if (!is.na(err)) pf_log("connection ", n, ": pod reported: ", err)
-    try(session$close(), silent = TRUE)
+    busy <- FALSE
+    for (id in names(conns)) {
+      step <- tryCatch(pf_step_conn(conns[[id]], remote_port),
+                       error = function(e) {
+                         pf_log("connection ", id, ": ", conditionMessage(e))
+                         "closed"
+                       })
+      if (identical(step, "closed")) {
+        pf_close_conn(conns[[id]])
+        conns[[id]] <- NULL
+      } else if (identical(step, "busy")) {
+        busy <- TRUE
+      }
+    }
+    if (length(conns) && !busy) Sys.sleep(0.002)
   }
 }
 
-bridge_one <- function(session, remote_port, local) {
-  on.exit(try(close.connection(local), silent = TRUE), add = TRUE)
-
-  # Per-connection inbox for pod->local bytes, filled by the session's
-  # on_data callback while pump() runs.
-  inbox <- new.env(parent = emptyenv())
-  inbox$buf <- list()
-  session$on_data(remote_port, function(b) {
-    inbox$buf[[length(inbox$buf) + 1L]] <- b
-  })
-
-  # K8s portforward gives us no per-connection close signal. We can't
-  # reliably tell a fast-but-silent client from a closed peer through the
-  # R/socketSelect interaction either (a successful write seems to leave
-  # the local socket pseudo-readable on macOS, with readBin then returning
-  # 0 - indistinguishable from a real EOF). So we run on dual idle timers:
-  # once both sides have been quiet for `idle_grace`, we close.
-  idle_grace <- 1.5
-  last_local_byte <- Sys.time()
-  last_pod_byte   <- Sys.time()
-
-  while (TRUE) {
-    session$pump(0.02)
-    if (session$is_closed()) return()
-    # The pod side refused or dropped the connection (error channel).
-    if (!is.na(session$errors[[1]])) return()
-
-    if (length(inbox$buf) > 0) {
-      for (chunk in inbox$buf) {
-        ok <- tryCatch({ writeBin(chunk, local); flush(local); TRUE },
-                       error = function(e) FALSE)
-        if (!ok) return()
-      }
-      inbox$buf <- list()
-      last_pod_byte <- Sys.time()
-    }
-
-    # Non-blocking readBin: returns whatever's queued in the kernel right
-    # now (could be 0 bytes, no error). Avoids the multi-second latency we
-    # saw with `socketSelect` + blocking readBin on macOS.
-    chunk <- tryCatch(readBin(local, raw(), n = 65536, size = 1L),
-                      error = function(e) NULL)
-    if (is.null(chunk)) return()
-    if (length(chunk) > 0) {
-      session$write(remote_port, chunk)
-      last_local_byte <- Sys.time()
-    } else {
-      # Tiny sleep to keep this loop from pegging a CPU core when both
-      # halves are quiet.
-      Sys.sleep(0.005)
-    }
-
-    # Both halves have been quiet for `idle_grace` seconds: close.
-    now <- Sys.time()
-    if (now - last_local_byte > idle_grace &&
-          now - last_pod_byte > idle_grace) return()
+# One local connection: its socket, its pod session, and the pod's bytes
+# not yet written to the socket.
+pf_open_conn <- function(fd, n, conn_client, namespace, name, remote_port) {
+  session <- tryCatch(
+    PodPortForwardSession$new(conn_client(), namespace, name, remote_port,
+                              check_pod = FALSE),
+    error = function(e) {
+      pf_log("connection ", n, ": could not open the upstream stream: ",
+             conditionMessage(e))
+      NULL
+    })
+  if (is.null(session)) {
+    try(lb_close(fd), silent = TRUE)
+    return(NULL)
   }
+  conn <- new.env(parent = emptyenv())
+  conn$fd <- fd
+  conn$n <- n
+  conn$session <- session
+  conn$out <- raw(0)
+  session$on_data(remote_port, function(b) conn$out <- c(conn$out, b))
+  conn
+}
+
+# Move bytes both ways without blocking. Returns "closed" when the
+# connection is over, "busy" if bytes moved, "idle" otherwise.
+pf_step_conn <- function(conn, remote_port) {
+  conn$session$pump(0)
+  pod_done <- conn$session$is_closed() || !is.na(conn$session$errors[[1]])
+  moved <- FALSE
+  if (length(conn$out)) {
+    sent <- lb_send(conn$fd, conn$out)
+    if (sent > 0L) {
+      conn$out <- if (sent < length(conn$out)) conn$out[-seq_len(sent)] else raw(0)
+      moved <- TRUE
+    }
+  }
+  # The pod side is gone: close once what it sent has been written.
+  if (pod_done && !length(conn$out)) return("closed")
+  chunk <- lb_recv(conn$fd)
+  if (is.null(chunk)) return("closed")         # the local client closed
+  if (length(chunk)) {
+    conn$session$write(remote_port, chunk)
+    moved <- TRUE
+  }
+  if (moved) "busy" else "idle"
+}
+
+pf_close_conn <- function(conn) {
+  err <- conn$session$errors[[1]]
+  if (!is.na(err)) pf_log("connection ", conn$n, ": pod reported: ", err)
+  try(conn$session$close(), silent = TRUE)
+  try(lb_close(conn$fd), silent = TRUE)
 }
 
 #' Pod port-forward session
@@ -578,7 +582,7 @@ PodPortForwardSession <- R6::R6Class(
     open = function(namespace, name, ports, check_pod) {
       cfg <- private$client$configuration
       path <- sprintf("/api/v1/namespaces/%s/pods/%s/portforward",
-                      namespace, name)
+                      path_segment(namespace, "namespace"), path_segment(name))
       ws_plan(cfg, path)
       if (isTRUE(check_pod)) {
         check_pod_ready(private$client, namespace, name, what = "port-forward")

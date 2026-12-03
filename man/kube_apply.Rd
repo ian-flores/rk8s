@@ -23,7 +23,11 @@ kube_apply(
 
 \item{force}{If \code{TRUE}, take ownership of fields another field manager
 owns (server-side apply \code{force}) instead of failing with a 409
-conflict. Your values win; the other manager loses those fields.}
+conflict. Your values win; the other manager loses those fields.
+An object read with \code{\link[=kube_get]{kube_get()}} can be changed and applied back: its
+\code{metadata$managedFields} (which server-side apply refuses) are dropped.
+Its \code{resourceVersion} is kept, so the apply fails with a 409 conflict if
+the object changed in the meantime; remove it to apply regardless.}
 }
 \value{
 Invisibly, the server's version of the object (class
@@ -45,8 +49,10 @@ more are always sent as arrays.
 
 For a \code{v1} ConfigMap or Secret, every \code{data} and \code{stringData} value is
 converted to a string before sending (\code{TRUE} -> \code{"true"}, \code{3} -> \code{"3"};
-YAML 1.1 \code{yes}/\code{no} read as logicals become \code{"true"}/\code{"false"}). An \code{NA}
-value is an error naming the key.
+YAML 1.1 \code{yes}/\code{no} read as logicals become \code{"true"}/\code{"false"}). In YAML
+manifests, values that look like numbers keep their text exactly (\code{1.10}
+stays \code{"1.10"}, \code{0755} stays \code{"0755"}). An \code{NA} value is an error naming
+the key.
 }
 \examples{
 \dontrun{

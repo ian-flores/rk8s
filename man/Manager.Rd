@@ -160,7 +160,8 @@ namespace: operators usually work cluster-wide, and the RBAC that
 \code{\link[=use_operator]{use_operator()}} writes is a ClusterRole. Pass \code{k$namespace} to
 watch only the session's namespace.}
 
-\item{\code{label_selector}}{Optional label selector for the primary resource.}
+\item{\code{label_selector}}{Optional label selector for the primary resource:
+a string (\code{"app=web"}), a named character vector or a named list.}
 
 \item{\code{resync_seconds}}{If set, requeue every primary object this often,
 even without changes.}

@@ -343,9 +343,7 @@ materialize_pem <- function(path, data, base_dir, suffix) {
     return(path_rel(path, base_dir))
   }
   if (!is.null(data) && nzchar(data)) {
-    tmp <- tempfile("rk8s-", fileext = paste0("-", suffix))
-    writeBin(base64enc::base64decode(data), tmp)
-    return(tmp)
+    return(write_secret_file(base64enc::base64decode(data), suffix))
   }
   NULL
 }

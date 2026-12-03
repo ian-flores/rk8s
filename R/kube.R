@@ -210,7 +210,10 @@ parse_ref <- function(ref) {
          "\"deployment/web\" or \"apps/v1:Deployment\".", call. = FALSE)
   }
   s <- ref
-  if (grepl(":", s, fixed = TRUE)) {
+  # "group/version:Kind[/name]" only when the part before the first ":" is
+  # a group/version: names such as "clusterrole/system:node" have colons too.
+  gv_prefix <- "^([a-z0-9]([-a-z0-9.]*[a-z0-9])?/)?v[0-9]+((alpha|beta)[0-9]+)?:"
+  if (grepl(gv_prefix, s)) {
     # "group/version:Kind" or "group/version:Kind/name"
     gv <- sub(":.*$", "", s)
     rest <- sub("^[^:]*:", "", s)

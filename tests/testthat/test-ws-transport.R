@@ -198,6 +198,7 @@ test_that("PodPortForwardSession round-trips bytes and swallows port headers", {
 })
 
 test_that("pod_port_forward bridges a local TCP port through the WebSocket", {
+  skip_on_cran()   # a bridge child process
   f <- local_fake_kubelet()
   skip_if_not_installed("callr")
   # The bridge runs in a child process that loads the *installed* rk8s.

@@ -375,7 +375,8 @@ PodExecSession <- R6::R6Class(
     open = function(namespace, name, command, container, stdin, stdout,
                     stderr, tty) {
       cfg <- private$client$configuration
-      path <- sprintf("/api/v1/namespaces/%s/pods/%s/exec", namespace, name)
+      path <- sprintf("/api/v1/namespaces/%s/pods/%s/exec",
+                      path_segment(namespace, "namespace"), path_segment(name))
       protocol <- "v5.channel.k8s.io, v4.channel.k8s.io"
       # Configuration problems first (no network), then the pod, then dial.
       ws_plan(cfg, path, protocol = protocol)

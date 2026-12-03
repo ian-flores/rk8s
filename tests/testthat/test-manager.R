@@ -31,6 +31,31 @@ test_that("owner_keys() maps controller ownerReferences to owner keys", {
   expect_length(owner_keys(list(metadata = list(name = "x")), "v1", "Pod"), 0)
 })
 
+test_that("owned objects queue a cluster-scoped owner by its bare name", {
+  obj <- list(metadata = list(name = "cm", namespace = "team-a",
+    ownerReferences = list(list(apiVersion = "example.com/v1", kind = "Widget",
+                                name = "acme", uid = "u", controller = TRUE))))
+  expect_equal(owner_keys(obj, "example.com/v1", "Widget", namespaced = FALSE),
+               "acme")
+  expect_equal(owner_keys(obj, "example.com/v1", "Widget"), "team-a/acme")
+
+  # A controller for a cluster-scoped kind queues the same key from an
+  # owned object's event as from the primary's own events.
+  api <- local_verbs_api()
+  api$seed("example.com/v1", "widgets",
+           list(apiVersion = "example.com/v1", kind = "Widget",
+                metadata = list(name = "acme")))
+  api$seed("v1", "configmaps",
+           list(apiVersion = "v1", kind = "ConfigMap",
+                metadata = list(name = "cm", namespace = "team-a",
+                                ownerReferences = obj$metadata$ownerReferences)))
+  mgr <- Manager$new(api$k)
+  ctl <- mgr$controller("widgets", function(req) NULL, owns = "configmaps")
+  ctl$start()
+  withr::defer(ctl$close())
+  expect_equal(ctl$queue$keys()$ready, "acme")
+})
+
 test_that("reconcile runs for existing objects, then once per change", {
   f <- local_fake_api(pods = c("a", "b"))
   mgr <- fake_manager(f)
@@ -182,6 +207,7 @@ test_that("stop() from inside reconcile ends run()", {
 })
 
 test_that("run(leader_election =) reconciles only while holding the lease", {
+  skip_on_cran()   # a lease renewer child process
   skip_if_not_installed("callr")
   skip_if_not(callr::r(function() {
     requireNamespace("rk8s", quietly = TRUE) &&

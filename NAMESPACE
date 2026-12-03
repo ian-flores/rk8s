@@ -2,6 +2,9 @@
 # The generator appends exports for generated API and model classes to this
 # file; runtime exports are declared below.
 
+# Compiled code (src/loopback.c)
+useDynLib(rk8s, .registration = TRUE)
+
 # Runtime
 export(ApiClient)
 export(Configuration)

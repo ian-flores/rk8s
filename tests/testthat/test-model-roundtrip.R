@@ -78,3 +78,13 @@ test_that("empty objects stay objects", {
   expect_match(out, '"labels":{}', fixed = TRUE)
   expect_equal(as.character(jsonlite::toJSON(V1PodSecurityContext$new()$to_list())), "{}")
 })
+
+test_that("unknown fields keep their explicit nulls on a round trip", {
+  x <- jsonlite::fromJSON(
+    '{"metadata":{"name":"p","newField":{"a":null,"b":1}},"futureTop":null,"spec":{"containers":[{"name":"c","image":"x"}]}}',
+    simplifyVector = FALSE)
+  out <- V1Pod$from_list(x)$to_list()
+  json <- as.character(jsonlite::toJSON(out, auto_unbox = TRUE, null = "null"))
+  expect_match(json, '"newField":{"a":null,"b":1}', fixed = TRUE)
+  expect_match(json, '"futureTop":null', fixed = TRUE)
+})

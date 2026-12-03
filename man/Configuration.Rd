@@ -95,6 +95,8 @@ verification instead of the host in \code{host} (kubeconfig
 \item \href{#method-Configuration-bearer_token}{\code{Configuration$bearer_token()}}
 \item \href{#method-Configuration-client_cert}{\code{Configuration$client_cert()}}
 \item \href{#method-Configuration-refresh_credentials}{\code{Configuration$refresh_credentials()}}
+\item \href{#method-Configuration-format}{\code{Configuration$format()}}
+\item \href{#method-Configuration-print}{\code{Configuration$print()}}
 \item \href{#method-Configuration-clone}{\code{Configuration$clone()}}
 }
 }
@@ -183,6 +185,42 @@ runs the plugin again (called automatically on HTTP 401).
 \if{html}{\out{<div class="r">}}\preformatted{Configuration$refresh_credentials()}\if{html}{\out{</div>}}
 }
 
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-Configuration-format"></a>}}
+\if{latex}{\out{\hypertarget{method-Configuration-format}{}}}
+\subsection{Method \code{format()}}{
+One line per setting. Secrets (tokens, passwords, OIDC
+tokens and client secrets, exec plugin environment values) are
+never shown.
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{Configuration$format(...)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{...}}{Ignored.}
+}
+\if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-Configuration-print"></a>}}
+\if{latex}{\out{\hypertarget{method-Configuration-print}{}}}
+\subsection{Method \code{print()}}{
+Print the summary from \verb{$format()}.
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{Configuration$print(...)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{...}}{Ignored.}
+}
+\if{html}{\out{</div>}}
+}
 }
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Configuration-clone"></a>}}

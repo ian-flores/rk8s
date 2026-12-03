@@ -89,3 +89,59 @@ test_that("DynamicResource$list fetches every page; explicit limit returns one",
   expect_length(one$items, 2)
   expect_equal(one$metadata[["continue"]], "2")
 })
+
+# A raw HTTP server: the first request is read and the connection closed
+# with no answer (as if it dropped after the server acted on it); later
+# requests get a 404 Status.
+local_drop_then_404 <- function(.env = parent.frame()) {
+  skip_if_not_installed("callr")
+  port <- pick_free_port()
+  proc <- callr::r_bg(function(port) {
+    srv <- serverSocket(port)
+    n <- 0L
+    repeat {
+      con <- socketAccept(srv, blocking = TRUE, open = "r+b", timeout = 2)
+      first <- readLines(con, n = 1)
+      if (!length(first)) { close(con); next }   # a readiness probe
+      n <- n + 1L
+      repeat {   # read the rest of the request head
+        l <- readLines(con, n = 1)
+        if (!length(l) || !nzchar(sub("\r$", "", l))) break
+      }
+      if (n > 1L) {
+        body <- '{"kind":"Status","apiVersion":"v1","status":"Failure","reason":"NotFound","code":404,"message":"configmaps \\"c\\" not found"}'
+        writeLines(c("HTTP/1.1 404 Not Found", "Content-Type: application/json",
+                     paste("Content-Length:", nchar(body)), "Connection: close",
+                     "", body), con, sep = "\r\n")
+        flush(con)
+      }
+      close(con)
+    }
+  }, args = list(port = port))
+  withr::defer(proc$kill(), envir = .env)
+  deadline <- Sys.time() + 10
+  while (Sys.time() < deadline &&
+         is.null(tryCatch({ s <- suppressWarnings(socketConnection(
+                              "127.0.0.1", port, open = "r+b", blocking = TRUE, timeout = 1))
+                            close(s); TRUE }, error = function(e) NULL))) {
+    Sys.sleep(0.1)
+  }
+  sprintf("http://127.0.0.1:%d", port)
+}
+
+test_that("a DELETE whose first attempt dropped and whose retry 404s succeeded", {
+  url <- local_drop_then_404()
+  client <- ApiClient$new(Configuration$new(host = url))
+  out <- client$call_api("/api/v1/namespaces/default/configmaps/c", "DELETE")
+  expect_equal(out$status, "Success")
+  expect_match(out$message, "already gone")
+})
+
+test_that("a plain 404 on DELETE is still not found", {
+  url <- local_drop_then_404()
+  client <- ApiClient$new(Configuration$new(host = url, max_retries = 0))
+  # First request: dropped, no retries allowed -> connection error.
+  expect_error(client$call_api("/x", "DELETE"), class = "rk8s_connection_error")
+  expect_error(client$call_api("/api/v1/namespaces/default/configmaps/c", "DELETE"),
+               class = "rk8s_not_found")
+})

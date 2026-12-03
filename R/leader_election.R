@@ -2,8 +2,11 @@
 #'
 #' Acquire-and-renew leader election against a `coordination.k8s.io/v1` Lease
 #' object. At most one caller across a cluster holds the lease at a time;
-#' leadership passes to another caller when the holder stops renewing (within
-#' `lease_duration_seconds`).
+#' leadership passes to another caller when the holder stops renewing: once
+#' the waiting caller has seen the lease unchanged for its
+#' `leaseDurationSeconds`, timed with its own clock (as client-go does), so
+#' clocks that differ between machines cannot hand the lease to a second
+#' leader. A released lease is taken at once.
 #'
 #' Mirrors `kubernetes.leaderelection.LeaderElection` (Python) and
 #' `client-go/tools/leaderelection`.
@@ -99,10 +102,12 @@ run_as_leader <- function(client, lease_name, lease_namespace, identity,
          "lease renewer.", call. = FALSE)
   }
   observed_leader <- NA_character_
+  # When the lease record last changed, by this machine's clock.
+  observed <- new_lease_observer()
 
   lease_path <- sprintf("/apis/coordination.k8s.io/v1/namespaces/%s/leases",
-                         lease_namespace)
-  item_path <- paste0(lease_path, "/", lease_name)
+                         path_segment(lease_namespace, "namespace"))
+  item_path <- paste0(lease_path, "/", path_segment(lease_name))
 
   notify_leader <- function(id) {
     if (!is.na(id) && !identical(observed_leader, id) && !is.null(on_new_leader)) {
@@ -114,7 +119,8 @@ run_as_leader <- function(client, lease_name, lease_namespace, identity,
   # Acquire: block until we hold the lease.
   repeat {
     result <- try_acquire(client, lease_path, item_path, lease_name,
-                           lease_namespace, identity, lease_duration_seconds)
+                           lease_namespace, identity, lease_duration_seconds,
+                           observed)
     notify_leader(result$holder)
     if (identical(result$holder, identity)) break
     wait(jitter_sleep(retry_period_seconds))
@@ -226,7 +232,14 @@ read_renew_stamp <- function(path) {
 leader_renew_loop <- function(cfg_list, item_path, identity, renew_deadline,
                               retry_period, status_file) {
   cfg <- config_from_list(cfg_list)
-  cfg$timeout <- cfg$timeout %||% renew_deadline
+  # Bound each attempt by the retry period, and let this loop do the
+  # retrying: a request that hangs for the session's full timeout (with
+  # retries on top) would outlast the renew deadline, and leadership would
+  # be given up although the server was only slow for a moment.
+  per_try <- max(1, retry_period)
+  cfg$timeout <- min(cfg$timeout %||% Inf, per_try)
+  cfg$connect_timeout <- min(cfg$connect_timeout %||% Inf, per_try)
+  cfg$max_retries <- 0L
   client <- ApiClient$new(cfg)
   last_ok <- as.numeric(Sys.time())
   repeat {
@@ -276,8 +289,15 @@ for_update <- function(obj) {
 
 # ---- internal -------------------------------------------------------------
 
+# Expiry follows client-go: a lease held by someone else counts as expired
+# only once its record (holder, renewTime, ...) has not changed for its
+# leaseDurationSeconds, timed with this machine's clock from when the change
+# was observed (`observed`, from new_lease_observer(), kept across attempts).
+# Comparing the holder's renewTime with the local clock instead would let a
+# candidate whose clock runs fast take a lease that is still being renewed.
 try_acquire <- function(client, lease_path, item_path, name, namespace,
-                         identity, lease_duration_seconds) {
+                         identity, lease_duration_seconds,
+                         observed = new_lease_observer()) {
   now <- micro_time()
   lease <- tryCatch(
     client$call_api(item_path, "GET"),
@@ -315,7 +335,18 @@ try_acquire <- function(client, lease_path, item_path, name, namespace,
   # Lease exists. If it's ours, renew. If it's free or stale, take it.
   holder <- lease$spec$holderIdentity
   free <- is.null(holder) || !nzchar(holder)
-  expired <- free || is_expired(lease$spec$renewTime, lease$spec$leaseDurationSeconds)
+  now_local <- as.numeric(Sys.time())
+  record <- lapply(c("holderIdentity", "renewTime", "acquireTime",
+                     "leaseTransitions", "leaseDurationSeconds"),
+                   function(f) lease$spec[[f]])
+  if (!identical(record, observed$record)) {
+    observed$record <- record
+    observed$time <- now_local
+  }
+  duration <- suppressWarnings(as.numeric(lease$spec$leaseDurationSeconds %||%
+                                            lease_duration_seconds))
+  if (length(duration) != 1L || is.na(duration)) duration <- lease_duration_seconds
+  expired <- free || now_local - observed$time > duration
 
   if (identical(holder, identity) || isTRUE(expired)) {
     new_spec <- lease$spec
@@ -341,12 +372,12 @@ try_acquire <- function(client, lease_path, item_path, name, namespace,
   list(holder = holder, lease = lease)
 }
 
-is_expired <- function(renew_time, duration_seconds) {
-  if (is.null(renew_time) || is.null(duration_seconds)) return(TRUE)
-  rt <- as.POSIXct(sub("\\..*Z$", "Z", renew_time),
-                    format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
-  if (is.na(rt)) return(TRUE)
-  as.numeric(Sys.time()) - as.numeric(rt) > as.numeric(duration_seconds)
+# What try_acquire() last saw of a lease record, and when (local clock).
+new_lease_observer <- function() {
+  obs <- new.env(parent = emptyenv())
+  obs$record <- NULL
+  obs$time <- NA_real_
+  obs
 }
 
 jitter_sleep <- function(base) base * (0.8 + stats::runif(1) * 0.4)

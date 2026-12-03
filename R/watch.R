@@ -86,9 +86,16 @@ Watch <- R6::R6Class(
                 return_on_gone = return_on_gone)
       on.exit(if (self$is_open()) private$finish("stop"), add = TRUE)
       while (self$is_open()) {
+        # The resourceVersion before this batch: poll() has already moved
+        # past every event in it.
+        delivered_rv <- self$resource_version
         for (e in self$poll(0.2)) {
           keep <- if (identical(on_error, "stop")) {
-            callback(e$type, e$object)
+            # On error, resume from the last event delivered, so the
+            # failed event and the rest of the batch are not skipped.
+            withCallingHandlers(callback(e$type, e$object), error = function(err) {
+              self$resource_version <- delivered_rv
+            })
           } else {
             tryCatch(callback(e$type, e$object), error = function(err) {
               warning("watch callback error: ", conditionMessage(err),
@@ -96,6 +103,7 @@ Watch <- R6::R6Class(
               TRUE
             })
           }
+          delivered_rv <- e$resource_version %||% delivered_rv
           if (isFALSE(keep) || self$stop_requested) {
             # Resume from the last event actually delivered, not from the
             # end of the batch.
@@ -118,10 +126,19 @@ Watch <- R6::R6Class(
     #'   closes the watch with `end_reason = "timeout"`.
     #' @param server_timeout Optional `timeoutSeconds` for each connection.
     #'   The server ends the connection after this long and `poll()`
-    #'   reconnects. `NULL` leaves it to the server (usually 30-60 minutes).
+    #'   reconnects; a client-side limit a few seconds later catches a
+    #'   connection that went silently dead. `NULL` leaves it to the server
+    #'   (usually 30-60 minutes).
+    #' @param max_retries How many consecutive transient failures
+    #'   (connection errors, and HTTP 429, 500, 502, 503 or 504 when
+    #'   (re)connecting) to retry, with jittered exponential backoff capped at
+    #'   30 seconds, before raising the error (`rk8s_connection_error`, or
+    #'   the HTTP error such as `rk8s_server_error`). Any event resets the
+    #'   count. Other HTTP errors (401, 403, 404, ...) are raised at once.
     open = function(client, resource_path, query_params = list(),
                     resource_version = NULL, timeout_seconds = NULL,
-                    server_timeout = NULL, return_on_gone = FALSE) {
+                    server_timeout = NULL, return_on_gone = FALSE,
+                    max_retries = 10L) {
       if (self$is_open()) private$finish("stop")
       self$stop_requested <- FALSE
       self$end_reason <- NULL
@@ -130,6 +147,9 @@ Watch <- R6::R6Class(
       private$query <- query_params
       private$return_on_gone <- isTRUE(return_on_gone)
       private$server_timeout <- server_timeout
+      private$max_retries <- max_retries
+      private$attempt <- 0L
+      private$retry_at <- NULL
       private$deadline <- if (is.null(timeout_seconds)) Inf
                           else as.numeric(Sys.time()) + as.numeric(timeout_seconds)
       self$resource_version <- resource_version %||% self$resource_version
@@ -153,6 +173,19 @@ Watch <- R6::R6Class(
         now <- as.numeric(Sys.time())
         if (now >= private$deadline) { private$finish("timeout"); break }
         left <- max(0, max_wait - (now - started))
+        if (!is.null(private$retry_at)) {
+          # Waiting to reconnect after a transient failure.
+          if (now >= private$retry_at) {
+            private$retry_at <- NULL
+            private$connect()
+            if (!self$is_open()) break
+            next
+          }
+          wait <- min(left, private$retry_at - now, private$deadline - now)
+          if (wait <= 0) break
+          Sys.sleep(min(wait, 0.05))
+          next
+        }
         # Let curl move data for up to 50 ms; the data callback appends
         # whatever arrives to private$incoming.
         curl::multi_run(timeout = min(0.05, left, private$deadline - now),
@@ -164,8 +197,20 @@ Watch <- R6::R6Class(
           if (as.numeric(Sys.time()) >= private$deadline) {
             private$finish("timeout"); break
           }
-          private$finish("stop")
-          stop("watch connection failed: ", msg, call. = FALSE)
+          if (private$lived_full_term(msg)) {
+            # The client-side backstop ended a connection that ran its
+            # whole server_timeout: the same as a normal end.
+            private$disconnect()
+            private$connect()
+            if (!self$is_open()) break
+            next
+          }
+          private$retry_later(sprintf("connection failed (%s)", msg), function() {
+            connection_stop(private$client$configuration$host,
+                            paste("watch connection failed:", msg),
+                            timed_out = is_timeout(NULL, msg))
+          })
+          next
         }
         if (isTRUE(private$done)) {
           code <- private$status()
@@ -175,14 +220,27 @@ Watch <- R6::R6Class(
               status_code = code, url = private$url, method = "GET",
               headers = list(`Content-Type` = "application/json"),
               body = private$error_body)
+            if (code %in% c(429L, 500L, 502L, 503L, 504L)) {
+              private$retry_later(sprintf("HTTP %d", code),
+                                  function() api_stop(resp))
+              next
+            }
             private$finish("stop")
             api_stop(resp)
           }
           # The server ended this connection normally; carry on from the
-          # last resourceVersion.
+          # last resourceVersion. One that ended at once without sending
+          # anything is retried after a pause rather than in a tight loop.
+          private$attempt <- 0L
+          quick <- !private$conn_data &&
+            as.numeric(Sys.time()) - private$conn_started < 0.5
           private$disconnect()
           if (as.numeric(Sys.time()) >= private$deadline) {
             private$finish("timeout"); break
+          }
+          if (quick) {
+            private$retry_at <- as.numeric(Sys.time()) + 1
+            next
           }
           private$connect()
           if (!self$is_open()) break
@@ -217,6 +275,12 @@ Watch <- R6::R6Class(
     query = NULL,
     return_on_gone = FALSE,
     server_timeout = NULL,
+    max_retries = 10L,
+    attempt = 0L,       # consecutive transient failures so far
+    retry_at = NULL,    # when to reconnect after one (epoch seconds)
+    conn_started = 0,
+    conn_data = FALSE,  # has the current connection delivered anything?
+    conn_limit = NULL,  # client-side limit of the current connection, s
     deadline = Inf,
     buf = "",
     open_flag = FALSE,
@@ -245,6 +309,7 @@ Watch <- R6::R6Class(
       if (length(per_conn)) {
         q$timeoutSeconds <- max(1L, as.integer(ceiling(min(per_conn))))
       }
+      private$conn_limit <- if (length(per_conn)) min(per_conn) + 5 else NULL
       req <- private$client$call_api(
         resource_path = private$path,
         method = "GET",
@@ -257,10 +322,17 @@ Watch <- R6::R6Class(
       curl::handle_setheaders(h, .list = lapply(
         httr2::req_get_headers(req, redacted = "reveal"), as.character))
       curl::handle_setopt(h, url = req$url)
-      if (is.finite(remaining)) {
-        # Backstop in case the server ignores timeoutSeconds.
-        curl::handle_setopt(h, timeout_ms = as.integer((remaining + 5) * 1000))
+      if (!is.null(private$conn_limit)) {
+        # Backstop in case the server ignores timeoutSeconds, or the
+        # connection died without either side noticing.
+        curl::handle_setopt(h, timeout_ms = as.integer(private$conn_limit * 1000))
       }
+      # Notice a peer that vanished (NAT or load balancer dropped the flow)
+      # on a long, quiet watch.
+      curl::handle_setopt(h, tcp_keepalive = 1L, tcp_keepidle = 30L,
+                          tcp_keepintvl = 15L)
+      private$conn_started <- as.numeric(Sys.time())
+      private$conn_data <- FALSE
       private$pool <- curl::new_pool()
       private$handle <- h
       private$url <- req$url
@@ -293,10 +365,15 @@ Watch <- R6::R6Class(
       if (!length(private$incoming)) return(list())
       chunk <- do.call(c, private$incoming)
       private$incoming <- list()
+      # curl ends every transfer, failed ones too, with an empty chunk.
+      if (!length(chunk)) return(list())
       if (private$status() >= 400) {
         private$error_body <- c(private$error_body, chunk)
         return(list())
       }
+      # Data on a healthy connection: the server is back.
+      private$attempt <- 0L
+      private$conn_data <- TRUE
       private$parse(chunk)
     },
 
@@ -309,7 +386,31 @@ Watch <- R6::R6Class(
       private$incoming <- list()
     },
 
+    # A transient failure: reconnect after a jittered, capped backoff, or
+    # call `raise` once `max_retries` consecutive failures have happened.
+    retry_later = function(reason, raise) {
+      private$disconnect()
+      private$attempt <- private$attempt + 1L
+      if (private$attempt > private$max_retries) {
+        private$finish("stop")
+        raise()
+      }
+      delay <- watch_backoff(private$attempt)
+      message(sprintf("watch on %s: %s; reconnecting in %.1fs (attempt %d)",
+                      private$path, reason, delay, private$attempt))
+      private$retry_at <- as.numeric(Sys.time()) + delay
+      invisible()
+    },
+
+    # Did the current connection fail by running into its client-side
+    # limit, i.e. after living its full term?
+    lived_full_term = function(msg) {
+      !is.null(private$conn_limit) && is_timeout(NULL, msg) &&
+        as.numeric(Sys.time()) - private$conn_started >= private$conn_limit - 0.5
+    },
+
     finish = function(reason) {
+      private$retry_at <- NULL
       private$disconnect()
       private$open_flag <- FALSE
       self$end_reason <- reason
@@ -371,6 +472,12 @@ Watch <- R6::R6Class(
     }
   )
 )
+
+# Delay before reconnecting a watch after `attempt` consecutive transient
+# failures: 0.5s doubling, capped at 30s, with jitter.
+watch_backoff <- function(attempt) {
+  min(30, 0.5 * 2^(attempt - 1)) * stats::runif(1, 0.5, 1)
+}
 
 # Check a user callback up front: a function that can be called with
 # `nargs` positional arguments.

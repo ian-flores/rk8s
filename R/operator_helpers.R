@@ -245,7 +245,8 @@ kube_event <- function(k, obj, reason, message, type = c("Normal", "Warning"),
     reportingInstance = Sys.info()[["nodename"]],
     firstTimestamp = now, lastTimestamp = now, count = 1L
   )
-  k$client$call_api(sprintf("/api/v1/namespaces/%s/events", ns), "POST",
+  k$client$call_api(sprintf("/api/v1/namespaces/%s/events",
+                            path_segment(ns, "namespace")), "POST",
                     body = event, accept = "application/json")
 }
 
@@ -258,8 +259,11 @@ object_item_path <- function(k, obj) {
   info <- k$dynamic$resource(api_version = obj$apiVersion, kind = obj$kind)$info
   if (isTRUE(info$namespaced)) {
     ns <- obj$metadata$namespace %||% k$namespace
-    sprintf("%s/namespaces/%s/%s/%s", info$base_path, ns, info$name, obj$metadata$name)
+    sprintf("%s/namespaces/%s/%s/%s", info$base_path,
+            path_segment(ns, "namespace"), info$name,
+            path_segment(obj$metadata$name))
   } else {
-    sprintf("%s/%s/%s", info$base_path, info$name, obj$metadata$name)
+    sprintf("%s/%s/%s", info$base_path, info$name,
+            path_segment(obj$metadata$name))
   }
 }

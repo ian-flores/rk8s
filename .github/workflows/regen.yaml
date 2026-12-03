@@ -7,6 +7,9 @@ on:
       - 'R/gen_*.R'
       - 'NAMESPACE'
 
+permissions:
+  contents: read
+
 jobs:
   regen:
     runs-on: ubuntu-latest
@@ -23,6 +26,13 @@ jobs:
       - name: Regenerate
         run: Rscript tools/gen/generate.R tools/gen/spec/swagger.json R
       - name: Confirm tree is clean
+        # `git status` also reports generated files that were never
+        # committed (untracked), which `git diff` does not.
         run: |
-          git diff --exit-code -- R/ NAMESPACE tools/gen/names.tsv \
-            || (echo 'Generator output drifted from committed files.'; exit 1)
+          changes=$(git status --porcelain --untracked-files=all -- R NAMESPACE tools/gen)
+          if [ -n "$changes" ]; then
+            echo 'Generator output drifted from committed files:'
+            echo "$changes"
+            git diff --stat -- R NAMESPACE tools/gen
+            exit 1
+          fi

@@ -34,9 +34,17 @@ jobs:
         run: |
           current=$(cat tools/gen/spec/VERSION)
           latest=$(curl -fsSL https://dl.k8s.io/release/stable.txt | sed -E 's/^v([0-9]+\.[0-9]+).*/\1/')
+          # Both come from outside this workflow: accept only "1.<minor>".
+          for v in "$current" "$latest"; do
+            if ! [[ $v =~ ^1\.[0-9]+$ ]]; then
+              echo "unexpected Kubernetes release '$v'" >&2
+              exit 1
+            fi
+          done
           echo "current=$current" >> "$GITHUB_OUTPUT"
           echo "latest=$latest" >> "$GITHUB_OUTPUT"
-          if [ "$current" != "$latest" ]; then
+          # Only ever move forward: a lagging stable.txt must not downgrade.
+          if [ "${latest#1.}" -gt "${current#1.}" ]; then
             echo "newer=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -56,8 +64,10 @@ jobs:
 
       - name: Regenerate from the newer release
         if: steps.cmp.outputs.newer == 'true'
+        env:
+          LATEST: ${{ steps.cmp.outputs.latest }}
         run: |
-          tools/gen/bump-spec.sh "${{ steps.cmp.outputs.latest }}" 2>&1 | tee bump.log
+          tools/gen/bump-spec.sh "$LATEST" 2>&1 | tee bump.log
           Rscript -e 'roxygen2::roxygenise()'
 
       - name: Unit tests against the regenerated classes
@@ -71,12 +81,16 @@ jobs:
 
       - name: Describe the changes
         id: body
+        env:
+          NEWER: ${{ steps.cmp.outputs.newer }}
+          LATEST: ${{ steps.cmp.outputs.latest }}
+          CURRENT: ${{ steps.cmp.outputs.current }}
         run: |
           {
-            if [ "${{ steps.cmp.outputs.newer }}" = "true" ]; then
-              echo "Kubernetes ${{ steps.cmp.outputs.latest }} is out. This regenerates the typed classes from it (they were from ${{ steps.cmp.outputs.current }}); the unit tests passed."
+            if [ "$NEWER" = "true" ]; then
+              echo "Kubernetes $LATEST is out. This regenerates the typed classes from it (they were from $CURRENT); the unit tests passed."
               echo
-              echo "Before merging: add the class changes below to NEWS.md. If the integration job can't start a ${{ steps.cmp.outputs.latest }} cluster, kind needs updating in integration.yaml."
+              echo "Before merging: add the class changes below to NEWS.md. If the integration job can't start a $LATEST cluster, kind needs updating in integration.yaml."
               echo
               echo '```'
               sed -n '/^Generated classes now come from/,$p' bump.log
@@ -86,8 +100,8 @@ jobs:
             cat matrix.log
           } > pr-body.md
           rm -f bump.log matrix.log
-          if [ "${{ steps.cmp.outputs.newer }}" = "true" ]; then
-            echo "title=Generate classes from Kubernetes ${{ steps.cmp.outputs.latest }}" >> "$GITHUB_OUTPUT"
+          if [ "$NEWER" = "true" ]; then
+            echo "title=Generate classes from Kubernetes $LATEST" >> "$GITHUB_OUTPUT"
           else
             echo "title=Update the Kubernetes releases in the integration tests" >> "$GITHUB_OUTPUT"
           fi

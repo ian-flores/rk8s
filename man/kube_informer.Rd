@@ -15,7 +15,8 @@ kube_informer(k, ref, namespace = NULL, label_selector = NULL, ...)
 \item{namespace}{Namespace to watch. \code{NULL} (the default) watches all
 namespaces; it is ignored for cluster-scoped resources.}
 
-\item{label_selector}{Optional label selector, e.g. \code{"app=web"}.}
+\item{label_selector}{Optional label selector: a string (\code{"app=web"}), a
+named character vector or a named list (\code{list(app = "web")}).}
 
 \item{...}{Passed to \code{Informer$new()} (\code{object_from_list}, \code{page_size},
 \code{on_error}).}
