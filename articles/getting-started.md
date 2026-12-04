@@ -2,10 +2,10 @@
 
 This guide walks through the parts of rk8s you’ll use most: connecting,
 the verbs, watches and informers, exec and port-forward, leader
-election, and the generated API underneath. None of the code runs when
-the vignette is built, since it needs a cluster. The examples assume a
-pod called `nginx-abc` and, once you get to the apply section, a
-Deployment called `nginx`.
+election, controllers, and the generated API underneath. None of the
+code runs when the vignette is built, since it needs a cluster. The
+examples assume a pod called `nginx-abc` and, once you get to the apply
+section, a Deployment called `nginx`.
 
 ## Installing
 
@@ -309,7 +309,10 @@ pods$list()
 
 An error in a handler stops the informer and is raised from `$run()`;
 `kube_informer(..., on_error = "warn")` turns it into a warning instead.
-`Informer$new()` takes a raw collection path if you need one.
+`Informer$new()` takes a raw collection path if you need one. The pieces
+underneath, `Watch`, `Lister` and `WorkQueue`, are exported too, for a
+loop of your own; a `Manager` (see [Controllers](#controllers)) puts
+them together for you.
 
 ## Exec and port-forward
 
@@ -356,7 +359,11 @@ fwd$close()
 The bridge runs in a background R process (via `callr`). Each local
 connection opens its own WebSocket to the pod, so one that fails, for
 instance while the pod restarts, is logged and the bridge keeps
-accepting.
+accepting. To speak the port-forward protocol yourself, without a local
+port,
+[`pod_port_forward_open()`](https://ian-flores.github.io/rk8s/reference/pod_port_forward_open.md)
+returns a `PodPortForwardSession`: send bytes with `write(port, bytes)`
+and receive them with `on_data(port, fn)`.
 
 [`kube_exec()`](https://ian-flores.github.io/rk8s/reference/kube_exec.md)
 and
@@ -441,6 +448,63 @@ catches it, releases the lease and calls `on_stopped_leading`. Call
 keeps two replicas from acting as leader at the same time. If you’d
 rather test than be interrupted, `leader$is_leader()` returns `TRUE` or
 `FALSE`.
+
+## Controllers
+
+A `Manager` combines the parts above. It keeps an informer per resource,
+queues each object that changes, and calls your reconcile function with
+its name. The function reads the object and makes the cluster match it:
+
+``` r
+
+reconcile <- function(req, k) {
+  site <- kube_get(k, "example.com/v1:Site", req$name,
+                   namespace = req$namespace, missing_ok = TRUE)
+  if (is.null(site)) return(NULL)            # deleted: nothing to do
+
+  config <- list(apiVersion = "v1", kind = "ConfigMap",
+                 metadata = list(name = paste0(req$name, "-spec")),
+                 data = list(domain = site$spec$domain))
+  kube_apply(k, set_owner(config, site), force = TRUE)
+  kube_patch_status(k, site, list(observedGeneration = site$metadata$generation))
+  kube_event(k, site, "Reconciled", "ConfigMap up to date")
+  NULL
+}
+
+mgr <- Manager$new(k)
+mgr$controller("example.com/v1:Site", owns = "configmaps",
+               reconcile = reconcile)
+mgr$run(stop_seconds = 60)
+```
+
+- [`set_owner()`](https://ian-flores.github.io/rk8s/reference/set_owner.md)
+  makes the ConfigMap belong to the `Site`: it is deleted with the
+  `Site`, and because the controller `owns` ConfigMaps, a change to it
+  reconciles the `Site` again.
+- Return `NULL` when the object is as it should be,
+  [`requeue()`](https://ian-flores.github.io/rk8s/reference/requeue.md)
+  to try again with backoff, or `requeue_after(300)` to look again in
+  five minutes. An error is logged and retried.
+- [`add_finalizer()`](https://ian-flores.github.io/rk8s/reference/finalizers.md),
+  [`is_deleting()`](https://ian-flores.github.io/rk8s/reference/finalizers.md)
+  and
+  [`remove_finalizer()`](https://ian-flores.github.io/rk8s/reference/finalizers.md)
+  let you clean up things outside the cluster before an object goes
+  away.
+- `mgr$controller(workers = 4)` runs up to four reconciles at once, in
+  `mirai` workers.
+- `mgr$run(leader_election = "site-operator", health_port = 8081L)`
+  holds a Lease so only one replica works, and answers `/healthz` and
+  `/readyz` for the pod’s probes.
+- `mgr$step()` runs one pass at a time, which helps when debugging a
+  reconcile.
+
+[`use_operator()`](https://ian-flores.github.io/rk8s/reference/use_operator.md)
+writes a whole project around this: the controller, a CRD, RBAC, a
+Dockerfile and a Deployment.
+[`vignette("operators")`](https://ian-flores.github.io/rk8s/articles/operators.md)
+walks through it, from an empty directory to replicas running in a
+cluster.
 
 ## Errors
 
@@ -543,6 +607,26 @@ dep <- V1Deployment$new(
         V1Container$new(name = "nginx", image = "nginx:1.25"))))))
 AppsV1Api$new(k$client)$create_namespaced_deployment(
   namespace = "default", body = dep)
+```
+
+Between the verbs and the typed classes sits `DynamicClient`, which the
+verbs use themselves (`k$dynamic`). It reaches any resource, custom ones
+included, without generated classes:
+
+``` r
+
+foos <- k$dynamic$resource("example.com/v1", "Foo")
+foos$list(namespace = "default")
+foos$get("my-foo", namespace = "default")
+```
+
+A few smaller helpers:
+
+``` r
+
+parse_quantity(c("100m", "256Mi", "1.5Gi"))   # 0.1, 268435456, 1610612736
+client <- new_client_from_config(context = "my-dev")   # an ApiClient
+create_from_yaml(client, yaml_file = "manifest.yaml")  # create each document
 ```
 
 ## Regenerating for a newer Kubernetes

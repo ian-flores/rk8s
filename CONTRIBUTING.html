@@ -73,20 +73,21 @@
 <div class="section level2">
 <h2 id="running-tests">Running tests<a class="anchor" aria-label="anchor" href="#running-tests"></a></h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="ex">R</span> <span class="at">-e</span> <span class="st">'testthat::test_dir("tests/testthat")'</span></span></code></pre></div>
-<p>Tests never touch a real cluster; they hit in-memory wiring only.</p>
+<p>Tests never touch a real cluster; they run against fake API servers. The integration tests in <code>tests/integration/</code> need a cluster you don’t mind writing to (kind works):</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="va">RK8S_E2E</span><span class="op">=</span>1 <span class="ex">Rscript</span> tests/integration/run.R</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="regenerating-from-a-newer-kubernetes-openapi-spec">Regenerating from a newer Kubernetes OpenAPI spec<a class="anchor" aria-label="anchor" href="#regenerating-from-a-newer-kubernetes-openapi-spec"></a></h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-L</span> <span class="at">-o</span> tools/gen/spec/swagger.json <span class="dt">\</span></span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.31/api/openapi-spec/swagger.json</span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="ex">Rscript</span> tools/gen/generate.R tools/gen/spec/swagger.json R</span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="ex">R</span> CMD build <span class="at">--no-build-vignettes</span> <span class="at">--no-manual</span> .</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-L</span> <span class="at">-o</span> tools/gen/spec/swagger.json <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.31/api/openapi-spec/swagger.json</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="ex">Rscript</span> tools/gen/generate.R tools/gen/spec/swagger.json R</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="ex">R</span> CMD build <span class="at">--no-build-vignettes</span> <span class="at">--no-manual</span> .</span></code></pre></div>
 <p>Commit both <code>tools/gen/spec/swagger.json</code> and the regenerated <code>R/gen_*.R</code> / <code>NAMESPACE</code> in the same commit so reviewers can tell what changed upstream.</p>
 </div>
 <div class="section level2">
 <h2 id="regenerating-man-pages">Regenerating man pages<a class="anchor" aria-label="anchor" href="#regenerating-man-pages"></a></h2>
 <p>We use roxygen2 with the <code>rd</code> roclet only — NAMESPACE is <strong>not</strong> regenerated from roxygen tags (it’s generator-managed). Run:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">roxygen2</span><span class="fu">::</span><span class="fu">roxygenise</span><span class="op">(</span><span class="st">"."</span>, roclets <span class="op">=</span> <span class="st">"rd"</span>, clean <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">

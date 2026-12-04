@@ -371,6 +371,10 @@ token. When developing locally with a kubeconfig, it uses whatever your
 <code>kubectl</code> uses.</li>
 <li>One <code>Manager</code> can run several controllers; call
 <code>mgr$controller()</code> once for each resource type.</li>
+<li>If a reconcile never runs, look for 403s in the operator’s log (add
+the resource to <code>deploy/rbac.yaml</code>), and check which replica
+holds the lease:
+<code>kubectl get lease site-operator -o yaml</code>.</li>
 </ul>
 </div>
 <div class="section level2">

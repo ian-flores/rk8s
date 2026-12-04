@@ -36,7 +36,13 @@ R CMD INSTALL rk8s_*.tar.gz
 R -e 'testthat::test_dir("tests/testthat")'
 ```
 
-Tests never touch a real cluster; they hit in-memory wiring only.
+Tests never touch a real cluster; they run against fake API servers. The
+integration tests in `tests/integration/` need a cluster you don’t mind
+writing to (kind works):
+
+``` sh
+RK8S_E2E=1 Rscript tests/integration/run.R
+```
 
 ## Regenerating from a newer Kubernetes OpenAPI spec
 

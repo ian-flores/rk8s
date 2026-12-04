@@ -291,6 +291,9 @@ manager simply retries with fresh data.
   your `kubectl` uses.
 - One `Manager` can run several controllers; call `mgr$controller()`
   once for each resource type.
+- If a reconcile never runs, look for 403s in the operator’s log (add
+  the resource to `deploy/rbac.yaml`), and check which replica holds the
+  lease: `kubectl get lease site-operator -o yaml`.
 
 ## Running reconciles in parallel
 
