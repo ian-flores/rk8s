@@ -1,55 +1,28 @@
 # V1NetworkPolicyPort
 
-V1NetworkPolicyPort
-
-V1NetworkPolicyPort
-
-## Details
-
 NetworkPolicyPort describes a port to allow traffic on
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1NetworkPolicyPort$new()`](#method-V1NetworkPolicyPort-new)
-
-- [`V1NetworkPolicyPort$to_list()`](#method-V1NetworkPolicyPort-to_list)
-
-- [`V1NetworkPolicyPort$clone()`](#method-V1NetworkPolicyPort-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NetworkPolicyPort$new(end_port = NULL, port = NULL, protocol = NULL)
+    x <- V1NetworkPolicyPort$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `end_port`:
 
-#### Usage
+  Integer.
 
-    V1NetworkPolicyPort$to_list()
+- `port`:
 
-------------------------------------------------------------------------
+  [IntOrString](https://ian-flores.github.io/rk8s/reference/IntOrString.md).
 
-### Method `clone()`
+- `protocol`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NetworkPolicyPort$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

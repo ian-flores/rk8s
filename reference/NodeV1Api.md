@@ -1,535 +1,112 @@
 # NodeV1Api
 
-NodeV1Api
+Typed client for the `NodeV1` operations of the Kubernetes API.
 
-NodeV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`NodeV1\` surface. See generated
-methods for available operations.
+    api <- NodeV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`NodeV1Api$new()`](#method-NodeV1Api-new)
+Get available resources
 
-- [`NodeV1Api$get_api_resources()`](#method-NodeV1Api-get_api_resources)
 
-- [`NodeV1Api$list_runtime_class()`](#method-NodeV1Api-list_runtime_class)
+    api$get_api_resources()
 
-- [`NodeV1Api$create_runtime_class()`](#method-NodeV1Api-create_runtime_class)
+### list_runtime_class()
 
-- [`NodeV1Api$delete_collection_runtime_class()`](#method-NodeV1Api-delete_collection_runtime_class)
+List or watch objects of kind RuntimeClass
 
-- [`NodeV1Api$read_runtime_class()`](#method-NodeV1Api-read_runtime_class)
 
-- [`NodeV1Api$replace_runtime_class()`](#method-NodeV1Api-replace_runtime_class)
+    api$list_runtime_class(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- [`NodeV1Api$patch_runtime_class()`](#method-NodeV1Api-patch_runtime_class)
+### create_runtime_class()
 
-- [`NodeV1Api$delete_runtime_class()`](#method-NodeV1Api-delete_runtime_class)
+Create a RuntimeClass
 
-- [`NodeV1Api$watch_runtime_class_list()`](#method-NodeV1Api-watch_runtime_class_list)
 
-- [`NodeV1Api$watch_runtime_class()`](#method-NodeV1Api-watch_runtime_class)
+    api$create_runtime_class(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`NodeV1Api$clone()`](#method-NodeV1Api-clone)
+### delete_collection_runtime_class()
 
-------------------------------------------------------------------------
+Delete collection of RuntimeClass
 
-### Method `new()`
 
-#### Usage
+    api$delete_collection_runtime_class(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-    NodeV1Api$new(api_client = ApiClient$new())
+### read_runtime_class()
 
-#### Arguments
+Read the specified RuntimeClass
 
-- `api_client`:
 
-  An \[ApiClient\]. getNodeV1APIResources get available resources
-  listNodeV1RuntimeClass list or watch objects of kind RuntimeClass
+    api$read_runtime_class(name, pretty = NULL)
 
-------------------------------------------------------------------------
+### replace_runtime_class()
 
-### Method `get_api_resources()`
+Replace the specified RuntimeClass
 
-#### Usage
 
-    NodeV1Api$get_api_resources()
+    api$replace_runtime_class(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-------------------------------------------------------------------------
+### patch_runtime_class()
 
-### Method `list_runtime_class()`
+Partially update the specified RuntimeClass
 
-#### Usage
 
-    NodeV1Api$list_runtime_class(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+    api$patch_runtime_class(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-#### Arguments
+### delete_runtime_class()
 
-- `pretty`:
+Delete a RuntimeClass
 
-  = NULL
 
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createNodeV1RuntimeClass create a RuntimeClass
-
-------------------------------------------------------------------------
-
-### Method `create_runtime_class()`
-
-#### Usage
-
-    NodeV1Api$create_runtime_class(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteNodeV1CollectionRuntimeClass delete collection of
-  RuntimeClass
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_runtime_class()`
-
-#### Usage
-
-    NodeV1Api$delete_collection_runtime_class(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_runtime_class(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### watch_runtime_class_list()
 
-- `pretty`:
+Watch individual changes to a list of RuntimeClass. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `continue`:
+    api$watch_runtime_class_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_runtime_class()
 
-- `dry_run`:
+Watch changes to an object of kind RuntimeClass. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readNodeV1RuntimeClass read the specified RuntimeClass
-
-------------------------------------------------------------------------
-
-### Method `read_runtime_class()`
-
-#### Usage
-
-    NodeV1Api$read_runtime_class(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceNodeV1RuntimeClass replace the specified RuntimeClass
-
-------------------------------------------------------------------------
-
-### Method `replace_runtime_class()`
-
-#### Usage
-
-    NodeV1Api$replace_runtime_class(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchNodeV1RuntimeClass partially update the specified
-  RuntimeClass
-
-------------------------------------------------------------------------
-
-### Method `patch_runtime_class()`
-
-#### Usage
-
-    NodeV1Api$patch_runtime_class(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteNodeV1RuntimeClass delete a
-  RuntimeClass
-
-------------------------------------------------------------------------
-
-### Method `delete_runtime_class()`
-
-#### Usage
-
-    NodeV1Api$delete_runtime_class(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL watchNodeV1RuntimeClassList watch individual changes to a list
-  of RuntimeClass. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_runtime_class_list()`
-
-#### Usage
-
-    NodeV1Api$watch_runtime_class_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchNodeV1RuntimeClass watch changes to an object of kind
-  RuntimeClass. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_runtime_class()`
-
-#### Usage
-
-    NodeV1Api$watch_runtime_class(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    NodeV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_runtime_class(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)

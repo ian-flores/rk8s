@@ -1,62 +1,38 @@
 # V1DaemonSetCondition
 
-V1DaemonSetCondition
-
-V1DaemonSetCondition
-
-## Details
-
 DaemonSetCondition describes the state of a DaemonSet at a certain
 point.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1DaemonSetCondition$new()`](#method-V1DaemonSetCondition-new)
+    V1DaemonSetCondition$new(last_transition_time = NULL, message = NULL,
+      reason = NULL, status = NULL, type = NULL)
+    x <- V1DaemonSetCondition$from_list(list(...))
+    x$to_list()
 
-- [`V1DaemonSetCondition$to_list()`](#method-V1DaemonSetCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1DaemonSetCondition$clone()`](#method-V1DaemonSetCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V1DaemonSetCondition$new(
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `reason`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `status`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `type`:
 
-    V1DaemonSetCondition$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1DaemonSetCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

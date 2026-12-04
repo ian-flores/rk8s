@@ -2,8 +2,11 @@
 
 Acquire-and-renew leader election against a `coordination.k8s.io/v1`
 Lease object. At most one caller across a cluster holds the lease at a
-time; leadership passes to another caller when the holder stops renewing
-(within `lease_duration_seconds`).
+time; leadership passes to another caller when the holder stops
+renewing: once the waiting caller has seen the lease unchanged for its
+`leaseDurationSeconds`, timed with its own clock (as client-go does), so
+clocks that differ between machines cannot hand the lease to a second
+leader. A released lease is taken at once.
 
 ## Usage
 

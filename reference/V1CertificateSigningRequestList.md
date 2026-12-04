@@ -1,61 +1,36 @@
 # V1CertificateSigningRequestList
 
-V1CertificateSigningRequestList
-
-V1CertificateSigningRequestList
-
-## Details
-
 CertificateSigningRequestList is a collection of
 CertificateSigningRequest objects
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CertificateSigningRequestList$new()`](#method-V1CertificateSigningRequestList-new)
+    V1CertificateSigningRequestList$new(api_version = NULL, items = NULL,
+      kind = NULL, metadata = NULL)
+    x <- V1CertificateSigningRequestList$from_list(list(...))
+    x$to_list()
 
-- [`V1CertificateSigningRequestList$to_list()`](#method-V1CertificateSigningRequestList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CertificateSigningRequestList$clone()`](#method-V1CertificateSigningRequestList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1CertificateSigningRequest](https://ian-flores.github.io/rk8s/reference/V1CertificateSigningRequest.md).
+  Required.
 
-    V1CertificateSigningRequestList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1CertificateSigningRequestList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CertificateSigningRequestList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

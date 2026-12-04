@@ -1,65 +1,54 @@
 # V1CronJobSpec
 
-V1CronJobSpec
-
-V1CronJobSpec
-
-## Details
-
 CronJobSpec describes how the job execution will look like and when it
 will actually run.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CronJobSpec$new()`](#method-V1CronJobSpec-new)
+    V1CronJobSpec$new(concurrency_policy = NULL,
+      failed_jobs_history_limit = NULL, job_template = NULL,
+      schedule = NULL, starting_deadline_seconds = NULL,
+      successful_jobs_history_limit = NULL, suspend = NULL,
+      time_zone = NULL)
+    x <- V1CronJobSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1CronJobSpec$to_list()`](#method-V1CronJobSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CronJobSpec$clone()`](#method-V1CronJobSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `concurrency_policy`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `failed_jobs_history_limit`:
 
-#### Usage
+  Integer.
 
-    V1CronJobSpec$new(
-      concurrency_policy = NULL,
-      failed_jobs_history_limit = NULL,
-      job_template = NULL,
-      schedule = NULL,
-      starting_deadline_seconds = NULL,
-      successful_jobs_history_limit = NULL,
-      suspend = NULL,
-      time_zone = NULL
-    )
+- `job_template`:
 
-------------------------------------------------------------------------
+  [V1JobTemplateSpec](https://ian-flores.github.io/rk8s/reference/V1JobTemplateSpec.md).
+  Required.
 
-### Method `to_list()`
+- `schedule`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `starting_deadline_seconds`:
 
-    V1CronJobSpec$to_list()
+  Integer.
 
-------------------------------------------------------------------------
+- `successful_jobs_history_limit`:
 
-### Method `clone()`
+  Integer.
 
-The objects of this class are cloneable with this method.
+- `suspend`:
 
-#### Usage
+  Logical.
 
-    V1CronJobSpec$clone(deep = FALSE)
+- `time_zone`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

@@ -1,55 +1,24 @@
 # V1IngressBackend
 
-V1IngressBackend
-
-V1IngressBackend
-
-## Details
-
 IngressBackend describes all endpoints for a given service and port.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1IngressBackend$new()`](#method-V1IngressBackend-new)
-
-- [`V1IngressBackend$to_list()`](#method-V1IngressBackend-to_list)
-
-- [`V1IngressBackend$clone()`](#method-V1IngressBackend-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1IngressBackend$new(resource = NULL, service = NULL)
+    x <- V1IngressBackend$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `resource`:
 
-#### Usage
+  [V1TypedLocalObjectReference](https://ian-flores.github.io/rk8s/reference/V1TypedLocalObjectReference.md).
 
-    V1IngressBackend$to_list()
+- `service`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressBackend$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1IngressServiceBackend](https://ian-flores.github.io/rk8s/reference/V1IngressServiceBackend.md).

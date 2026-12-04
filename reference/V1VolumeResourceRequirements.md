@@ -1,56 +1,31 @@
 # V1VolumeResourceRequirements
 
-V1VolumeResourceRequirements
-
-V1VolumeResourceRequirements
-
-## Details
-
 VolumeResourceRequirements describes the storage resource requirements
 for a volume.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1VolumeResourceRequirements$new()`](#method-V1VolumeResourceRequirements-new)
+## Constructor
 
-- [`V1VolumeResourceRequirements$to_list()`](#method-V1VolumeResourceRequirements-to_list)
-
-- [`V1VolumeResourceRequirements$clone()`](#method-V1VolumeResourceRequirements-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1VolumeResourceRequirements$new(limits = NULL, requests = NULL)
+    x <- V1VolumeResourceRequirements$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `limits`:
 
-#### Usage
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-    V1VolumeResourceRequirements$to_list()
+- `requests`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1VolumeResourceRequirements$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).

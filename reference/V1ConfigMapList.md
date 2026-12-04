@@ -1,60 +1,35 @@
 # V1ConfigMapList
 
-V1ConfigMapList
-
-V1ConfigMapList
-
-## Details
-
 ConfigMapList is a resource containing a list of ConfigMap objects.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ConfigMapList$new()`](#method-V1ConfigMapList-new)
+    V1ConfigMapList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1ConfigMapList$from_list(list(...))
+    x$to_list()
 
-- [`V1ConfigMapList$to_list()`](#method-V1ConfigMapList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ConfigMapList$clone()`](#method-V1ConfigMapList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1ConfigMap](https://ian-flores.github.io/rk8s/reference/V1ConfigMap.md).
+  Required.
 
-    V1ConfigMapList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ConfigMapList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ConfigMapList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

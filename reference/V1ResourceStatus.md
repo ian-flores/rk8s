@@ -1,55 +1,30 @@
 # V1ResourceStatus
 
-V1ResourceStatus
-
-V1ResourceStatus
+ResourceStatus represents the status of a single resource allocated to a
+Pod.
 
 ## Details
 
-(no description)
+Added in Kubernetes 1.31; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ResourceStatus$new()`](#method-V1ResourceStatus-new)
-
-- [`V1ResourceStatus$to_list()`](#method-V1ResourceStatus-to_list)
-
-- [`V1ResourceStatus$clone()`](#method-V1ResourceStatus-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ResourceStatus$new(name = NULL, resources = NULL)
+    x <- V1ResourceStatus$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V1ResourceStatus$to_list()
+- `resources`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ResourceStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1ResourceHealth](https://ian-flores.github.io/rk8s/reference/V1ResourceHealth.md).

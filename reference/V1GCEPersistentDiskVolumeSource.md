@@ -1,65 +1,40 @@
 # V1GCEPersistentDiskVolumeSource
 
-V1GCEPersistentDiskVolumeSource
-
-V1GCEPersistentDiskVolumeSource
+Represents a Persistent Disk resource in Google Compute Engine.
 
 ## Details
-
-Represents a Persistent Disk resource in Google Compute Engine.
 
 A GCE PD must exist before mounting to a container. The disk must also
 be in the same GCE project and zone as the kubelet. A GCE PD can only be
 mounted as read/write once or read-only many times. GCE PDs support
 ownership management and SELinux relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1GCEPersistentDiskVolumeSource$new()`](#method-V1GCEPersistentDiskVolumeSource-new)
+    V1GCEPersistentDiskVolumeSource$new(fs_type = NULL, partition = NULL,
+      pd_name = NULL, read_only = NULL)
+    x <- V1GCEPersistentDiskVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1GCEPersistentDiskVolumeSource$to_list()`](#method-V1GCEPersistentDiskVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1GCEPersistentDiskVolumeSource$clone()`](#method-V1GCEPersistentDiskVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `fs_type`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `partition`:
 
-#### Usage
+  Integer.
 
-    V1GCEPersistentDiskVolumeSource$new(
-      fs_type = NULL,
-      partition = NULL,
-      pd_name = NULL,
-      read_only = NULL
-    )
+- `pd_name`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `read_only`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1GCEPersistentDiskVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1GCEPersistentDiskVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

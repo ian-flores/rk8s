@@ -1,60 +1,33 @@
 # V1VolumeAttachmentStatus
 
-V1VolumeAttachmentStatus
-
-V1VolumeAttachmentStatus
-
-## Details
-
 VolumeAttachmentStatus is the status of a VolumeAttachment request.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1VolumeAttachmentStatus$new()`](#method-V1VolumeAttachmentStatus-new)
+    V1VolumeAttachmentStatus$new(attach_error = NULL, attached = NULL,
+      attachment_metadata = NULL, detach_error = NULL)
+    x <- V1VolumeAttachmentStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1VolumeAttachmentStatus$to_list()`](#method-V1VolumeAttachmentStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1VolumeAttachmentStatus$clone()`](#method-V1VolumeAttachmentStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `attach_error`:
 
-### Method `new()`
+  [V1VolumeError](https://ian-flores.github.io/rk8s/reference/V1VolumeError.md).
 
-Construct.
+- `attached`:
 
-#### Usage
+  Logical. Required.
 
-    V1VolumeAttachmentStatus$new(
-      attach_error = NULL,
-      attached = NULL,
-      attachment_metadata = NULL,
-      detach_error = NULL
-    )
+- `attachment_metadata`:
 
-------------------------------------------------------------------------
+  Named list of strings.
 
-### Method `to_list()`
+- `detach_error`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1VolumeAttachmentStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1VolumeAttachmentStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1VolumeError](https://ian-flores.github.io/rk8s/reference/V1VolumeError.md).

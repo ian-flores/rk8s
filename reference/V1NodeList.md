@@ -1,56 +1,36 @@
 # V1NodeList
 
-V1NodeList
-
-V1NodeList
-
-## Details
-
 NodeList is the whole list of all Nodes which have been registered with
 master.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1NodeList$new()`](#method-V1NodeList-new)
+    V1NodeList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1NodeList$from_list(list(...))
+    x$to_list()
 
-- [`V1NodeList$to_list()`](#method-V1NodeList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1NodeList$clone()`](#method-V1NodeList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1Node](https://ian-flores.github.io/rk8s/reference/V1Node.md).
+  Required.
 
-    V1NodeList$new(api_version = NULL, items = NULL, kind = NULL, metadata = NULL)
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1NodeList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NodeList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

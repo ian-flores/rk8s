@@ -1,13 +1,9 @@
 # V1FieldsV1
 
-V1FieldsV1
-
-V1FieldsV1
-
-## Details
-
 FieldsV1 stores a set of fields in a data structure like a Trie, in JSON
 format.
+
+## Details
 
 Each key is either a '.' representing the field itself, and will always
 map to an empty set, or a string representing a sub-field or item. The
@@ -21,60 +17,19 @@ that key represents is part of the set.
 
 The exact format is defined in sigs.k8s.io/structured-merge-diff
 
-## Public fields
+## Constructor
 
-- `value`:
-
-  Underlying scalar / unstructured value.
-
-## Methods
-
-### Public methods
-
-- [`V1FieldsV1$new()`](#method-V1FieldsV1-new)
-
-- [`V1FieldsV1$to_list()`](#method-V1FieldsV1-to_list)
-
-- [`V1FieldsV1$clone()`](#method-V1FieldsV1-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1FieldsV1$new(value = NULL)
+    x <- V1FieldsV1$from_list(list(...))
+    x$to_list()
 
-#### Arguments
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
+
+## Fields
 
 - `value`:
 
-  The underlying value.
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Return the underlying value (no key wrapping).
-
-#### Usage
-
-    V1FieldsV1$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1FieldsV1$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  The value as sent on the wire (a string, number or list).

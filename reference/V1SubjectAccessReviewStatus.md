@@ -1,60 +1,33 @@
 # V1SubjectAccessReviewStatus
 
-V1SubjectAccessReviewStatus
-
-V1SubjectAccessReviewStatus
-
-## Details
-
 SubjectAccessReviewStatus
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1SubjectAccessReviewStatus$new()`](#method-V1SubjectAccessReviewStatus-new)
+    V1SubjectAccessReviewStatus$new(allowed = NULL, denied = NULL,
+      evaluation_error = NULL, reason = NULL)
+    x <- V1SubjectAccessReviewStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1SubjectAccessReviewStatus$to_list()`](#method-V1SubjectAccessReviewStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1SubjectAccessReviewStatus$clone()`](#method-V1SubjectAccessReviewStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `allowed`:
 
-### Method `new()`
+  Logical. Required.
 
-Construct.
+- `denied`:
 
-#### Usage
+  Logical.
 
-    V1SubjectAccessReviewStatus$new(
-      allowed = NULL,
-      denied = NULL,
-      evaluation_error = NULL,
-      reason = NULL
-    )
+- `evaluation_error`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `reason`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1SubjectAccessReviewStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SubjectAccessReviewStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

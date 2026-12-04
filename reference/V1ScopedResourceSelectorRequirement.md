@@ -1,61 +1,31 @@
 # V1ScopedResourceSelectorRequirement
 
-V1ScopedResourceSelectorRequirement
-
-V1ScopedResourceSelectorRequirement
-
-## Details
-
 A scoped-resource selector requirement is a selector that contains
 values, a scope name, and an operator that relates the scope name and
 values.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ScopedResourceSelectorRequirement$new()`](#method-V1ScopedResourceSelectorRequirement-new)
+    V1ScopedResourceSelectorRequirement$new(operator = NULL,
+      scope_name = NULL, values = NULL)
+    x <- V1ScopedResourceSelectorRequirement$from_list(list(...))
+    x$to_list()
 
-- [`V1ScopedResourceSelectorRequirement$to_list()`](#method-V1ScopedResourceSelectorRequirement-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ScopedResourceSelectorRequirement$clone()`](#method-V1ScopedResourceSelectorRequirement-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `operator`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `scope_name`:
 
-#### Usage
+  String. Required.
 
-    V1ScopedResourceSelectorRequirement$new(
-      operator = NULL,
-      scope_name = NULL,
-      values = NULL
-    )
+- `values`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ScopedResourceSelectorRequirement$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ScopedResourceSelectorRequirement$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

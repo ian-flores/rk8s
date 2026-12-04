@@ -1,66 +1,55 @@
 # V1ResourceAttributes
 
-V1ResourceAttributes
-
-V1ResourceAttributes
-
-## Details
-
 ResourceAttributes includes the authorization attributes available for
 resource requests to the Authorizer interface
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ResourceAttributes$new()`](#method-V1ResourceAttributes-new)
+    V1ResourceAttributes$new(field_selector = NULL, group = NULL,
+      label_selector = NULL, name = NULL, namespace = NULL, resource = NULL,
+      subresource = NULL, verb = NULL, version = NULL)
+    x <- V1ResourceAttributes$from_list(list(...))
+    x$to_list()
 
-- [`V1ResourceAttributes$to_list()`](#method-V1ResourceAttributes-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ResourceAttributes$clone()`](#method-V1ResourceAttributes-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `field_selector`:
 
-### Method `new()`
+  [V1FieldSelectorAttributes](https://ian-flores.github.io/rk8s/reference/V1FieldSelectorAttributes.md).
 
-Construct.
+- `group`:
 
-#### Usage
+  String.
 
-    V1ResourceAttributes$new(
-      field_selector = NULL,
-      group = NULL,
-      label_selector = NULL,
-      name = NULL,
-      namespace = NULL,
-      resource = NULL,
-      subresource = NULL,
-      verb = NULL,
-      version = NULL
-    )
+- `label_selector`:
 
-------------------------------------------------------------------------
+  [V1LabelSelectorAttributes](https://ian-flores.github.io/rk8s/reference/V1LabelSelectorAttributes.md).
 
-### Method `to_list()`
+- `name`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `namespace`:
 
-    V1ResourceAttributes$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `resource`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `subresource`:
 
-#### Usage
+  String.
 
-    V1ResourceAttributes$clone(deep = FALSE)
+- `verb`:
 
-#### Arguments
+  String.
 
-- `deep`:
+- `version`:
 
-  Whether to make a deep clone.
+  String.

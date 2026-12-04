@@ -1,60 +1,30 @@
 # V1AzureFileVolumeSource
 
-V1AzureFileVolumeSource
-
-V1AzureFileVolumeSource
-
-## Details
-
 AzureFile represents an Azure File Service mount on the host and bind
 mount to the pod.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1AzureFileVolumeSource$new()`](#method-V1AzureFileVolumeSource-new)
+    V1AzureFileVolumeSource$new(read_only = NULL, secret_name = NULL,
+      share_name = NULL)
+    x <- V1AzureFileVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1AzureFileVolumeSource$to_list()`](#method-V1AzureFileVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1AzureFileVolumeSource$clone()`](#method-V1AzureFileVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `read_only`:
 
-### Method `new()`
+  Logical.
 
-Construct.
+- `secret_name`:
 
-#### Usage
+  String. Required.
 
-    V1AzureFileVolumeSource$new(
-      read_only = NULL,
-      secret_name = NULL,
-      share_name = NULL
-    )
+- `share_name`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1AzureFileVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1AzureFileVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

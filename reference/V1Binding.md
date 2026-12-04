@@ -1,57 +1,35 @@
 # V1Binding
 
-V1Binding
-
-V1Binding
-
-## Details
-
 Binding ties one object to another; for example, a pod is bound to a
-node by a scheduler. Deprecated in 1.7, please use the bindings
-subresource of pods instead.
+node by a scheduler.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Binding$new()`](#method-V1Binding-new)
+    V1Binding$new(api_version = NULL, kind = NULL, metadata = NULL,
+      target = NULL)
+    x <- V1Binding$from_list(list(...))
+    x$to_list()
 
-- [`V1Binding$to_list()`](#method-V1Binding-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Binding$clone()`](#method-V1Binding-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1Binding$new(api_version = NULL, kind = NULL, metadata = NULL, target = NULL)
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `target`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1Binding$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Binding$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ObjectReference](https://ian-flores.github.io/rk8s/reference/V1ObjectReference.md).
+  Required.

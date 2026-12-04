@@ -1,71 +1,72 @@
 # V1SecurityContext
 
-V1SecurityContext
-
-V1SecurityContext
-
-## Details
-
 SecurityContext holds security configuration that will be applied to a
 container. Some fields are present in both SecurityContext and
 PodSecurityContext. When both are set, the values in SecurityContext
 take precedence.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1SecurityContext$new()`](#method-V1SecurityContext-new)
+    V1SecurityContext$new(allow_privilege_escalation = NULL,
+      app_armor_profile = NULL, capabilities = NULL, privileged = NULL,
+      proc_mount = NULL, read_only_root_filesystem = NULL,
+      run_as_group = NULL, run_as_non_root = NULL, run_as_user = NULL,
+      se_linux_options = NULL, seccomp_profile = NULL,
+      windows_options = NULL)
+    x <- V1SecurityContext$from_list(list(...))
+    x$to_list()
 
-- [`V1SecurityContext$to_list()`](#method-V1SecurityContext-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1SecurityContext$clone()`](#method-V1SecurityContext-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `allow_privilege_escalation`:
 
-### Method `new()`
+  Logical.
 
-Construct.
+- `app_armor_profile`:
 
-#### Usage
+  [V1AppArmorProfile](https://ian-flores.github.io/rk8s/reference/V1AppArmorProfile.md).
 
-    V1SecurityContext$new(
-      allow_privilege_escalation = NULL,
-      app_armor_profile = NULL,
-      capabilities = NULL,
-      privileged = NULL,
-      proc_mount = NULL,
-      read_only_root_filesystem = NULL,
-      run_as_group = NULL,
-      run_as_non_root = NULL,
-      run_as_user = NULL,
-      se_linux_options = NULL,
-      seccomp_profile = NULL,
-      windows_options = NULL
-    )
+- `capabilities`:
 
-------------------------------------------------------------------------
+  [V1Capabilities](https://ian-flores.github.io/rk8s/reference/V1Capabilities.md).
 
-### Method `to_list()`
+- `privileged`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `proc_mount`:
 
-    V1SecurityContext$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `read_only_root_filesystem`:
 
-### Method `clone()`
+  Logical.
 
-The objects of this class are cloneable with this method.
+- `run_as_group`:
 
-#### Usage
+  Integer.
 
-    V1SecurityContext$clone(deep = FALSE)
+- `run_as_non_root`:
 
-#### Arguments
+  Logical.
 
-- `deep`:
+- `run_as_user`:
 
-  Whether to make a deep clone.
+  Integer.
+
+- `se_linux_options`:
+
+  [V1SELinuxOptions](https://ian-flores.github.io/rk8s/reference/V1SELinuxOptions.md).
+
+- `seccomp_profile`:
+
+  [V1SeccompProfile](https://ian-flores.github.io/rk8s/reference/V1SeccompProfile.md).
+
+- `windows_options`:
+
+  [V1WindowsSecurityContextOptions](https://ian-flores.github.io/rk8s/reference/V1WindowsSecurityContextOptions.md).

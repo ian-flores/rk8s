@@ -1,55 +1,24 @@
 # V1PhotonPersistentDiskVolumeSource
 
-V1PhotonPersistentDiskVolumeSource
-
-V1PhotonPersistentDiskVolumeSource
-
-## Details
-
 Represents a Photon Controller persistent disk resource.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1PhotonPersistentDiskVolumeSource$new()`](#method-V1PhotonPersistentDiskVolumeSource-new)
-
-- [`V1PhotonPersistentDiskVolumeSource$to_list()`](#method-V1PhotonPersistentDiskVolumeSource-to_list)
-
-- [`V1PhotonPersistentDiskVolumeSource$clone()`](#method-V1PhotonPersistentDiskVolumeSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1PhotonPersistentDiskVolumeSource$new(fs_type = NULL, pd_id = NULL)
+    x <- V1PhotonPersistentDiskVolumeSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `fs_type`:
 
-#### Usage
+  String.
 
-    V1PhotonPersistentDiskVolumeSource$to_list()
+- `pd_id`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PhotonPersistentDiskVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

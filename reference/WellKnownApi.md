@@ -1,66 +1,22 @@
 # WellKnownApi
 
-WellKnownApi
+Typed client for the `WellKnown` operations of the Kubernetes API.
 
-WellKnownApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`WellKnown\` surface. See generated
-methods for available operations.
+    api <- WellKnownApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_service_account_issuer_open_id_configuration()
 
-- [`WellKnownApi$new()`](#method-WellKnownApi-new)
+Get service account issuer OpenID configuration, also known as the 'OIDC
+discovery doc'
 
-- [`WellKnownApi$get_service_account_issuer_open_id_configuration()`](#method-WellKnownApi-get_service_account_issuer_open_id_configuration)
 
-- [`WellKnownApi$clone()`](#method-WellKnownApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    WellKnownApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getServiceAccountIssuerOpenIDConfiguration get
-  service account issuer OpenID configuration, also known as the 'OIDC
-  discovery doc'
-
-------------------------------------------------------------------------
-
-### Method `get_service_account_issuer_open_id_configuration()`
-
-#### Usage
-
-    WellKnownApi$get_service_account_issuer_open_id_configuration()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    WellKnownApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_service_account_issuer_open_id_configuration()

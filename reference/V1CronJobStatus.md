@@ -1,59 +1,30 @@
 # V1CronJobStatus
 
-V1CronJobStatus
-
-V1CronJobStatus
-
-## Details
-
 CronJobStatus represents the current state of a cron job.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CronJobStatus$new()`](#method-V1CronJobStatus-new)
+    V1CronJobStatus$new(active = NULL, last_schedule_time = NULL,
+      last_successful_time = NULL)
+    x <- V1CronJobStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1CronJobStatus$to_list()`](#method-V1CronJobStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CronJobStatus$clone()`](#method-V1CronJobStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `active`:
 
-### Method `new()`
+  List of
+  [V1ObjectReference](https://ian-flores.github.io/rk8s/reference/V1ObjectReference.md).
 
-Construct.
+- `last_schedule_time`:
 
-#### Usage
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-    V1CronJobStatus$new(
-      active = NULL,
-      last_schedule_time = NULL,
-      last_successful_time = NULL
-    )
+- `last_successful_time`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1CronJobStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CronJobStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).

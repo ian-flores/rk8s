@@ -39,7 +39,13 @@ kube_apply(
 
   If `TRUE`, take ownership of fields another field manager owns
   (server-side apply `force`) instead of failing with a 409 conflict.
-  Your values win; the other manager loses those fields.
+  Your values win; the other manager loses those fields. An object read
+  with
+  [`kube_get()`](https://ian-flores.github.io/rk8s/reference/kube_get.md)
+  can be changed and applied back: its `metadata$managedFields` (which
+  server-side apply refuses) are dropped. Its `resourceVersion` is kept,
+  so the apply fails with a 409 conflict if the object changed in the
+  meantime; remove it to apply regardless.
 
 ## Value
 
@@ -59,7 +65,9 @@ arrays.
 For a `v1` ConfigMap or Secret, every `data` and `stringData` value is
 converted to a string before sending (`TRUE` -\> `"true"`, `3` -\>
 `"3"`; YAML 1.1 `yes`/`no` read as logicals become `"true"`/`"false"`).
-An `NA` value is an error naming the key.
+In YAML manifests, values that look like numbers keep their text exactly
+(`1.10` stays `"1.10"`, `0755` stays `"0755"`). An `NA` value is an
+error naming the key.
 
 ## Examples
 

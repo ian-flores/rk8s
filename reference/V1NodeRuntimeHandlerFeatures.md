@@ -1,59 +1,30 @@
 # V1NodeRuntimeHandlerFeatures
 
-V1NodeRuntimeHandlerFeatures
-
-V1NodeRuntimeHandlerFeatures
-
-## Details
-
 NodeRuntimeHandlerFeatures is a set of features implemented by the
 runtime handler.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1NodeRuntimeHandlerFeatures$new()`](#method-V1NodeRuntimeHandlerFeatures-new)
+## Constructor
 
-- [`V1NodeRuntimeHandlerFeatures$to_list()`](#method-V1NodeRuntimeHandlerFeatures-to_list)
 
-- [`V1NodeRuntimeHandlerFeatures$clone()`](#method-V1NodeRuntimeHandlerFeatures-clone)
+    V1NodeRuntimeHandlerFeatures$new(recursive_read_only_mounts = NULL,
+      user_namespaces = NULL)
+    x <- V1NodeRuntimeHandlerFeatures$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `recursive_read_only_mounts`:
 
-#### Usage
+  Logical.
 
-    V1NodeRuntimeHandlerFeatures$new(
-      recursive_read_only_mounts = NULL,
-      user_namespaces = NULL
-    )
+- `user_namespaces`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1NodeRuntimeHandlerFeatures$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NodeRuntimeHandlerFeatures$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

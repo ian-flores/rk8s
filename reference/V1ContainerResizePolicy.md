@@ -1,56 +1,25 @@
 # V1ContainerResizePolicy
 
-V1ContainerResizePolicy
-
-V1ContainerResizePolicy
-
-## Details
-
 ContainerResizePolicy represents resource resize policy for the
 container.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ContainerResizePolicy$new()`](#method-V1ContainerResizePolicy-new)
-
-- [`V1ContainerResizePolicy$to_list()`](#method-V1ContainerResizePolicy-to_list)
-
-- [`V1ContainerResizePolicy$clone()`](#method-V1ContainerResizePolicy-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ContainerResizePolicy$new(resource_name = NULL, restart_policy = NULL)
+    x <- V1ContainerResizePolicy$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `resource_name`:
 
-#### Usage
+  String. Required.
 
-    V1ContainerResizePolicy$to_list()
+- `restart_policy`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ContainerResizePolicy$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

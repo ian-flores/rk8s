@@ -1,63 +1,46 @@
 # V1ContainerStateTerminated
 
-V1ContainerStateTerminated
-
-V1ContainerStateTerminated
-
-## Details
-
 ContainerStateTerminated is a terminated state of a container.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ContainerStateTerminated$new()`](#method-V1ContainerStateTerminated-new)
+    V1ContainerStateTerminated$new(container_id = NULL, exit_code = NULL,
+      finished_at = NULL, message = NULL, reason = NULL, signal = NULL,
+      started_at = NULL)
+    x <- V1ContainerStateTerminated$from_list(list(...))
+    x$to_list()
 
-- [`V1ContainerStateTerminated$to_list()`](#method-V1ContainerStateTerminated-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ContainerStateTerminated$clone()`](#method-V1ContainerStateTerminated-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `container_id`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `exit_code`:
 
-#### Usage
+  Integer. Required.
 
-    V1ContainerStateTerminated$new(
-      container_id = NULL,
-      exit_code = NULL,
-      finished_at = NULL,
-      message = NULL,
-      reason = NULL,
-      signal = NULL,
-      started_at = NULL
-    )
+- `finished_at`:
 
-------------------------------------------------------------------------
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-### Method `to_list()`
+- `message`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `reason`:
 
-    V1ContainerStateTerminated$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `signal`:
 
-### Method `clone()`
+  Integer.
 
-The objects of this class are cloneable with this method.
+- `started_at`:
 
-#### Usage
-
-    V1ContainerStateTerminated$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).

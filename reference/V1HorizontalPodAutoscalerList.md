@@ -1,60 +1,35 @@
 # V1HorizontalPodAutoscalerList
 
-V1HorizontalPodAutoscalerList
-
-V1HorizontalPodAutoscalerList
-
-## Details
-
 list of horizontal pod autoscaler objects.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1HorizontalPodAutoscalerList$new()`](#method-V1HorizontalPodAutoscalerList-new)
+    V1HorizontalPodAutoscalerList$new(api_version = NULL, items = NULL,
+      kind = NULL, metadata = NULL)
+    x <- V1HorizontalPodAutoscalerList$from_list(list(...))
+    x$to_list()
 
-- [`V1HorizontalPodAutoscalerList$to_list()`](#method-V1HorizontalPodAutoscalerList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1HorizontalPodAutoscalerList$clone()`](#method-V1HorizontalPodAutoscalerList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1HorizontalPodAutoscaler](https://ian-flores.github.io/rk8s/reference/V1HorizontalPodAutoscaler.md).
+  Required.
 
-    V1HorizontalPodAutoscalerList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1HorizontalPodAutoscalerList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1HorizontalPodAutoscalerList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

@@ -1,55 +1,29 @@
 # V1EnvFromSource
 
-V1EnvFromSource
+EnvFromSource represents the source of a set of ConfigMaps or Secrets
 
-V1EnvFromSource
+## Constructor
 
-## Details
 
-EnvFromSource represents the source of a set of ConfigMaps
+    V1EnvFromSource$new(config_map_ref = NULL, prefix = NULL,
+      secret_ref = NULL)
+    x <- V1EnvFromSource$from_list(list(...))
+    x$to_list()
 
-## Methods
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Public methods
+## Fields
 
-- [`V1EnvFromSource$new()`](#method-V1EnvFromSource-new)
+- `config_map_ref`:
 
-- [`V1EnvFromSource$to_list()`](#method-V1EnvFromSource-to_list)
+  [V1ConfigMapEnvSource](https://ian-flores.github.io/rk8s/reference/V1ConfigMapEnvSource.md).
 
-- [`V1EnvFromSource$clone()`](#method-V1EnvFromSource-clone)
+- `prefix`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `new()`
+- `secret_ref`:
 
-Construct.
-
-#### Usage
-
-    V1EnvFromSource$new(config_map_ref = NULL, prefix = NULL, secret_ref = NULL)
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1EnvFromSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EnvFromSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1SecretEnvSource](https://ian-flores.github.io/rk8s/reference/V1SecretEnvSource.md).

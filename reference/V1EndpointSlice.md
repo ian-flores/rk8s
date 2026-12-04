@@ -1,65 +1,49 @@
 # V1EndpointSlice
 
-V1EndpointSlice
+EndpointSlice represents a set of service endpoints. Most EndpointSlices
+are created by the EndpointSlice controller to represent the Pods
+selected by Service objects. For a given service there may be multiple
+EndpointSlice objects which must be joined to produce the full set of
+endpoints; you can find all of the slices for a given service by listing
+EndpointSlices in the service's namespace whose
+\`kubernetes.io/service-name\` label contains the service's name.
 
-V1EndpointSlice
+## Constructor
 
-## Details
 
-EndpointSlice represents a subset of the endpoints that implement a
-service. For a given service there may be multiple EndpointSlice
-objects, selected by labels, which must be joined to produce the full
-set of endpoints.
+    V1EndpointSlice$new(address_type = NULL, api_version = NULL,
+      endpoints = NULL, kind = NULL, metadata = NULL, ports = NULL)
+    x <- V1EndpointSlice$from_list(list(...))
+    x$to_list()
 
-## Methods
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Public methods
+## Fields
 
-- [`V1EndpointSlice$new()`](#method-V1EndpointSlice-new)
+- `address_type`:
 
-- [`V1EndpointSlice$to_list()`](#method-V1EndpointSlice-to_list)
+  String. Required.
 
-- [`V1EndpointSlice$clone()`](#method-V1EndpointSlice-clone)
+- `api_version`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `new()`
+- `endpoints`:
 
-Construct.
+  List of
+  [V1Endpoint](https://ian-flores.github.io/rk8s/reference/V1Endpoint.md).
 
-#### Usage
+- `kind`:
 
-    V1EndpointSlice$new(
-      address_type = NULL,
-      api_version = NULL,
-      endpoints = NULL,
-      kind = NULL,
-      metadata = NULL,
-      ports = NULL
-    )
+  String.
 
-------------------------------------------------------------------------
+- `metadata`:
 
-### Method `to_list()`
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-Convert to a plain named list (JSON keys).
+- `ports`:
 
-#### Usage
-
-    V1EndpointSlice$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EndpointSlice$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [DiscoveryV1EndpointPort](https://ian-flores.github.io/rk8s/reference/DiscoveryV1EndpointPort.md).

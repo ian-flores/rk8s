@@ -1,57 +1,28 @@
 # V1NodeSelectorTerm
 
-V1NodeSelectorTerm
-
-V1NodeSelectorTerm
-
-## Details
-
 A null or empty node selector term matches no objects. The requirements
 of them are ANDed. The TopologySelectorTerm type implements a subset of
 the NodeSelectorTerm.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1NodeSelectorTerm$new()`](#method-V1NodeSelectorTerm-new)
-
-- [`V1NodeSelectorTerm$to_list()`](#method-V1NodeSelectorTerm-to_list)
-
-- [`V1NodeSelectorTerm$clone()`](#method-V1NodeSelectorTerm-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NodeSelectorTerm$new(match_expressions = NULL, match_fields = NULL)
+    x <- V1NodeSelectorTerm$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `match_expressions`:
 
-#### Usage
+  List of
+  [V1NodeSelectorRequirement](https://ian-flores.github.io/rk8s/reference/V1NodeSelectorRequirement.md).
 
-    V1NodeSelectorTerm$to_list()
+- `match_fields`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NodeSelectorTerm$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1NodeSelectorRequirement](https://ian-flores.github.io/rk8s/reference/V1NodeSelectorRequirement.md).

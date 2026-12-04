@@ -1,61 +1,40 @@
 # V1ValidatingAdmissionPolicyBindingList
 
-V1ValidatingAdmissionPolicyBindingList
-
-V1ValidatingAdmissionPolicyBindingList
-
-## Details
-
 ValidatingAdmissionPolicyBindingList is a list of
 ValidatingAdmissionPolicyBinding.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1ValidatingAdmissionPolicyBindingList$new()`](#method-V1ValidatingAdmissionPolicyBindingList-new)
+## Constructor
 
-- [`V1ValidatingAdmissionPolicyBindingList$to_list()`](#method-V1ValidatingAdmissionPolicyBindingList-to_list)
 
-- [`V1ValidatingAdmissionPolicyBindingList$clone()`](#method-V1ValidatingAdmissionPolicyBindingList-clone)
+    V1ValidatingAdmissionPolicyBindingList$new(api_version = NULL,
+      items = NULL, kind = NULL, metadata = NULL)
+    x <- V1ValidatingAdmissionPolicyBindingList$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1ValidatingAdmissionPolicyBindingList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `items`:
 
-------------------------------------------------------------------------
+  List of
+  [V1ValidatingAdmissionPolicyBinding](https://ian-flores.github.io/rk8s/reference/V1ValidatingAdmissionPolicyBinding.md).
+  Required.
 
-### Method `to_list()`
+- `kind`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `metadata`:
 
-    V1ValidatingAdmissionPolicyBindingList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ValidatingAdmissionPolicyBindingList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

@@ -1,61 +1,40 @@
 # V1PriorityLevelConfigurationList
 
-V1PriorityLevelConfigurationList
-
-V1PriorityLevelConfigurationList
-
-## Details
-
 PriorityLevelConfigurationList is a list of PriorityLevelConfiguration
 objects.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1PriorityLevelConfigurationList$new()`](#method-V1PriorityLevelConfigurationList-new)
+## Constructor
 
-- [`V1PriorityLevelConfigurationList$to_list()`](#method-V1PriorityLevelConfigurationList-to_list)
 
-- [`V1PriorityLevelConfigurationList$clone()`](#method-V1PriorityLevelConfigurationList-clone)
+    V1PriorityLevelConfigurationList$new(api_version = NULL, items = NULL,
+      kind = NULL, metadata = NULL)
+    x <- V1PriorityLevelConfigurationList$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1PriorityLevelConfigurationList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `items`:
 
-------------------------------------------------------------------------
+  List of
+  [V1PriorityLevelConfiguration](https://ian-flores.github.io/rk8s/reference/V1PriorityLevelConfiguration.md).
+  Required.
 
-### Method `to_list()`
+- `kind`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `metadata`:
 
-    V1PriorityLevelConfigurationList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PriorityLevelConfigurationList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

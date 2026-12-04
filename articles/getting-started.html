@@ -124,6 +124,11 @@ limits with <code><a href="../reference/Kube.html">kube()</a></code>, and turn o
 <code>options(rk8s.verbose = TRUE)</code> to see each retry:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/Kube.html">kube</a></span><span class="op">(</span>timeout <span class="op">=</span> <span class="fl">120</span>, max_retries <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
+<p><code>kube_version(k)</code> shows the cluster’s Kubernetes version
+next to the release rk8s’s generated classes come from. They don’t need
+to match: the verbs reach whatever the cluster serves, and the generated
+classes keep fields from newer releases when you read and write
+objects.</p>
 </div>
 <div class="section level2">
 <h2 id="the-verbs">The verbs<a class="anchor" aria-label="anchor" href="#the-verbs"></a>
@@ -710,14 +715,15 @@ without generated classes:</p>
 <h2 id="regenerating-for-a-newer-kubernetes">Regenerating for a newer Kubernetes<a class="anchor" aria-label="anchor" href="#regenerating-for-a-newer-kubernetes"></a>
 </h2>
 <p>The generated code comes from the OpenAPI spec in
-<code>tools/gen/spec/</code>. To move to another release, download its
-spec and run the generator:</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-L</span> <span class="at">-o</span> tools/gen/spec/swagger.json <span class="dt">\</span></span>
-<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>  https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.31/api/openapi-spec/swagger.json</span>
-<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a><span class="ex">Rscript</span> tools/gen/generate.R tools/gen/spec/swagger.json R</span>
-<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a><span class="ex">R</span> CMD build .</span></code></pre></div>
-<p>It writes about 700 R files of R6 classes and updates the generated
-part of NAMESPACE (the lines between the sentinel comments).</p>
+<code>tools/gen/spec/</code>. To move to another release, run
+<code>tools/gen/bump-spec.sh</code>:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="ex">tools/gen/bump-spec.sh</span> 1.38</span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'roxygen2::roxygenise()'</span></span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a><span class="ex">R</span> CMD build .</span></code></pre></div>
+<p>It downloads that release’s spec, writes the tables the classes are
+built from (<code>R/gen_tables.R</code>) and a help page per class,
+updates the generated part of NAMESPACE (the lines between the sentinel
+comments), and lists the classes added and removed.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

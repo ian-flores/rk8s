@@ -1,63 +1,36 @@
 # V1CinderPersistentVolumeSource
 
-V1CinderPersistentVolumeSource
-
-V1CinderPersistentVolumeSource
-
-## Details
-
 Represents a cinder volume resource in Openstack. A Cinder volume must
 exist before mounting to a container. The volume must also be in the
 same region as the kubelet. Cinder volumes support ownership management
 and SELinux relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CinderPersistentVolumeSource$new()`](#method-V1CinderPersistentVolumeSource-new)
+    V1CinderPersistentVolumeSource$new(fs_type = NULL, read_only = NULL,
+      secret_ref = NULL, volume_id = NULL)
+    x <- V1CinderPersistentVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1CinderPersistentVolumeSource$to_list()`](#method-V1CinderPersistentVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CinderPersistentVolumeSource$clone()`](#method-V1CinderPersistentVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `fs_type`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `read_only`:
 
-#### Usage
+  Logical.
 
-    V1CinderPersistentVolumeSource$new(
-      fs_type = NULL,
-      read_only = NULL,
-      secret_ref = NULL,
-      volume_id = NULL
-    )
+- `secret_ref`:
 
-------------------------------------------------------------------------
+  [V1SecretReference](https://ian-flores.github.io/rk8s/reference/V1SecretReference.md).
 
-### Method `to_list()`
+- `volume_id`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1CinderPersistentVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CinderPersistentVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

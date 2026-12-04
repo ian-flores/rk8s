@@ -1,60 +1,35 @@
 # V1PersistentVolumeList
 
-V1PersistentVolumeList
-
-V1PersistentVolumeList
-
-## Details
-
 PersistentVolumeList is a list of PersistentVolume items.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PersistentVolumeList$new()`](#method-V1PersistentVolumeList-new)
+    V1PersistentVolumeList$new(api_version = NULL, items = NULL,
+      kind = NULL, metadata = NULL)
+    x <- V1PersistentVolumeList$from_list(list(...))
+    x$to_list()
 
-- [`V1PersistentVolumeList$to_list()`](#method-V1PersistentVolumeList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PersistentVolumeList$clone()`](#method-V1PersistentVolumeList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1PersistentVolume](https://ian-flores.github.io/rk8s/reference/V1PersistentVolume.md).
+  Required.
 
-    V1PersistentVolumeList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1PersistentVolumeList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PersistentVolumeList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

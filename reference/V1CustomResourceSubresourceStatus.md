@@ -1,11 +1,5 @@
 # V1CustomResourceSubresourceStatus
 
-V1CustomResourceSubresourceStatus
-
-V1CustomResourceSubresourceStatus
-
-## Details
-
 CustomResourceSubresourceStatus defines how to serve the status
 subresource for CustomResources. Status is represented by the
 \`.status\` JSON path inside of a CustomResource. When set, \* exposes a
@@ -14,60 +8,19 @@ subresource for CustomResources. Status is represented by the
 anything except the status stanza \* PUT/POST/PATCH requests to the
 custom resource ignore changes to the status stanza
 
-## Public fields
+## Constructor
 
-- `value`:
-
-  Underlying scalar / unstructured value.
-
-## Methods
-
-### Public methods
-
-- [`V1CustomResourceSubresourceStatus$new()`](#method-V1CustomResourceSubresourceStatus-new)
-
-- [`V1CustomResourceSubresourceStatus$to_list()`](#method-V1CustomResourceSubresourceStatus-to_list)
-
-- [`V1CustomResourceSubresourceStatus$clone()`](#method-V1CustomResourceSubresourceStatus-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1CustomResourceSubresourceStatus$new(value = NULL)
+    x <- V1CustomResourceSubresourceStatus$from_list(list(...))
+    x$to_list()
 
-#### Arguments
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
+
+## Fields
 
 - `value`:
 
-  The underlying value.
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Return the underlying value (no key wrapping).
-
-#### Usage
-
-    V1CustomResourceSubresourceStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CustomResourceSubresourceStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  The value as sent on the wire (a string, number or list).

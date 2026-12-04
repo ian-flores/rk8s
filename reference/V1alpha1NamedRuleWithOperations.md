@@ -1,63 +1,43 @@
 # V1alpha1NamedRuleWithOperations
 
-V1alpha1NamedRuleWithOperations
-
-V1alpha1NamedRuleWithOperations
-
-## Details
-
 NamedRuleWithOperations is a tuple of Operations and Resources with
 ResourceNames.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1alpha1NamedRuleWithOperations$new()`](#method-V1alpha1NamedRuleWithOperations-new)
+    V1alpha1NamedRuleWithOperations$new(api_groups = NULL,
+      api_versions = NULL, operations = NULL, resource_names = NULL,
+      resources = NULL, scope = NULL)
+    x <- V1alpha1NamedRuleWithOperations$from_list(list(...))
+    x$to_list()
 
-- [`V1alpha1NamedRuleWithOperations$to_list()`](#method-V1alpha1NamedRuleWithOperations-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1alpha1NamedRuleWithOperations$clone()`](#method-V1alpha1NamedRuleWithOperations-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_groups`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `api_versions`:
 
-#### Usage
+  List of strings.
 
-    V1alpha1NamedRuleWithOperations$new(
-      api_groups = NULL,
-      api_versions = NULL,
-      operations = NULL,
-      resource_names = NULL,
-      resources = NULL,
-      scope = NULL
-    )
+- `operations`:
 
-------------------------------------------------------------------------
+  List of strings.
 
-### Method `to_list()`
+- `resource_names`:
 
-Convert to a plain named list (JSON keys).
+  List of strings.
 
-#### Usage
+- `resources`:
 
-    V1alpha1NamedRuleWithOperations$to_list()
+  List of strings.
 
-------------------------------------------------------------------------
+- `scope`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1alpha1NamedRuleWithOperations$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

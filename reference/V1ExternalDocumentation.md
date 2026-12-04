@@ -1,56 +1,25 @@
 # V1ExternalDocumentation
 
-V1ExternalDocumentation
-
-V1ExternalDocumentation
-
-## Details
-
 ExternalDocumentation allows referencing an external resource for
 extended documentation.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ExternalDocumentation$new()`](#method-V1ExternalDocumentation-new)
-
-- [`V1ExternalDocumentation$to_list()`](#method-V1ExternalDocumentation-to_list)
-
-- [`V1ExternalDocumentation$clone()`](#method-V1ExternalDocumentation-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ExternalDocumentation$new(description = NULL, url = NULL)
+    x <- V1ExternalDocumentation$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `description`:
 
-#### Usage
+  String.
 
-    V1ExternalDocumentation$to_list()
+- `url`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ExternalDocumentation$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

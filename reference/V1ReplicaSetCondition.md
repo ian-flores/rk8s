@@ -1,62 +1,38 @@
 # V1ReplicaSetCondition
 
-V1ReplicaSetCondition
-
-V1ReplicaSetCondition
-
-## Details
-
 ReplicaSetCondition describes the state of a replica set at a certain
 point.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ReplicaSetCondition$new()`](#method-V1ReplicaSetCondition-new)
+    V1ReplicaSetCondition$new(last_transition_time = NULL, message = NULL,
+      reason = NULL, status = NULL, type = NULL)
+    x <- V1ReplicaSetCondition$from_list(list(...))
+    x$to_list()
 
-- [`V1ReplicaSetCondition$to_list()`](#method-V1ReplicaSetCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ReplicaSetCondition$clone()`](#method-V1ReplicaSetCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V1ReplicaSetCondition$new(
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `reason`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `status`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `type`:
 
-    V1ReplicaSetCondition$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ReplicaSetCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

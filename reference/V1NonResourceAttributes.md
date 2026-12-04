@@ -1,56 +1,25 @@
 # V1NonResourceAttributes
 
-V1NonResourceAttributes
-
-V1NonResourceAttributes
-
-## Details
-
 NonResourceAttributes includes the authorization attributes available
 for non-resource requests to the Authorizer interface
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1NonResourceAttributes$new()`](#method-V1NonResourceAttributes-new)
-
-- [`V1NonResourceAttributes$to_list()`](#method-V1NonResourceAttributes-to_list)
-
-- [`V1NonResourceAttributes$clone()`](#method-V1NonResourceAttributes-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NonResourceAttributes$new(path = NULL, verb = NULL)
+    x <- V1NonResourceAttributes$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `path`:
 
-#### Usage
+  String.
 
-    V1NonResourceAttributes$to_list()
+- `verb`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NonResourceAttributes$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

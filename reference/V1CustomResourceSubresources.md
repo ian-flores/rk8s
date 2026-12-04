@@ -1,56 +1,25 @@
 # V1CustomResourceSubresources
 
-V1CustomResourceSubresources
-
-V1CustomResourceSubresources
-
-## Details
-
 CustomResourceSubresources defines the status and scale subresources for
 CustomResources.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1CustomResourceSubresources$new()`](#method-V1CustomResourceSubresources-new)
-
-- [`V1CustomResourceSubresources$to_list()`](#method-V1CustomResourceSubresources-to_list)
-
-- [`V1CustomResourceSubresources$clone()`](#method-V1CustomResourceSubresources-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1CustomResourceSubresources$new(scale = NULL, status = NULL)
+    x <- V1CustomResourceSubresources$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `scale`:
 
-#### Usage
+  [V1CustomResourceSubresourceScale](https://ian-flores.github.io/rk8s/reference/V1CustomResourceSubresourceScale.md).
 
-    V1CustomResourceSubresources$to_list()
+- `status`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CustomResourceSubresources$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1CustomResourceSubresourceStatus](https://ian-flores.github.io/rk8s/reference/V1CustomResourceSubresourceStatus.md).

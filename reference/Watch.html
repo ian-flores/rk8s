@@ -171,7 +171,8 @@ happens.</p></dd>
 <span>  resource_version <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  timeout_seconds <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  server_timeout <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  return_on_gone <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  return_on_gone <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  max_retries <span class="op">=</span> <span class="fl">10L</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -189,7 +190,18 @@ closes the watch with <code>end_reason = "timeout"</code>.</p></dd>
 <dt><code>server_timeout</code></dt>
 <dd><p>Optional <code>timeoutSeconds</code> for each connection.
 The server ends the connection after this long and <code>poll()</code>
-reconnects. <code>NULL</code> leaves it to the server (usually 30-60 minutes).</p></dd>
+reconnects; a client-side limit a few seconds later catches a
+connection that went silently dead. <code>NULL</code> leaves it to the server
+(usually 30-60 minutes).</p></dd>
+
+
+<dt><code>max_retries</code></dt>
+<dd><p>How many consecutive transient failures
+(connection errors, and HTTP 429, 500, 502, 503 or 504 when
+(re)connecting) to retry, with jittered exponential backoff capped at
+30 seconds, before raising the error (<code>rk8s_connection_error</code>, or
+the HTTP error such as <code>rk8s_server_error</code>). Any event resets the
+count. Other HTTP errors (401, 403, 404, ...) are raised at once.</p></dd>
 
 
 </dl><p></p></div>

@@ -1,56 +1,25 @@
 # V1UncountedTerminatedPods
 
-V1UncountedTerminatedPods
-
-V1UncountedTerminatedPods
-
-## Details
-
 UncountedTerminatedPods holds UIDs of Pods that have terminated but
 haven't been accounted in Job status counters.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1UncountedTerminatedPods$new()`](#method-V1UncountedTerminatedPods-new)
-
-- [`V1UncountedTerminatedPods$to_list()`](#method-V1UncountedTerminatedPods-to_list)
-
-- [`V1UncountedTerminatedPods$clone()`](#method-V1UncountedTerminatedPods-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1UncountedTerminatedPods$new(failed = NULL, succeeded = NULL)
+    x <- V1UncountedTerminatedPods$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `failed`:
 
-#### Usage
+  List of strings.
 
-    V1UncountedTerminatedPods$to_list()
+- `succeeded`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1UncountedTerminatedPods$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

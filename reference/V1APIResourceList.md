@@ -1,62 +1,37 @@
 # V1APIResourceList
 
-V1APIResourceList
-
-V1APIResourceList
-
-## Details
-
 APIResourceList is a list of APIResource, it is used to expose the name
 of the resources supported in a specific group and version, and if the
 resource is namespaced.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1APIResourceList$new()`](#method-V1APIResourceList-new)
+    V1APIResourceList$new(api_version = NULL, group_version = NULL,
+      kind = NULL, resources = NULL)
+    x <- V1APIResourceList$from_list(list(...))
+    x$to_list()
 
-- [`V1APIResourceList$to_list()`](#method-V1APIResourceList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1APIResourceList$clone()`](#method-V1APIResourceList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `group_version`:
 
-#### Usage
+  String. Required.
 
-    V1APIResourceList$new(
-      api_version = NULL,
-      group_version = NULL,
-      kind = NULL,
-      resources = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `resources`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1APIResourceList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1APIResourceList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1APIResource](https://ian-flores.github.io/rk8s/reference/V1APIResource.md).
+  Required.

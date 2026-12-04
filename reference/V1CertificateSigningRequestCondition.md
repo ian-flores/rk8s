@@ -1,63 +1,43 @@
 # V1CertificateSigningRequestCondition
 
-V1CertificateSigningRequestCondition
-
-V1CertificateSigningRequestCondition
-
-## Details
-
 CertificateSigningRequestCondition describes a condition of a
 CertificateSigningRequest object
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CertificateSigningRequestCondition$new()`](#method-V1CertificateSigningRequestCondition-new)
+    V1CertificateSigningRequestCondition$new(last_transition_time = NULL,
+      last_update_time = NULL, message = NULL, reason = NULL, status = NULL,
+      type = NULL)
+    x <- V1CertificateSigningRequestCondition$from_list(list(...))
+    x$to_list()
 
-- [`V1CertificateSigningRequestCondition$to_list()`](#method-V1CertificateSigningRequestCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CertificateSigningRequestCondition$clone()`](#method-V1CertificateSigningRequestCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `last_update_time`:
 
-#### Usage
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-    V1CertificateSigningRequestCondition$new(
-      last_transition_time = NULL,
-      last_update_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `message`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `reason`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `status`:
 
-    V1CertificateSigningRequestCondition$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `type`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CertificateSigningRequestCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

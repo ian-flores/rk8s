@@ -1,55 +1,24 @@
 # V1SleepAction
 
-V1SleepAction
-
-V1SleepAction
+SleepAction describes a "sleep" action.
 
 ## Details
 
-SleepAction describes a "sleep" action.
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1SleepAction$new()`](#method-V1SleepAction-new)
-
-- [`V1SleepAction$to_list()`](#method-V1SleepAction-to_list)
-
-- [`V1SleepAction$clone()`](#method-V1SleepAction-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1SleepAction$new(seconds = NULL)
+    x <- V1SleepAction$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `seconds`:
 
-#### Usage
-
-    V1SleepAction$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SleepAction$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer. Required.

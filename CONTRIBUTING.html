@@ -49,8 +49,11 @@
 </td>
 <td>Yes — runtime.</td>
 </tr><tr><td>
-<code>R/gen_model_*.R</code>, <code>R/gen_api_*.R</code>
+<code>R/typed_classes.R</code>, <code>R/zzz.R</code>
 </td>
+<td>Yes. Build the generated classes from <code>R/gen_tables.R</code> when the package loads.</td>
+</tr><tr><td>
+<code>R/gen_*.R</code> (tables, help pages)</td>
 <td>
 <strong>Generated.</strong> Do not edit.</td>
 </tr><tr><td><code>tools/gen/</code></td>
@@ -78,10 +81,9 @@
 </div>
 <div class="section level2">
 <h2 id="regenerating-from-a-newer-kubernetes-openapi-spec">Regenerating from a newer Kubernetes OpenAPI spec<a class="anchor" aria-label="anchor" href="#regenerating-from-a-newer-kubernetes-openapi-spec"></a></h2>
-<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-L</span> <span class="at">-o</span> tools/gen/spec/swagger.json <span class="dt">\</span></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.31/api/openapi-spec/swagger.json</span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="ex">Rscript</span> tools/gen/generate.R tools/gen/spec/swagger.json R</span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="ex">R</span> CMD build <span class="at">--no-build-vignettes</span> <span class="at">--no-manual</span> .</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">tools/gen/bump-spec.sh</span> 1.38</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'roxygen2::roxygenise()'</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="ex">R</span> CMD build <span class="at">--no-build-vignettes</span> <span class="at">--no-manual</span> .</span></code></pre></div>
 <p>Commit both <code>tools/gen/spec/swagger.json</code> and the regenerated <code>R/gen_*.R</code> / <code>NAMESPACE</code> in the same commit so reviewers can tell what changed upstream.</p>
 </div>
 <div class="section level2">

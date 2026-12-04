@@ -1,62 +1,43 @@
 # V1VolumeProjection
 
-V1VolumeProjection
-
-V1VolumeProjection
-
-## Details
-
 Projection that may be projected along with other supported volume
 types. Exactly one of these fields must be set.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1VolumeProjection$new()`](#method-V1VolumeProjection-new)
+    V1VolumeProjection$new(cluster_trust_bundle = NULL, config_map = NULL,
+      downward_api = NULL, pod_certificate = NULL, secret = NULL,
+      service_account_token = NULL)
+    x <- V1VolumeProjection$from_list(list(...))
+    x$to_list()
 
-- [`V1VolumeProjection$to_list()`](#method-V1VolumeProjection-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1VolumeProjection$clone()`](#method-V1VolumeProjection-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `cluster_trust_bundle`:
 
-### Method `new()`
+  [V1ClusterTrustBundleProjection](https://ian-flores.github.io/rk8s/reference/V1ClusterTrustBundleProjection.md).
 
-Construct.
+- `config_map`:
 
-#### Usage
+  [V1ConfigMapProjection](https://ian-flores.github.io/rk8s/reference/V1ConfigMapProjection.md).
 
-    V1VolumeProjection$new(
-      cluster_trust_bundle = NULL,
-      config_map = NULL,
-      downward_api = NULL,
-      secret = NULL,
-      service_account_token = NULL
-    )
+- `downward_api`:
 
-------------------------------------------------------------------------
+  [V1DownwardAPIProjection](https://ian-flores.github.io/rk8s/reference/V1DownwardAPIProjection.md).
 
-### Method `to_list()`
+- `pod_certificate`:
 
-Convert to a plain named list (JSON keys).
+  [V1PodCertificateProjection](https://ian-flores.github.io/rk8s/reference/V1PodCertificateProjection.md).
 
-#### Usage
+- `secret`:
 
-    V1VolumeProjection$to_list()
+  [V1SecretProjection](https://ian-flores.github.io/rk8s/reference/V1SecretProjection.md).
 
-------------------------------------------------------------------------
+- `service_account_token`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1VolumeProjection$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ServiceAccountTokenProjection](https://ian-flores.github.io/rk8s/reference/V1ServiceAccountTokenProjection.md).

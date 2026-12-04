@@ -1,55 +1,24 @@
 # V2MetricIdentifier
 
-V2MetricIdentifier
-
-V2MetricIdentifier
-
-## Details
-
 MetricIdentifier defines the name and optionally selector for a metric
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V2MetricIdentifier$new()`](#method-V2MetricIdentifier-new)
-
-- [`V2MetricIdentifier$to_list()`](#method-V2MetricIdentifier-to_list)
-
-- [`V2MetricIdentifier$clone()`](#method-V2MetricIdentifier-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V2MetricIdentifier$new(name = NULL, selector = NULL)
+    x <- V2MetricIdentifier$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V2MetricIdentifier$to_list()
+- `selector`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2MetricIdentifier$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).

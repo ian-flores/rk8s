@@ -1,56 +1,27 @@
 # V1SuccessPolicy
 
-V1SuccessPolicy
-
-V1SuccessPolicy
-
-## Details
-
 SuccessPolicy describes when a Job can be declared as succeeded based on
 the success of some indexes.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1SuccessPolicy$new()`](#method-V1SuccessPolicy-new)
+## Constructor
 
-- [`V1SuccessPolicy$to_list()`](#method-V1SuccessPolicy-to_list)
-
-- [`V1SuccessPolicy$clone()`](#method-V1SuccessPolicy-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1SuccessPolicy$new(rules = NULL)
+    x <- V1SuccessPolicy$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `rules`:
 
-#### Usage
-
-    V1SuccessPolicy$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SuccessPolicy$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1SuccessPolicyRule](https://ian-flores.github.io/rk8s/reference/V1SuccessPolicyRule.md).
+  Required.

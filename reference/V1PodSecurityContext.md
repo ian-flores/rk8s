@@ -1,71 +1,78 @@
 # V1PodSecurityContext
 
-V1PodSecurityContext
-
-V1PodSecurityContext
-
-## Details
-
 PodSecurityContext holds pod-level security attributes and common
 container settings. Some fields are also present in
 container.securityContext. Field values of container.securityContext
 take precedence over field values of PodSecurityContext.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PodSecurityContext$new()`](#method-V1PodSecurityContext-new)
+    V1PodSecurityContext$new(app_armor_profile = NULL, fs_group = NULL,
+      fs_group_change_policy = NULL, run_as_group = NULL,
+      run_as_non_root = NULL, run_as_user = NULL,
+      se_linux_change_policy = NULL, se_linux_options = NULL,
+      seccomp_profile = NULL, supplemental_groups = NULL,
+      supplemental_groups_policy = NULL, sysctls = NULL,
+      windows_options = NULL)
+    x <- V1PodSecurityContext$from_list(list(...))
+    x$to_list()
 
-- [`V1PodSecurityContext$to_list()`](#method-V1PodSecurityContext-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PodSecurityContext$clone()`](#method-V1PodSecurityContext-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `app_armor_profile`:
 
-### Method `new()`
+  [V1AppArmorProfile](https://ian-flores.github.io/rk8s/reference/V1AppArmorProfile.md).
 
-Construct.
+- `fs_group`:
 
-#### Usage
+  Integer.
 
-    V1PodSecurityContext$new(
-      app_armor_profile = NULL,
-      fs_group = NULL,
-      fs_group_change_policy = NULL,
-      run_as_group = NULL,
-      run_as_non_root = NULL,
-      run_as_user = NULL,
-      se_linux_options = NULL,
-      seccomp_profile = NULL,
-      supplemental_groups = NULL,
-      supplemental_groups_policy = NULL,
-      sysctls = NULL,
-      windows_options = NULL
-    )
+- `fs_group_change_policy`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `run_as_group`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `run_as_non_root`:
 
-    V1PodSecurityContext$to_list()
+  Logical.
 
-------------------------------------------------------------------------
+- `run_as_user`:
 
-### Method `clone()`
+  Integer.
 
-The objects of this class are cloneable with this method.
+- `se_linux_change_policy`:
 
-#### Usage
+  String.
 
-    V1PodSecurityContext$clone(deep = FALSE)
+- `se_linux_options`:
 
-#### Arguments
+  [V1SELinuxOptions](https://ian-flores.github.io/rk8s/reference/V1SELinuxOptions.md).
 
-- `deep`:
+- `seccomp_profile`:
 
-  Whether to make a deep clone.
+  [V1SeccompProfile](https://ian-flores.github.io/rk8s/reference/V1SeccompProfile.md).
+
+- `supplemental_groups`:
+
+  List of integers.
+
+- `supplemental_groups_policy`:
+
+  String.
+
+- `sysctls`:
+
+  List of
+  [V1Sysctl](https://ian-flores.github.io/rk8s/reference/V1Sysctl.md).
+
+- `windows_options`:
+
+  [V1WindowsSecurityContextOptions](https://ian-flores.github.io/rk8s/reference/V1WindowsSecurityContextOptions.md).

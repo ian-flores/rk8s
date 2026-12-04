@@ -1,55 +1,24 @@
 # V1ContainerUser
 
-V1ContainerUser
-
-V1ContainerUser
+ContainerUser represents user identity information
 
 ## Details
 
-ContainerUser represents user identity information
+Added in Kubernetes 1.31; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ContainerUser$new()`](#method-V1ContainerUser-new)
-
-- [`V1ContainerUser$to_list()`](#method-V1ContainerUser-to_list)
-
-- [`V1ContainerUser$clone()`](#method-V1ContainerUser-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ContainerUser$new(linux = NULL)
+    x <- V1ContainerUser$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `linux`:
 
-#### Usage
-
-    V1ContainerUser$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ContainerUser$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1LinuxContainerUser](https://ian-flores.github.io/rk8s/reference/V1LinuxContainerUser.md).

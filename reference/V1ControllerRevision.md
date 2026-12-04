@@ -1,11 +1,5 @@
 # V1ControllerRevision
 
-V1ControllerRevision
-
-V1ControllerRevision
-
-## Details
-
 ControllerRevision implements an immutable snapshot of state data.
 Clients are responsible for serializing and deserializing the objects
 that contain their internal state. Once a ControllerRevision has been
@@ -17,54 +11,37 @@ rollback, this object is beta. However, it may be subject to name and
 representation changes in future releases, and clients should not depend
 on its stability. It is primarily for internal use by controllers.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ControllerRevision$new()`](#method-V1ControllerRevision-new)
+    V1ControllerRevision$new(api_version = NULL, data = NULL, kind = NULL,
+      metadata = NULL, revision = NULL)
+    x <- V1ControllerRevision$from_list(list(...))
+    x$to_list()
 
-- [`V1ControllerRevision$to_list()`](#method-V1ControllerRevision-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ControllerRevision$clone()`](#method-V1ControllerRevision-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `data`:
 
-#### Usage
+  [RawExtension](https://ian-flores.github.io/rk8s/reference/RawExtension.md).
+  Required.
 
-    V1ControllerRevision$new(
-      api_version = NULL,
-      data = NULL,
-      kind = NULL,
-      metadata = NULL,
-      revision = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-#### Usage
+- `revision`:
 
-    V1ControllerRevision$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ControllerRevision$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

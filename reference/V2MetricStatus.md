@@ -1,62 +1,41 @@
 # V2MetricStatus
 
-V2MetricStatus
-
-V2MetricStatus
-
-## Details
-
 MetricStatus describes the last-read state of a single metric.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V2MetricStatus$new()`](#method-V2MetricStatus-new)
+    V2MetricStatus$new(container_resource = NULL, external = NULL,
+      object = NULL, pods = NULL, resource = NULL, type = NULL)
+    x <- V2MetricStatus$from_list(list(...))
+    x$to_list()
 
-- [`V2MetricStatus$to_list()`](#method-V2MetricStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V2MetricStatus$clone()`](#method-V2MetricStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `container_resource`:
 
-### Method `new()`
+  [V2ContainerResourceMetricStatus](https://ian-flores.github.io/rk8s/reference/V2ContainerResourceMetricStatus.md).
 
-Construct.
+- `external`:
 
-#### Usage
+  [V2ExternalMetricStatus](https://ian-flores.github.io/rk8s/reference/V2ExternalMetricStatus.md).
 
-    V2MetricStatus$new(
-      container_resource = NULL,
-      external = NULL,
-      object = NULL,
-      pods = NULL,
-      resource = NULL,
-      type = NULL
-    )
+- `object`:
 
-------------------------------------------------------------------------
+  [V2ObjectMetricStatus](https://ian-flores.github.io/rk8s/reference/V2ObjectMetricStatus.md).
 
-### Method `to_list()`
+- `pods`:
 
-Convert to a plain named list (JSON keys).
+  [V2PodsMetricStatus](https://ian-flores.github.io/rk8s/reference/V2PodsMetricStatus.md).
 
-#### Usage
+- `resource`:
 
-    V2MetricStatus$to_list()
+  [V2ResourceMetricStatus](https://ian-flores.github.io/rk8s/reference/V2ResourceMetricStatus.md).
 
-------------------------------------------------------------------------
+- `type`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2MetricStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

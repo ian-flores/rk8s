@@ -1,56 +1,29 @@
 # V2HPAScalingPolicy
 
-V2HPAScalingPolicy
-
-V2HPAScalingPolicy
-
-## Details
-
 HPAScalingPolicy is a single policy which must hold true for a specified
 past interval.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V2HPAScalingPolicy$new()`](#method-V2HPAScalingPolicy-new)
-
-- [`V2HPAScalingPolicy$to_list()`](#method-V2HPAScalingPolicy-to_list)
-
-- [`V2HPAScalingPolicy$clone()`](#method-V2HPAScalingPolicy-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V2HPAScalingPolicy$new(period_seconds = NULL, type = NULL, value = NULL)
+    x <- V2HPAScalingPolicy$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `period_seconds`:
 
-#### Usage
+  Integer. Required.
 
-    V2HPAScalingPolicy$to_list()
+- `type`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `clone()`
+- `value`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2HPAScalingPolicy$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer. Required.

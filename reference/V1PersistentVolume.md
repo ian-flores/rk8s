@@ -1,63 +1,39 @@
 # V1PersistentVolume
 
-V1PersistentVolume
-
-V1PersistentVolume
-
-## Details
-
 PersistentVolume (PV) is a storage resource provisioned by an
 administrator. It is analogous to a node. More info:
 https://kubernetes.io/docs/concepts/storage/persistent-volumes
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PersistentVolume$new()`](#method-V1PersistentVolume-new)
+    V1PersistentVolume$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1PersistentVolume$from_list(list(...))
+    x$to_list()
 
-- [`V1PersistentVolume$to_list()`](#method-V1PersistentVolume-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PersistentVolume$clone()`](#method-V1PersistentVolume-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1PersistentVolume$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1PersistentVolumeSpec](https://ian-flores.github.io/rk8s/reference/V1PersistentVolumeSpec.md).
 
-#### Usage
+- `status`:
 
-    V1PersistentVolume$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PersistentVolume$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1PersistentVolumeStatus](https://ian-flores.github.io/rk8s/reference/V1PersistentVolumeStatus.md).

@@ -1,63 +1,46 @@
 # V2HorizontalPodAutoscalerStatus
 
-V2HorizontalPodAutoscalerStatus
-
-V2HorizontalPodAutoscalerStatus
-
-## Details
-
 HorizontalPodAutoscalerStatus describes the current status of a
 horizontal pod autoscaler.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V2HorizontalPodAutoscalerStatus$new()`](#method-V2HorizontalPodAutoscalerStatus-new)
+    V2HorizontalPodAutoscalerStatus$new(conditions = NULL,
+      current_metrics = NULL, current_replicas = NULL,
+      desired_replicas = NULL, last_scale_time = NULL,
+      observed_generation = NULL)
+    x <- V2HorizontalPodAutoscalerStatus$from_list(list(...))
+    x$to_list()
 
-- [`V2HorizontalPodAutoscalerStatus$to_list()`](#method-V2HorizontalPodAutoscalerStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V2HorizontalPodAutoscalerStatus$clone()`](#method-V2HorizontalPodAutoscalerStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `conditions`:
 
-### Method `new()`
+  List of
+  [V2HorizontalPodAutoscalerCondition](https://ian-flores.github.io/rk8s/reference/V2HorizontalPodAutoscalerCondition.md).
 
-Construct.
+- `current_metrics`:
 
-#### Usage
+  List of
+  [V2MetricStatus](https://ian-flores.github.io/rk8s/reference/V2MetricStatus.md).
 
-    V2HorizontalPodAutoscalerStatus$new(
-      conditions = NULL,
-      current_metrics = NULL,
-      current_replicas = NULL,
-      desired_replicas = NULL,
-      last_scale_time = NULL,
-      observed_generation = NULL
-    )
+- `current_replicas`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `desired_replicas`:
 
-Convert to a plain named list (JSON keys).
+  Integer. Required.
 
-#### Usage
+- `last_scale_time`:
 
-    V2HorizontalPodAutoscalerStatus$to_list()
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-------------------------------------------------------------------------
+- `observed_generation`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2HorizontalPodAutoscalerStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

@@ -1,63 +1,42 @@
 # V2MetricSpec
 
-V2MetricSpec
-
-V2MetricSpec
-
-## Details
-
 MetricSpec specifies how to scale based on a single metric (only
 \`type\` and one other matching field should be set at once).
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V2MetricSpec$new()`](#method-V2MetricSpec-new)
+    V2MetricSpec$new(container_resource = NULL, external = NULL,
+      object = NULL, pods = NULL, resource = NULL, type = NULL)
+    x <- V2MetricSpec$from_list(list(...))
+    x$to_list()
 
-- [`V2MetricSpec$to_list()`](#method-V2MetricSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V2MetricSpec$clone()`](#method-V2MetricSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `container_resource`:
 
-### Method `new()`
+  [V2ContainerResourceMetricSource](https://ian-flores.github.io/rk8s/reference/V2ContainerResourceMetricSource.md).
 
-Construct.
+- `external`:
 
-#### Usage
+  [V2ExternalMetricSource](https://ian-flores.github.io/rk8s/reference/V2ExternalMetricSource.md).
 
-    V2MetricSpec$new(
-      container_resource = NULL,
-      external = NULL,
-      object = NULL,
-      pods = NULL,
-      resource = NULL,
-      type = NULL
-    )
+- `object`:
 
-------------------------------------------------------------------------
+  [V2ObjectMetricSource](https://ian-flores.github.io/rk8s/reference/V2ObjectMetricSource.md).
 
-### Method `to_list()`
+- `pods`:
 
-Convert to a plain named list (JSON keys).
+  [V2PodsMetricSource](https://ian-flores.github.io/rk8s/reference/V2PodsMetricSource.md).
 
-#### Usage
+- `resource`:
 
-    V2MetricSpec$to_list()
+  [V2ResourceMetricSource](https://ian-flores.github.io/rk8s/reference/V2ResourceMetricSource.md).
 
-------------------------------------------------------------------------
+- `type`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2MetricSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

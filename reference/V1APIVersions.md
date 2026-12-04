@@ -1,61 +1,36 @@
 # V1APIVersions
 
-V1APIVersions
-
-V1APIVersions
-
-## Details
-
 APIVersions lists the versions that are available, to allow clients to
 discover the API at /api, which is the root path of the legacy v1 API.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1APIVersions$new()`](#method-V1APIVersions-new)
+    V1APIVersions$new(api_version = NULL, kind = NULL,
+      server_address_by_client_cid_rs = NULL, versions = NULL)
+    x <- V1APIVersions$from_list(list(...))
+    x$to_list()
 
-- [`V1APIVersions$to_list()`](#method-V1APIVersions-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1APIVersions$clone()`](#method-V1APIVersions-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1APIVersions$new(
-      api_version = NULL,
-      kind = NULL,
-      server_address_by_client_cid_rs = NULL,
-      versions = NULL
-    )
+- `server_address_by_client_cid_rs`:
 
-------------------------------------------------------------------------
+  List of
+  [V1ServerAddressByClientCIDR](https://ian-flores.github.io/rk8s/reference/V1ServerAddressByClientCIDR.md).
+  Required.
 
-### Method `to_list()`
+- `versions`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1APIVersions$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1APIVersions$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings. Required.

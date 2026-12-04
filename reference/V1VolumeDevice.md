@@ -1,56 +1,25 @@
 # V1VolumeDevice
 
-V1VolumeDevice
-
-V1VolumeDevice
-
-## Details
-
 volumeDevice describes a mapping of a raw block device within a
 container.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1VolumeDevice$new()`](#method-V1VolumeDevice-new)
-
-- [`V1VolumeDevice$to_list()`](#method-V1VolumeDevice-to_list)
-
-- [`V1VolumeDevice$clone()`](#method-V1VolumeDevice-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1VolumeDevice$new(device_path = NULL, name = NULL)
+    x <- V1VolumeDevice$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `device_path`:
 
-#### Usage
+  String. Required.
 
-    V1VolumeDevice$to_list()
+- `name`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1VolumeDevice$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

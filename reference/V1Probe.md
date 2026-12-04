@@ -1,67 +1,60 @@
 # V1Probe
 
-V1Probe
-
-V1Probe
-
-## Details
-
 Probe describes a health check to be performed against a container to
 determine whether it is alive or ready to receive traffic.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Probe$new()`](#method-V1Probe-new)
+    V1Probe$new(exec = NULL, failure_threshold = NULL, grpc = NULL,
+      http_get = NULL, initial_delay_seconds = NULL, period_seconds = NULL,
+      success_threshold = NULL, tcp_socket = NULL,
+      termination_grace_period_seconds = NULL, timeout_seconds = NULL)
+    x <- V1Probe$from_list(list(...))
+    x$to_list()
 
-- [`V1Probe$to_list()`](#method-V1Probe-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Probe$clone()`](#method-V1Probe-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `exec`:
 
-### Method `new()`
+  [V1ExecAction](https://ian-flores.github.io/rk8s/reference/V1ExecAction.md).
 
-Construct.
+- `failure_threshold`:
 
-#### Usage
+  Integer.
 
-    V1Probe$new(
-      exec = NULL,
-      failure_threshold = NULL,
-      grpc = NULL,
-      http_get = NULL,
-      initial_delay_seconds = NULL,
-      period_seconds = NULL,
-      success_threshold = NULL,
-      tcp_socket = NULL,
-      termination_grace_period_seconds = NULL,
-      timeout_seconds = NULL
-    )
+- `grpc`:
 
-------------------------------------------------------------------------
+  [V1GRPCAction](https://ian-flores.github.io/rk8s/reference/V1GRPCAction.md).
 
-### Method `to_list()`
+- `http_get`:
 
-Convert to a plain named list (JSON keys).
+  [V1HTTPGetAction](https://ian-flores.github.io/rk8s/reference/V1HTTPGetAction.md).
 
-#### Usage
+- `initial_delay_seconds`:
 
-    V1Probe$to_list()
+  Integer.
 
-------------------------------------------------------------------------
+- `period_seconds`:
 
-### Method `clone()`
+  Integer.
 
-The objects of this class are cloneable with this method.
+- `success_threshold`:
 
-#### Usage
+  Integer.
 
-    V1Probe$clone(deep = FALSE)
+- `tcp_socket`:
 
-#### Arguments
+  [V1TCPSocketAction](https://ian-flores.github.io/rk8s/reference/V1TCPSocketAction.md).
 
-- `deep`:
+- `termination_grace_period_seconds`:
 
-  Whether to make a deep clone.
+  Integer.
+
+- `timeout_seconds`:
+
+  Integer.

@@ -1,61 +1,34 @@
 # V1ReplicationControllerSpec
 
-V1ReplicationControllerSpec
-
-V1ReplicationControllerSpec
-
-## Details
-
 ReplicationControllerSpec is the specification of a replication
 controller.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ReplicationControllerSpec$new()`](#method-V1ReplicationControllerSpec-new)
+    V1ReplicationControllerSpec$new(min_ready_seconds = NULL,
+      replicas = NULL, selector = NULL, template = NULL)
+    x <- V1ReplicationControllerSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1ReplicationControllerSpec$to_list()`](#method-V1ReplicationControllerSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ReplicationControllerSpec$clone()`](#method-V1ReplicationControllerSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `min_ready_seconds`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `replicas`:
 
-#### Usage
+  Integer.
 
-    V1ReplicationControllerSpec$new(
-      min_ready_seconds = NULL,
-      replicas = NULL,
-      selector = NULL,
-      template = NULL
-    )
+- `selector`:
 
-------------------------------------------------------------------------
+  Named list of strings.
 
-### Method `to_list()`
+- `template`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ReplicationControllerSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ReplicationControllerSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1PodTemplateSpec](https://ian-flores.github.io/rk8s/reference/V1PodTemplateSpec.md).

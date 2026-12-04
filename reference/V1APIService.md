@@ -1,62 +1,38 @@
 # V1APIService
 
-V1APIService
-
-V1APIService
-
-## Details
-
 APIService represents a server for a particular GroupVersion. Name must
 be "version.group".
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1APIService$new()`](#method-V1APIService-new)
+    V1APIService$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1APIService$from_list(list(...))
+    x$to_list()
 
-- [`V1APIService$to_list()`](#method-V1APIService-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1APIService$clone()`](#method-V1APIService-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1APIService$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1APIServiceSpec](https://ian-flores.github.io/rk8s/reference/V1APIServiceSpec.md).
 
-#### Usage
+- `status`:
 
-    V1APIService$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1APIService$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1APIServiceStatus](https://ian-flores.github.io/rk8s/reference/V1APIServiceStatus.md).

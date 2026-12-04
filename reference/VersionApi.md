@@ -1,64 +1,21 @@
 # VersionApi
 
-VersionApi
+Typed client for the `Version` operations of the Kubernetes API.
 
-VersionApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Version\` surface. See generated
-methods for available operations.
+    api <- VersionApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_code_version()
 
-- [`VersionApi$new()`](#method-VersionApi-new)
+Get the version information for this server
 
-- [`VersionApi$get_code_version()`](#method-VersionApi-get_code_version)
 
-- [`VersionApi$clone()`](#method-VersionApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    VersionApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getCodeVersion get the code version
-
-------------------------------------------------------------------------
-
-### Method `get_code_version()`
-
-#### Usage
-
-    VersionApi$get_code_version()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    VersionApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_code_version()

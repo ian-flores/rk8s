@@ -1,59 +1,33 @@
 # V1QueuingConfiguration
 
-V1QueuingConfiguration
-
-V1QueuingConfiguration
+QueuingConfiguration holds the configuration parameters for queuing
 
 ## Details
 
-QueuingConfiguration holds the configuration parameters for queuing
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1QueuingConfiguration$new()`](#method-V1QueuingConfiguration-new)
+    V1QueuingConfiguration$new(hand_size = NULL, queue_length_limit = NULL,
+      queues = NULL)
+    x <- V1QueuingConfiguration$from_list(list(...))
+    x$to_list()
 
-- [`V1QueuingConfiguration$to_list()`](#method-V1QueuingConfiguration-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1QueuingConfiguration$clone()`](#method-V1QueuingConfiguration-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `hand_size`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `queue_length_limit`:
 
-#### Usage
+  Integer.
 
-    V1QueuingConfiguration$new(
-      hand_size = NULL,
-      queue_length_limit = NULL,
-      queues = NULL
-    )
+- `queues`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1QueuingConfiguration$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1QueuingConfiguration$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

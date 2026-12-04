@@ -1,61 +1,41 @@
 # V1FlowSchemaCondition
 
-V1FlowSchemaCondition
-
-V1FlowSchemaCondition
+FlowSchemaCondition describes conditions for a FlowSchema.
 
 ## Details
 
-FlowSchemaCondition describes conditions for a FlowSchema.
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1FlowSchemaCondition$new()`](#method-V1FlowSchemaCondition-new)
+    V1FlowSchemaCondition$new(last_transition_time = NULL, message = NULL,
+      reason = NULL, status = NULL, type = NULL)
+    x <- V1FlowSchemaCondition$from_list(list(...))
+    x$to_list()
 
-- [`V1FlowSchemaCondition$to_list()`](#method-V1FlowSchemaCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1FlowSchemaCondition$clone()`](#method-V1FlowSchemaCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V1FlowSchemaCondition$new(
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `reason`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `status`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `type`:
 
-    V1FlowSchemaCondition$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1FlowSchemaCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

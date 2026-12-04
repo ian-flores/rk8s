@@ -1,56 +1,29 @@
 # V1ServiceAccountSubject
 
-V1ServiceAccountSubject
-
-V1ServiceAccountSubject
-
-## Details
-
 ServiceAccountSubject holds detailed information for
 service-account-kind subject.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1ServiceAccountSubject$new()`](#method-V1ServiceAccountSubject-new)
+## Constructor
 
-- [`V1ServiceAccountSubject$to_list()`](#method-V1ServiceAccountSubject-to_list)
-
-- [`V1ServiceAccountSubject$clone()`](#method-V1ServiceAccountSubject-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ServiceAccountSubject$new(name = NULL, namespace = NULL)
+    x <- V1ServiceAccountSubject$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V1ServiceAccountSubject$to_list()
+- `namespace`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ServiceAccountSubject$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

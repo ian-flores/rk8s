@@ -1,67 +1,68 @@
 # V1StatefulSetSpec
 
-V1StatefulSetSpec
-
-V1StatefulSetSpec
-
-## Details
-
 A StatefulSetSpec is the specification of a StatefulSet.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1StatefulSetSpec$new()`](#method-V1StatefulSetSpec-new)
-
-- [`V1StatefulSetSpec$to_list()`](#method-V1StatefulSetSpec-to_list)
-
-- [`V1StatefulSetSpec$clone()`](#method-V1StatefulSetSpec-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
-
-    V1StatefulSetSpec$new(
-      min_ready_seconds = NULL,
-      ordinals = NULL,
+    V1StatefulSetSpec$new(min_ready_seconds = NULL, ordinals = NULL,
       persistent_volume_claim_retention_policy = NULL,
-      pod_management_policy = NULL,
-      replicas = NULL,
-      revision_history_limit = NULL,
-      selector = NULL,
-      service_name = NULL,
-      template = NULL,
-      update_strategy = NULL,
-      volume_claim_templates = NULL
-    )
+      pod_management_policy = NULL, replicas = NULL,
+      revision_history_limit = NULL, selector = NULL, service_name = NULL,
+      template = NULL, update_strategy = NULL,
+      volume_claim_templates = NULL)
+    x <- V1StatefulSetSpec$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `min_ready_seconds`:
 
-#### Usage
+  Integer.
 
-    V1StatefulSetSpec$to_list()
+- `ordinals`:
 
-------------------------------------------------------------------------
+  [V1StatefulSetOrdinals](https://ian-flores.github.io/rk8s/reference/V1StatefulSetOrdinals.md).
 
-### Method `clone()`
+- `persistent_volume_claim_retention_policy`:
 
-The objects of this class are cloneable with this method.
+  [V1StatefulSetPersistentVolumeClaimRetentionPolicy](https://ian-flores.github.io/rk8s/reference/V1StatefulSetPersistentVolumeClaimRetentionPolicy.md).
 
-#### Usage
+- `pod_management_policy`:
 
-    V1StatefulSetSpec$clone(deep = FALSE)
+  String.
 
-#### Arguments
+- `replicas`:
 
-- `deep`:
+  Integer.
 
-  Whether to make a deep clone.
+- `revision_history_limit`:
+
+  Integer.
+
+- `selector`:
+
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
+  Required.
+
+- `service_name`:
+
+  String.
+
+- `template`:
+
+  [V1PodTemplateSpec](https://ian-flores.github.io/rk8s/reference/V1PodTemplateSpec.md).
+  Required.
+
+- `update_strategy`:
+
+  [V1StatefulSetUpdateStrategy](https://ian-flores.github.io/rk8s/reference/V1StatefulSetUpdateStrategy.md).
+
+- `volume_claim_templates`:
+
+  List of
+  [V1PersistentVolumeClaim](https://ian-flores.github.io/rk8s/reference/V1PersistentVolumeClaim.md).

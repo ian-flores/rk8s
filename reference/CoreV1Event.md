@@ -1,11 +1,5 @@
 # CoreV1Event
 
-CoreV1Event
-
-CoreV1Event
-
-## Details
-
 Event is a report of an event somewhere in the cluster. Events have a
 limited retention time and triggers and messages may evolve with time.
 Event consumers should not rely on the timing of an event with a given
@@ -13,66 +7,89 @@ Reason reflecting a consistent underlying trigger, or the continued
 existence of events with that Reason. Events should be treated as
 informative, best-effort, supplemental data.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`CoreV1Event$new()`](#method-CoreV1Event-new)
+    CoreV1Event$new(action = NULL, api_version = NULL, count = NULL,
+      event_time = NULL, first_timestamp = NULL, involved_object = NULL,
+      kind = NULL, last_timestamp = NULL, message = NULL, metadata = NULL,
+      reason = NULL, related = NULL, reporting_component = NULL,
+      reporting_instance = NULL, series = NULL, source = NULL, type = NULL)
+    x <- CoreV1Event$from_list(list(...))
+    x$to_list()
 
-- [`CoreV1Event$to_list()`](#method-CoreV1Event-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`CoreV1Event$clone()`](#method-CoreV1Event-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `action`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `api_version`:
 
-#### Usage
+  String.
 
-    CoreV1Event$new(
-      action = NULL,
-      api_version = NULL,
-      count = NULL,
-      event_time = NULL,
-      first_timestamp = NULL,
-      involved_object = NULL,
-      kind = NULL,
-      last_timestamp = NULL,
-      message = NULL,
-      metadata = NULL,
-      reason = NULL,
-      related = NULL,
-      reporting_component = NULL,
-      reporting_instance = NULL,
-      series = NULL,
-      source = NULL,
-      type = NULL
-    )
+- `count`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `event_time`:
 
-Convert to a plain named list (JSON keys).
+  [V1MicroTime](https://ian-flores.github.io/rk8s/reference/V1MicroTime.md).
 
-#### Usage
+- `first_timestamp`:
 
-    CoreV1Event$to_list()
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-------------------------------------------------------------------------
+- `involved_object`:
 
-### Method `clone()`
+  [V1ObjectReference](https://ian-flores.github.io/rk8s/reference/V1ObjectReference.md).
+  Required.
 
-The objects of this class are cloneable with this method.
+- `kind`:
 
-#### Usage
+  String.
 
-    CoreV1Event$clone(deep = FALSE)
+- `last_timestamp`:
 
-#### Arguments
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-- `deep`:
+- `message`:
 
-  Whether to make a deep clone.
+  String.
+
+- `metadata`:
+
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
+  Required.
+
+- `reason`:
+
+  String.
+
+- `related`:
+
+  [V1ObjectReference](https://ian-flores.github.io/rk8s/reference/V1ObjectReference.md).
+
+- `reporting_component`:
+
+  String.
+
+- `reporting_instance`:
+
+  String.
+
+- `series`:
+
+  [CoreV1EventSeries](https://ian-flores.github.io/rk8s/reference/CoreV1EventSeries.md).
+
+- `source`:
+
+  [V1EventSource](https://ian-flores.github.io/rk8s/reference/V1EventSource.md).
+
+- `type`:
+
+  String.

@@ -1,62 +1,42 @@
 # V1ValidatingAdmissionPolicy
 
-V1ValidatingAdmissionPolicy
-
-V1ValidatingAdmissionPolicy
-
-## Details
-
 ValidatingAdmissionPolicy describes the definition of an admission
 validation policy that accepts or rejects an object without changing it.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1ValidatingAdmissionPolicy$new()`](#method-V1ValidatingAdmissionPolicy-new)
+## Constructor
 
-- [`V1ValidatingAdmissionPolicy$to_list()`](#method-V1ValidatingAdmissionPolicy-to_list)
 
-- [`V1ValidatingAdmissionPolicy$clone()`](#method-V1ValidatingAdmissionPolicy-clone)
+    V1ValidatingAdmissionPolicy$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V1ValidatingAdmissionPolicy$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1ValidatingAdmissionPolicy$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-#### Usage
+- `spec`:
 
-    V1ValidatingAdmissionPolicy$to_list()
+  [V1ValidatingAdmissionPolicySpec](https://ian-flores.github.io/rk8s/reference/V1ValidatingAdmissionPolicySpec.md).
 
-------------------------------------------------------------------------
+- `status`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ValidatingAdmissionPolicy$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ValidatingAdmissionPolicyStatus](https://ian-flores.github.io/rk8s/reference/V1ValidatingAdmissionPolicyStatus.md).

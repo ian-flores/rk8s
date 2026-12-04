@@ -1,64 +1,47 @@
 # V1ManagedFieldsEntry
 
-V1ManagedFieldsEntry
-
-V1ManagedFieldsEntry
-
-## Details
-
 ManagedFieldsEntry is a workflow-id, a FieldSet and the group version of
 the resource that the fieldset applies to.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ManagedFieldsEntry$new()`](#method-V1ManagedFieldsEntry-new)
+    V1ManagedFieldsEntry$new(api_version = NULL, fields_type = NULL,
+      fields_v1 = NULL, manager = NULL, operation = NULL,
+      subresource = NULL, time = NULL)
+    x <- V1ManagedFieldsEntry$from_list(list(...))
+    x$to_list()
 
-- [`V1ManagedFieldsEntry$to_list()`](#method-V1ManagedFieldsEntry-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ManagedFieldsEntry$clone()`](#method-V1ManagedFieldsEntry-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `fields_type`:
 
-#### Usage
+  String.
 
-    V1ManagedFieldsEntry$new(
-      api_version = NULL,
-      fields_type = NULL,
-      fields_v1 = NULL,
-      manager = NULL,
-      operation = NULL,
-      subresource = NULL,
-      time = NULL
-    )
+- `fields_v1`:
 
-------------------------------------------------------------------------
+  [V1FieldsV1](https://ian-flores.github.io/rk8s/reference/V1FieldsV1.md).
 
-### Method `to_list()`
+- `manager`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `operation`:
 
-    V1ManagedFieldsEntry$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `subresource`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `time`:
 
-#### Usage
-
-    V1ManagedFieldsEntry$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).

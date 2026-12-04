@@ -56,9 +56,10 @@ discovery; see <code><a href="kube_resources.html">kube_resources()</a></code>.<
 <code><a href="run_as_leader.html">run_as_leader()</a></code>, and a <a href="Manager.html">Manager</a> that runs reconcile functions.
 <code><a href="use_operator.html">use_operator()</a></code> writes an operator project to start from.</p></li>
 <li><p>Typed API classes (<code>CoreV1Api</code>, ...) and model classes (<code>V1Pod</code>, ...)
-generated from the Kubernetes 1.31 OpenAPI specification, with method
-names matching the official Python client. Newer API groups are
-reachable through the verbs and <a href="DynamicClient.html">DynamicClient</a>.</p></li>
+generated from the Kubernetes 1.37 OpenAPI specification, with method
+names matching the official Python client; see <a href="rk8s_models.html">rk8s_models</a>. API
+groups they don't cover are reachable through the verbs and
+<a href="DynamicClient.html">DynamicClient</a>.</p></li>
 </ul><p>Connection settings come from a kubeconfig (<code><a href="load_kube_config.html">load_kube_config()</a></code>) or the
 in-cluster ServiceAccount (<code><a href="load_incluster_config.html">load_incluster_config()</a></code>). Errors are classed
 conditions; see <a href="rk8s-conditions.html">rk8s-conditions</a>.</p>

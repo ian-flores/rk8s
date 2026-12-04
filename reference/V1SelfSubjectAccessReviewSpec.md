@@ -1,60 +1,26 @@
 # V1SelfSubjectAccessReviewSpec
 
-V1SelfSubjectAccessReviewSpec
-
-V1SelfSubjectAccessReviewSpec
-
-## Details
-
 SelfSubjectAccessReviewSpec is a description of the access request.
-Exactly one of ResourceAuthorizationAttributes and
-NonResourceAuthorizationAttributes must be set
+Exactly one of resourceAttributes and nonResourceAttributes must be set
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1SelfSubjectAccessReviewSpec$new()`](#method-V1SelfSubjectAccessReviewSpec-new)
+    V1SelfSubjectAccessReviewSpec$new(non_resource_attributes = NULL,
+      resource_attributes = NULL)
+    x <- V1SelfSubjectAccessReviewSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1SelfSubjectAccessReviewSpec$to_list()`](#method-V1SelfSubjectAccessReviewSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1SelfSubjectAccessReviewSpec$clone()`](#method-V1SelfSubjectAccessReviewSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `non_resource_attributes`:
 
-### Method `new()`
+  [V1NonResourceAttributes](https://ian-flores.github.io/rk8s/reference/V1NonResourceAttributes.md).
 
-Construct.
+- `resource_attributes`:
 
-#### Usage
-
-    V1SelfSubjectAccessReviewSpec$new(
-      non_resource_attributes = NULL,
-      resource_attributes = NULL
-    )
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1SelfSubjectAccessReviewSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SelfSubjectAccessReviewSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ResourceAttributes](https://ian-flores.github.io/rk8s/reference/V1ResourceAttributes.md).

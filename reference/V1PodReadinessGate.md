@@ -1,55 +1,20 @@
 # V1PodReadinessGate
 
-V1PodReadinessGate
-
-V1PodReadinessGate
-
-## Details
-
 PodReadinessGate contains the reference to a pod condition
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1PodReadinessGate$new()`](#method-V1PodReadinessGate-new)
-
-- [`V1PodReadinessGate$to_list()`](#method-V1PodReadinessGate-to_list)
-
-- [`V1PodReadinessGate$clone()`](#method-V1PodReadinessGate-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1PodReadinessGate$new(condition_type = NULL)
+    x <- V1PodReadinessGate$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `condition_type`:
 
-#### Usage
-
-    V1PodReadinessGate$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodReadinessGate$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

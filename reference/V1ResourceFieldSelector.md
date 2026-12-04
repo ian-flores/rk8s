@@ -1,60 +1,30 @@
 # V1ResourceFieldSelector
 
-V1ResourceFieldSelector
-
-V1ResourceFieldSelector
-
-## Details
-
 ResourceFieldSelector represents container resources (cpu, memory) and
 their output format
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ResourceFieldSelector$new()`](#method-V1ResourceFieldSelector-new)
+    V1ResourceFieldSelector$new(container_name = NULL, divisor = NULL,
+      resource = NULL)
+    x <- V1ResourceFieldSelector$from_list(list(...))
+    x$to_list()
 
-- [`V1ResourceFieldSelector$to_list()`](#method-V1ResourceFieldSelector-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ResourceFieldSelector$clone()`](#method-V1ResourceFieldSelector-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `container_name`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `divisor`:
 
-#### Usage
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-    V1ResourceFieldSelector$new(
-      container_name = NULL,
-      divisor = NULL,
-      resource = NULL
-    )
+- `resource`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ResourceFieldSelector$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ResourceFieldSelector$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

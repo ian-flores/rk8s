@@ -1,62 +1,40 @@
 # V2HorizontalPodAutoscalerSpec
 
-V2HorizontalPodAutoscalerSpec
-
-V2HorizontalPodAutoscalerSpec
-
-## Details
-
 HorizontalPodAutoscalerSpec describes the desired functionality of the
 HorizontalPodAutoscaler.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V2HorizontalPodAutoscalerSpec$new()`](#method-V2HorizontalPodAutoscalerSpec-new)
+    V2HorizontalPodAutoscalerSpec$new(behavior = NULL, max_replicas = NULL,
+      metrics = NULL, min_replicas = NULL, scale_target_ref = NULL)
+    x <- V2HorizontalPodAutoscalerSpec$from_list(list(...))
+    x$to_list()
 
-- [`V2HorizontalPodAutoscalerSpec$to_list()`](#method-V2HorizontalPodAutoscalerSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V2HorizontalPodAutoscalerSpec$clone()`](#method-V2HorizontalPodAutoscalerSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `behavior`:
 
-### Method `new()`
+  [V2HorizontalPodAutoscalerBehavior](https://ian-flores.github.io/rk8s/reference/V2HorizontalPodAutoscalerBehavior.md).
 
-Construct.
+- `max_replicas`:
 
-#### Usage
+  Integer. Required.
 
-    V2HorizontalPodAutoscalerSpec$new(
-      behavior = NULL,
-      max_replicas = NULL,
-      metrics = NULL,
-      min_replicas = NULL,
-      scale_target_ref = NULL
-    )
+- `metrics`:
 
-------------------------------------------------------------------------
+  List of
+  [V2MetricSpec](https://ian-flores.github.io/rk8s/reference/V2MetricSpec.md).
 
-### Method `to_list()`
+- `min_replicas`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `scale_target_ref`:
 
-    V2HorizontalPodAutoscalerSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2HorizontalPodAutoscalerSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V2CrossVersionObjectReference](https://ian-flores.github.io/rk8s/reference/V2CrossVersionObjectReference.md).
+  Required.

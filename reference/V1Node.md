@@ -1,62 +1,38 @@
 # V1Node
 
-V1Node
-
-V1Node
-
-## Details
-
 Node is a worker node in Kubernetes. Each node will have a unique
 identifier in the cache (i.e. in etcd).
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Node$new()`](#method-V1Node-new)
+    V1Node$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1Node$from_list(list(...))
+    x$to_list()
 
-- [`V1Node$to_list()`](#method-V1Node-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Node$clone()`](#method-V1Node-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1Node$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1NodeSpec](https://ian-flores.github.io/rk8s/reference/V1NodeSpec.md).
 
-#### Usage
+- `status`:
 
-    V1Node$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Node$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1NodeStatus](https://ian-flores.github.io/rk8s/reference/V1NodeStatus.md).

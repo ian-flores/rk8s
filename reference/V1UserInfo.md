@@ -1,56 +1,33 @@
 # V1UserInfo
 
-V1UserInfo
-
-V1UserInfo
-
-## Details
-
 UserInfo holds the information about the user needed to implement the
 user.Info interface.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1UserInfo$new()`](#method-V1UserInfo-new)
-
-- [`V1UserInfo$to_list()`](#method-V1UserInfo-to_list)
-
-- [`V1UserInfo$clone()`](#method-V1UserInfo-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1UserInfo$new(extra = NULL, groups = NULL, uid = NULL, username = NULL)
+    x <- V1UserInfo$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `extra`:
 
-#### Usage
+  Named list of list of stringss.
 
-    V1UserInfo$to_list()
+- `groups`:
 
-------------------------------------------------------------------------
+  List of strings.
 
-### Method `clone()`
+- `uid`:
 
-The objects of this class are cloneable with this method.
+  String.
 
-#### Usage
+- `username`:
 
-    V1UserInfo$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

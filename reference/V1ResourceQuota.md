@@ -1,61 +1,37 @@
 # V1ResourceQuota
 
-V1ResourceQuota
-
-V1ResourceQuota
-
-## Details
-
 ResourceQuota sets aggregate quota restrictions enforced per namespace
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ResourceQuota$new()`](#method-V1ResourceQuota-new)
+    V1ResourceQuota$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1ResourceQuota$from_list(list(...))
+    x$to_list()
 
-- [`V1ResourceQuota$to_list()`](#method-V1ResourceQuota-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ResourceQuota$clone()`](#method-V1ResourceQuota-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1ResourceQuota$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1ResourceQuotaSpec](https://ian-flores.github.io/rk8s/reference/V1ResourceQuotaSpec.md).
 
-#### Usage
+- `status`:
 
-    V1ResourceQuota$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ResourceQuota$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ResourceQuotaStatus](https://ian-flores.github.io/rk8s/reference/V1ResourceQuotaStatus.md).

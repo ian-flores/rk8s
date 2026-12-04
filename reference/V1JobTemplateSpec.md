@@ -1,56 +1,25 @@
 # V1JobTemplateSpec
 
-V1JobTemplateSpec
-
-V1JobTemplateSpec
-
-## Details
-
 JobTemplateSpec describes the data a Job should have when created from a
 template
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1JobTemplateSpec$new()`](#method-V1JobTemplateSpec-new)
-
-- [`V1JobTemplateSpec$to_list()`](#method-V1JobTemplateSpec-to_list)
-
-- [`V1JobTemplateSpec$clone()`](#method-V1JobTemplateSpec-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1JobTemplateSpec$new(metadata = NULL, spec = NULL)
+    x <- V1JobTemplateSpec$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `metadata`:
 
-#### Usage
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-    V1JobTemplateSpec$to_list()
+- `spec`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1JobTemplateSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1JobSpec](https://ian-flores.github.io/rk8s/reference/V1JobSpec.md).

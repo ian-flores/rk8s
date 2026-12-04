@@ -1,62 +1,38 @@
 # V1PodDisruptionBudget
 
-V1PodDisruptionBudget
-
-V1PodDisruptionBudget
-
-## Details
-
 PodDisruptionBudget is an object to define the max disruption that can
 be caused to a collection of pods
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PodDisruptionBudget$new()`](#method-V1PodDisruptionBudget-new)
+    V1PodDisruptionBudget$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V1PodDisruptionBudget$from_list(list(...))
+    x$to_list()
 
-- [`V1PodDisruptionBudget$to_list()`](#method-V1PodDisruptionBudget-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PodDisruptionBudget$clone()`](#method-V1PodDisruptionBudget-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1PodDisruptionBudget$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1PodDisruptionBudgetSpec](https://ian-flores.github.io/rk8s/reference/V1PodDisruptionBudgetSpec.md).
 
-#### Usage
+- `status`:
 
-    V1PodDisruptionBudget$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodDisruptionBudget$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1PodDisruptionBudgetStatus](https://ian-flores.github.io/rk8s/reference/V1PodDisruptionBudgetStatus.md).

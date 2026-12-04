@@ -1,11202 +1,2411 @@
 # CoreV1Api
 
-CoreV1Api
+Typed client for the `CoreV1` operations of the Kubernetes API.
 
-CoreV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`CoreV1\` surface. See generated
-methods for available operations.
+    api <- CoreV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`CoreV1Api$new()`](#method-CoreV1Api-new)
+Get available resources
 
-- [`CoreV1Api$get_api_resources()`](#method-CoreV1Api-get_api_resources)
 
-- [`CoreV1Api$list_component_status()`](#method-CoreV1Api-list_component_status)
+    api$get_api_resources()
 
-- [`CoreV1Api$read_component_status()`](#method-CoreV1Api-read_component_status)
+### list_component_status()
 
-- [`CoreV1Api$list_config_map_for_all_namespaces()`](#method-CoreV1Api-list_config_map_for_all_namespaces)
+List objects of kind ComponentStatus
 
-- [`CoreV1Api$list_endpoints_for_all_namespaces()`](#method-CoreV1Api-list_endpoints_for_all_namespaces)
 
-- [`CoreV1Api$list_event_for_all_namespaces()`](#method-CoreV1Api-list_event_for_all_namespaces)
+    api$list_component_status(allow_watch_bookmarks = NULL, continue = NULL,
+      field_selector = NULL, label_selector = NULL, limit = NULL,
+      pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- [`CoreV1Api$list_limit_range_for_all_namespaces()`](#method-CoreV1Api-list_limit_range_for_all_namespaces)
+### read_component_status()
 
-- [`CoreV1Api$list_namespace()`](#method-CoreV1Api-list_namespace)
+Read the specified ComponentStatus
 
-- [`CoreV1Api$create_namespace()`](#method-CoreV1Api-create_namespace)
 
-- [`CoreV1Api$create_namespaced_binding()`](#method-CoreV1Api-create_namespaced_binding)
+    api$read_component_status(name, pretty = NULL)
 
-- [`CoreV1Api$list_namespaced_config_map()`](#method-CoreV1Api-list_namespaced_config_map)
+### list_config_map_for_all_namespaces()
 
-- [`CoreV1Api$create_namespaced_config_map()`](#method-CoreV1Api-create_namespaced_config_map)
+List or watch objects of kind ConfigMap
 
-- [`CoreV1Api$delete_collection_namespaced_config_map()`](#method-CoreV1Api-delete_collection_namespaced_config_map)
 
-- [`CoreV1Api$read_namespaced_config_map()`](#method-CoreV1Api-read_namespaced_config_map)
+    api$list_config_map_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`CoreV1Api$replace_namespaced_config_map()`](#method-CoreV1Api-replace_namespaced_config_map)
+### list_endpoints_for_all_namespaces()
 
-- [`CoreV1Api$patch_namespaced_config_map()`](#method-CoreV1Api-patch_namespaced_config_map)
+List or watch objects of kind Endpoints
 
-- [`CoreV1Api$delete_namespaced_config_map()`](#method-CoreV1Api-delete_namespaced_config_map)
 
-- [`CoreV1Api$list_namespaced_endpoints()`](#method-CoreV1Api-list_namespaced_endpoints)
+    api$list_endpoints_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`CoreV1Api$create_namespaced_endpoints()`](#method-CoreV1Api-create_namespaced_endpoints)
+### list_event_for_all_namespaces()
 
-- [`CoreV1Api$delete_collection_namespaced_endpoints()`](#method-CoreV1Api-delete_collection_namespaced_endpoints)
+List or watch objects of kind Event
 
-- [`CoreV1Api$read_namespaced_endpoints()`](#method-CoreV1Api-read_namespaced_endpoints)
 
-- [`CoreV1Api$replace_namespaced_endpoints()`](#method-CoreV1Api-replace_namespaced_endpoints)
+    api$list_event_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`CoreV1Api$patch_namespaced_endpoints()`](#method-CoreV1Api-patch_namespaced_endpoints)
+### list_limit_range_for_all_namespaces()
 
-- [`CoreV1Api$delete_namespaced_endpoints()`](#method-CoreV1Api-delete_namespaced_endpoints)
+List or watch objects of kind LimitRange
 
-- [`CoreV1Api$list_namespaced_event()`](#method-CoreV1Api-list_namespaced_event)
 
-- [`CoreV1Api$create_namespaced_event()`](#method-CoreV1Api-create_namespaced_event)
+    api$list_limit_range_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`CoreV1Api$delete_collection_namespaced_event()`](#method-CoreV1Api-delete_collection_namespaced_event)
+### list_namespace()
 
-- [`CoreV1Api$read_namespaced_event()`](#method-CoreV1Api-read_namespaced_event)
+List or watch objects of kind Namespace
 
-- [`CoreV1Api$replace_namespaced_event()`](#method-CoreV1Api-replace_namespaced_event)
 
-- [`CoreV1Api$patch_namespaced_event()`](#method-CoreV1Api-patch_namespaced_event)
+    api$list_namespace(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- [`CoreV1Api$delete_namespaced_event()`](#method-CoreV1Api-delete_namespaced_event)
+### create_namespace()
 
-- [`CoreV1Api$list_namespaced_limit_range()`](#method-CoreV1Api-list_namespaced_limit_range)
+Create a Namespace
 
-- [`CoreV1Api$create_namespaced_limit_range()`](#method-CoreV1Api-create_namespaced_limit_range)
 
-- [`CoreV1Api$delete_collection_namespaced_limit_range()`](#method-CoreV1Api-delete_collection_namespaced_limit_range)
+    api$create_namespace(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`CoreV1Api$read_namespaced_limit_range()`](#method-CoreV1Api-read_namespaced_limit_range)
+### create_namespaced_binding()
 
-- [`CoreV1Api$replace_namespaced_limit_range()`](#method-CoreV1Api-replace_namespaced_limit_range)
+Create a Binding
 
-- [`CoreV1Api$patch_namespaced_limit_range()`](#method-CoreV1Api-patch_namespaced_limit_range)
 
-- [`CoreV1Api$delete_namespaced_limit_range()`](#method-CoreV1Api-delete_namespaced_limit_range)
+    api$create_namespaced_binding(namespace, body, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, pretty = NULL)
 
-- [`CoreV1Api$list_namespaced_persistent_volume_claim()`](#method-CoreV1Api-list_namespaced_persistent_volume_claim)
+### list_namespaced_config_map()
 
-- [`CoreV1Api$create_namespaced_persistent_volume_claim()`](#method-CoreV1Api-create_namespaced_persistent_volume_claim)
+List or watch objects of kind ConfigMap
 
-- [`CoreV1Api$delete_collection_namespaced_persistent_volume_claim()`](#method-CoreV1Api-delete_collection_namespaced_persistent_volume_claim)
 
-- [`CoreV1Api$read_namespaced_persistent_volume_claim()`](#method-CoreV1Api-read_namespaced_persistent_volume_claim)
+    api$list_namespaced_config_map(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`CoreV1Api$replace_namespaced_persistent_volume_claim()`](#method-CoreV1Api-replace_namespaced_persistent_volume_claim)
+### create_namespaced_config_map()
 
-- [`CoreV1Api$patch_namespaced_persistent_volume_claim()`](#method-CoreV1Api-patch_namespaced_persistent_volume_claim)
+Create a ConfigMap
 
-- [`CoreV1Api$delete_namespaced_persistent_volume_claim()`](#method-CoreV1Api-delete_namespaced_persistent_volume_claim)
 
-- [`CoreV1Api$read_namespaced_persistent_volume_claim_status()`](#method-CoreV1Api-read_namespaced_persistent_volume_claim_status)
+    api$create_namespaced_config_map(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-- [`CoreV1Api$replace_namespaced_persistent_volume_claim_status()`](#method-CoreV1Api-replace_namespaced_persistent_volume_claim_status)
+### delete_collection_namespaced_config_map()
 
-- [`CoreV1Api$patch_namespaced_persistent_volume_claim_status()`](#method-CoreV1Api-patch_namespaced_persistent_volume_claim_status)
+Delete collection of ConfigMap
 
-- [`CoreV1Api$list_namespaced_pod()`](#method-CoreV1Api-list_namespaced_pod)
 
-- [`CoreV1Api$create_namespaced_pod()`](#method-CoreV1Api-create_namespaced_pod)
-
-- [`CoreV1Api$delete_collection_namespaced_pod()`](#method-CoreV1Api-delete_collection_namespaced_pod)
-
-- [`CoreV1Api$read_namespaced_pod()`](#method-CoreV1Api-read_namespaced_pod)
-
-- [`CoreV1Api$replace_namespaced_pod()`](#method-CoreV1Api-replace_namespaced_pod)
-
-- [`CoreV1Api$patch_namespaced_pod()`](#method-CoreV1Api-patch_namespaced_pod)
-
-- [`CoreV1Api$delete_namespaced_pod()`](#method-CoreV1Api-delete_namespaced_pod)
-
-- [`CoreV1Api$connect_get_namespaced_pod_attach()`](#method-CoreV1Api-connect_get_namespaced_pod_attach)
-
-- [`CoreV1Api$connect_post_namespaced_pod_attach()`](#method-CoreV1Api-connect_post_namespaced_pod_attach)
-
-- [`CoreV1Api$create_namespaced_pod_binding()`](#method-CoreV1Api-create_namespaced_pod_binding)
-
-- [`CoreV1Api$read_namespaced_pod_ephemeralcontainers()`](#method-CoreV1Api-read_namespaced_pod_ephemeralcontainers)
-
-- [`CoreV1Api$replace_namespaced_pod_ephemeralcontainers()`](#method-CoreV1Api-replace_namespaced_pod_ephemeralcontainers)
-
-- [`CoreV1Api$patch_namespaced_pod_ephemeralcontainers()`](#method-CoreV1Api-patch_namespaced_pod_ephemeralcontainers)
-
-- [`CoreV1Api$create_namespaced_pod_eviction()`](#method-CoreV1Api-create_namespaced_pod_eviction)
-
-- [`CoreV1Api$connect_get_namespaced_pod_exec()`](#method-CoreV1Api-connect_get_namespaced_pod_exec)
-
-- [`CoreV1Api$connect_post_namespaced_pod_exec()`](#method-CoreV1Api-connect_post_namespaced_pod_exec)
-
-- [`CoreV1Api$read_namespaced_pod_log()`](#method-CoreV1Api-read_namespaced_pod_log)
-
-- [`CoreV1Api$connect_get_namespaced_pod_portforward()`](#method-CoreV1Api-connect_get_namespaced_pod_portforward)
-
-- [`CoreV1Api$connect_post_namespaced_pod_portforward()`](#method-CoreV1Api-connect_post_namespaced_pod_portforward)
-
-- [`CoreV1Api$connect_get_namespaced_pod_proxy()`](#method-CoreV1Api-connect_get_namespaced_pod_proxy)
-
-- [`CoreV1Api$connect_post_namespaced_pod_proxy()`](#method-CoreV1Api-connect_post_namespaced_pod_proxy)
-
-- [`CoreV1Api$connect_put_namespaced_pod_proxy()`](#method-CoreV1Api-connect_put_namespaced_pod_proxy)
-
-- [`CoreV1Api$connect_patch_namespaced_pod_proxy()`](#method-CoreV1Api-connect_patch_namespaced_pod_proxy)
-
-- [`CoreV1Api$connect_delete_namespaced_pod_proxy()`](#method-CoreV1Api-connect_delete_namespaced_pod_proxy)
-
-- [`CoreV1Api$connect_options_namespaced_pod_proxy()`](#method-CoreV1Api-connect_options_namespaced_pod_proxy)
-
-- [`CoreV1Api$connect_head_namespaced_pod_proxy()`](#method-CoreV1Api-connect_head_namespaced_pod_proxy)
-
-- [`CoreV1Api$connect_get_namespaced_pod_proxy_with_path()`](#method-CoreV1Api-connect_get_namespaced_pod_proxy_with_path)
-
-- [`CoreV1Api$connect_post_namespaced_pod_proxy_with_path()`](#method-CoreV1Api-connect_post_namespaced_pod_proxy_with_path)
-
-- [`CoreV1Api$connect_put_namespaced_pod_proxy_with_path()`](#method-CoreV1Api-connect_put_namespaced_pod_proxy_with_path)
-
-- [`CoreV1Api$connect_patch_namespaced_pod_proxy_with_path()`](#method-CoreV1Api-connect_patch_namespaced_pod_proxy_with_path)
-
-- [`CoreV1Api$connect_delete_namespaced_pod_proxy_with_path()`](#method-CoreV1Api-connect_delete_namespaced_pod_proxy_with_path)
-
-- [`CoreV1Api$connect_options_namespaced_pod_proxy_with_path()`](#method-CoreV1Api-connect_options_namespaced_pod_proxy_with_path)
-
-- [`CoreV1Api$connect_head_namespaced_pod_proxy_with_path()`](#method-CoreV1Api-connect_head_namespaced_pod_proxy_with_path)
-
-- [`CoreV1Api$read_namespaced_pod_status()`](#method-CoreV1Api-read_namespaced_pod_status)
-
-- [`CoreV1Api$replace_namespaced_pod_status()`](#method-CoreV1Api-replace_namespaced_pod_status)
-
-- [`CoreV1Api$patch_namespaced_pod_status()`](#method-CoreV1Api-patch_namespaced_pod_status)
-
-- [`CoreV1Api$list_namespaced_pod_template()`](#method-CoreV1Api-list_namespaced_pod_template)
-
-- [`CoreV1Api$create_namespaced_pod_template()`](#method-CoreV1Api-create_namespaced_pod_template)
-
-- [`CoreV1Api$delete_collection_namespaced_pod_template()`](#method-CoreV1Api-delete_collection_namespaced_pod_template)
-
-- [`CoreV1Api$read_namespaced_pod_template()`](#method-CoreV1Api-read_namespaced_pod_template)
-
-- [`CoreV1Api$replace_namespaced_pod_template()`](#method-CoreV1Api-replace_namespaced_pod_template)
-
-- [`CoreV1Api$patch_namespaced_pod_template()`](#method-CoreV1Api-patch_namespaced_pod_template)
-
-- [`CoreV1Api$delete_namespaced_pod_template()`](#method-CoreV1Api-delete_namespaced_pod_template)
-
-- [`CoreV1Api$list_namespaced_replication_controller()`](#method-CoreV1Api-list_namespaced_replication_controller)
-
-- [`CoreV1Api$create_namespaced_replication_controller()`](#method-CoreV1Api-create_namespaced_replication_controller)
-
-- [`CoreV1Api$delete_collection_namespaced_replication_controller()`](#method-CoreV1Api-delete_collection_namespaced_replication_controller)
-
-- [`CoreV1Api$read_namespaced_replication_controller()`](#method-CoreV1Api-read_namespaced_replication_controller)
-
-- [`CoreV1Api$replace_namespaced_replication_controller()`](#method-CoreV1Api-replace_namespaced_replication_controller)
-
-- [`CoreV1Api$patch_namespaced_replication_controller()`](#method-CoreV1Api-patch_namespaced_replication_controller)
-
-- [`CoreV1Api$delete_namespaced_replication_controller()`](#method-CoreV1Api-delete_namespaced_replication_controller)
-
-- [`CoreV1Api$read_namespaced_replication_controller_scale()`](#method-CoreV1Api-read_namespaced_replication_controller_scale)
-
-- [`CoreV1Api$replace_namespaced_replication_controller_scale()`](#method-CoreV1Api-replace_namespaced_replication_controller_scale)
-
-- [`CoreV1Api$patch_namespaced_replication_controller_scale()`](#method-CoreV1Api-patch_namespaced_replication_controller_scale)
-
-- [`CoreV1Api$read_namespaced_replication_controller_status()`](#method-CoreV1Api-read_namespaced_replication_controller_status)
-
-- [`CoreV1Api$replace_namespaced_replication_controller_status()`](#method-CoreV1Api-replace_namespaced_replication_controller_status)
-
-- [`CoreV1Api$patch_namespaced_replication_controller_status()`](#method-CoreV1Api-patch_namespaced_replication_controller_status)
-
-- [`CoreV1Api$list_namespaced_resource_quota()`](#method-CoreV1Api-list_namespaced_resource_quota)
-
-- [`CoreV1Api$create_namespaced_resource_quota()`](#method-CoreV1Api-create_namespaced_resource_quota)
-
-- [`CoreV1Api$delete_collection_namespaced_resource_quota()`](#method-CoreV1Api-delete_collection_namespaced_resource_quota)
-
-- [`CoreV1Api$read_namespaced_resource_quota()`](#method-CoreV1Api-read_namespaced_resource_quota)
-
-- [`CoreV1Api$replace_namespaced_resource_quota()`](#method-CoreV1Api-replace_namespaced_resource_quota)
-
-- [`CoreV1Api$patch_namespaced_resource_quota()`](#method-CoreV1Api-patch_namespaced_resource_quota)
-
-- [`CoreV1Api$delete_namespaced_resource_quota()`](#method-CoreV1Api-delete_namespaced_resource_quota)
-
-- [`CoreV1Api$read_namespaced_resource_quota_status()`](#method-CoreV1Api-read_namespaced_resource_quota_status)
-
-- [`CoreV1Api$replace_namespaced_resource_quota_status()`](#method-CoreV1Api-replace_namespaced_resource_quota_status)
-
-- [`CoreV1Api$patch_namespaced_resource_quota_status()`](#method-CoreV1Api-patch_namespaced_resource_quota_status)
-
-- [`CoreV1Api$list_namespaced_secret()`](#method-CoreV1Api-list_namespaced_secret)
-
-- [`CoreV1Api$create_namespaced_secret()`](#method-CoreV1Api-create_namespaced_secret)
-
-- [`CoreV1Api$delete_collection_namespaced_secret()`](#method-CoreV1Api-delete_collection_namespaced_secret)
-
-- [`CoreV1Api$read_namespaced_secret()`](#method-CoreV1Api-read_namespaced_secret)
-
-- [`CoreV1Api$replace_namespaced_secret()`](#method-CoreV1Api-replace_namespaced_secret)
-
-- [`CoreV1Api$patch_namespaced_secret()`](#method-CoreV1Api-patch_namespaced_secret)
-
-- [`CoreV1Api$delete_namespaced_secret()`](#method-CoreV1Api-delete_namespaced_secret)
-
-- [`CoreV1Api$list_namespaced_service_account()`](#method-CoreV1Api-list_namespaced_service_account)
-
-- [`CoreV1Api$create_namespaced_service_account()`](#method-CoreV1Api-create_namespaced_service_account)
-
-- [`CoreV1Api$delete_collection_namespaced_service_account()`](#method-CoreV1Api-delete_collection_namespaced_service_account)
-
-- [`CoreV1Api$read_namespaced_service_account()`](#method-CoreV1Api-read_namespaced_service_account)
-
-- [`CoreV1Api$replace_namespaced_service_account()`](#method-CoreV1Api-replace_namespaced_service_account)
-
-- [`CoreV1Api$patch_namespaced_service_account()`](#method-CoreV1Api-patch_namespaced_service_account)
-
-- [`CoreV1Api$delete_namespaced_service_account()`](#method-CoreV1Api-delete_namespaced_service_account)
-
-- [`CoreV1Api$create_namespaced_service_account_token()`](#method-CoreV1Api-create_namespaced_service_account_token)
-
-- [`CoreV1Api$list_namespaced_service()`](#method-CoreV1Api-list_namespaced_service)
-
-- [`CoreV1Api$create_namespaced_service()`](#method-CoreV1Api-create_namespaced_service)
-
-- [`CoreV1Api$delete_collection_namespaced_service()`](#method-CoreV1Api-delete_collection_namespaced_service)
-
-- [`CoreV1Api$read_namespaced_service()`](#method-CoreV1Api-read_namespaced_service)
-
-- [`CoreV1Api$replace_namespaced_service()`](#method-CoreV1Api-replace_namespaced_service)
-
-- [`CoreV1Api$patch_namespaced_service()`](#method-CoreV1Api-patch_namespaced_service)
-
-- [`CoreV1Api$delete_namespaced_service()`](#method-CoreV1Api-delete_namespaced_service)
-
-- [`CoreV1Api$connect_get_namespaced_service_proxy()`](#method-CoreV1Api-connect_get_namespaced_service_proxy)
-
-- [`CoreV1Api$connect_post_namespaced_service_proxy()`](#method-CoreV1Api-connect_post_namespaced_service_proxy)
-
-- [`CoreV1Api$connect_put_namespaced_service_proxy()`](#method-CoreV1Api-connect_put_namespaced_service_proxy)
-
-- [`CoreV1Api$connect_patch_namespaced_service_proxy()`](#method-CoreV1Api-connect_patch_namespaced_service_proxy)
-
-- [`CoreV1Api$connect_delete_namespaced_service_proxy()`](#method-CoreV1Api-connect_delete_namespaced_service_proxy)
-
-- [`CoreV1Api$connect_options_namespaced_service_proxy()`](#method-CoreV1Api-connect_options_namespaced_service_proxy)
-
-- [`CoreV1Api$connect_head_namespaced_service_proxy()`](#method-CoreV1Api-connect_head_namespaced_service_proxy)
-
-- [`CoreV1Api$connect_get_namespaced_service_proxy_with_path()`](#method-CoreV1Api-connect_get_namespaced_service_proxy_with_path)
-
-- [`CoreV1Api$connect_post_namespaced_service_proxy_with_path()`](#method-CoreV1Api-connect_post_namespaced_service_proxy_with_path)
-
-- [`CoreV1Api$connect_put_namespaced_service_proxy_with_path()`](#method-CoreV1Api-connect_put_namespaced_service_proxy_with_path)
-
-- [`CoreV1Api$connect_patch_namespaced_service_proxy_with_path()`](#method-CoreV1Api-connect_patch_namespaced_service_proxy_with_path)
-
-- [`CoreV1Api$connect_delete_namespaced_service_proxy_with_path()`](#method-CoreV1Api-connect_delete_namespaced_service_proxy_with_path)
-
-- [`CoreV1Api$connect_options_namespaced_service_proxy_with_path()`](#method-CoreV1Api-connect_options_namespaced_service_proxy_with_path)
-
-- [`CoreV1Api$connect_head_namespaced_service_proxy_with_path()`](#method-CoreV1Api-connect_head_namespaced_service_proxy_with_path)
-
-- [`CoreV1Api$read_namespaced_service_status()`](#method-CoreV1Api-read_namespaced_service_status)
-
-- [`CoreV1Api$replace_namespaced_service_status()`](#method-CoreV1Api-replace_namespaced_service_status)
-
-- [`CoreV1Api$patch_namespaced_service_status()`](#method-CoreV1Api-patch_namespaced_service_status)
-
-- [`CoreV1Api$read_namespace()`](#method-CoreV1Api-read_namespace)
-
-- [`CoreV1Api$replace_namespace()`](#method-CoreV1Api-replace_namespace)
-
-- [`CoreV1Api$patch_namespace()`](#method-CoreV1Api-patch_namespace)
-
-- [`CoreV1Api$delete_namespace()`](#method-CoreV1Api-delete_namespace)
-
-- [`CoreV1Api$replace_namespace_finalize()`](#method-CoreV1Api-replace_namespace_finalize)
-
-- [`CoreV1Api$read_namespace_status()`](#method-CoreV1Api-read_namespace_status)
-
-- [`CoreV1Api$replace_namespace_status()`](#method-CoreV1Api-replace_namespace_status)
-
-- [`CoreV1Api$patch_namespace_status()`](#method-CoreV1Api-patch_namespace_status)
-
-- [`CoreV1Api$list_node()`](#method-CoreV1Api-list_node)
-
-- [`CoreV1Api$create_node()`](#method-CoreV1Api-create_node)
-
-- [`CoreV1Api$delete_collection_node()`](#method-CoreV1Api-delete_collection_node)
-
-- [`CoreV1Api$read_node()`](#method-CoreV1Api-read_node)
-
-- [`CoreV1Api$replace_node()`](#method-CoreV1Api-replace_node)
-
-- [`CoreV1Api$patch_node()`](#method-CoreV1Api-patch_node)
-
-- [`CoreV1Api$delete_node()`](#method-CoreV1Api-delete_node)
-
-- [`CoreV1Api$connect_get_node_proxy()`](#method-CoreV1Api-connect_get_node_proxy)
-
-- [`CoreV1Api$connect_post_node_proxy()`](#method-CoreV1Api-connect_post_node_proxy)
-
-- [`CoreV1Api$connect_put_node_proxy()`](#method-CoreV1Api-connect_put_node_proxy)
-
-- [`CoreV1Api$connect_patch_node_proxy()`](#method-CoreV1Api-connect_patch_node_proxy)
-
-- [`CoreV1Api$connect_delete_node_proxy()`](#method-CoreV1Api-connect_delete_node_proxy)
-
-- [`CoreV1Api$connect_options_node_proxy()`](#method-CoreV1Api-connect_options_node_proxy)
-
-- [`CoreV1Api$connect_head_node_proxy()`](#method-CoreV1Api-connect_head_node_proxy)
-
-- [`CoreV1Api$connect_get_node_proxy_with_path()`](#method-CoreV1Api-connect_get_node_proxy_with_path)
-
-- [`CoreV1Api$connect_post_node_proxy_with_path()`](#method-CoreV1Api-connect_post_node_proxy_with_path)
-
-- [`CoreV1Api$connect_put_node_proxy_with_path()`](#method-CoreV1Api-connect_put_node_proxy_with_path)
-
-- [`CoreV1Api$connect_patch_node_proxy_with_path()`](#method-CoreV1Api-connect_patch_node_proxy_with_path)
-
-- [`CoreV1Api$connect_delete_node_proxy_with_path()`](#method-CoreV1Api-connect_delete_node_proxy_with_path)
-
-- [`CoreV1Api$connect_options_node_proxy_with_path()`](#method-CoreV1Api-connect_options_node_proxy_with_path)
-
-- [`CoreV1Api$connect_head_node_proxy_with_path()`](#method-CoreV1Api-connect_head_node_proxy_with_path)
-
-- [`CoreV1Api$read_node_status()`](#method-CoreV1Api-read_node_status)
-
-- [`CoreV1Api$replace_node_status()`](#method-CoreV1Api-replace_node_status)
-
-- [`CoreV1Api$patch_node_status()`](#method-CoreV1Api-patch_node_status)
-
-- [`CoreV1Api$list_persistent_volume_claim_for_all_namespaces()`](#method-CoreV1Api-list_persistent_volume_claim_for_all_namespaces)
-
-- [`CoreV1Api$list_persistent_volume()`](#method-CoreV1Api-list_persistent_volume)
-
-- [`CoreV1Api$create_persistent_volume()`](#method-CoreV1Api-create_persistent_volume)
-
-- [`CoreV1Api$delete_collection_persistent_volume()`](#method-CoreV1Api-delete_collection_persistent_volume)
-
-- [`CoreV1Api$read_persistent_volume()`](#method-CoreV1Api-read_persistent_volume)
-
-- [`CoreV1Api$replace_persistent_volume()`](#method-CoreV1Api-replace_persistent_volume)
-
-- [`CoreV1Api$patch_persistent_volume()`](#method-CoreV1Api-patch_persistent_volume)
-
-- [`CoreV1Api$delete_persistent_volume()`](#method-CoreV1Api-delete_persistent_volume)
-
-- [`CoreV1Api$read_persistent_volume_status()`](#method-CoreV1Api-read_persistent_volume_status)
-
-- [`CoreV1Api$replace_persistent_volume_status()`](#method-CoreV1Api-replace_persistent_volume_status)
-
-- [`CoreV1Api$patch_persistent_volume_status()`](#method-CoreV1Api-patch_persistent_volume_status)
-
-- [`CoreV1Api$list_pod_for_all_namespaces()`](#method-CoreV1Api-list_pod_for_all_namespaces)
-
-- [`CoreV1Api$list_pod_template_for_all_namespaces()`](#method-CoreV1Api-list_pod_template_for_all_namespaces)
-
-- [`CoreV1Api$list_replication_controller_for_all_namespaces()`](#method-CoreV1Api-list_replication_controller_for_all_namespaces)
-
-- [`CoreV1Api$list_resource_quota_for_all_namespaces()`](#method-CoreV1Api-list_resource_quota_for_all_namespaces)
-
-- [`CoreV1Api$list_secret_for_all_namespaces()`](#method-CoreV1Api-list_secret_for_all_namespaces)
-
-- [`CoreV1Api$list_service_account_for_all_namespaces()`](#method-CoreV1Api-list_service_account_for_all_namespaces)
-
-- [`CoreV1Api$list_service_for_all_namespaces()`](#method-CoreV1Api-list_service_for_all_namespaces)
-
-- [`CoreV1Api$watch_config_map_list_for_all_namespaces()`](#method-CoreV1Api-watch_config_map_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_endpoints_list_for_all_namespaces()`](#method-CoreV1Api-watch_endpoints_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_event_list_for_all_namespaces()`](#method-CoreV1Api-watch_event_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_limit_range_list_for_all_namespaces()`](#method-CoreV1Api-watch_limit_range_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_namespace_list()`](#method-CoreV1Api-watch_namespace_list)
-
-- [`CoreV1Api$watch_namespaced_config_map_list()`](#method-CoreV1Api-watch_namespaced_config_map_list)
-
-- [`CoreV1Api$watch_namespaced_config_map()`](#method-CoreV1Api-watch_namespaced_config_map)
-
-- [`CoreV1Api$watch_namespaced_endpoints_list()`](#method-CoreV1Api-watch_namespaced_endpoints_list)
-
-- [`CoreV1Api$watch_namespaced_endpoints()`](#method-CoreV1Api-watch_namespaced_endpoints)
-
-- [`CoreV1Api$watch_namespaced_event_list()`](#method-CoreV1Api-watch_namespaced_event_list)
-
-- [`CoreV1Api$watch_namespaced_event()`](#method-CoreV1Api-watch_namespaced_event)
-
-- [`CoreV1Api$watch_namespaced_limit_range_list()`](#method-CoreV1Api-watch_namespaced_limit_range_list)
-
-- [`CoreV1Api$watch_namespaced_limit_range()`](#method-CoreV1Api-watch_namespaced_limit_range)
-
-- [`CoreV1Api$watch_namespaced_persistent_volume_claim_list()`](#method-CoreV1Api-watch_namespaced_persistent_volume_claim_list)
-
-- [`CoreV1Api$watch_namespaced_persistent_volume_claim()`](#method-CoreV1Api-watch_namespaced_persistent_volume_claim)
-
-- [`CoreV1Api$watch_namespaced_pod_list()`](#method-CoreV1Api-watch_namespaced_pod_list)
-
-- [`CoreV1Api$watch_namespaced_pod()`](#method-CoreV1Api-watch_namespaced_pod)
-
-- [`CoreV1Api$watch_namespaced_pod_template_list()`](#method-CoreV1Api-watch_namespaced_pod_template_list)
-
-- [`CoreV1Api$watch_namespaced_pod_template()`](#method-CoreV1Api-watch_namespaced_pod_template)
-
-- [`CoreV1Api$watch_namespaced_replication_controller_list()`](#method-CoreV1Api-watch_namespaced_replication_controller_list)
-
-- [`CoreV1Api$watch_namespaced_replication_controller()`](#method-CoreV1Api-watch_namespaced_replication_controller)
-
-- [`CoreV1Api$watch_namespaced_resource_quota_list()`](#method-CoreV1Api-watch_namespaced_resource_quota_list)
-
-- [`CoreV1Api$watch_namespaced_resource_quota()`](#method-CoreV1Api-watch_namespaced_resource_quota)
-
-- [`CoreV1Api$watch_namespaced_secret_list()`](#method-CoreV1Api-watch_namespaced_secret_list)
-
-- [`CoreV1Api$watch_namespaced_secret()`](#method-CoreV1Api-watch_namespaced_secret)
-
-- [`CoreV1Api$watch_namespaced_service_account_list()`](#method-CoreV1Api-watch_namespaced_service_account_list)
-
-- [`CoreV1Api$watch_namespaced_service_account()`](#method-CoreV1Api-watch_namespaced_service_account)
-
-- [`CoreV1Api$watch_namespaced_service_list()`](#method-CoreV1Api-watch_namespaced_service_list)
-
-- [`CoreV1Api$watch_namespaced_service()`](#method-CoreV1Api-watch_namespaced_service)
-
-- [`CoreV1Api$watch_namespace()`](#method-CoreV1Api-watch_namespace)
-
-- [`CoreV1Api$watch_node_list()`](#method-CoreV1Api-watch_node_list)
-
-- [`CoreV1Api$watch_node()`](#method-CoreV1Api-watch_node)
-
-- [`CoreV1Api$watch_persistent_volume_claim_list_for_all_namespaces()`](#method-CoreV1Api-watch_persistent_volume_claim_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_persistent_volume_list()`](#method-CoreV1Api-watch_persistent_volume_list)
-
-- [`CoreV1Api$watch_persistent_volume()`](#method-CoreV1Api-watch_persistent_volume)
-
-- [`CoreV1Api$watch_pod_list_for_all_namespaces()`](#method-CoreV1Api-watch_pod_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_pod_template_list_for_all_namespaces()`](#method-CoreV1Api-watch_pod_template_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_replication_controller_list_for_all_namespaces()`](#method-CoreV1Api-watch_replication_controller_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_resource_quota_list_for_all_namespaces()`](#method-CoreV1Api-watch_resource_quota_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_secret_list_for_all_namespaces()`](#method-CoreV1Api-watch_secret_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_service_account_list_for_all_namespaces()`](#method-CoreV1Api-watch_service_account_list_for_all_namespaces)
-
-- [`CoreV1Api$watch_service_list_for_all_namespaces()`](#method-CoreV1Api-watch_service_list_for_all_namespaces)
-
-- [`CoreV1Api$clone()`](#method-CoreV1Api-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    CoreV1Api$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getCoreV1APIResources get available resources
-  listCoreV1ComponentStatus list objects of kind ComponentStatus
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    CoreV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `list_component_status()`
-
-#### Usage
-
-    CoreV1Api$list_component_status(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL readCoreV1ComponentStatus read the specified ComponentStatus
-
-------------------------------------------------------------------------
-
-### Method `read_component_status()`
-
-#### Usage
-
-    CoreV1Api$read_component_status(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL listCoreV1ConfigMapForAllNamespaces list or watch objects of
-  kind ConfigMap
-
-------------------------------------------------------------------------
-
-### Method `list_config_map_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_config_map_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1EndpointsForAllNamespaces list or watch objects of
-  kind Endpoints
-
-------------------------------------------------------------------------
-
-### Method `list_endpoints_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_endpoints_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1EventForAllNamespaces list or watch objects of kind
-  Event
-
-------------------------------------------------------------------------
-
-### Method `list_event_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_event_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1LimitRangeForAllNamespaces list or watch objects of
-  kind LimitRange
-
-------------------------------------------------------------------------
-
-### Method `list_limit_range_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_limit_range_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1Namespace list or watch objects of kind Namespace
-
-------------------------------------------------------------------------
-
-### Method `list_namespace()`
-
-#### Usage
-
-    CoreV1Api$list_namespace(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1Namespace create a Namespace
-
-------------------------------------------------------------------------
-
-### Method `create_namespace()`
-
-#### Usage
-
-    CoreV1Api$create_namespace(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL createCoreV1NamespacedBinding create a Binding
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_binding()`
-
-#### Usage
-
-    CoreV1Api$create_namespaced_binding(
-      namespace,
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL listCoreV1NamespacedConfigMap list or watch objects of kind
-  ConfigMap
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_config_map()`
-
-#### Usage
-
-    CoreV1Api$list_namespaced_config_map(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1NamespacedConfigMap create a ConfigMap
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_config_map()`
-
-#### Usage
-
-    CoreV1Api$create_namespaced_config_map(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionNamespacedConfigMap delete collection of
-  ConfigMap
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_config_map()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_namespaced_config_map(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_config_map(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_config_map()
 
-- `pretty`:
+Read the specified ConfigMap
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_config_map(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_config_map()
 
-- `dry_run`:
+Replace the specified ConfigMap
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_config_map(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_config_map()
 
-- `grace_period_seconds`:
+Partially update the specified ConfigMap
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_config_map(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_config_map()
 
-- `limit`:
+Delete a ConfigMap
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_config_map(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### list_namespaced_endpoints()
 
-- `propagation_policy`:
+List or watch objects of kind Endpoints
 
-  = NULL
 
-- `resource_version`:
+    api$list_namespaced_endpoints(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_namespaced_endpoints()
 
-- `resource_version_match`:
+Create Endpoints
 
-  = NULL
 
-- `send_initial_events`:
+    api$create_namespaced_endpoints(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_namespaced_endpoints()
 
-- `timeout_seconds`:
+Delete collection of Endpoints
 
-  = NULL
 
-- `body`:
-
-  = NULL readCoreV1NamespacedConfigMap read the specified ConfigMap
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_config_map()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_config_map(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedConfigMap replace the specified
-  ConfigMap
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_config_map()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_config_map(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedConfigMap partially update the specified
-  ConfigMap
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_config_map()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_config_map(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1NamespacedConfigMap delete
-  a ConfigMap
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_config_map()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_config_map(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_endpoints(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_endpoints()
 
-- `pretty`:
+Read the specified Endpoints
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_endpoints(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_endpoints()
 
-- `grace_period_seconds`:
+Replace the specified Endpoints
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_endpoints(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_endpoints()
 
-- `propagation_policy`:
+Partially update the specified Endpoints
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_endpoints(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL listCoreV1NamespacedEndpoints list or watch objects of kind
-  Endpoints
+### delete_namespaced_endpoints()
 
-------------------------------------------------------------------------
+Delete Endpoints
 
-### Method `list_namespaced_endpoints()`
 
-#### Usage
+    api$delete_namespaced_endpoints(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    CoreV1Api$list_namespaced_endpoints(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### list_namespaced_event()
 
-#### Arguments
+List or watch objects of kind Event
 
-- `pretty`:
 
-  = NULL
+    api$list_namespaced_event(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `allow_watch_bookmarks`:
+### create_namespaced_event()
 
-  = NULL
+Create an Event
 
-- `continue`:
 
-  = NULL
+    api$create_namespaced_event(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-- `field_selector`:
+### delete_collection_namespaced_event()
 
-  = NULL
+Delete collection of Event
 
-- `label_selector`:
 
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1NamespacedEndpoints create Endpoints
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_endpoints()`
-
-#### Usage
-
-    CoreV1Api$create_namespaced_endpoints(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionNamespacedEndpoints delete collection of
-  Endpoints
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_endpoints()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_namespaced_endpoints(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_event(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_event()
 
-- `pretty`:
+Read the specified Event
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_event(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_event()
 
-- `dry_run`:
+Replace the specified Event
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_event(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_event()
 
-- `grace_period_seconds`:
+Partially update the specified Event
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_event(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_event()
 
-- `limit`:
+Delete an Event
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_event(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### list_namespaced_limit_range()
 
-- `propagation_policy`:
+List or watch objects of kind LimitRange
 
-  = NULL
 
-- `resource_version`:
+    api$list_namespaced_limit_range(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_namespaced_limit_range()
 
-- `resource_version_match`:
+Create a LimitRange
 
-  = NULL
 
-- `send_initial_events`:
+    api$create_namespaced_limit_range(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_namespaced_limit_range()
 
-- `timeout_seconds`:
+Delete collection of LimitRange
 
-  = NULL
 
-- `body`:
-
-  = NULL readCoreV1NamespacedEndpoints read the specified Endpoints
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_endpoints()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_endpoints(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedEndpoints replace the specified
-  Endpoints
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_endpoints()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_endpoints(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedEndpoints partially update the specified
-  Endpoints
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_endpoints()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_endpoints(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1NamespacedEndpoints delete
-  Endpoints
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_endpoints()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_endpoints(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_limit_range(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_limit_range()
 
-- `pretty`:
+Read the specified LimitRange
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_limit_range(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_limit_range()
 
-- `grace_period_seconds`:
+Replace the specified LimitRange
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_limit_range(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_limit_range()
 
-- `propagation_policy`:
+Partially update the specified LimitRange
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_limit_range(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL listCoreV1NamespacedEvent list or watch objects of kind Event
+### delete_namespaced_limit_range()
 
-------------------------------------------------------------------------
+Delete a LimitRange
 
-### Method `list_namespaced_event()`
 
-#### Usage
+    api$delete_namespaced_limit_range(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    CoreV1Api$list_namespaced_event(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### list_namespaced_persistent_volume_claim()
 
-#### Arguments
+List or watch objects of kind PersistentVolumeClaim
 
-- `pretty`:
 
-  = NULL
+    api$list_namespaced_persistent_volume_claim(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `allow_watch_bookmarks`:
+### create_namespaced_persistent_volume_claim()
 
-  = NULL
+Create a PersistentVolumeClaim
 
-- `continue`:
 
-  = NULL
+    api$create_namespaced_persistent_volume_claim(namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-- `field_selector`:
+### delete_collection_namespaced_persistent_volume_claim()
 
-  = NULL
+Delete collection of PersistentVolumeClaim
 
-- `label_selector`:
 
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1NamespacedEvent create an Event
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_event()`
-
-#### Usage
-
-    CoreV1Api$create_namespaced_event(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionNamespacedEvent delete collection of
-  Event
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_event()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_namespaced_event(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_persistent_volume_claim(namespace,
+      pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_persistent_volume_claim()
 
-- `pretty`:
+Read the specified PersistentVolumeClaim
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_persistent_volume_claim(name, namespace,
+      pretty = NULL)
 
-  = NULL
+### replace_namespaced_persistent_volume_claim()
 
-- `dry_run`:
+Replace the specified PersistentVolumeClaim
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_persistent_volume_claim(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_persistent_volume_claim()
 
-- `grace_period_seconds`:
+Partially update the specified PersistentVolumeClaim
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_persistent_volume_claim(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_persistent_volume_claim()
 
-- `limit`:
+Delete a PersistentVolumeClaim
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_persistent_volume_claim(name, namespace,
+      pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### read_namespaced_persistent_volume_claim_status()
 
-- `propagation_policy`:
+Read status of the specified PersistentVolumeClaim
 
-  = NULL
 
-- `resource_version`:
+    api$read_namespaced_persistent_volume_claim_status(name, namespace,
+      pretty = NULL)
 
-  = NULL
+### replace_namespaced_persistent_volume_claim_status()
 
-- `resource_version_match`:
+Replace status of the specified PersistentVolumeClaim
 
-  = NULL
 
-- `send_initial_events`:
+    api$replace_namespaced_persistent_volume_claim_status(name, namespace,
+      body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_persistent_volume_claim_status()
 
-- `timeout_seconds`:
+Partially update status of the specified PersistentVolumeClaim
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_persistent_volume_claim_status(name, namespace,
+      body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL readCoreV1NamespacedEvent read the specified Event
+### list_namespaced_pod()
 
-------------------------------------------------------------------------
+List or watch objects of kind Pod
 
-### Method `read_namespaced_event()`
 
-#### Usage
+    api$list_namespaced_pod(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    CoreV1Api$read_namespaced_event(name, namespace, pretty = NULL)
+### create_namespaced_pod()
 
-#### Arguments
+Create a Pod
 
-- `pretty`:
 
-  = NULL replaceCoreV1NamespacedEvent replace the specified Event
+    api$create_namespaced_pod(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-------------------------------------------------------------------------
+### delete_collection_namespaced_pod()
 
-### Method `replace_namespaced_event()`
+Delete collection of Pod
 
-#### Usage
 
-    CoreV1Api$replace_namespaced_event(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedEvent partially update the specified Event
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_event()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_event(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1NamespacedEvent delete an
-  Event
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_event()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_event(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_pod(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_pod()
 
-- `pretty`:
+Read the specified Pod
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_pod(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_pod()
 
-- `grace_period_seconds`:
+Replace the specified Pod
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_pod(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_pod()
 
-- `propagation_policy`:
+Partially update the specified Pod
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_pod(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL listCoreV1NamespacedLimitRange list or watch objects of kind
-  LimitRange
+### delete_namespaced_pod()
 
-------------------------------------------------------------------------
+Delete a Pod
 
-### Method `list_namespaced_limit_range()`
 
-#### Usage
+    api$delete_namespaced_pod(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    CoreV1Api$list_namespaced_limit_range(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### connect_get_namespaced_pod_attach()
 
-#### Arguments
+Connect GET requests to attach of Pod
 
-- `pretty`:
 
-  = NULL
+    api$connect_get_namespaced_pod_attach(name, namespace, container = NULL,
+      stderr = NULL, stdin = NULL, stdout = NULL, tty = NULL)
 
-- `allow_watch_bookmarks`:
+### connect_post_namespaced_pod_attach()
 
-  = NULL
+Connect POST requests to attach of Pod
 
-- `continue`:
 
-  = NULL
+    api$connect_post_namespaced_pod_attach(name, namespace,
+      container = NULL, stderr = NULL, stdin = NULL, stdout = NULL,
+      tty = NULL)
 
-- `field_selector`:
+### create_namespaced_pod_binding()
 
-  = NULL
+Create binding of a Pod
 
-- `label_selector`:
 
-  = NULL
+    api$create_namespaced_pod_binding(name, namespace, body, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, pretty = NULL)
 
-- `limit`:
+### read_namespaced_pod_ephemeralcontainers()
 
-  = NULL
+Read ephemeralcontainers of the specified Pod
 
-- `resource_version`:
 
-  = NULL
+    api$read_namespaced_pod_ephemeralcontainers(name, namespace,
+      pretty = NULL)
 
-- `resource_version_match`:
+### replace_namespaced_pod_ephemeralcontainers()
 
-  = NULL
+Replace ephemeralcontainers of the specified Pod
 
-- `send_initial_events`:
 
-  = NULL
+    api$replace_namespaced_pod_ephemeralcontainers(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-- `timeout_seconds`:
+### patch_namespaced_pod_ephemeralcontainers()
 
-  = NULL
+Partially update ephemeralcontainers of the specified Pod
 
-- `watch`:
 
-  = NULL createCoreV1NamespacedLimitRange create a LimitRange
+    api$patch_namespaced_pod_ephemeralcontainers(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-------------------------------------------------------------------------
+### create_namespaced_pod_eviction()
 
-### Method `create_namespaced_limit_range()`
+Create eviction of a Pod
 
-#### Usage
 
-    CoreV1Api$create_namespaced_limit_range(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$create_namespaced_pod_eviction(name, namespace, body,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      pretty = NULL)
 
-#### Arguments
+### connect_get_namespaced_pod_exec()
 
-- `pretty`:
+Connect GET requests to exec of Pod
 
-  = NULL
 
-- `dry_run`:
+    api$connect_get_namespaced_pod_exec(name, namespace, command = NULL,
+      container = NULL, stderr = NULL, stdin = NULL, stdout = NULL,
+      tty = NULL)
 
-  = NULL
+### connect_post_namespaced_pod_exec()
 
-- `field_manager`:
+Connect POST requests to exec of Pod
 
-  = NULL
 
-- `field_validation`:
+    api$connect_post_namespaced_pod_exec(name, namespace, command = NULL,
+      container = NULL, stderr = NULL, stdin = NULL, stdout = NULL,
+      tty = NULL)
 
-  = NULL deleteCoreV1CollectionNamespacedLimitRange delete collection of
-  LimitRange
+### read_namespaced_pod_log()
 
-------------------------------------------------------------------------
+Read log of the specified Pod
 
-### Method `delete_collection_namespaced_limit_range()`
 
-#### Usage
+    api$read_namespaced_pod_log(name, namespace, container = NULL,
+      follow = NULL, insecure_skip_tls_verify_backend = NULL,
+      limit_bytes = NULL, pretty = NULL, previous = NULL,
+      since_seconds = NULL, stream = NULL, tail_lines = NULL,
+      timestamps = NULL)
 
-    CoreV1Api$delete_collection_namespaced_limit_range(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+### connect_get_namespaced_pod_portforward()
+
+Connect GET requests to portforward of Pod
+
+
+    api$connect_get_namespaced_pod_portforward(name, namespace,
+      ports = NULL)
+
+### connect_post_namespaced_pod_portforward()
+
+Connect POST requests to portforward of Pod
+
+
+    api$connect_post_namespaced_pod_portforward(name, namespace,
+      ports = NULL)
+
+### connect_get_namespaced_pod_proxy()
+
+Connect GET requests to proxy of Pod
+
+
+    api$connect_get_namespaced_pod_proxy(name, namespace, path = NULL)
+
+### connect_post_namespaced_pod_proxy()
+
+Connect POST requests to proxy of Pod
+
+
+    api$connect_post_namespaced_pod_proxy(name, namespace, path = NULL)
+
+### connect_put_namespaced_pod_proxy()
+
+Connect PUT requests to proxy of Pod
+
+
+    api$connect_put_namespaced_pod_proxy(name, namespace, path = NULL)
+
+### connect_patch_namespaced_pod_proxy()
+
+Connect PATCH requests to proxy of Pod
+
+
+    api$connect_patch_namespaced_pod_proxy(name, namespace, path = NULL,
+      content_type = "*/*")
+
+### connect_delete_namespaced_pod_proxy()
+
+Connect DELETE requests to proxy of Pod
+
+
+    api$connect_delete_namespaced_pod_proxy(name, namespace, path = NULL)
+
+### connect_options_namespaced_pod_proxy()
+
+Connect OPTIONS requests to proxy of Pod
+
+
+    api$connect_options_namespaced_pod_proxy(name, namespace, path = NULL)
+
+### connect_head_namespaced_pod_proxy()
+
+Connect HEAD requests to proxy of Pod
+
+
+    api$connect_head_namespaced_pod_proxy(name, namespace, path = NULL)
+
+### connect_get_namespaced_pod_proxy_with_path()
+
+Connect GET requests to proxy of Pod
+
+
+    api$connect_get_namespaced_pod_proxy_with_path(name, namespace, path,
+      path_query = NULL)
+
+### connect_post_namespaced_pod_proxy_with_path()
+
+Connect POST requests to proxy of Pod
+
+
+    api$connect_post_namespaced_pod_proxy_with_path(name, namespace, path,
+      path_query = NULL)
+
+### connect_put_namespaced_pod_proxy_with_path()
+
+Connect PUT requests to proxy of Pod
+
+
+    api$connect_put_namespaced_pod_proxy_with_path(name, namespace, path,
+      path_query = NULL)
+
+### connect_patch_namespaced_pod_proxy_with_path()
+
+Connect PATCH requests to proxy of Pod
+
+
+    api$connect_patch_namespaced_pod_proxy_with_path(name, namespace, path,
+      path_query = NULL, content_type = "*/*")
+
+### connect_delete_namespaced_pod_proxy_with_path()
+
+Connect DELETE requests to proxy of Pod
+
+
+    api$connect_delete_namespaced_pod_proxy_with_path(name, namespace, path,
+      path_query = NULL)
+
+### connect_options_namespaced_pod_proxy_with_path()
+
+Connect OPTIONS requests to proxy of Pod
+
+
+    api$connect_options_namespaced_pod_proxy_with_path(name, namespace,
+      path, path_query = NULL)
+
+### connect_head_namespaced_pod_proxy_with_path()
+
+Connect HEAD requests to proxy of Pod
+
+
+    api$connect_head_namespaced_pod_proxy_with_path(name, namespace, path,
+      path_query = NULL)
+
+### read_namespaced_pod_resize()
+
+Read resize of the specified Pod. Added in Kubernetes 1.32.
+
+
+    api$read_namespaced_pod_resize(name, namespace, pretty = NULL)
+
+### replace_namespaced_pod_resize()
+
+Replace resize of the specified Pod. Added in Kubernetes 1.32.
+
+
+    api$replace_namespaced_pod_resize(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
+
+### patch_namespaced_pod_resize()
+
+Partially update resize of the specified Pod. Added in Kubernetes 1.32.
+
+
+    api$patch_namespaced_pod_resize(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
+
+### read_namespaced_pod_status()
+
+Read status of the specified Pod
+
+
+    api$read_namespaced_pod_status(name, namespace, pretty = NULL)
+
+### replace_namespaced_pod_status()
+
+Replace status of the specified Pod
+
+
+    api$replace_namespaced_pod_status(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
+
+### patch_namespaced_pod_status()
+
+Partially update status of the specified Pod
+
+
+    api$patch_namespaced_pod_status(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
+
+### list_namespaced_pod_template()
+
+List or watch objects of kind PodTemplate
+
+
+    api$list_namespaced_pod_template(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+
+### create_namespaced_pod_template()
+
+Create a PodTemplate
+
+
+    api$create_namespaced_pod_template(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
+
+### delete_collection_namespaced_pod_template()
+
+Delete collection of PodTemplate
+
+
+    api$delete_collection_namespaced_pod_template(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_pod_template()
 
-- `pretty`:
+Read the specified PodTemplate
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_pod_template(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_pod_template()
 
-- `dry_run`:
+Replace the specified PodTemplate
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_pod_template(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_pod_template()
 
-- `grace_period_seconds`:
+Partially update the specified PodTemplate
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_pod_template(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_pod_template()
 
-- `limit`:
+Delete a PodTemplate
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_pod_template(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### list_namespaced_replication_controller()
 
-- `propagation_policy`:
+List or watch objects of kind ReplicationController
 
-  = NULL
 
-- `resource_version`:
+    api$list_namespaced_replication_controller(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_namespaced_replication_controller()
 
-- `resource_version_match`:
+Create a ReplicationController
 
-  = NULL
 
-- `send_initial_events`:
+    api$create_namespaced_replication_controller(namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### delete_collection_namespaced_replication_controller()
 
-- `timeout_seconds`:
+Delete collection of ReplicationController
 
-  = NULL
 
-- `body`:
-
-  = NULL readCoreV1NamespacedLimitRange read the specified LimitRange
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_limit_range()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_limit_range(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedLimitRange replace the specified
-  LimitRange
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_limit_range()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_limit_range(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedLimitRange partially update the specified
-  LimitRange
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_limit_range()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_limit_range(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1NamespacedLimitRange
-  delete a LimitRange
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_limit_range()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_limit_range(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_replication_controller(namespace,
+      pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_replication_controller()
 
-- `pretty`:
+Read the specified ReplicationController
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_replication_controller(name, namespace,
+      pretty = NULL)
 
-  = NULL
+### replace_namespaced_replication_controller()
 
-- `grace_period_seconds`:
+Replace the specified ReplicationController
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_replication_controller(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_replication_controller()
 
-- `propagation_policy`:
+Partially update the specified ReplicationController
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_replication_controller(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL listCoreV1NamespacedPersistentVolumeClaim list or watch objects
-  of kind PersistentVolumeClaim
+### delete_namespaced_replication_controller()
 
-------------------------------------------------------------------------
+Delete a ReplicationController
 
-### Method `list_namespaced_persistent_volume_claim()`
 
-#### Usage
+    api$delete_namespaced_replication_controller(name, namespace,
+      pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    CoreV1Api$list_namespaced_persistent_volume_claim(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### read_namespaced_replication_controller_scale()
 
-#### Arguments
+Read scale of the specified ReplicationController
 
-- `pretty`:
 
-  = NULL
+    api$read_namespaced_replication_controller_scale(name, namespace,
+      pretty = NULL)
 
-- `allow_watch_bookmarks`:
+### replace_namespaced_replication_controller_scale()
 
-  = NULL
+Replace scale of the specified ReplicationController
 
-- `continue`:
 
-  = NULL
+    api$replace_namespaced_replication_controller_scale(name, namespace,
+      body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-- `field_selector`:
+### patch_namespaced_replication_controller_scale()
 
-  = NULL
+Partially update scale of the specified ReplicationController
 
-- `label_selector`:
 
-  = NULL
+    api$patch_namespaced_replication_controller_scale(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-- `limit`:
+### read_namespaced_replication_controller_status()
 
-  = NULL
+Read status of the specified ReplicationController
 
-- `resource_version`:
 
-  = NULL
+    api$read_namespaced_replication_controller_status(name, namespace,
+      pretty = NULL)
 
-- `resource_version_match`:
+### replace_namespaced_replication_controller_status()
 
-  = NULL
+Replace status of the specified ReplicationController
 
-- `send_initial_events`:
 
-  = NULL
+    api$replace_namespaced_replication_controller_status(name, namespace,
+      body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-- `timeout_seconds`:
+### patch_namespaced_replication_controller_status()
 
-  = NULL
+Partially update status of the specified ReplicationController
 
-- `watch`:
 
-  = NULL createCoreV1NamespacedPersistentVolumeClaim create a
-  PersistentVolumeClaim
+    api$patch_namespaced_replication_controller_status(name, namespace,
+      body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-------------------------------------------------------------------------
+### list_namespaced_resource_quota()
 
-### Method `create_namespaced_persistent_volume_claim()`
+List or watch objects of kind ResourceQuota
 
-#### Usage
 
-    CoreV1Api$create_namespaced_persistent_volume_claim(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$list_namespaced_resource_quota(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-#### Arguments
+### create_namespaced_resource_quota()
 
-- `pretty`:
+Create a ResourceQuota
 
-  = NULL
 
-- `dry_run`:
+    api$create_namespaced_resource_quota(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_namespaced_resource_quota()
 
-- `field_manager`:
+Delete collection of ResourceQuota
 
-  = NULL
 
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionNamespacedPersistentVolumeClaim delete
-  collection of PersistentVolumeClaim
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_persistent_volume_claim()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_namespaced_persistent_volume_claim(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_resource_quota(namespace,
+      pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_resource_quota()
 
-- `pretty`:
+Read the specified ResourceQuota
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_resource_quota(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_resource_quota()
 
-- `dry_run`:
+Replace the specified ResourceQuota
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_resource_quota(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_resource_quota()
 
-- `grace_period_seconds`:
+Partially update the specified ResourceQuota
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_resource_quota(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_resource_quota()
 
-- `limit`:
+Delete a ResourceQuota
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_resource_quota(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### read_namespaced_resource_quota_status()
 
-- `propagation_policy`:
+Read status of the specified ResourceQuota
 
-  = NULL
 
-- `resource_version`:
+    api$read_namespaced_resource_quota_status(name, namespace,
+      pretty = NULL)
 
-  = NULL
+### replace_namespaced_resource_quota_status()
 
-- `resource_version_match`:
+Replace status of the specified ResourceQuota
 
-  = NULL
 
-- `send_initial_events`:
+    api$replace_namespaced_resource_quota_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_resource_quota_status()
 
-- `timeout_seconds`:
+Partially update status of the specified ResourceQuota
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_resource_quota_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL readCoreV1NamespacedPersistentVolumeClaim read the specified
-  PersistentVolumeClaim
+### list_namespaced_secret()
 
-------------------------------------------------------------------------
+List or watch objects of kind Secret
 
-### Method `read_namespaced_persistent_volume_claim()`
 
-#### Usage
+    api$list_namespaced_secret(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    CoreV1Api$read_namespaced_persistent_volume_claim(
-      name,
-      namespace,
-      pretty = NULL
-    )
+### create_namespaced_secret()
 
-#### Arguments
+Create a Secret
 
-- `pretty`:
 
-  = NULL replaceCoreV1NamespacedPersistentVolumeClaim replace the
-  specified PersistentVolumeClaim
+    api$create_namespaced_secret(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-------------------------------------------------------------------------
+### delete_collection_namespaced_secret()
 
-### Method `replace_namespaced_persistent_volume_claim()`
+Delete collection of Secret
 
-#### Usage
 
-    CoreV1Api$replace_namespaced_persistent_volume_claim(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedPersistentVolumeClaim partially update the
-  specified PersistentVolumeClaim
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_persistent_volume_claim()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_persistent_volume_claim(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteCoreV1NamespacedPersistentVolumeClaim delete a
-  PersistentVolumeClaim
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_persistent_volume_claim()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_persistent_volume_claim(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_secret(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_secret()
 
-- `pretty`:
+Read the specified Secret
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_secret(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_secret()
 
-- `grace_period_seconds`:
+Replace the specified Secret
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_secret(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_secret()
 
-- `propagation_policy`:
+Partially update the specified Secret
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_secret(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL readCoreV1NamespacedPersistentVolumeClaimStatus read status of
-  the specified PersistentVolumeClaim
+### delete_namespaced_secret()
 
-------------------------------------------------------------------------
+Delete a Secret
 
-### Method `read_namespaced_persistent_volume_claim_status()`
 
-#### Usage
+    api$delete_namespaced_secret(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    CoreV1Api$read_namespaced_persistent_volume_claim_status(
-      name,
-      namespace,
-      pretty = NULL
-    )
+### list_namespaced_service_account()
 
-#### Arguments
+List or watch objects of kind ServiceAccount
 
-- `pretty`:
 
-  = NULL replaceCoreV1NamespacedPersistentVolumeClaimStatus replace
-  status of the specified PersistentVolumeClaim
+    api$list_namespaced_service_account(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### create_namespaced_service_account()
 
-### Method `replace_namespaced_persistent_volume_claim_status()`
+Create a ServiceAccount
 
-#### Usage
 
-    CoreV1Api$replace_namespaced_persistent_volume_claim_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$create_namespaced_service_account(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-#### Arguments
+### delete_collection_namespaced_service_account()
 
-- `pretty`:
+Delete collection of ServiceAccount
 
-  = NULL
 
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedPersistentVolumeClaimStatus partially
-  update status of the specified PersistentVolumeClaim
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_persistent_volume_claim_status()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_persistent_volume_claim_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" listCoreV1NamespacedPod list or watch
-  objects of kind Pod
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_pod()`
-
-#### Usage
-
-    CoreV1Api$list_namespaced_pod(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1NamespacedPod create a Pod
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_pod()`
-
-#### Usage
-
-    CoreV1Api$create_namespaced_pod(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionNamespacedPod delete collection of Pod
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_pod()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_namespaced_pod(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_service_account(namespace,
+      pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_service_account()
 
-- `pretty`:
+Read the specified ServiceAccount
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_service_account(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_service_account()
 
-- `dry_run`:
+Replace the specified ServiceAccount
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_service_account(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_service_account()
 
-- `grace_period_seconds`:
+Partially update the specified ServiceAccount
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_service_account(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_service_account()
 
-- `limit`:
+Delete a ServiceAccount
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_service_account(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### create_namespaced_service_account_token()
 
-- `propagation_policy`:
+Create token of a ServiceAccount
 
-  = NULL
 
-- `resource_version`:
+    api$create_namespaced_service_account_token(name, namespace, body,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      pretty = NULL)
 
-  = NULL
+### list_namespaced_service()
 
-- `resource_version_match`:
+List or watch objects of kind Service
 
-  = NULL
 
-- `send_initial_events`:
+    api$list_namespaced_service(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_namespaced_service()
 
-- `timeout_seconds`:
+Create a Service
 
-  = NULL
 
-- `body`:
+    api$create_namespaced_service(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL readCoreV1NamespacedPod read the specified Pod
+### delete_collection_namespaced_service()
 
-------------------------------------------------------------------------
+Delete collection of Service
 
-### Method `read_namespaced_pod()`
 
-#### Usage
-
-    CoreV1Api$read_namespaced_pod(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedPod replace the specified Pod
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_pod()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_pod(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedPod partially update the specified Pod
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_pod()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_pod(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1NamespacedPod delete a Pod
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_pod()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_pod(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_service(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_service()
 
-- `pretty`:
+Read the specified Service
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_service(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_service()
 
-- `grace_period_seconds`:
+Replace the specified Service
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_service(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_service()
 
-- `propagation_policy`:
+Partially update the specified Service
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_service(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL connectCoreV1GetNamespacedPodAttach connect GET requests to
-  attach of Pod
+### delete_namespaced_service()
 
-------------------------------------------------------------------------
+Delete a Service
 
-### Method `connect_get_namespaced_pod_attach()`
 
-#### Usage
+    api$delete_namespaced_service(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    CoreV1Api$connect_get_namespaced_pod_attach(
-      name,
-      namespace,
-      container = NULL,
-      stderr = NULL,
-      stdin = NULL,
-      stdout = NULL,
-      tty = NULL
-    )
+### connect_get_namespaced_service_proxy()
 
-#### Arguments
+Connect GET requests to proxy of Service
 
-- `container`:
 
-  = NULL
+    api$connect_get_namespaced_service_proxy(name, namespace, path = NULL)
 
-- `stderr`:
+### connect_post_namespaced_service_proxy()
 
-  = NULL
+Connect POST requests to proxy of Service
 
-- `stdin`:
 
-  = NULL
+    api$connect_post_namespaced_service_proxy(name, namespace, path = NULL)
 
-- `stdout`:
+### connect_put_namespaced_service_proxy()
 
-  = NULL
+Connect PUT requests to proxy of Service
 
-- `tty`:
 
-  = NULL connectCoreV1PostNamespacedPodAttach connect POST requests to
-  attach of Pod
+    api$connect_put_namespaced_service_proxy(name, namespace, path = NULL)
 
-------------------------------------------------------------------------
+### connect_patch_namespaced_service_proxy()
 
-### Method `connect_post_namespaced_pod_attach()`
+Connect PATCH requests to proxy of Service
 
-#### Usage
 
-    CoreV1Api$connect_post_namespaced_pod_attach(
-      name,
-      namespace,
-      container = NULL,
-      stderr = NULL,
-      stdin = NULL,
-      stdout = NULL,
-      tty = NULL
-    )
+    api$connect_patch_namespaced_service_proxy(name, namespace, path = NULL,
+      content_type = "*/*")
 
-#### Arguments
+### connect_delete_namespaced_service_proxy()
 
-- `container`:
+Connect DELETE requests to proxy of Service
 
-  = NULL
 
-- `stderr`:
+    api$connect_delete_namespaced_service_proxy(name, namespace,
+      path = NULL)
 
-  = NULL
+### connect_options_namespaced_service_proxy()
 
-- `stdin`:
+Connect OPTIONS requests to proxy of Service
 
-  = NULL
 
-- `stdout`:
+    api$connect_options_namespaced_service_proxy(name, namespace,
+      path = NULL)
 
-  = NULL
+### connect_head_namespaced_service_proxy()
 
-- `tty`:
+Connect HEAD requests to proxy of Service
 
-  = NULL createCoreV1NamespacedPodBinding create binding of a Pod
 
-------------------------------------------------------------------------
+    api$connect_head_namespaced_service_proxy(name, namespace, path = NULL)
 
-### Method `create_namespaced_pod_binding()`
+### connect_get_namespaced_service_proxy_with_path()
 
-#### Usage
+Connect GET requests to proxy of Service
 
-    CoreV1Api$create_namespaced_pod_binding(
-      name,
-      namespace,
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
 
-#### Arguments
+    api$connect_get_namespaced_service_proxy_with_path(name, namespace,
+      path, path_query = NULL)
 
-- `dry_run`:
+### connect_post_namespaced_service_proxy_with_path()
 
-  = NULL
+Connect POST requests to proxy of Service
 
-- `field_manager`:
 
-  = NULL
+    api$connect_post_namespaced_service_proxy_with_path(name, namespace,
+      path, path_query = NULL)
 
-- `field_validation`:
+### connect_put_namespaced_service_proxy_with_path()
 
-  = NULL
+Connect PUT requests to proxy of Service
 
-- `pretty`:
 
-  = NULL readCoreV1NamespacedPodEphemeralcontainers read
-  ephemeralcontainers of the specified Pod
+    api$connect_put_namespaced_service_proxy_with_path(name, namespace,
+      path, path_query = NULL)
 
-------------------------------------------------------------------------
+### connect_patch_namespaced_service_proxy_with_path()
 
-### Method `read_namespaced_pod_ephemeralcontainers()`
+Connect PATCH requests to proxy of Service
 
-#### Usage
 
-    CoreV1Api$read_namespaced_pod_ephemeralcontainers(
-      name,
-      namespace,
-      pretty = NULL
-    )
+    api$connect_patch_namespaced_service_proxy_with_path(name, namespace,
+      path, path_query = NULL, content_type = "*/*")
 
-#### Arguments
+### connect_delete_namespaced_service_proxy_with_path()
 
-- `pretty`:
+Connect DELETE requests to proxy of Service
 
-  = NULL replaceCoreV1NamespacedPodEphemeralcontainers replace
-  ephemeralcontainers of the specified Pod
 
-------------------------------------------------------------------------
+    api$connect_delete_namespaced_service_proxy_with_path(name, namespace,
+      path, path_query = NULL)
 
-### Method `replace_namespaced_pod_ephemeralcontainers()`
+### connect_options_namespaced_service_proxy_with_path()
 
-#### Usage
+Connect OPTIONS requests to proxy of Service
 
-    CoreV1Api$replace_namespaced_pod_ephemeralcontainers(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
 
-#### Arguments
+    api$connect_options_namespaced_service_proxy_with_path(name, namespace,
+      path, path_query = NULL)
 
-- `pretty`:
+### connect_head_namespaced_service_proxy_with_path()
 
-  = NULL
+Connect HEAD requests to proxy of Service
 
-- `dry_run`:
 
-  = NULL
+    api$connect_head_namespaced_service_proxy_with_path(name, namespace,
+      path, path_query = NULL)
 
-- `field_manager`:
+### read_namespaced_service_status()
 
-  = NULL
+Read status of the specified Service
 
-- `field_validation`:
 
-  = NULL patchCoreV1NamespacedPodEphemeralcontainers partially update
-  ephemeralcontainers of the specified Pod
+    api$read_namespaced_service_status(name, namespace, pretty = NULL)
 
-------------------------------------------------------------------------
+### replace_namespaced_service_status()
 
-### Method `patch_namespaced_pod_ephemeralcontainers()`
+Replace status of the specified Service
 
-#### Usage
 
-    CoreV1Api$patch_namespaced_pod_ephemeralcontainers(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+    api$replace_namespaced_service_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-#### Arguments
+### patch_namespaced_service_status()
 
-- `pretty`:
+Partially update status of the specified Service
 
-  = NULL
 
-- `dry_run`:
+    api$patch_namespaced_service_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### read_namespace()
 
-- `field_manager`:
+Read the specified Namespace
 
-  = NULL
 
-- `field_validation`:
+    api$read_namespace(name, pretty = NULL)
 
-  = NULL
+### replace_namespace()
 
-- `force`:
+Replace the specified Namespace
 
-  = NULL
 
-- `content_type`:
+    api$replace_namespace(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = "application/json-patch+json" createCoreV1NamespacedPodEviction
-  create eviction of a Pod
+### patch_namespace()
 
-------------------------------------------------------------------------
+Partially update the specified Namespace
 
-### Method `create_namespaced_pod_eviction()`
 
-#### Usage
+    api$patch_namespace(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-    CoreV1Api$create_namespaced_pod_eviction(
-      name,
-      namespace,
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
+### delete_namespace()
 
-#### Arguments
+Delete a Namespace
 
-- `dry_run`:
 
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL connectCoreV1GetNamespacedPodExec connect GET requests to exec
-  of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_get_namespaced_pod_exec()`
-
-#### Usage
-
-    CoreV1Api$connect_get_namespaced_pod_exec(
-      name,
-      namespace,
-      command = NULL,
-      container = NULL,
-      stderr = NULL,
-      stdin = NULL,
-      stdout = NULL,
-      tty = NULL
-    )
-
-#### Arguments
-
-- `command`:
-
-  = NULL
-
-- `container`:
-
-  = NULL
-
-- `stderr`:
-
-  = NULL
-
-- `stdin`:
-
-  = NULL
-
-- `stdout`:
-
-  = NULL
-
-- `tty`:
-
-  = NULL connectCoreV1PostNamespacedPodExec connect POST requests to
-  exec of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_post_namespaced_pod_exec()`
-
-#### Usage
-
-    CoreV1Api$connect_post_namespaced_pod_exec(
-      name,
-      namespace,
-      command = NULL,
-      container = NULL,
-      stderr = NULL,
-      stdin = NULL,
-      stdout = NULL,
-      tty = NULL
-    )
-
-#### Arguments
-
-- `command`:
-
-  = NULL
-
-- `container`:
-
-  = NULL
-
-- `stderr`:
-
-  = NULL
-
-- `stdin`:
-
-  = NULL
-
-- `stdout`:
-
-  = NULL
-
-- `tty`:
-
-  = NULL readCoreV1NamespacedPodLog read log of the specified Pod
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_pod_log()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_pod_log(
-      name,
-      namespace,
-      container = NULL,
-      follow = NULL,
-      insecure_skip_tls_verify_backend = NULL,
-      limit_bytes = NULL,
-      pretty = NULL,
-      previous = NULL,
-      since_seconds = NULL,
-      tail_lines = NULL,
-      timestamps = NULL
-    )
-
-#### Arguments
-
-- `container`:
-
-  = NULL
-
-- `follow`:
-
-  = NULL
-
-- `insecure_skip_tls_verify_backend`:
-
-  = NULL
-
-- `limit_bytes`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `previous`:
-
-  = NULL
-
-- `since_seconds`:
-
-  = NULL
-
-- `tail_lines`:
-
-  = NULL
-
-- `timestamps`:
-
-  = NULL connectCoreV1GetNamespacedPodPortforward connect GET requests
-  to portforward of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_get_namespaced_pod_portforward()`
-
-#### Usage
-
-    CoreV1Api$connect_get_namespaced_pod_portforward(name, namespace, ports = NULL)
-
-#### Arguments
-
-- `ports`:
-
-  = NULL connectCoreV1PostNamespacedPodPortforward connect POST requests
-  to portforward of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_post_namespaced_pod_portforward()`
-
-#### Usage
-
-    CoreV1Api$connect_post_namespaced_pod_portforward(
-      name,
-      namespace,
-      ports = NULL
-    )
-
-#### Arguments
-
-- `ports`:
-
-  = NULL connectCoreV1GetNamespacedPodProxy connect GET requests to
-  proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_get_namespaced_pod_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_get_namespaced_pod_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1PostNamespacedPodProxy connect POST requests to
-  proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_post_namespaced_pod_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_post_namespaced_pod_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1PutNamespacedPodProxy connect PUT requests to
-  proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_put_namespaced_pod_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_put_namespaced_pod_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1PatchNamespacedPodProxy connect PATCH requests to
-  proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_patch_namespaced_pod_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_patch_namespaced_pod_proxy(
-      name,
-      namespace,
-      path = NULL,
-      content_type = "*/*"
-    )
-
-#### Arguments
-
-- `path`:
-
-  = NULL
-
-- `content_type`:
-
-  = "\*/\*" connectCoreV1DeleteNamespacedPodProxy connect DELETE
-  requests to proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_delete_namespaced_pod_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_delete_namespaced_pod_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1OptionsNamespacedPodProxy connect OPTIONS requests
-  to proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_options_namespaced_pod_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_options_namespaced_pod_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1HeadNamespacedPodProxy connect HEAD requests to
-  proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_head_namespaced_pod_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_head_namespaced_pod_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1GetNamespacedPodProxyWithPath connect GET requests
-  to proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_get_namespaced_pod_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_get_namespaced_pod_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1PostNamespacedPodProxyWithPath connect POST
-  requests to proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_post_namespaced_pod_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_post_namespaced_pod_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1PutNamespacedPodProxyWithPath connect PUT requests
-  to proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_put_namespaced_pod_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_put_namespaced_pod_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1PatchNamespacedPodProxyWithPath connect PATCH
-  requests to proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_patch_namespaced_pod_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_patch_namespaced_pod_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL,
-      content_type = "*/*"
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL
-
-- `content_type`:
-
-  = "\*/\*" connectCoreV1DeleteNamespacedPodProxyWithPath connect DELETE
-  requests to proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_delete_namespaced_pod_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_delete_namespaced_pod_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1OptionsNamespacedPodProxyWithPath connect OPTIONS
-  requests to proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_options_namespaced_pod_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_options_namespaced_pod_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1HeadNamespacedPodProxyWithPath connect HEAD
-  requests to proxy of Pod
-
-------------------------------------------------------------------------
-
-### Method `connect_head_namespaced_pod_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_head_namespaced_pod_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL readCoreV1NamespacedPodStatus read status of the specified Pod
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_pod_status()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_pod_status(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedPodStatus replace status of the
-  specified Pod
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_pod_status()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_pod_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedPodStatus partially update status of the
-  specified Pod
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_pod_status()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_pod_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" listCoreV1NamespacedPodTemplate list
-  or watch objects of kind PodTemplate
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_pod_template()`
-
-#### Usage
-
-    CoreV1Api$list_namespaced_pod_template(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1NamespacedPodTemplate create a PodTemplate
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_pod_template()`
-
-#### Usage
-
-    CoreV1Api$create_namespaced_pod_template(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionNamespacedPodTemplate delete collection
-  of PodTemplate
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_pod_template()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_namespaced_pod_template(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_namespace(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### replace_namespace_finalize()
 
-- `pretty`:
+Replace finalize of the specified Namespace
 
-  = NULL
 
-- `continue`:
+    api$replace_namespace_finalize(name, body, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, pretty = NULL)
 
-  = NULL
+### read_namespace_status()
 
-- `dry_run`:
+Read status of the specified Namespace
 
-  = NULL
 
-- `field_selector`:
+    api$read_namespace_status(name, pretty = NULL)
 
-  = NULL
+### replace_namespace_status()
 
-- `grace_period_seconds`:
+Replace status of the specified Namespace
 
-  = NULL
 
-- `label_selector`:
+    api$replace_namespace_status(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespace_status()
 
-- `limit`:
+Partially update status of the specified Namespace
 
-  = NULL
 
-- `orphan_dependents`:
+    api$patch_namespace_status(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### list_node()
 
-- `propagation_policy`:
+List or watch objects of kind Node
 
-  = NULL
 
-- `resource_version`:
+    api$list_node(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_node()
 
-- `resource_version_match`:
+Create a Node
 
-  = NULL
 
-- `send_initial_events`:
+    api$create_node(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_node()
 
-- `timeout_seconds`:
+Delete collection of Node
 
-  = NULL
 
-- `body`:
+    api$delete_collection_node(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-  = NULL readCoreV1NamespacedPodTemplate read the specified PodTemplate
+### read_node()
 
-------------------------------------------------------------------------
+Read the specified Node
 
-### Method `read_namespaced_pod_template()`
 
-#### Usage
+    api$read_node(name, pretty = NULL)
 
-    CoreV1Api$read_namespaced_pod_template(name, namespace, pretty = NULL)
+### replace_node()
 
-#### Arguments
+Replace the specified Node
 
-- `pretty`:
 
-  = NULL replaceCoreV1NamespacedPodTemplate replace the specified
-  PodTemplate
+    api$replace_node(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-------------------------------------------------------------------------
+### patch_node()
 
-### Method `replace_namespaced_pod_template()`
+Partially update the specified Node
 
-#### Usage
 
-    CoreV1Api$replace_namespaced_pod_template(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$patch_node(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-#### Arguments
+### delete_node()
 
-- `pretty`:
+Delete a Node
 
-  = NULL
 
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedPodTemplate partially update the specified
-  PodTemplate
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_pod_template()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_pod_template(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1NamespacedPodTemplate
-  delete a PodTemplate
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_pod_template()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_pod_template(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_node(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### connect_get_node_proxy()
 
-- `pretty`:
+Connect GET requests to proxy of Node
 
-  = NULL
 
-- `dry_run`:
+    api$connect_get_node_proxy(name, path = NULL)
 
-  = NULL
+### connect_post_node_proxy()
 
-- `grace_period_seconds`:
+Connect POST requests to proxy of Node
 
-  = NULL
 
-- `orphan_dependents`:
+    api$connect_post_node_proxy(name, path = NULL)
 
-  = NULL
+### connect_put_node_proxy()
 
-- `propagation_policy`:
+Connect PUT requests to proxy of Node
 
-  = NULL
 
-- `body`:
+    api$connect_put_node_proxy(name, path = NULL)
 
-  = NULL listCoreV1NamespacedReplicationController list or watch objects
-  of kind ReplicationController
+### connect_patch_node_proxy()
 
-------------------------------------------------------------------------
+Connect PATCH requests to proxy of Node
 
-### Method `list_namespaced_replication_controller()`
 
-#### Usage
+    api$connect_patch_node_proxy(name, path = NULL, content_type = "*/*")
 
-    CoreV1Api$list_namespaced_replication_controller(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### connect_delete_node_proxy()
 
-#### Arguments
+Connect DELETE requests to proxy of Node
 
-- `pretty`:
 
-  = NULL
+    api$connect_delete_node_proxy(name, path = NULL)
 
-- `allow_watch_bookmarks`:
+### connect_options_node_proxy()
 
-  = NULL
+Connect OPTIONS requests to proxy of Node
 
-- `continue`:
 
-  = NULL
+    api$connect_options_node_proxy(name, path = NULL)
 
-- `field_selector`:
+### connect_head_node_proxy()
 
-  = NULL
+Connect HEAD requests to proxy of Node
 
-- `label_selector`:
 
-  = NULL
+    api$connect_head_node_proxy(name, path = NULL)
 
-- `limit`:
+### connect_get_node_proxy_with_path()
 
-  = NULL
+Connect GET requests to proxy of Node
 
-- `resource_version`:
 
-  = NULL
+    api$connect_get_node_proxy_with_path(name, path, path_query = NULL)
 
-- `resource_version_match`:
+### connect_post_node_proxy_with_path()
 
-  = NULL
+Connect POST requests to proxy of Node
 
-- `send_initial_events`:
 
-  = NULL
+    api$connect_post_node_proxy_with_path(name, path, path_query = NULL)
 
-- `timeout_seconds`:
+### connect_put_node_proxy_with_path()
 
-  = NULL
+Connect PUT requests to proxy of Node
 
-- `watch`:
 
-  = NULL createCoreV1NamespacedReplicationController create a
-  ReplicationController
+    api$connect_put_node_proxy_with_path(name, path, path_query = NULL)
 
-------------------------------------------------------------------------
+### connect_patch_node_proxy_with_path()
 
-### Method `create_namespaced_replication_controller()`
+Connect PATCH requests to proxy of Node
 
-#### Usage
 
-    CoreV1Api$create_namespaced_replication_controller(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$connect_patch_node_proxy_with_path(name, path, path_query = NULL,
+      content_type = "*/*")
 
-#### Arguments
+### connect_delete_node_proxy_with_path()
 
-- `pretty`:
+Connect DELETE requests to proxy of Node
 
-  = NULL
 
-- `dry_run`:
+    api$connect_delete_node_proxy_with_path(name, path, path_query = NULL)
 
-  = NULL
+### connect_options_node_proxy_with_path()
 
-- `field_manager`:
+Connect OPTIONS requests to proxy of Node
 
-  = NULL
 
-- `field_validation`:
+    api$connect_options_node_proxy_with_path(name, path, path_query = NULL)
 
-  = NULL deleteCoreV1CollectionNamespacedReplicationController delete
-  collection of ReplicationController
+### connect_head_node_proxy_with_path()
 
-------------------------------------------------------------------------
+Connect HEAD requests to proxy of Node
 
-### Method `delete_collection_namespaced_replication_controller()`
 
-#### Usage
+    api$connect_head_node_proxy_with_path(name, path, path_query = NULL)
 
-    CoreV1Api$delete_collection_namespaced_replication_controller(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+### read_node_status()
+
+Read status of the specified Node
+
+
+    api$read_node_status(name, pretty = NULL)
+
+### replace_node_status()
+
+Replace status of the specified Node
+
+
+    api$replace_node_status(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
+
+### patch_node_status()
+
+Partially update status of the specified Node
+
+
+    api$patch_node_status(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
+
+### list_persistent_volume_claim_for_all_namespaces()
+
+List or watch objects of kind PersistentVolumeClaim
+
+
+    api$list_persistent_volume_claim_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+
+### list_persistent_volume()
+
+List or watch objects of kind PersistentVolume
+
+
+    api$list_persistent_volume(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
+
+### create_persistent_volume()
+
+Create a PersistentVolume
+
+
+    api$create_persistent_volume(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
+
+### delete_collection_persistent_volume()
+
+Delete collection of PersistentVolume
+
+
+    api$delete_collection_persistent_volume(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+
+### read_persistent_volume()
+
+Read the specified PersistentVolume
+
+
+    api$read_persistent_volume(name, pretty = NULL)
+
+### replace_persistent_volume()
+
+Replace the specified PersistentVolume
+
+
+    api$replace_persistent_volume(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
+
+### patch_persistent_volume()
+
+Partially update the specified PersistentVolume
+
+
+    api$patch_persistent_volume(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
+
+### delete_persistent_volume()
+
+Delete a PersistentVolume
+
+
+    api$delete_persistent_volume(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### read_persistent_volume_status()
 
-- `pretty`:
+Read status of the specified PersistentVolume
 
-  = NULL
 
-- `continue`:
+    api$read_persistent_volume_status(name, pretty = NULL)
 
-  = NULL
+### replace_persistent_volume_status()
 
-- `dry_run`:
+Replace status of the specified PersistentVolume
 
-  = NULL
 
-- `field_selector`:
+    api$replace_persistent_volume_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_persistent_volume_status()
 
-- `grace_period_seconds`:
+Partially update status of the specified PersistentVolume
 
-  = NULL
 
-- `label_selector`:
+    api$patch_persistent_volume_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### list_pod_for_all_namespaces()
 
-- `limit`:
+List or watch objects of kind Pod
 
-  = NULL
 
-- `orphan_dependents`:
+    api$list_pod_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### list_pod_template_for_all_namespaces()
 
-- `propagation_policy`:
+List or watch objects of kind PodTemplate
 
-  = NULL
 
-- `resource_version`:
+    api$list_pod_template_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### list_replication_controller_for_all_namespaces()
 
-- `resource_version_match`:
+List or watch objects of kind ReplicationController
 
-  = NULL
 
-- `send_initial_events`:
+    api$list_replication_controller_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### list_resource_quota_for_all_namespaces()
 
-- `timeout_seconds`:
+List or watch objects of kind ResourceQuota
 
-  = NULL
 
-- `body`:
+    api$list_resource_quota_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL readCoreV1NamespacedReplicationController read the specified
-  ReplicationController
+### list_secret_for_all_namespaces()
 
-------------------------------------------------------------------------
+List or watch objects of kind Secret
 
-### Method `read_namespaced_replication_controller()`
 
-#### Usage
+    api$list_secret_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    CoreV1Api$read_namespaced_replication_controller(
-      name,
-      namespace,
-      pretty = NULL
-    )
+### list_service_account_for_all_namespaces()
 
-#### Arguments
+List or watch objects of kind ServiceAccount
 
-- `pretty`:
 
-  = NULL replaceCoreV1NamespacedReplicationController replace the
-  specified ReplicationController
+    api$list_service_account_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### list_service_for_all_namespaces()
 
-### Method `replace_namespaced_replication_controller()`
+List or watch objects of kind Service
 
-#### Usage
 
-    CoreV1Api$replace_namespaced_replication_controller(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$list_service_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-#### Arguments
+### watch_config_map_list_for_all_namespaces()
 
-- `pretty`:
+Watch individual changes to a list of ConfigMap. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `dry_run`:
+    api$watch_config_map_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_endpoints_list_for_all_namespaces()
 
-- `field_manager`:
+Watch individual changes to a list of Endpoints. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `field_validation`:
+    api$watch_endpoints_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL patchCoreV1NamespacedReplicationController partially update the
-  specified ReplicationController
+### watch_event_list_for_all_namespaces()
 
-------------------------------------------------------------------------
+Watch individual changes to a list of Event. deprecated: use the 'watch'
+parameter with a list operation instead
 
-### Method `patch_namespaced_replication_controller()`
 
-#### Usage
+    api$watch_event_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    CoreV1Api$patch_namespaced_replication_controller(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+### watch_limit_range_list_for_all_namespaces()
 
-#### Arguments
+Watch individual changes to a list of LimitRange. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `pretty`:
 
-  = NULL
+    api$watch_limit_range_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `dry_run`:
+### watch_namespace_list()
 
-  = NULL
+Watch individual changes to a list of Namespace. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `field_manager`:
 
-  = NULL
+    api$watch_namespace_list(allow_watch_bookmarks = NULL, continue = NULL,
+      field_selector = NULL, label_selector = NULL, limit = NULL,
+      pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `field_validation`:
+### watch_namespaced_config_map_list()
 
-  = NULL
+Watch individual changes to a list of ConfigMap. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `force`:
 
-  = NULL
+    api$watch_namespaced_config_map_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `content_type`:
+### watch_namespaced_config_map()
 
-  = "application/json-patch+json"
-  deleteCoreV1NamespacedReplicationController delete a
-  ReplicationController
+Watch changes to an object of kind ConfigMap. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-------------------------------------------------------------------------
 
-### Method `delete_namespaced_replication_controller()`
+    api$watch_namespaced_config_map(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-#### Usage
+### watch_namespaced_endpoints_list()
 
-    CoreV1Api$delete_namespaced_replication_controller(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+Watch individual changes to a list of Endpoints. deprecated: use the
+'watch' parameter with a list operation instead
 
-#### Arguments
 
-- `pretty`:
+    api$watch_namespaced_endpoints_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_endpoints()
 
-- `dry_run`:
+Watch changes to an object of kind Endpoints. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `grace_period_seconds`:
+    api$watch_namespaced_endpoints(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_event_list()
 
-- `orphan_dependents`:
+Watch individual changes to a list of Event. deprecated: use the 'watch'
+parameter with a list operation instead
 
-  = NULL
 
-- `propagation_policy`:
+    api$watch_namespaced_event_list(namespace, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_event()
 
-- `body`:
+Watch changes to an object of kind Event. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-  = NULL readCoreV1NamespacedReplicationControllerScale read scale of
-  the specified ReplicationController
 
-------------------------------------------------------------------------
+    api$watch_namespaced_event(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-### Method `read_namespaced_replication_controller_scale()`
+### watch_namespaced_limit_range_list()
 
-#### Usage
+Watch individual changes to a list of LimitRange. deprecated: use the
+'watch' parameter with a list operation instead
 
-    CoreV1Api$read_namespaced_replication_controller_scale(
-      name,
-      namespace,
-      pretty = NULL
-    )
 
-#### Arguments
+    api$watch_namespaced_limit_range_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `pretty`:
+### watch_namespaced_limit_range()
 
-  = NULL replaceCoreV1NamespacedReplicationControllerScale replace scale
-  of the specified ReplicationController
+Watch changes to an object of kind LimitRange. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-------------------------------------------------------------------------
 
-### Method `replace_namespaced_replication_controller_scale()`
+    api$watch_namespaced_limit_range(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-#### Usage
+### watch_namespaced_persistent_volume_claim_list()
 
-    CoreV1Api$replace_namespaced_replication_controller_scale(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+Watch individual changes to a list of PersistentVolumeClaim. deprecated:
+use the 'watch' parameter with a list operation instead
 
-#### Arguments
 
-- `pretty`:
+    api$watch_namespaced_persistent_volume_claim_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_persistent_volume_claim()
 
-- `dry_run`:
+Watch changes to an object of kind PersistentVolumeClaim. deprecated:
+use the 'watch' parameter with a list operation instead, filtered to a
+single item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `field_manager`:
+    api$watch_namespaced_persistent_volume_claim(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_pod_list()
 
-- `field_validation`:
+Watch individual changes to a list of Pod. deprecated: use the 'watch'
+parameter with a list operation instead
 
-  = NULL patchCoreV1NamespacedReplicationControllerScale partially
-  update scale of the specified ReplicationController
 
-------------------------------------------------------------------------
+    api$watch_namespaced_pod_list(namespace, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-### Method `patch_namespaced_replication_controller_scale()`
+### watch_namespaced_pod()
 
-#### Usage
+Watch changes to an object of kind Pod. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-    CoreV1Api$patch_namespaced_replication_controller_scale(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
 
-#### Arguments
+    api$watch_namespaced_pod(name, namespace, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `pretty`:
+### watch_namespaced_pod_template_list()
 
-  = NULL
+Watch individual changes to a list of PodTemplate. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `dry_run`:
 
-  = NULL
+    api$watch_namespaced_pod_template_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `field_manager`:
+### watch_namespaced_pod_template()
 
-  = NULL
+Watch changes to an object of kind PodTemplate. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-- `field_validation`:
 
-  = NULL
+    api$watch_namespaced_pod_template(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `force`:
+### watch_namespaced_replication_controller_list()
 
-  = NULL
+Watch individual changes to a list of ReplicationController. deprecated:
+use the 'watch' parameter with a list operation instead
 
-- `content_type`:
 
-  = "application/json-patch+json"
-  readCoreV1NamespacedReplicationControllerStatus read status of the
-  specified ReplicationController
+    api$watch_namespaced_replication_controller_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### watch_namespaced_replication_controller()
 
-### Method `read_namespaced_replication_controller_status()`
+Watch changes to an object of kind ReplicationController. deprecated:
+use the 'watch' parameter with a list operation instead, filtered to a
+single item with the 'fieldSelector' parameter
 
-#### Usage
 
-    CoreV1Api$read_namespaced_replication_controller_status(
-      name,
-      namespace,
-      pretty = NULL
-    )
+    api$watch_namespaced_replication_controller(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-#### Arguments
+### watch_namespaced_resource_quota_list()
 
-- `pretty`:
+Watch individual changes to a list of ResourceQuota. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL replaceCoreV1NamespacedReplicationControllerStatus replace
-  status of the specified ReplicationController
 
-------------------------------------------------------------------------
+    api$watch_namespaced_resource_quota_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-### Method `replace_namespaced_replication_controller_status()`
+### watch_namespaced_resource_quota()
 
-#### Usage
+Watch changes to an object of kind ResourceQuota. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-    CoreV1Api$replace_namespaced_replication_controller_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
 
-#### Arguments
+    api$watch_namespaced_resource_quota(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `pretty`:
+### watch_namespaced_secret_list()
 
-  = NULL
+Watch individual changes to a list of Secret. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `dry_run`:
 
-  = NULL
+    api$watch_namespaced_secret_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `field_manager`:
+### watch_namespaced_secret()
 
-  = NULL
+Watch changes to an object of kind Secret. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-- `field_validation`:
 
-  = NULL patchCoreV1NamespacedReplicationControllerStatus partially
-  update status of the specified ReplicationController
+    api$watch_namespaced_secret(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### watch_namespaced_service_account_list()
 
-### Method `patch_namespaced_replication_controller_status()`
+Watch individual changes to a list of ServiceAccount. deprecated: use
+the 'watch' parameter with a list operation instead
 
-#### Usage
 
-    CoreV1Api$patch_namespaced_replication_controller_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+    api$watch_namespaced_service_account_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-#### Arguments
+### watch_namespaced_service_account()
 
-- `pretty`:
+Watch changes to an object of kind ServiceAccount. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `dry_run`:
+    api$watch_namespaced_service_account(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_service_list()
 
-- `field_manager`:
+Watch individual changes to a list of Service. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `field_validation`:
+    api$watch_namespaced_service_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_service()
 
-- `force`:
+Watch changes to an object of kind Service. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-  = NULL
 
-- `content_type`:
+    api$watch_namespaced_service(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = "application/json-patch+json" listCoreV1NamespacedResourceQuota list
-  or watch objects of kind ResourceQuota
+### watch_namespace()
 
-------------------------------------------------------------------------
+Watch changes to an object of kind Namespace. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-### Method `list_namespaced_resource_quota()`
 
-#### Usage
+    api$watch_namespace(name, allow_watch_bookmarks = NULL, continue = NULL,
+      field_selector = NULL, label_selector = NULL, limit = NULL,
+      pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-    CoreV1Api$list_namespaced_resource_quota(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### watch_node_list()
 
-#### Arguments
+Watch individual changes to a list of Node. deprecated: use the 'watch'
+parameter with a list operation instead
 
-- `pretty`:
 
-  = NULL
+    api$watch_node_list(allow_watch_bookmarks = NULL, continue = NULL,
+      field_selector = NULL, label_selector = NULL, limit = NULL,
+      pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `allow_watch_bookmarks`:
+### watch_node()
 
-  = NULL
+Watch changes to an object of kind Node. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-- `continue`:
 
-  = NULL
+    api$watch_node(name, allow_watch_bookmarks = NULL, continue = NULL,
+      field_selector = NULL, label_selector = NULL, limit = NULL,
+      pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `field_selector`:
+### watch_persistent_volume_claim_list_for_all_namespaces()
 
-  = NULL
+Watch individual changes to a list of PersistentVolumeClaim. deprecated:
+use the 'watch' parameter with a list operation instead
 
-- `label_selector`:
 
-  = NULL
+    api$watch_persistent_volume_claim_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `limit`:
+### watch_persistent_volume_list()
 
-  = NULL
+Watch individual changes to a list of PersistentVolume. deprecated: use
+the 'watch' parameter with a list operation instead
 
-- `resource_version`:
 
-  = NULL
+    api$watch_persistent_volume_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `resource_version_match`:
+### watch_persistent_volume()
 
-  = NULL
+Watch changes to an object of kind PersistentVolume. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-- `send_initial_events`:
 
-  = NULL
+    api$watch_persistent_volume(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `timeout_seconds`:
+### watch_pod_list_for_all_namespaces()
 
-  = NULL
+Watch individual changes to a list of Pod. deprecated: use the 'watch'
+parameter with a list operation instead
 
-- `watch`:
 
-  = NULL createCoreV1NamespacedResourceQuota create a ResourceQuota
+    api$watch_pod_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### watch_pod_template_list_for_all_namespaces()
 
-### Method `create_namespaced_resource_quota()`
+Watch individual changes to a list of PodTemplate. deprecated: use the
+'watch' parameter with a list operation instead
 
-#### Usage
 
-    CoreV1Api$create_namespaced_resource_quota(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$watch_pod_template_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-#### Arguments
+### watch_replication_controller_list_for_all_namespaces()
 
-- `pretty`:
+Watch individual changes to a list of ReplicationController. deprecated:
+use the 'watch' parameter with a list operation instead
 
-  = NULL
 
-- `dry_run`:
+    api$watch_replication_controller_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_resource_quota_list_for_all_namespaces()
 
-- `field_manager`:
+Watch individual changes to a list of ResourceQuota. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `field_validation`:
+    api$watch_resource_quota_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL deleteCoreV1CollectionNamespacedResourceQuota delete collection
-  of ResourceQuota
+### watch_secret_list_for_all_namespaces()
 
-------------------------------------------------------------------------
+Watch individual changes to a list of Secret. deprecated: use the
+'watch' parameter with a list operation instead
 
-### Method `delete_collection_namespaced_resource_quota()`
 
-#### Usage
+    api$watch_secret_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    CoreV1Api$delete_collection_namespaced_resource_quota(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+### watch_service_account_list_for_all_namespaces()
 
-#### Arguments
+Watch individual changes to a list of ServiceAccount. deprecated: use
+the 'watch' parameter with a list operation instead
 
-- `pretty`:
 
-  = NULL
+    api$watch_service_account_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `continue`:
+### watch_service_list_for_all_namespaces()
 
-  = NULL
+Watch individual changes to a list of Service. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `dry_run`:
 
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readCoreV1NamespacedResourceQuota read the specified
-  ResourceQuota
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_resource_quota()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_resource_quota(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedResourceQuota replace the specified
-  ResourceQuota
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_resource_quota()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_resource_quota(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedResourceQuota partially update the
-  specified ResourceQuota
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_resource_quota()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_resource_quota(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1NamespacedResourceQuota
-  delete a ResourceQuota
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_resource_quota()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_resource_quota(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readCoreV1NamespacedResourceQuotaStatus read status of the
-  specified ResourceQuota
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_resource_quota_status()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_resource_quota_status(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedResourceQuotaStatus replace status of
-  the specified ResourceQuota
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_resource_quota_status()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_resource_quota_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedResourceQuotaStatus partially update
-  status of the specified ResourceQuota
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_resource_quota_status()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_resource_quota_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" listCoreV1NamespacedSecret list or
-  watch objects of kind Secret
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_secret()`
-
-#### Usage
-
-    CoreV1Api$list_namespaced_secret(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1NamespacedSecret create a Secret
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_secret()`
-
-#### Usage
-
-    CoreV1Api$create_namespaced_secret(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionNamespacedSecret delete collection of
-  Secret
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_secret()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_namespaced_secret(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readCoreV1NamespacedSecret read the specified Secret
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_secret()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_secret(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedSecret replace the specified Secret
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_secret()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_secret(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedSecret partially update the specified
-  Secret
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_secret()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_secret(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1NamespacedSecret delete a
-  Secret
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_secret()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_secret(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL listCoreV1NamespacedServiceAccount list or watch objects of
-  kind ServiceAccount
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_service_account()`
-
-#### Usage
-
-    CoreV1Api$list_namespaced_service_account(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1NamespacedServiceAccount create a ServiceAccount
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_service_account()`
-
-#### Usage
-
-    CoreV1Api$create_namespaced_service_account(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionNamespacedServiceAccount delete
-  collection of ServiceAccount
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_service_account()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_namespaced_service_account(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readCoreV1NamespacedServiceAccount read the specified
-  ServiceAccount
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_service_account()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_service_account(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedServiceAccount replace the specified
-  ServiceAccount
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_service_account()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_service_account(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedServiceAccount partially update the
-  specified ServiceAccount
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_service_account()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_service_account(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1NamespacedServiceAccount
-  delete a ServiceAccount
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_service_account()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_service_account(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL createCoreV1NamespacedServiceAccountToken create token of a
-  ServiceAccount
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_service_account_token()`
-
-#### Usage
-
-    CoreV1Api$create_namespaced_service_account_token(
-      name,
-      namespace,
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL listCoreV1NamespacedService list or watch objects of kind
-  Service
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_service()`
-
-#### Usage
-
-    CoreV1Api$list_namespaced_service(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1NamespacedService create a Service
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_service()`
-
-#### Usage
-
-    CoreV1Api$create_namespaced_service(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionNamespacedService delete collection of
-  Service
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_service()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_namespaced_service(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readCoreV1NamespacedService read the specified Service
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_service()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_service(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedService replace the specified Service
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_service()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_service(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedService partially update the specified
-  Service
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_service()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_service(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1NamespacedService delete a
-  Service
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_service()`
-
-#### Usage
-
-    CoreV1Api$delete_namespaced_service(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL connectCoreV1GetNamespacedServiceProxy connect GET requests to
-  proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_get_namespaced_service_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_get_namespaced_service_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1PostNamespacedServiceProxy connect POST requests
-  to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_post_namespaced_service_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_post_namespaced_service_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1PutNamespacedServiceProxy connect PUT requests to
-  proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_put_namespaced_service_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_put_namespaced_service_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1PatchNamespacedServiceProxy connect PATCH requests
-  to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_patch_namespaced_service_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_patch_namespaced_service_proxy(
-      name,
-      namespace,
-      path = NULL,
-      content_type = "*/*"
-    )
-
-#### Arguments
-
-- `path`:
-
-  = NULL
-
-- `content_type`:
-
-  = "\*/\*" connectCoreV1DeleteNamespacedServiceProxy connect DELETE
-  requests to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_delete_namespaced_service_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_delete_namespaced_service_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1OptionsNamespacedServiceProxy connect OPTIONS
-  requests to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_options_namespaced_service_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_options_namespaced_service_proxy(
-      name,
-      namespace,
-      path = NULL
-    )
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1HeadNamespacedServiceProxy connect HEAD requests
-  to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_head_namespaced_service_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_head_namespaced_service_proxy(name, namespace, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1GetNamespacedServiceProxyWithPath connect GET
-  requests to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_get_namespaced_service_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_get_namespaced_service_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1PostNamespacedServiceProxyWithPath connect POST
-  requests to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_post_namespaced_service_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_post_namespaced_service_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1PutNamespacedServiceProxyWithPath connect PUT
-  requests to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_put_namespaced_service_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_put_namespaced_service_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1PatchNamespacedServiceProxyWithPath connect PATCH
-  requests to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_patch_namespaced_service_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_patch_namespaced_service_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL,
-      content_type = "*/*"
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL
-
-- `content_type`:
-
-  = "\*/\*" connectCoreV1DeleteNamespacedServiceProxyWithPath connect
-  DELETE requests to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_delete_namespaced_service_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_delete_namespaced_service_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1OptionsNamespacedServiceProxyWithPath connect
-  OPTIONS requests to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_options_namespaced_service_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_options_namespaced_service_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1HeadNamespacedServiceProxyWithPath connect HEAD
-  requests to proxy of Service
-
-------------------------------------------------------------------------
-
-### Method `connect_head_namespaced_service_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_head_namespaced_service_proxy_with_path(
-      name,
-      namespace,
-      path,
-      path_query = NULL
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL readCoreV1NamespacedServiceStatus read status of the specified
-  Service
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_service_status()`
-
-#### Usage
-
-    CoreV1Api$read_namespaced_service_status(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespacedServiceStatus replace status of the
-  specified Service
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_service_status()`
-
-#### Usage
-
-    CoreV1Api$replace_namespaced_service_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespacedServiceStatus partially update status of
-  the specified Service
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_service_status()`
-
-#### Usage
-
-    CoreV1Api$patch_namespaced_service_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" readCoreV1Namespace read the specified
-  Namespace
-
-------------------------------------------------------------------------
-
-### Method `read_namespace()`
-
-#### Usage
-
-    CoreV1Api$read_namespace(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1Namespace replace the specified Namespace
-
-------------------------------------------------------------------------
-
-### Method `replace_namespace()`
-
-#### Usage
-
-    CoreV1Api$replace_namespace(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1Namespace partially update the specified Namespace
-
-------------------------------------------------------------------------
-
-### Method `patch_namespace()`
-
-#### Usage
-
-    CoreV1Api$patch_namespace(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1Namespace delete a
-  Namespace
-
-------------------------------------------------------------------------
-
-### Method `delete_namespace()`
-
-#### Usage
-
-    CoreV1Api$delete_namespace(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL replaceCoreV1NamespaceFinalize replace finalize of the
-  specified Namespace
-
-------------------------------------------------------------------------
-
-### Method `replace_namespace_finalize()`
-
-#### Usage
-
-    CoreV1Api$replace_namespace_finalize(
-      name,
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL readCoreV1NamespaceStatus read status of the specified
-  Namespace
-
-------------------------------------------------------------------------
-
-### Method `read_namespace_status()`
-
-#### Usage
-
-    CoreV1Api$read_namespace_status(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NamespaceStatus replace status of the specified
-  Namespace
-
-------------------------------------------------------------------------
-
-### Method `replace_namespace_status()`
-
-#### Usage
-
-    CoreV1Api$replace_namespace_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NamespaceStatus partially update status of the
-  specified Namespace
-
-------------------------------------------------------------------------
-
-### Method `patch_namespace_status()`
-
-#### Usage
-
-    CoreV1Api$patch_namespace_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" listCoreV1Node list or watch objects
-  of kind Node
-
-------------------------------------------------------------------------
-
-### Method `list_node()`
-
-#### Usage
-
-    CoreV1Api$list_node(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1Node create a Node
-
-------------------------------------------------------------------------
-
-### Method `create_node()`
-
-#### Usage
-
-    CoreV1Api$create_node(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionNode delete collection of Node
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_node()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_node(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readCoreV1Node read the specified Node
-
-------------------------------------------------------------------------
-
-### Method `read_node()`
-
-#### Usage
-
-    CoreV1Api$read_node(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1Node replace the specified Node
-
-------------------------------------------------------------------------
-
-### Method `replace_node()`
-
-#### Usage
-
-    CoreV1Api$replace_node(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1Node partially update the specified Node
-
-------------------------------------------------------------------------
-
-### Method `patch_node()`
-
-#### Usage
-
-    CoreV1Api$patch_node(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1Node delete a Node
-
-------------------------------------------------------------------------
-
-### Method `delete_node()`
-
-#### Usage
-
-    CoreV1Api$delete_node(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL connectCoreV1GetNodeProxy connect GET requests to proxy of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_get_node_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_get_node_proxy(name, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1PostNodeProxy connect POST requests to proxy of
-  Node
-
-------------------------------------------------------------------------
-
-### Method `connect_post_node_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_post_node_proxy(name, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1PutNodeProxy connect PUT requests to proxy of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_put_node_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_put_node_proxy(name, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1PatchNodeProxy connect PATCH requests to proxy of
-  Node
-
-------------------------------------------------------------------------
-
-### Method `connect_patch_node_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_patch_node_proxy(name, path = NULL, content_type = "*/*")
-
-#### Arguments
-
-- `path`:
-
-  = NULL
-
-- `content_type`:
-
-  = "\*/\*" connectCoreV1DeleteNodeProxy connect DELETE requests to
-  proxy of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_delete_node_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_delete_node_proxy(name, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1OptionsNodeProxy connect OPTIONS requests to proxy
-  of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_options_node_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_options_node_proxy(name, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1HeadNodeProxy connect HEAD requests to proxy of
-  Node
-
-------------------------------------------------------------------------
-
-### Method `connect_head_node_proxy()`
-
-#### Usage
-
-    CoreV1Api$connect_head_node_proxy(name, path = NULL)
-
-#### Arguments
-
-- `path`:
-
-  = NULL connectCoreV1GetNodeProxyWithPath connect GET requests to proxy
-  of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_get_node_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_get_node_proxy_with_path(name, path, path_query = NULL)
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1PostNodeProxyWithPath connect POST requests to
-  proxy of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_post_node_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_post_node_proxy_with_path(name, path, path_query = NULL)
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1PutNodeProxyWithPath connect PUT requests to proxy
-  of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_put_node_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_put_node_proxy_with_path(name, path, path_query = NULL)
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1PatchNodeProxyWithPath connect PATCH requests to
-  proxy of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_patch_node_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_patch_node_proxy_with_path(
-      name,
-      path,
-      path_query = NULL,
-      content_type = "*/*"
-    )
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL
-
-- `content_type`:
-
-  = "\*/\*" connectCoreV1DeleteNodeProxyWithPath connect DELETE requests
-  to proxy of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_delete_node_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_delete_node_proxy_with_path(name, path, path_query = NULL)
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1OptionsNodeProxyWithPath connect OPTIONS requests
-  to proxy of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_options_node_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_options_node_proxy_with_path(name, path, path_query = NULL)
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL connectCoreV1HeadNodeProxyWithPath connect HEAD requests to
-  proxy of Node
-
-------------------------------------------------------------------------
-
-### Method `connect_head_node_proxy_with_path()`
-
-#### Usage
-
-    CoreV1Api$connect_head_node_proxy_with_path(name, path, path_query = NULL)
-
-#### Arguments
-
-- `path_query`:
-
-  = NULL readCoreV1NodeStatus read status of the specified Node
-
-------------------------------------------------------------------------
-
-### Method `read_node_status()`
-
-#### Usage
-
-    CoreV1Api$read_node_status(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1NodeStatus replace status of the specified Node
-
-------------------------------------------------------------------------
-
-### Method `replace_node_status()`
-
-#### Usage
-
-    CoreV1Api$replace_node_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1NodeStatus partially update status of the specified
-  Node
-
-------------------------------------------------------------------------
-
-### Method `patch_node_status()`
-
-#### Usage
-
-    CoreV1Api$patch_node_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  listCoreV1PersistentVolumeClaimForAllNamespaces list or watch objects
-  of kind PersistentVolumeClaim
-
-------------------------------------------------------------------------
-
-### Method `list_persistent_volume_claim_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_persistent_volume_claim_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1PersistentVolume list or watch objects of kind
-  PersistentVolume
-
-------------------------------------------------------------------------
-
-### Method `list_persistent_volume()`
-
-#### Usage
-
-    CoreV1Api$list_persistent_volume(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCoreV1PersistentVolume create a PersistentVolume
-
-------------------------------------------------------------------------
-
-### Method `create_persistent_volume()`
-
-#### Usage
-
-    CoreV1Api$create_persistent_volume(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCoreV1CollectionPersistentVolume delete collection of
-  PersistentVolume
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_persistent_volume()`
-
-#### Usage
-
-    CoreV1Api$delete_collection_persistent_volume(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readCoreV1PersistentVolume read the specified PersistentVolume
-
-------------------------------------------------------------------------
-
-### Method `read_persistent_volume()`
-
-#### Usage
-
-    CoreV1Api$read_persistent_volume(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1PersistentVolume replace the specified
-  PersistentVolume
-
-------------------------------------------------------------------------
-
-### Method `replace_persistent_volume()`
-
-#### Usage
-
-    CoreV1Api$replace_persistent_volume(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1PersistentVolume partially update the specified
-  PersistentVolume
-
-------------------------------------------------------------------------
-
-### Method `patch_persistent_volume()`
-
-#### Usage
-
-    CoreV1Api$patch_persistent_volume(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteCoreV1PersistentVolume delete a
-  PersistentVolume
-
-------------------------------------------------------------------------
-
-### Method `delete_persistent_volume()`
-
-#### Usage
-
-    CoreV1Api$delete_persistent_volume(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readCoreV1PersistentVolumeStatus read status of the specified
-  PersistentVolume
-
-------------------------------------------------------------------------
-
-### Method `read_persistent_volume_status()`
-
-#### Usage
-
-    CoreV1Api$read_persistent_volume_status(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceCoreV1PersistentVolumeStatus replace status of the
-  specified PersistentVolume
-
-------------------------------------------------------------------------
-
-### Method `replace_persistent_volume_status()`
-
-#### Usage
-
-    CoreV1Api$replace_persistent_volume_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchCoreV1PersistentVolumeStatus partially update status of
-  the specified PersistentVolume
-
-------------------------------------------------------------------------
-
-### Method `patch_persistent_volume_status()`
-
-#### Usage
-
-    CoreV1Api$patch_persistent_volume_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" listCoreV1PodForAllNamespaces list or
-  watch objects of kind Pod
-
-------------------------------------------------------------------------
-
-### Method `list_pod_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_pod_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1PodTemplateForAllNamespaces list or watch objects of
-  kind PodTemplate
-
-------------------------------------------------------------------------
-
-### Method `list_pod_template_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_pod_template_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1ReplicationControllerForAllNamespaces list or watch
-  objects of kind ReplicationController
-
-------------------------------------------------------------------------
-
-### Method `list_replication_controller_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_replication_controller_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1ResourceQuotaForAllNamespaces list or watch objects
-  of kind ResourceQuota
-
-------------------------------------------------------------------------
-
-### Method `list_resource_quota_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_resource_quota_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1SecretForAllNamespaces list or watch objects of kind
-  Secret
-
-------------------------------------------------------------------------
-
-### Method `list_secret_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_secret_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1ServiceAccountForAllNamespaces list or watch objects
-  of kind ServiceAccount
-
-------------------------------------------------------------------------
-
-### Method `list_service_account_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_service_account_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listCoreV1ServiceForAllNamespaces list or watch objects of kind
-  Service
-
-------------------------------------------------------------------------
-
-### Method `list_service_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$list_service_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1ConfigMapListForAllNamespaces watch individual
-  changes to a list of ConfigMap. deprecated: use the 'watch' parameter
-  with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_config_map_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_config_map_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1EndpointsListForAllNamespaces watch individual
-  changes to a list of Endpoints. deprecated: use the 'watch' parameter
-  with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_endpoints_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_endpoints_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1EventListForAllNamespaces watch individual changes
-  to a list of Event. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_event_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_event_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1LimitRangeListForAllNamespaces watch individual
-  changes to a list of LimitRange. deprecated: use the 'watch' parameter
-  with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_limit_range_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_limit_range_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespaceList watch individual changes to a list of
-  Namespace. deprecated: use the 'watch' parameter with a list operation
-  instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespace_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespace_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedConfigMapList watch individual changes to
-  a list of ConfigMap. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_config_map_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_config_map_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedConfigMap watch changes to an object of
-  kind ConfigMap. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_config_map()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_config_map(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedEndpointsList watch individual changes to
-  a list of Endpoints. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_endpoints_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_endpoints_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedEndpoints watch changes to an object of
-  kind Endpoints. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_endpoints()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_endpoints(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedEventList watch individual changes to a
-  list of Event. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_event_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_event_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedEvent watch changes to an object of kind
-  Event. deprecated: use the 'watch' parameter with a list operation
-  instead, filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_event()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_event(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedLimitRangeList watch individual changes to
-  a list of LimitRange. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_limit_range_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_limit_range_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedLimitRange watch changes to an object of
-  kind LimitRange. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_limit_range()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_limit_range(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedPersistentVolumeClaimList watch individual
-  changes to a list of PersistentVolumeClaim. deprecated: use the
-  'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_persistent_volume_claim_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_persistent_volume_claim_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedPersistentVolumeClaim watch changes to an
-  object of kind PersistentVolumeClaim. deprecated: use the 'watch'
-  parameter with a list operation instead, filtered to a single item
-  with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_persistent_volume_claim()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_persistent_volume_claim(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedPodList watch individual changes to a list
-  of Pod. deprecated: use the 'watch' parameter with a list operation
-  instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_pod_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_pod_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedPod watch changes to an object of kind
-  Pod. deprecated: use the 'watch' parameter with a list operation
-  instead, filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_pod()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_pod(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedPodTemplateList watch individual changes
-  to a list of PodTemplate. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_pod_template_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_pod_template_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedPodTemplate watch changes to an object of
-  kind PodTemplate. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_pod_template()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_pod_template(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedReplicationControllerList watch individual
-  changes to a list of ReplicationController. deprecated: use the
-  'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_replication_controller_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_replication_controller_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedReplicationController watch changes to an
-  object of kind ReplicationController. deprecated: use the 'watch'
-  parameter with a list operation instead, filtered to a single item
-  with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_replication_controller()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_replication_controller(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedResourceQuotaList watch individual changes
-  to a list of ResourceQuota. deprecated: use the 'watch' parameter with
-  a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_resource_quota_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_resource_quota_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedResourceQuota watch changes to an object
-  of kind ResourceQuota. deprecated: use the 'watch' parameter with a
-  list operation instead, filtered to a single item with the
-  'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_resource_quota()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_resource_quota(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedSecretList watch individual changes to a
-  list of Secret. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_secret_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_secret_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedSecret watch changes to an object of kind
-  Secret. deprecated: use the 'watch' parameter with a list operation
-  instead, filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_secret()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_secret(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedServiceAccountList watch individual
-  changes to a list of ServiceAccount. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_service_account_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_service_account_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedServiceAccount watch changes to an object
-  of kind ServiceAccount. deprecated: use the 'watch' parameter with a
-  list operation instead, filtered to a single item with the
-  'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_service_account()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_service_account(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedServiceList watch individual changes to a
-  list of Service. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_service_list()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_service_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NamespacedService watch changes to an object of kind
-  Service. deprecated: use the 'watch' parameter with a list operation
-  instead, filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_service()`
-
-#### Usage
-
-    CoreV1Api$watch_namespaced_service(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1Namespace watch changes to an object of kind
-  Namespace. deprecated: use the 'watch' parameter with a list operation
-  instead, filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespace()`
-
-#### Usage
-
-    CoreV1Api$watch_namespace(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1NodeList watch individual changes to a list of Node.
-  deprecated: use the 'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_node_list()`
-
-#### Usage
-
-    CoreV1Api$watch_node_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1Node watch changes to an object of kind Node.
-  deprecated: use the 'watch' parameter with a list operation instead,
-  filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_node()`
-
-#### Usage
-
-    CoreV1Api$watch_node(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1PersistentVolumeClaimListForAllNamespaces watch
-  individual changes to a list of PersistentVolumeClaim. deprecated: use
-  the 'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_persistent_volume_claim_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_persistent_volume_claim_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1PersistentVolumeList watch individual changes to a
-  list of PersistentVolume. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_persistent_volume_list()`
-
-#### Usage
-
-    CoreV1Api$watch_persistent_volume_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1PersistentVolume watch changes to an object of kind
-  PersistentVolume. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_persistent_volume()`
-
-#### Usage
-
-    CoreV1Api$watch_persistent_volume(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1PodListForAllNamespaces watch individual changes to
-  a list of Pod. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_pod_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_pod_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1PodTemplateListForAllNamespaces watch individual
-  changes to a list of PodTemplate. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_pod_template_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_pod_template_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1ReplicationControllerListForAllNamespaces watch
-  individual changes to a list of ReplicationController. deprecated: use
-  the 'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_replication_controller_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_replication_controller_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1ResourceQuotaListForAllNamespaces watch individual
-  changes to a list of ResourceQuota. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_resource_quota_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_resource_quota_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1SecretListForAllNamespaces watch individual changes
-  to a list of Secret. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_secret_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_secret_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1ServiceAccountListForAllNamespaces watch individual
-  changes to a list of ServiceAccount. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_service_account_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_service_account_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCoreV1ServiceListForAllNamespaces watch individual changes
-  to a list of Service. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_service_list_for_all_namespaces()`
-
-#### Usage
-
-    CoreV1Api$watch_service_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    CoreV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_service_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)

@@ -1,55 +1,20 @@
 # V1ContainerStateRunning
 
-V1ContainerStateRunning
-
-V1ContainerStateRunning
-
-## Details
-
 ContainerStateRunning is a running state of a container.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ContainerStateRunning$new()`](#method-V1ContainerStateRunning-new)
-
-- [`V1ContainerStateRunning$to_list()`](#method-V1ContainerStateRunning-to_list)
-
-- [`V1ContainerStateRunning$clone()`](#method-V1ContainerStateRunning-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ContainerStateRunning$new(started_at = NULL)
+    x <- V1ContainerStateRunning$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `started_at`:
 
-#### Usage
-
-    V1ContainerStateRunning$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ContainerStateRunning$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).

@@ -1,55 +1,20 @@
 # V1IngressStatus
 
-V1IngressStatus
-
-V1IngressStatus
-
-## Details
-
 IngressStatus describe the current state of the Ingress.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1IngressStatus$new()`](#method-V1IngressStatus-new)
-
-- [`V1IngressStatus$to_list()`](#method-V1IngressStatus-to_list)
-
-- [`V1IngressStatus$clone()`](#method-V1IngressStatus-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1IngressStatus$new(load_balancer = NULL)
+    x <- V1IngressStatus$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `load_balancer`:
 
-#### Usage
-
-    V1IngressStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1IngressLoadBalancerStatus](https://ian-flores.github.io/rk8s/reference/V1IngressLoadBalancerStatus.md).

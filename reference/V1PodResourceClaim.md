@@ -1,65 +1,45 @@
 # V1PodResourceClaim
 
-V1PodResourceClaim
-
-V1PodResourceClaim
-
-## Details
-
 PodResourceClaim references exactly one ResourceClaim, either directly
 or by naming a ResourceClaimTemplate which is then turned into a
 ResourceClaim for the pod.
+
+## Details
 
 It adds a name to it that uniquely identifies the ResourceClaim inside
 the Pod. Containers that need access to the ResourceClaim reference it
 with this name.
 
-## Methods
+When the DRAWorkloadResourceClaims feature gate is enabled and this Pod
+belongs to a PodGroup, a PodResourceClaim is matched to a
+PodGroupResourceClaim if all of their fields are equal (Name,
+ResourceClaimName, and ResourceClaimTemplateName). A matched claim
+references a single ResourceClaim shared across all Pods in the
+PodGroup, reserved for the PodGroup in ResourceClaimStatus.ReservedFor
+rather than for individual Pods.
 
-### Public methods
+## Constructor
 
-- [`V1PodResourceClaim$new()`](#method-V1PodResourceClaim-new)
 
-- [`V1PodResourceClaim$to_list()`](#method-V1PodResourceClaim-to_list)
+    V1PodResourceClaim$new(name = NULL, resource_claim_name = NULL,
+      resource_claim_template_name = NULL)
+    x <- V1PodResourceClaim$from_list(list(...))
+    x$to_list()
 
-- [`V1PodResourceClaim$clone()`](#method-V1PodResourceClaim-clone)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-------------------------------------------------------------------------
+## Fields
 
-### Method `new()`
+- `name`:
 
-Construct.
+  String. Required.
 
-#### Usage
+- `resource_claim_name`:
 
-    V1PodResourceClaim$new(
-      name = NULL,
-      resource_claim_name = NULL,
-      resource_claim_template_name = NULL
-    )
+  String.
 
-------------------------------------------------------------------------
+- `resource_claim_template_name`:
 
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1PodResourceClaim$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodResourceClaim$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

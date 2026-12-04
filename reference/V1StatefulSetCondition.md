@@ -1,62 +1,38 @@
 # V1StatefulSetCondition
 
-V1StatefulSetCondition
-
-V1StatefulSetCondition
-
-## Details
-
 StatefulSetCondition describes the state of a statefulset at a certain
 point.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1StatefulSetCondition$new()`](#method-V1StatefulSetCondition-new)
+    V1StatefulSetCondition$new(last_transition_time = NULL, message = NULL,
+      reason = NULL, status = NULL, type = NULL)
+    x <- V1StatefulSetCondition$from_list(list(...))
+    x$to_list()
 
-- [`V1StatefulSetCondition$to_list()`](#method-V1StatefulSetCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1StatefulSetCondition$clone()`](#method-V1StatefulSetCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V1StatefulSetCondition$new(
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `reason`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `status`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `type`:
 
-    V1StatefulSetCondition$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1StatefulSetCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

@@ -1,56 +1,29 @@
 # V1StatusCause
 
-V1StatusCause
-
-V1StatusCause
-
-## Details
-
 StatusCause provides more information about an api.Status failure,
 including cases when multiple errors are encountered.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1StatusCause$new()`](#method-V1StatusCause-new)
-
-- [`V1StatusCause$to_list()`](#method-V1StatusCause-to_list)
-
-- [`V1StatusCause$clone()`](#method-V1StatusCause-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1StatusCause$new(field = NULL, message = NULL, reason = NULL)
+    x <- V1StatusCause$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `field`:
 
-#### Usage
+  String.
 
-    V1StatusCause$to_list()
+- `message`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `clone()`
+- `reason`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1StatusCause$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

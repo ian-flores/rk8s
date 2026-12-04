@@ -1,64 +1,66 @@
 # V1CSIDriverSpec
 
-V1CSIDriverSpec
-
-V1CSIDriverSpec
-
-## Details
-
 CSIDriverSpec is the specification of a CSIDriver.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CSIDriverSpec$new()`](#method-V1CSIDriverSpec-new)
+    V1CSIDriverSpec$new(attach_required = NULL, fs_group_policy = NULL,
+      node_allocatable_update_period_seconds = NULL,
+      pod_info_on_mount = NULL, prevent_pod_scheduling_if_missing = NULL,
+      requires_republish = NULL, se_linux_mount = NULL,
+      service_account_token_in_secrets = NULL, storage_capacity = NULL,
+      token_requests = NULL, volume_lifecycle_modes = NULL)
+    x <- V1CSIDriverSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1CSIDriverSpec$to_list()`](#method-V1CSIDriverSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CSIDriverSpec$clone()`](#method-V1CSIDriverSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `attach_required`:
 
-### Method `new()`
+  Logical.
 
-Construct.
+- `fs_group_policy`:
 
-#### Usage
+  String.
 
-    V1CSIDriverSpec$new(
-      attach_required = NULL,
-      fs_group_policy = NULL,
-      pod_info_on_mount = NULL,
-      requires_republish = NULL,
-      se_linux_mount = NULL,
-      storage_capacity = NULL,
-      token_requests = NULL,
-      volume_lifecycle_modes = NULL
-    )
+- `node_allocatable_update_period_seconds`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `pod_info_on_mount`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `prevent_pod_scheduling_if_missing`:
 
-    V1CSIDriverSpec$to_list()
+  Logical.
 
-------------------------------------------------------------------------
+- `requires_republish`:
 
-### Method `clone()`
+  Logical.
 
-The objects of this class are cloneable with this method.
+- `se_linux_mount`:
 
-#### Usage
+  Logical.
 
-    V1CSIDriverSpec$clone(deep = FALSE)
+- `service_account_token_in_secrets`:
 
-#### Arguments
+  Logical.
 
-- `deep`:
+- `storage_capacity`:
 
-  Whether to make a deep clone.
+  Logical.
+
+- `token_requests`:
+
+  List of
+  [StorageV1TokenRequest](https://ian-flores.github.io/rk8s/reference/StorageV1TokenRequest.md).
+
+- `volume_lifecycle_modes`:
+
+  List of strings.

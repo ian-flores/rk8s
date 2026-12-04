@@ -1,56 +1,27 @@
 # V1EndpointHints
 
-V1EndpointHints
-
-V1EndpointHints
-
-## Details
-
 EndpointHints provides hints describing how an endpoint should be
 consumed.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1EndpointHints$new()`](#method-V1EndpointHints-new)
+    V1EndpointHints$new(for_nodes = NULL, for_zones = NULL)
+    x <- V1EndpointHints$from_list(list(...))
+    x$to_list()
 
-- [`V1EndpointHints$to_list()`](#method-V1EndpointHints-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1EndpointHints$clone()`](#method-V1EndpointHints-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `for_nodes`:
 
-### Method `new()`
+  List of
+  [V1ForNode](https://ian-flores.github.io/rk8s/reference/V1ForNode.md).
 
-Construct.
+- `for_zones`:
 
-#### Usage
-
-    V1EndpointHints$new(for_zones = NULL)
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1EndpointHints$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EndpointHints$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1ForZone](https://ian-flores.github.io/rk8s/reference/V1ForZone.md).

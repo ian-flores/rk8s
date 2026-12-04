@@ -1,64 +1,50 @@
 # V1Endpoint
 
-V1Endpoint
-
-V1Endpoint
-
-## Details
-
 Endpoint represents a single logical "backend" implementing a service.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Endpoint$new()`](#method-V1Endpoint-new)
+    V1Endpoint$new(addresses = NULL, conditions = NULL,
+      deprecated_topology = NULL, hints = NULL, hostname = NULL,
+      node_name = NULL, target_ref = NULL, zone = NULL)
+    x <- V1Endpoint$from_list(list(...))
+    x$to_list()
 
-- [`V1Endpoint$to_list()`](#method-V1Endpoint-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Endpoint$clone()`](#method-V1Endpoint-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `addresses`:
 
-### Method `new()`
+  List of strings. Required.
 
-Construct.
+- `conditions`:
 
-#### Usage
+  [V1EndpointConditions](https://ian-flores.github.io/rk8s/reference/V1EndpointConditions.md).
 
-    V1Endpoint$new(
-      addresses = NULL,
-      conditions = NULL,
-      deprecated_topology = NULL,
-      hints = NULL,
-      hostname = NULL,
-      node_name = NULL,
-      target_ref = NULL,
-      zone = NULL
-    )
+- `deprecated_topology`:
 
-------------------------------------------------------------------------
+  Named list of strings.
 
-### Method `to_list()`
+- `hints`:
 
-Convert to a plain named list (JSON keys).
+  [V1EndpointHints](https://ian-flores.github.io/rk8s/reference/V1EndpointHints.md).
 
-#### Usage
+- `hostname`:
 
-    V1Endpoint$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `node_name`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `target_ref`:
 
-#### Usage
+  [V1ObjectReference](https://ian-flores.github.io/rk8s/reference/V1ObjectReference.md).
 
-    V1Endpoint$clone(deep = FALSE)
+- `zone`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

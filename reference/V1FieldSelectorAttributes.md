@@ -1,11 +1,5 @@
 # V1FieldSelectorAttributes
 
-V1FieldSelectorAttributes
-
-V1FieldSelectorAttributes
-
-## Details
-
 FieldSelectorAttributes indicates a field limited access. Webhook
 authors are encouraged to \* ensure rawSelector and requirements are not
 both set \* consider the requirements field if set \* not try to parse
@@ -21,48 +15,28 @@ the parsing succeeds. \* If rawSelector is empty and requirements are
 present, the requirements should be honored \* If rawSelector is present
 and requirements are present, the request is invalid.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.31; clusters on older releases don't serve it.
 
-- [`V1FieldSelectorAttributes$new()`](#method-V1FieldSelectorAttributes-new)
+## Constructor
 
-- [`V1FieldSelectorAttributes$to_list()`](#method-V1FieldSelectorAttributes-to_list)
-
-- [`V1FieldSelectorAttributes$clone()`](#method-V1FieldSelectorAttributes-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1FieldSelectorAttributes$new(raw_selector = NULL, requirements = NULL)
+    x <- V1FieldSelectorAttributes$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `raw_selector`:
 
-#### Usage
+  String.
 
-    V1FieldSelectorAttributes$to_list()
+- `requirements`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1FieldSelectorAttributes$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1FieldSelectorRequirement](https://ian-flores.github.io/rk8s/reference/V1FieldSelectorRequirement.md).

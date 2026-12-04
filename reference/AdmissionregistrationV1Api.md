@@ -1,2085 +1,632 @@
 # AdmissionregistrationV1Api
 
-AdmissionregistrationV1Api
+Typed client for the `AdmissionregistrationV1` operations of the
+Kubernetes API.
 
-AdmissionregistrationV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`AdmissionregistrationV1\` surface.
-See generated methods for available operations.
+    api <- AdmissionregistrationV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`AdmissionregistrationV1Api$new()`](#method-AdmissionregistrationV1Api-new)
+Get available resources
 
-- [`AdmissionregistrationV1Api$get_api_resources()`](#method-AdmissionregistrationV1Api-get_api_resources)
 
-- [`AdmissionregistrationV1Api$list_mutating_webhook_configuration()`](#method-AdmissionregistrationV1Api-list_mutating_webhook_configuration)
+    api$get_api_resources()
 
-- [`AdmissionregistrationV1Api$create_mutating_webhook_configuration()`](#method-AdmissionregistrationV1Api-create_mutating_webhook_configuration)
+### list_mutating_admission_policy()
 
-- [`AdmissionregistrationV1Api$delete_collection_mutating_webhook_configuration()`](#method-AdmissionregistrationV1Api-delete_collection_mutating_webhook_configuration)
+List or watch objects of kind MutatingAdmissionPolicy. Added in
+Kubernetes 1.36.
 
-- [`AdmissionregistrationV1Api$read_mutating_webhook_configuration()`](#method-AdmissionregistrationV1Api-read_mutating_webhook_configuration)
 
-- [`AdmissionregistrationV1Api$replace_mutating_webhook_configuration()`](#method-AdmissionregistrationV1Api-replace_mutating_webhook_configuration)
+    api$list_mutating_admission_policy(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`AdmissionregistrationV1Api$patch_mutating_webhook_configuration()`](#method-AdmissionregistrationV1Api-patch_mutating_webhook_configuration)
+### create_mutating_admission_policy()
 
-- [`AdmissionregistrationV1Api$delete_mutating_webhook_configuration()`](#method-AdmissionregistrationV1Api-delete_mutating_webhook_configuration)
+Create a MutatingAdmissionPolicy. Added in Kubernetes 1.36.
 
-- [`AdmissionregistrationV1Api$list_validating_admission_policy()`](#method-AdmissionregistrationV1Api-list_validating_admission_policy)
 
-- [`AdmissionregistrationV1Api$create_validating_admission_policy()`](#method-AdmissionregistrationV1Api-create_validating_admission_policy)
+    api$create_mutating_admission_policy(body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-- [`AdmissionregistrationV1Api$delete_collection_validating_admission_policy()`](#method-AdmissionregistrationV1Api-delete_collection_validating_admission_policy)
+### delete_collection_mutating_admission_policy()
 
-- [`AdmissionregistrationV1Api$read_validating_admission_policy()`](#method-AdmissionregistrationV1Api-read_validating_admission_policy)
+Delete collection of MutatingAdmissionPolicy. Added in Kubernetes 1.36.
 
-- [`AdmissionregistrationV1Api$replace_validating_admission_policy()`](#method-AdmissionregistrationV1Api-replace_validating_admission_policy)
 
-- [`AdmissionregistrationV1Api$patch_validating_admission_policy()`](#method-AdmissionregistrationV1Api-patch_validating_admission_policy)
-
-- [`AdmissionregistrationV1Api$delete_validating_admission_policy()`](#method-AdmissionregistrationV1Api-delete_validating_admission_policy)
-
-- [`AdmissionregistrationV1Api$read_validating_admission_policy_status()`](#method-AdmissionregistrationV1Api-read_validating_admission_policy_status)
-
-- [`AdmissionregistrationV1Api$replace_validating_admission_policy_status()`](#method-AdmissionregistrationV1Api-replace_validating_admission_policy_status)
-
-- [`AdmissionregistrationV1Api$patch_validating_admission_policy_status()`](#method-AdmissionregistrationV1Api-patch_validating_admission_policy_status)
-
-- [`AdmissionregistrationV1Api$list_validating_admission_policy_binding()`](#method-AdmissionregistrationV1Api-list_validating_admission_policy_binding)
-
-- [`AdmissionregistrationV1Api$create_validating_admission_policy_binding()`](#method-AdmissionregistrationV1Api-create_validating_admission_policy_binding)
-
-- [`AdmissionregistrationV1Api$delete_collection_validating_admission_policy_binding()`](#method-AdmissionregistrationV1Api-delete_collection_validating_admission_policy_binding)
-
-- [`AdmissionregistrationV1Api$read_validating_admission_policy_binding()`](#method-AdmissionregistrationV1Api-read_validating_admission_policy_binding)
-
-- [`AdmissionregistrationV1Api$replace_validating_admission_policy_binding()`](#method-AdmissionregistrationV1Api-replace_validating_admission_policy_binding)
-
-- [`AdmissionregistrationV1Api$patch_validating_admission_policy_binding()`](#method-AdmissionregistrationV1Api-patch_validating_admission_policy_binding)
-
-- [`AdmissionregistrationV1Api$delete_validating_admission_policy_binding()`](#method-AdmissionregistrationV1Api-delete_validating_admission_policy_binding)
-
-- [`AdmissionregistrationV1Api$list_validating_webhook_configuration()`](#method-AdmissionregistrationV1Api-list_validating_webhook_configuration)
-
-- [`AdmissionregistrationV1Api$create_validating_webhook_configuration()`](#method-AdmissionregistrationV1Api-create_validating_webhook_configuration)
-
-- [`AdmissionregistrationV1Api$delete_collection_validating_webhook_configuration()`](#method-AdmissionregistrationV1Api-delete_collection_validating_webhook_configuration)
-
-- [`AdmissionregistrationV1Api$read_validating_webhook_configuration()`](#method-AdmissionregistrationV1Api-read_validating_webhook_configuration)
-
-- [`AdmissionregistrationV1Api$replace_validating_webhook_configuration()`](#method-AdmissionregistrationV1Api-replace_validating_webhook_configuration)
-
-- [`AdmissionregistrationV1Api$patch_validating_webhook_configuration()`](#method-AdmissionregistrationV1Api-patch_validating_webhook_configuration)
-
-- [`AdmissionregistrationV1Api$delete_validating_webhook_configuration()`](#method-AdmissionregistrationV1Api-delete_validating_webhook_configuration)
-
-- [`AdmissionregistrationV1Api$watch_mutating_webhook_configuration_list()`](#method-AdmissionregistrationV1Api-watch_mutating_webhook_configuration_list)
-
-- [`AdmissionregistrationV1Api$watch_mutating_webhook_configuration()`](#method-AdmissionregistrationV1Api-watch_mutating_webhook_configuration)
-
-- [`AdmissionregistrationV1Api$watch_validating_admission_policy_list()`](#method-AdmissionregistrationV1Api-watch_validating_admission_policy_list)
-
-- [`AdmissionregistrationV1Api$watch_validating_admission_policy()`](#method-AdmissionregistrationV1Api-watch_validating_admission_policy)
-
-- [`AdmissionregistrationV1Api$watch_validating_admission_policy_binding_list()`](#method-AdmissionregistrationV1Api-watch_validating_admission_policy_binding_list)
-
-- [`AdmissionregistrationV1Api$watch_validating_admission_policy_binding()`](#method-AdmissionregistrationV1Api-watch_validating_admission_policy_binding)
-
-- [`AdmissionregistrationV1Api$watch_validating_webhook_configuration_list()`](#method-AdmissionregistrationV1Api-watch_validating_webhook_configuration_list)
-
-- [`AdmissionregistrationV1Api$watch_validating_webhook_configuration()`](#method-AdmissionregistrationV1Api-watch_validating_webhook_configuration)
-
-- [`AdmissionregistrationV1Api$clone()`](#method-AdmissionregistrationV1Api-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getAdmissionregistrationV1APIResources get available
-  resources listAdmissionregistrationV1MutatingWebhookConfiguration list
-  or watch objects of kind MutatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `list_mutating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$list_mutating_webhook_configuration(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createAdmissionregistrationV1MutatingWebhookConfiguration
-  create a MutatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `create_mutating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$create_mutating_webhook_configuration(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-  deleteAdmissionregistrationV1CollectionMutatingWebhookConfiguration
-  delete collection of MutatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_mutating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$delete_collection_mutating_webhook_configuration(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_mutating_admission_policy(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_mutating_admission_policy()
 
-- `pretty`:
+Read the specified MutatingAdmissionPolicy. Added in Kubernetes 1.36.
 
-  = NULL
 
-- `continue`:
+    api$read_mutating_admission_policy(name, pretty = NULL)
 
-  = NULL
+### replace_mutating_admission_policy()
 
-- `dry_run`:
+Replace the specified MutatingAdmissionPolicy. Added in Kubernetes 1.36.
 
-  = NULL
 
-- `field_selector`:
+    api$replace_mutating_admission_policy(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_mutating_admission_policy()
 
-- `grace_period_seconds`:
+Partially update the specified MutatingAdmissionPolicy. Added in
+Kubernetes 1.36.
 
-  = NULL
 
-- `label_selector`:
+    api$patch_mutating_admission_policy(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_mutating_admission_policy()
 
-- `limit`:
+Delete a MutatingAdmissionPolicy. Added in Kubernetes 1.36.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_mutating_admission_policy(name, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### list_mutating_admission_policy_binding()
 
-- `propagation_policy`:
+List or watch objects of kind MutatingAdmissionPolicyBinding. Added in
+Kubernetes 1.36.
 
-  = NULL
 
-- `resource_version`:
+    api$list_mutating_admission_policy_binding(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_mutating_admission_policy_binding()
 
-- `resource_version_match`:
+Create a MutatingAdmissionPolicyBinding. Added in Kubernetes 1.36.
 
-  = NULL
 
-- `send_initial_events`:
+    api$create_mutating_admission_policy_binding(body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_mutating_admission_policy_binding()
 
-- `timeout_seconds`:
+Delete collection of MutatingAdmissionPolicyBinding. Added in Kubernetes
+1.36.
 
-  = NULL
 
-- `body`:
-
-  = NULL readAdmissionregistrationV1MutatingWebhookConfiguration read
-  the specified MutatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `read_mutating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$read_mutating_webhook_configuration(
-      name,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAdmissionregistrationV1MutatingWebhookConfiguration
-  replace the specified MutatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `replace_mutating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$replace_mutating_webhook_configuration(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAdmissionregistrationV1MutatingWebhookConfiguration
-  partially update the specified MutatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `patch_mutating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$patch_mutating_webhook_configuration(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteAdmissionregistrationV1MutatingWebhookConfiguration delete a
-  MutatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `delete_mutating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$delete_mutating_webhook_configuration(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_mutating_admission_policy_binding(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_mutating_admission_policy_binding()
 
-- `pretty`:
+Read the specified MutatingAdmissionPolicyBinding. Added in Kubernetes
+1.36.
 
-  = NULL
 
-- `dry_run`:
+    api$read_mutating_admission_policy_binding(name, pretty = NULL)
 
-  = NULL
+### replace_mutating_admission_policy_binding()
 
-- `grace_period_seconds`:
+Replace the specified MutatingAdmissionPolicyBinding. Added in
+Kubernetes 1.36.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_mutating_admission_policy_binding(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_mutating_admission_policy_binding()
 
-- `propagation_policy`:
+Partially update the specified MutatingAdmissionPolicyBinding. Added in
+Kubernetes 1.36.
 
-  = NULL
 
-- `body`:
+    api$patch_mutating_admission_policy_binding(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL listAdmissionregistrationV1ValidatingAdmissionPolicy list or
-  watch objects of kind ValidatingAdmissionPolicy
+### delete_mutating_admission_policy_binding()
 
-------------------------------------------------------------------------
+Delete a MutatingAdmissionPolicyBinding. Added in Kubernetes 1.36.
 
-### Method `list_validating_admission_policy()`
 
-#### Usage
+    api$delete_mutating_admission_policy_binding(name, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    AdmissionregistrationV1Api$list_validating_admission_policy(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### list_mutating_webhook_configuration()
 
-#### Arguments
+List or watch objects of kind MutatingWebhookConfiguration
 
-- `pretty`:
 
-  = NULL
+    api$list_mutating_webhook_configuration(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `allow_watch_bookmarks`:
+### create_mutating_webhook_configuration()
 
-  = NULL
+Create a MutatingWebhookConfiguration
 
-- `continue`:
 
-  = NULL
+    api$create_mutating_webhook_configuration(body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-- `field_selector`:
+### delete_collection_mutating_webhook_configuration()
 
-  = NULL
+Delete collection of MutatingWebhookConfiguration
 
-- `label_selector`:
 
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createAdmissionregistrationV1ValidatingAdmissionPolicy create a
-  ValidatingAdmissionPolicy
-
-------------------------------------------------------------------------
-
-### Method `create_validating_admission_policy()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$create_validating_admission_policy(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-  deleteAdmissionregistrationV1CollectionValidatingAdmissionPolicy
-  delete collection of ValidatingAdmissionPolicy
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_validating_admission_policy()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$delete_collection_validating_admission_policy(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_mutating_webhook_configuration(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_mutating_webhook_configuration()
 
-- `pretty`:
+Read the specified MutatingWebhookConfiguration
 
-  = NULL
 
-- `continue`:
+    api$read_mutating_webhook_configuration(name, pretty = NULL)
 
-  = NULL
+### replace_mutating_webhook_configuration()
 
-- `dry_run`:
+Replace the specified MutatingWebhookConfiguration
 
-  = NULL
 
-- `field_selector`:
+    api$replace_mutating_webhook_configuration(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_mutating_webhook_configuration()
 
-- `grace_period_seconds`:
+Partially update the specified MutatingWebhookConfiguration
 
-  = NULL
 
-- `label_selector`:
+    api$patch_mutating_webhook_configuration(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_mutating_webhook_configuration()
 
-- `limit`:
+Delete a MutatingWebhookConfiguration
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_mutating_webhook_configuration(name, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### list_validating_admission_policy()
 
-- `propagation_policy`:
+List or watch objects of kind ValidatingAdmissionPolicy. Added in
+Kubernetes 1.30.
 
-  = NULL
 
-- `resource_version`:
+    api$list_validating_admission_policy(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_validating_admission_policy()
 
-- `resource_version_match`:
+Create a ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
 
-  = NULL
 
-- `send_initial_events`:
+    api$create_validating_admission_policy(body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_validating_admission_policy()
 
-- `timeout_seconds`:
+Delete collection of ValidatingAdmissionPolicy. Added in Kubernetes
+1.30.
 
-  = NULL
 
-- `body`:
-
-  = NULL readAdmissionregistrationV1ValidatingAdmissionPolicy read the
-  specified ValidatingAdmissionPolicy
-
-------------------------------------------------------------------------
-
-### Method `read_validating_admission_policy()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$read_validating_admission_policy(
-      name,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAdmissionregistrationV1ValidatingAdmissionPolicy replace
-  the specified ValidatingAdmissionPolicy
-
-------------------------------------------------------------------------
-
-### Method `replace_validating_admission_policy()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$replace_validating_admission_policy(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAdmissionregistrationV1ValidatingAdmissionPolicy partially
-  update the specified ValidatingAdmissionPolicy
-
-------------------------------------------------------------------------
-
-### Method `patch_validating_admission_policy()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$patch_validating_admission_policy(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteAdmissionregistrationV1ValidatingAdmissionPolicy delete a
-  ValidatingAdmissionPolicy
-
-------------------------------------------------------------------------
-
-### Method `delete_validating_admission_policy()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$delete_validating_admission_policy(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_validating_admission_policy(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_validating_admission_policy()
 
-- `pretty`:
+Read the specified ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
 
-  = NULL
 
-- `dry_run`:
+    api$read_validating_admission_policy(name, pretty = NULL)
 
-  = NULL
+### replace_validating_admission_policy()
 
-- `grace_period_seconds`:
+Replace the specified ValidatingAdmissionPolicy. Added in Kubernetes
+1.30.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_validating_admission_policy(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_validating_admission_policy()
 
-- `propagation_policy`:
+Partially update the specified ValidatingAdmissionPolicy. Added in
+Kubernetes 1.30.
 
-  = NULL
 
-- `body`:
+    api$patch_validating_admission_policy(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL readAdmissionregistrationV1ValidatingAdmissionPolicyStatus read
-  status of the specified ValidatingAdmissionPolicy
+### delete_validating_admission_policy()
 
-------------------------------------------------------------------------
+Delete a ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
 
-### Method `read_validating_admission_policy_status()`
 
-#### Usage
+    api$delete_validating_admission_policy(name, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    AdmissionregistrationV1Api$read_validating_admission_policy_status(
-      name,
-      pretty = NULL
-    )
+### read_validating_admission_policy_status()
 
-#### Arguments
+Read status of the specified ValidatingAdmissionPolicy. Added in
+Kubernetes 1.30.
 
-- `pretty`:
 
-  = NULL replaceAdmissionregistrationV1ValidatingAdmissionPolicyStatus
-  replace status of the specified ValidatingAdmissionPolicy
+    api$read_validating_admission_policy_status(name, pretty = NULL)
 
-------------------------------------------------------------------------
+### replace_validating_admission_policy_status()
 
-### Method `replace_validating_admission_policy_status()`
+Replace status of the specified ValidatingAdmissionPolicy. Added in
+Kubernetes 1.30.
 
-#### Usage
 
-    AdmissionregistrationV1Api$replace_validating_admission_policy_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$replace_validating_admission_policy_status(name, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-#### Arguments
+### patch_validating_admission_policy_status()
 
-- `pretty`:
+Partially update status of the specified ValidatingAdmissionPolicy.
+Added in Kubernetes 1.30.
 
-  = NULL
 
-- `dry_run`:
+    api$patch_validating_admission_policy_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### list_validating_admission_policy_binding()
 
-- `field_manager`:
+List or watch objects of kind ValidatingAdmissionPolicyBinding. Added in
+Kubernetes 1.30.
 
-  = NULL
 
-- `field_validation`:
+    api$list_validating_admission_policy_binding(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL patchAdmissionregistrationV1ValidatingAdmissionPolicyStatus
-  partially update status of the specified ValidatingAdmissionPolicy
+### create_validating_admission_policy_binding()
 
-------------------------------------------------------------------------
+Create a ValidatingAdmissionPolicyBinding. Added in Kubernetes 1.30.
 
-### Method `patch_validating_admission_policy_status()`
 
-#### Usage
+    api$create_validating_admission_policy_binding(body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-    AdmissionregistrationV1Api$patch_validating_admission_policy_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+### delete_collection_validating_admission_policy_binding()
 
-#### Arguments
+Delete collection of ValidatingAdmissionPolicyBinding. Added in
+Kubernetes 1.30.
 
-- `pretty`:
 
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  listAdmissionregistrationV1ValidatingAdmissionPolicyBinding list or
-  watch objects of kind ValidatingAdmissionPolicyBinding
-
-------------------------------------------------------------------------
-
-### Method `list_validating_admission_policy_binding()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$list_validating_admission_policy_binding(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-  create a ValidatingAdmissionPolicyBinding
-
-------------------------------------------------------------------------
-
-### Method `create_validating_admission_policy_binding()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$create_validating_admission_policy_binding(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-  deleteAdmissionregistrationV1CollectionValidatingAdmissionPolicyBinding
-  delete collection of ValidatingAdmissionPolicyBinding
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_validating_admission_policy_binding()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$delete_collection_validating_admission_policy_binding(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_validating_admission_policy_binding(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_validating_admission_policy_binding()
 
-- `pretty`:
+Read the specified ValidatingAdmissionPolicyBinding. Added in Kubernetes
+1.30.
 
-  = NULL
 
-- `continue`:
+    api$read_validating_admission_policy_binding(name, pretty = NULL)
 
-  = NULL
+### replace_validating_admission_policy_binding()
 
-- `dry_run`:
+Replace the specified ValidatingAdmissionPolicyBinding. Added in
+Kubernetes 1.30.
 
-  = NULL
 
-- `field_selector`:
+    api$replace_validating_admission_policy_binding(name, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_validating_admission_policy_binding()
 
-- `grace_period_seconds`:
+Partially update the specified ValidatingAdmissionPolicyBinding. Added
+in Kubernetes 1.30.
 
-  = NULL
 
-- `label_selector`:
+    api$patch_validating_admission_policy_binding(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_validating_admission_policy_binding()
 
-- `limit`:
+Delete a ValidatingAdmissionPolicyBinding. Added in Kubernetes 1.30.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_validating_admission_policy_binding(name, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### list_validating_webhook_configuration()
 
-- `propagation_policy`:
+List or watch objects of kind ValidatingWebhookConfiguration
 
-  = NULL
 
-- `resource_version`:
+    api$list_validating_webhook_configuration(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_validating_webhook_configuration()
 
-- `resource_version_match`:
+Create a ValidatingWebhookConfiguration
 
-  = NULL
 
-- `send_initial_events`:
+    api$create_validating_webhook_configuration(body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_validating_webhook_configuration()
 
-- `timeout_seconds`:
+Delete collection of ValidatingWebhookConfiguration
 
-  = NULL
 
-- `body`:
-
-  = NULL readAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-  read the specified ValidatingAdmissionPolicyBinding
-
-------------------------------------------------------------------------
-
-### Method `read_validating_admission_policy_binding()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$read_validating_admission_policy_binding(
-      name,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-  replace the specified ValidatingAdmissionPolicyBinding
-
-------------------------------------------------------------------------
-
-### Method `replace_validating_admission_policy_binding()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$replace_validating_admission_policy_binding(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-  partially update the specified ValidatingAdmissionPolicyBinding
-
-------------------------------------------------------------------------
-
-### Method `patch_validating_admission_policy_binding()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$patch_validating_admission_policy_binding(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteAdmissionregistrationV1ValidatingAdmissionPolicyBinding delete a
-  ValidatingAdmissionPolicyBinding
-
-------------------------------------------------------------------------
-
-### Method `delete_validating_admission_policy_binding()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$delete_validating_admission_policy_binding(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_validating_webhook_configuration(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_validating_webhook_configuration()
 
-- `pretty`:
+Read the specified ValidatingWebhookConfiguration
 
-  = NULL
 
-- `dry_run`:
+    api$read_validating_webhook_configuration(name, pretty = NULL)
 
-  = NULL
+### replace_validating_webhook_configuration()
 
-- `grace_period_seconds`:
+Replace the specified ValidatingWebhookConfiguration
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_validating_webhook_configuration(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_validating_webhook_configuration()
 
-- `propagation_policy`:
+Partially update the specified ValidatingWebhookConfiguration
 
-  = NULL
 
-- `body`:
+    api$patch_validating_webhook_configuration(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL listAdmissionregistrationV1ValidatingWebhookConfiguration list
-  or watch objects of kind ValidatingWebhookConfiguration
+### delete_validating_webhook_configuration()
 
-------------------------------------------------------------------------
+Delete a ValidatingWebhookConfiguration
 
-### Method `list_validating_webhook_configuration()`
 
-#### Usage
+    api$delete_validating_webhook_configuration(name, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    AdmissionregistrationV1Api$list_validating_webhook_configuration(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### watch_mutating_admission_policy_list()
 
-#### Arguments
+Watch individual changes to a list of MutatingAdmissionPolicy.
+deprecated: use the 'watch' parameter with a list operation instead.
+Added in Kubernetes 1.36.
 
-- `pretty`:
 
-  = NULL
+    api$watch_mutating_admission_policy_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `allow_watch_bookmarks`:
+### watch_mutating_admission_policy()
 
-  = NULL
+Watch changes to an object of kind MutatingAdmissionPolicy. deprecated:
+use the 'watch' parameter with a list operation instead, filtered to a
+single item with the 'fieldSelector' parameter. Added in Kubernetes
+1.36.
 
-- `continue`:
 
-  = NULL
+    api$watch_mutating_admission_policy(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `field_selector`:
+### watch_mutating_admission_policy_binding_list()
 
-  = NULL
+Watch individual changes to a list of MutatingAdmissionPolicyBinding.
+deprecated: use the 'watch' parameter with a list operation instead.
+Added in Kubernetes 1.36.
 
-- `label_selector`:
 
-  = NULL
+    api$watch_mutating_admission_policy_binding_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `limit`:
+### watch_mutating_admission_policy_binding()
 
-  = NULL
+Watch changes to an object of kind MutatingAdmissionPolicyBinding.
+deprecated: use the 'watch' parameter with a list operation instead,
+filtered to a single item with the 'fieldSelector' parameter. Added in
+Kubernetes 1.36.
 
-- `resource_version`:
 
-  = NULL
+    api$watch_mutating_admission_policy_binding(name,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `resource_version_match`:
+### watch_mutating_webhook_configuration_list()
 
-  = NULL
+Watch individual changes to a list of MutatingWebhookConfiguration.
+deprecated: use the 'watch' parameter with a list operation instead
 
-- `send_initial_events`:
 
-  = NULL
+    api$watch_mutating_webhook_configuration_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `timeout_seconds`:
+### watch_mutating_webhook_configuration()
 
-  = NULL
+Watch changes to an object of kind MutatingWebhookConfiguration.
+deprecated: use the 'watch' parameter with a list operation instead,
+filtered to a single item with the 'fieldSelector' parameter
 
-- `watch`:
 
-  = NULL createAdmissionregistrationV1ValidatingWebhookConfiguration
-  create a ValidatingWebhookConfiguration
+    api$watch_mutating_webhook_configuration(name,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### watch_validating_admission_policy_list()
 
-### Method `create_validating_webhook_configuration()`
+Watch individual changes to a list of ValidatingAdmissionPolicy.
+deprecated: use the 'watch' parameter with a list operation instead.
+Added in Kubernetes 1.30.
 
-#### Usage
 
-    AdmissionregistrationV1Api$create_validating_webhook_configuration(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$watch_validating_admission_policy_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-#### Arguments
+### watch_validating_admission_policy()
 
-- `pretty`:
+Watch changes to an object of kind ValidatingAdmissionPolicy.
+deprecated: use the 'watch' parameter with a list operation instead,
+filtered to a single item with the 'fieldSelector' parameter. Added in
+Kubernetes 1.30.
 
-  = NULL
 
-- `dry_run`:
+    api$watch_validating_admission_policy(name,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_validating_admission_policy_binding_list()
 
-- `field_manager`:
+Watch individual changes to a list of ValidatingAdmissionPolicyBinding.
+deprecated: use the 'watch' parameter with a list operation instead.
+Added in Kubernetes 1.30.
 
-  = NULL
 
-- `field_validation`:
+    api$watch_validating_admission_policy_binding_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
-  deleteAdmissionregistrationV1CollectionValidatingWebhookConfiguration
-  delete collection of ValidatingWebhookConfiguration
+### watch_validating_admission_policy_binding()
 
-------------------------------------------------------------------------
+Watch changes to an object of kind ValidatingAdmissionPolicyBinding.
+deprecated: use the 'watch' parameter with a list operation instead,
+filtered to a single item with the 'fieldSelector' parameter. Added in
+Kubernetes 1.30.
 
-### Method `delete_collection_validating_webhook_configuration()`
 
-#### Usage
+    api$watch_validating_admission_policy_binding(name,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-    AdmissionregistrationV1Api$delete_collection_validating_webhook_configuration(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+### watch_validating_webhook_configuration_list()
 
-#### Arguments
+Watch individual changes to a list of ValidatingWebhookConfiguration.
+deprecated: use the 'watch' parameter with a list operation instead
 
-- `pretty`:
 
-  = NULL
+    api$watch_validating_webhook_configuration_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `continue`:
+### watch_validating_webhook_configuration()
 
-  = NULL
+Watch changes to an object of kind ValidatingWebhookConfiguration.
+deprecated: use the 'watch' parameter with a list operation instead,
+filtered to a single item with the 'fieldSelector' parameter
 
-- `dry_run`:
 
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readAdmissionregistrationV1ValidatingWebhookConfiguration read
-  the specified ValidatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `read_validating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$read_validating_webhook_configuration(
-      name,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAdmissionregistrationV1ValidatingWebhookConfiguration
-  replace the specified ValidatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `replace_validating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$replace_validating_webhook_configuration(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAdmissionregistrationV1ValidatingWebhookConfiguration
-  partially update the specified ValidatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `patch_validating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$patch_validating_webhook_configuration(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteAdmissionregistrationV1ValidatingWebhookConfiguration delete a
-  ValidatingWebhookConfiguration
-
-------------------------------------------------------------------------
-
-### Method `delete_validating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$delete_validating_webhook_configuration(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL watchAdmissionregistrationV1MutatingWebhookConfigurationList
-  watch individual changes to a list of MutatingWebhookConfiguration.
-  deprecated: use the 'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_mutating_webhook_configuration_list()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$watch_mutating_webhook_configuration_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAdmissionregistrationV1MutatingWebhookConfiguration watch
-  changes to an object of kind MutatingWebhookConfiguration. deprecated:
-  use the 'watch' parameter with a list operation instead, filtered to a
-  single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_mutating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$watch_mutating_webhook_configuration(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAdmissionregistrationV1ValidatingAdmissionPolicyList watch
-  individual changes to a list of ValidatingAdmissionPolicy. deprecated:
-  use the 'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_validating_admission_policy_list()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$watch_validating_admission_policy_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAdmissionregistrationV1ValidatingAdmissionPolicy watch
-  changes to an object of kind ValidatingAdmissionPolicy. deprecated:
-  use the 'watch' parameter with a list operation instead, filtered to a
-  single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_validating_admission_policy()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$watch_validating_admission_policy(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-  watchAdmissionregistrationV1ValidatingAdmissionPolicyBindingList watch
-  individual changes to a list of ValidatingAdmissionPolicyBinding.
-  deprecated: use the 'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_validating_admission_policy_binding_list()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$watch_validating_admission_policy_binding_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-  watch changes to an object of kind ValidatingAdmissionPolicyBinding.
-  deprecated: use the 'watch' parameter with a list operation instead,
-  filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_validating_admission_policy_binding()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$watch_validating_admission_policy_binding(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAdmissionregistrationV1ValidatingWebhookConfigurationList
-  watch individual changes to a list of ValidatingWebhookConfiguration.
-  deprecated: use the 'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_validating_webhook_configuration_list()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$watch_validating_webhook_configuration_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAdmissionregistrationV1ValidatingWebhookConfiguration
-  watch changes to an object of kind ValidatingWebhookConfiguration.
-  deprecated: use the 'watch' parameter with a list operation instead,
-  filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_validating_webhook_configuration()`
-
-#### Usage
-
-    AdmissionregistrationV1Api$watch_validating_webhook_configuration(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    AdmissionregistrationV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_validating_webhook_configuration(name,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)

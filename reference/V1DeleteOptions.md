@@ -1,63 +1,52 @@
 # V1DeleteOptions
 
-V1DeleteOptions
-
-V1DeleteOptions
-
-## Details
-
 DeleteOptions may be provided when deleting an API object.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1DeleteOptions$new()`](#method-V1DeleteOptions-new)
-
-- [`V1DeleteOptions$to_list()`](#method-V1DeleteOptions-to_list)
-
-- [`V1DeleteOptions$clone()`](#method-V1DeleteOptions-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
-
-    V1DeleteOptions$new(
-      api_version = NULL,
-      dry_run = NULL,
+    V1DeleteOptions$new(api_version = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      kind = NULL,
-      orphan_dependents = NULL,
-      preconditions = NULL,
-      propagation_policy = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      kind = NULL, orphan_dependents = NULL, preconditions = NULL,
+      propagation_policy = NULL)
+    x <- V1DeleteOptions$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1DeleteOptions$to_list()
+- `dry_run`:
 
-------------------------------------------------------------------------
+  List of strings.
 
-### Method `clone()`
+- `grace_period_seconds`:
 
-The objects of this class are cloneable with this method.
+  Integer.
 
-#### Usage
+- `ignore_store_read_error_with_cluster_breaking_potential`:
 
-    V1DeleteOptions$clone(deep = FALSE)
+  Logical.
 
-#### Arguments
+- `kind`:
 
-- `deep`:
+  String.
 
-  Whether to make a deep clone.
+- `orphan_dependents`:
+
+  Logical.
+
+- `preconditions`:
+
+  [V1Preconditions](https://ian-flores.github.io/rk8s/reference/V1Preconditions.md).
+
+- `propagation_policy`:
+
+  String.

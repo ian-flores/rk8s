@@ -1,62 +1,38 @@
 # V1IngressClassParametersReference
 
-V1IngressClassParametersReference
-
-V1IngressClassParametersReference
-
-## Details
-
 IngressClassParametersReference identifies an API object. This can be
 used to specify a cluster or namespace-scoped resource.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1IngressClassParametersReference$new()`](#method-V1IngressClassParametersReference-new)
+    V1IngressClassParametersReference$new(api_group = NULL, kind = NULL,
+      name = NULL, namespace = NULL, scope = NULL)
+    x <- V1IngressClassParametersReference$from_list(list(...))
+    x$to_list()
 
-- [`V1IngressClassParametersReference$to_list()`](#method-V1IngressClassParametersReference-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1IngressClassParametersReference$clone()`](#method-V1IngressClassParametersReference-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_group`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String. Required.
 
-    V1IngressClassParametersReference$new(
-      api_group = NULL,
-      kind = NULL,
-      name = NULL,
-      namespace = NULL,
-      scope = NULL
-    )
+- `name`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `namespace`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `scope`:
 
-    V1IngressClassParametersReference$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressClassParametersReference$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

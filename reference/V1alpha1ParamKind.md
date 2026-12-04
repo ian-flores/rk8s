@@ -1,55 +1,24 @@
 # V1alpha1ParamKind
 
-V1alpha1ParamKind
-
-V1alpha1ParamKind
-
-## Details
-
 ParamKind is a tuple of Group Kind and Version.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1alpha1ParamKind$new()`](#method-V1alpha1ParamKind-new)
-
-- [`V1alpha1ParamKind$to_list()`](#method-V1alpha1ParamKind-to_list)
-
-- [`V1alpha1ParamKind$clone()`](#method-V1alpha1ParamKind-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1alpha1ParamKind$new(api_version = NULL, kind = NULL)
+    x <- V1alpha1ParamKind$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1alpha1ParamKind$to_list()
+- `kind`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1alpha1ParamKind$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

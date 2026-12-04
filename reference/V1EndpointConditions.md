@@ -1,55 +1,29 @@
 # V1EndpointConditions
 
-V1EndpointConditions
-
-V1EndpointConditions
-
-## Details
-
 EndpointConditions represents the current condition of an endpoint.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1EndpointConditions$new()`](#method-V1EndpointConditions-new)
+    V1EndpointConditions$new(ready = NULL, serving = NULL,
+      terminating = NULL)
+    x <- V1EndpointConditions$from_list(list(...))
+    x$to_list()
 
-- [`V1EndpointConditions$to_list()`](#method-V1EndpointConditions-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1EndpointConditions$clone()`](#method-V1EndpointConditions-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `ready`:
 
-### Method `new()`
+  Logical.
 
-Construct.
+- `serving`:
 
-#### Usage
+  Logical.
 
-    V1EndpointConditions$new(ready = NULL, serving = NULL, terminating = NULL)
+- `terminating`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1EndpointConditions$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EndpointConditions$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

@@ -1,62 +1,38 @@
 # V1Namespace
 
-V1Namespace
-
-V1Namespace
-
-## Details
-
 Namespace provides a scope for Names. Use of multiple namespaces is
 optional.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Namespace$new()`](#method-V1Namespace-new)
+    V1Namespace$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1Namespace$from_list(list(...))
+    x$to_list()
 
-- [`V1Namespace$to_list()`](#method-V1Namespace-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Namespace$clone()`](#method-V1Namespace-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1Namespace$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1NamespaceSpec](https://ian-flores.github.io/rk8s/reference/V1NamespaceSpec.md).
 
-#### Usage
+- `status`:
 
-    V1Namespace$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Namespace$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1NamespaceStatus](https://ian-flores.github.io/rk8s/reference/V1NamespaceStatus.md).

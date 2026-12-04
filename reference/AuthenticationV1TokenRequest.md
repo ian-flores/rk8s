@@ -1,61 +1,37 @@
 # AuthenticationV1TokenRequest
 
-AuthenticationV1TokenRequest
-
-AuthenticationV1TokenRequest
-
-## Details
-
 TokenRequest requests a token for a given service account.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`AuthenticationV1TokenRequest$new()`](#method-AuthenticationV1TokenRequest-new)
+    AuthenticationV1TokenRequest$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- AuthenticationV1TokenRequest$from_list(list(...))
+    x$to_list()
 
-- [`AuthenticationV1TokenRequest$to_list()`](#method-AuthenticationV1TokenRequest-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`AuthenticationV1TokenRequest$clone()`](#method-AuthenticationV1TokenRequest-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    AuthenticationV1TokenRequest$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1TokenRequestSpec](https://ian-flores.github.io/rk8s/reference/V1TokenRequestSpec.md).
 
-#### Usage
+- `status`:
 
-    AuthenticationV1TokenRequest$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    AuthenticationV1TokenRequest$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1TokenRequestStatus](https://ian-flores.github.io/rk8s/reference/V1TokenRequestStatus.md).

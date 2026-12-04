@@ -1,60 +1,41 @@
 # V1VolumeMountStatus
 
-V1VolumeMountStatus
-
-V1VolumeMountStatus
+VolumeMountStatus shows status of volume mounts.
 
 ## Details
 
-VolumeMountStatus shows status of volume mounts.
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1VolumeMountStatus$new()`](#method-V1VolumeMountStatus-new)
+    V1VolumeMountStatus$new(mount_path = NULL, name = NULL,
+      read_only = NULL, recursive_read_only = NULL, volume_status = NULL)
+    x <- V1VolumeMountStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1VolumeMountStatus$to_list()`](#method-V1VolumeMountStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1VolumeMountStatus$clone()`](#method-V1VolumeMountStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `mount_path`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V1VolumeMountStatus$new(
-      mount_path = NULL,
-      name = NULL,
-      read_only = NULL,
-      recursive_read_only = NULL
-    )
+- `read_only`:
 
-------------------------------------------------------------------------
+  Logical.
 
-### Method `to_list()`
+- `recursive_read_only`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `volume_status`:
 
-    V1VolumeMountStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1VolumeMountStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1VolumeStatus](https://ian-flores.github.io/rk8s/reference/V1VolumeStatus.md).

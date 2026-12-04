@@ -1,64 +1,41 @@
 # V1SelfSubjectReview
 
-V1SelfSubjectReview
-
-V1SelfSubjectReview
-
-## Details
-
 SelfSubjectReview contains the user information that the kube-apiserver
 has about the user making this request. When using impersonation, users
 will receive the user info of the user being impersonated. If
 impersonation or request header authentication is used, any extra keys
 will have their case ignored and returned as lowercase.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.28; clusters on older releases don't serve it.
 
-- [`V1SelfSubjectReview$new()`](#method-V1SelfSubjectReview-new)
+## Constructor
 
-- [`V1SelfSubjectReview$to_list()`](#method-V1SelfSubjectReview-to_list)
 
-- [`V1SelfSubjectReview$clone()`](#method-V1SelfSubjectReview-clone)
+    V1SelfSubjectReview$new(api_version = NULL, kind = NULL,
+      metadata = NULL, status = NULL)
+    x <- V1SelfSubjectReview$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1SelfSubjectReview$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      status = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-#### Usage
+- `status`:
 
-    V1SelfSubjectReview$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SelfSubjectReview$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1SelfSubjectReviewStatus](https://ian-flores.github.io/rk8s/reference/V1SelfSubjectReviewStatus.md).

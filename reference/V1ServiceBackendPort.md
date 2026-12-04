@@ -1,55 +1,24 @@
 # V1ServiceBackendPort
 
-V1ServiceBackendPort
-
-V1ServiceBackendPort
-
-## Details
-
 ServiceBackendPort is the service port being referenced.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ServiceBackendPort$new()`](#method-V1ServiceBackendPort-new)
-
-- [`V1ServiceBackendPort$to_list()`](#method-V1ServiceBackendPort-to_list)
-
-- [`V1ServiceBackendPort$clone()`](#method-V1ServiceBackendPort-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ServiceBackendPort$new(name = NULL, number = NULL)
+    x <- V1ServiceBackendPort$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String.
 
-    V1ServiceBackendPort$to_list()
+- `number`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ServiceBackendPort$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

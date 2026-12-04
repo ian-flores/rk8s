@@ -1,62 +1,38 @@
 # V1APIServiceCondition
 
-V1APIServiceCondition
-
-V1APIServiceCondition
-
-## Details
-
 APIServiceCondition describes the state of an APIService at a particular
 point
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1APIServiceCondition$new()`](#method-V1APIServiceCondition-new)
+    V1APIServiceCondition$new(last_transition_time = NULL, message = NULL,
+      reason = NULL, status = NULL, type = NULL)
+    x <- V1APIServiceCondition$from_list(list(...))
+    x$to_list()
 
-- [`V1APIServiceCondition$to_list()`](#method-V1APIServiceCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1APIServiceCondition$clone()`](#method-V1APIServiceCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V1APIServiceCondition$new(
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `reason`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `status`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `type`:
 
-    V1APIServiceCondition$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1APIServiceCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

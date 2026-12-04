@@ -1,64 +1,47 @@
 # V2HPAScalingRules
 
-V2HPAScalingRules
-
-V2HPAScalingRules
+HPAScalingRules configures the scaling behavior for one direction via
+scaling Policy Rules and a configurable metric tolerance.
 
 ## Details
 
-HPAScalingRules configures the scaling behavior for one direction. These
-Rules are applied after calculating DesiredReplicas from metrics for the
-HPA. They can limit the scaling velocity by specifying scaling policies.
-They can prevent flapping by specifying the stabilization window, so
-that the number of replicas is not set instantly, instead, the safest
-value from the stabilization window is chosen.
+Scaling Policy Rules are applied after calculating DesiredReplicas from
+metrics for the HPA. They can limit the scaling velocity by specifying
+scaling policies. They can prevent flapping by specifying the
+stabilization window, so that the number of replicas is not set
+instantly, instead, the safest value from the stabilization window is
+chosen.
 
-## Methods
+The tolerance is applied to the metric values and prevents scaling too
+eagerly for small metric variations.
 
-### Public methods
+## Constructor
 
-- [`V2HPAScalingRules$new()`](#method-V2HPAScalingRules-new)
 
-- [`V2HPAScalingRules$to_list()`](#method-V2HPAScalingRules-to_list)
+    V2HPAScalingRules$new(policies = NULL, select_policy = NULL,
+      stabilization_window_seconds = NULL, tolerance = NULL)
+    x <- V2HPAScalingRules$from_list(list(...))
+    x$to_list()
 
-- [`V2HPAScalingRules$clone()`](#method-V2HPAScalingRules-clone)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-------------------------------------------------------------------------
+## Fields
 
-### Method `new()`
+- `policies`:
 
-Construct.
+  List of
+  [V2HPAScalingPolicy](https://ian-flores.github.io/rk8s/reference/V2HPAScalingPolicy.md).
 
-#### Usage
+- `select_policy`:
 
-    V2HPAScalingRules$new(
-      policies = NULL,
-      select_policy = NULL,
-      stabilization_window_seconds = NULL
-    )
+  String.
 
-------------------------------------------------------------------------
+- `stabilization_window_seconds`:
 
-### Method `to_list()`
+  Integer.
 
-Convert to a plain named list (JSON keys).
+- `tolerance`:
 
-#### Usage
-
-    V2HPAScalingRules$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2HPAScalingRules$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).

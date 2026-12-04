@@ -1,55 +1,24 @@
 # StorageV1TokenRequest
 
-StorageV1TokenRequest
-
-StorageV1TokenRequest
-
-## Details
-
 TokenRequest contains parameters of a service account token.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`StorageV1TokenRequest$new()`](#method-StorageV1TokenRequest-new)
-
-- [`StorageV1TokenRequest$to_list()`](#method-StorageV1TokenRequest-to_list)
-
-- [`StorageV1TokenRequest$clone()`](#method-StorageV1TokenRequest-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     StorageV1TokenRequest$new(audience = NULL, expiration_seconds = NULL)
+    x <- StorageV1TokenRequest$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `audience`:
 
-#### Usage
+  String. Required.
 
-    StorageV1TokenRequest$to_list()
+- `expiration_seconds`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    StorageV1TokenRequest$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

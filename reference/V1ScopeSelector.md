@@ -1,56 +1,22 @@
 # V1ScopeSelector
 
-V1ScopeSelector
-
-V1ScopeSelector
-
-## Details
-
 A scope selector represents the AND of the selectors represented by the
 scoped-resource selector requirements.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ScopeSelector$new()`](#method-V1ScopeSelector-new)
-
-- [`V1ScopeSelector$to_list()`](#method-V1ScopeSelector-to_list)
-
-- [`V1ScopeSelector$clone()`](#method-V1ScopeSelector-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ScopeSelector$new(match_expressions = NULL)
+    x <- V1ScopeSelector$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `match_expressions`:
 
-#### Usage
-
-    V1ScopeSelector$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ScopeSelector$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1ScopedResourceSelectorRequirement](https://ian-flores.github.io/rk8s/reference/V1ScopedResourceSelectorRequirement.md).

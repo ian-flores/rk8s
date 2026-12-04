@@ -1,61 +1,43 @@
 # V1HTTPGetAction
 
-V1HTTPGetAction
-
-V1HTTPGetAction
-
-## Details
-
 HTTPGetAction describes an action based on HTTP Get requests.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1HTTPGetAction$new()`](#method-V1HTTPGetAction-new)
+    V1HTTPGetAction$new(host = NULL, http_headers = NULL, path = NULL,
+      port = NULL, protocol = NULL, scheme = NULL)
+    x <- V1HTTPGetAction$from_list(list(...))
+    x$to_list()
 
-- [`V1HTTPGetAction$to_list()`](#method-V1HTTPGetAction-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1HTTPGetAction$clone()`](#method-V1HTTPGetAction-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `host`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `http_headers`:
 
-#### Usage
+  List of
+  [V1HTTPHeader](https://ian-flores.github.io/rk8s/reference/V1HTTPHeader.md).
 
-    V1HTTPGetAction$new(
-      host = NULL,
-      http_headers = NULL,
-      path = NULL,
-      port = NULL,
-      scheme = NULL
-    )
+- `path`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `port`:
 
-Convert to a plain named list (JSON keys).
+  [IntOrString](https://ian-flores.github.io/rk8s/reference/IntOrString.md).
+  Required.
 
-#### Usage
+- `protocol`:
 
-    V1HTTPGetAction$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `scheme`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1HTTPGetAction$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

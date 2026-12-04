@@ -1,55 +1,28 @@
 # V1SecretKeySelector
 
-V1SecretKeySelector
-
-V1SecretKeySelector
-
-## Details
-
 SecretKeySelector selects a key of a Secret.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1SecretKeySelector$new()`](#method-V1SecretKeySelector-new)
-
-- [`V1SecretKeySelector$to_list()`](#method-V1SecretKeySelector-to_list)
-
-- [`V1SecretKeySelector$clone()`](#method-V1SecretKeySelector-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1SecretKeySelector$new(key = NULL, name = NULL, optional = NULL)
+    x <- V1SecretKeySelector$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `key`:
 
-#### Usage
+  String. Required.
 
-    V1SecretKeySelector$to_list()
+- `name`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `clone()`
+- `optional`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SecretKeySelector$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

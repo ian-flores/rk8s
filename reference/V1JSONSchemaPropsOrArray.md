@@ -1,69 +1,22 @@
 # V1JSONSchemaPropsOrArray
 
-V1JSONSchemaPropsOrArray
-
-V1JSONSchemaPropsOrArray
-
-## Details
-
 JSONSchemaPropsOrArray represents a value that can either be a
 JSONSchemaProps or an array of JSONSchemaProps. Mainly here for
 serialization purposes.
 
-## Public fields
+## Constructor
 
-- `value`:
-
-  Underlying scalar / unstructured value.
-
-## Methods
-
-### Public methods
-
-- [`V1JSONSchemaPropsOrArray$new()`](#method-V1JSONSchemaPropsOrArray-new)
-
-- [`V1JSONSchemaPropsOrArray$to_list()`](#method-V1JSONSchemaPropsOrArray-to_list)
-
-- [`V1JSONSchemaPropsOrArray$clone()`](#method-V1JSONSchemaPropsOrArray-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1JSONSchemaPropsOrArray$new(value = NULL)
+    x <- V1JSONSchemaPropsOrArray$from_list(list(...))
+    x$to_list()
 
-#### Arguments
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
+
+## Fields
 
 - `value`:
 
-  The underlying value.
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Return the underlying value (no key wrapping).
-
-#### Usage
-
-    V1JSONSchemaPropsOrArray$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1JSONSchemaPropsOrArray$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  The value as sent on the wire (a string, number or list).

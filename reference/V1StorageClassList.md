@@ -1,60 +1,35 @@
 # V1StorageClassList
 
-V1StorageClassList
-
-V1StorageClassList
-
-## Details
-
 StorageClassList is a collection of storage classes.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1StorageClassList$new()`](#method-V1StorageClassList-new)
+    V1StorageClassList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1StorageClassList$from_list(list(...))
+    x$to_list()
 
-- [`V1StorageClassList$to_list()`](#method-V1StorageClassList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1StorageClassList$clone()`](#method-V1StorageClassList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1StorageClass](https://ian-flores.github.io/rk8s/reference/V1StorageClass.md).
+  Required.
 
-    V1StorageClassList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1StorageClassList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1StorageClassList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

@@ -1,76 +1,106 @@
 # V1ServiceSpec
 
-V1ServiceSpec
-
-V1ServiceSpec
-
-## Details
-
 ServiceSpec describes the attributes that a user creates on a service.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ServiceSpec$new()`](#method-V1ServiceSpec-new)
+    V1ServiceSpec$new(allocate_load_balancer_node_ports = NULL,
+      cluster_ip = NULL, cluster_i_ps = NULL, external_i_ps = NULL,
+      external_name = NULL, external_traffic_policy = NULL,
+      health_check_node_port = NULL, internal_traffic_policy = NULL,
+      ip_families = NULL, ip_family_policy = NULL,
+      load_balancer_class = NULL, load_balancer_ip = NULL,
+      load_balancer_source_ranges = NULL, ports = NULL,
+      publish_not_ready_addresses = NULL, selector = NULL,
+      session_affinity = NULL, session_affinity_config = NULL,
+      traffic_distribution = NULL, type = NULL)
+    x <- V1ServiceSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1ServiceSpec$to_list()`](#method-V1ServiceSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ServiceSpec$clone()`](#method-V1ServiceSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `allocate_load_balancer_node_ports`:
 
-### Method `new()`
+  Logical.
 
-Construct.
+- `cluster_ip`:
 
-#### Usage
+  String.
 
-    V1ServiceSpec$new(
-      allocate_load_balancer_node_ports = NULL,
-      cluster_ip = NULL,
-      cluster_i_ps = NULL,
-      external_i_ps = NULL,
-      external_name = NULL,
-      external_traffic_policy = NULL,
-      health_check_node_port = NULL,
-      internal_traffic_policy = NULL,
-      ip_families = NULL,
-      ip_family_policy = NULL,
-      load_balancer_class = NULL,
-      load_balancer_ip = NULL,
-      load_balancer_source_ranges = NULL,
-      ports = NULL,
-      publish_not_ready_addresses = NULL,
-      selector = NULL,
-      session_affinity = NULL,
-      session_affinity_config = NULL,
-      traffic_distribution = NULL,
-      type = NULL
-    )
+- `cluster_i_ps`:
 
-------------------------------------------------------------------------
+  List of strings.
 
-### Method `to_list()`
+- `external_i_ps`:
 
-Convert to a plain named list (JSON keys).
+  List of strings.
 
-#### Usage
+- `external_name`:
 
-    V1ServiceSpec$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `external_traffic_policy`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `health_check_node_port`:
 
-#### Usage
+  Integer.
 
-    V1ServiceSpec$clone(deep = FALSE)
+- `internal_traffic_policy`:
 
-#### Arguments
+  String.
 
-- `deep`:
+- `ip_families`:
 
-  Whether to make a deep clone.
+  List of strings.
+
+- `ip_family_policy`:
+
+  String.
+
+- `load_balancer_class`:
+
+  String.
+
+- `load_balancer_ip`:
+
+  String.
+
+- `load_balancer_source_ranges`:
+
+  List of strings.
+
+- `ports`:
+
+  List of
+  [V1ServicePort](https://ian-flores.github.io/rk8s/reference/V1ServicePort.md).
+
+- `publish_not_ready_addresses`:
+
+  Logical.
+
+- `selector`:
+
+  Named list of strings.
+
+- `session_affinity`:
+
+  String.
+
+- `session_affinity_config`:
+
+  [V1SessionAffinityConfig](https://ian-flores.github.io/rk8s/reference/V1SessionAffinityConfig.md).
+
+- `traffic_distribution`:
+
+  String.
+
+- `type`:
+
+  String.

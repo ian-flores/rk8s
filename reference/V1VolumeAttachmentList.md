@@ -1,60 +1,35 @@
 # V1VolumeAttachmentList
 
-V1VolumeAttachmentList
-
-V1VolumeAttachmentList
-
-## Details
-
 VolumeAttachmentList is a collection of VolumeAttachment objects.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1VolumeAttachmentList$new()`](#method-V1VolumeAttachmentList-new)
+    V1VolumeAttachmentList$new(api_version = NULL, items = NULL,
+      kind = NULL, metadata = NULL)
+    x <- V1VolumeAttachmentList$from_list(list(...))
+    x$to_list()
 
-- [`V1VolumeAttachmentList$to_list()`](#method-V1VolumeAttachmentList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1VolumeAttachmentList$clone()`](#method-V1VolumeAttachmentList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1VolumeAttachment](https://ian-flores.github.io/rk8s/reference/V1VolumeAttachment.md).
+  Required.
 
-    V1VolumeAttachmentList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1VolumeAttachmentList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1VolumeAttachmentList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

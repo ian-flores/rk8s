@@ -1,14 +1,10 @@
 # V1EndpointSubset
 
-V1EndpointSubset
-
-V1EndpointSubset
-
-## Details
-
 EndpointSubset is a group of addresses with a common set of ports. The
 expanded set of endpoints is the Cartesian product of Addresses x Ports.
 For example, given:
+
+## Details
 
 { Addresses: {"ip": "10.10.1.1"}, {"ip": "10.10.2.2"}, Ports: {"name":
 "a", "port": 8675}, {"name": "b", "port": 309} }
@@ -17,52 +13,33 @@ The resulting set of endpoints can be viewed as:
 
 a: 10.10.1.1:8675, 10.10.2.2:8675 , b: 10.10.1.1:309, 10.10.2.2:309
 
-## Methods
+Deprecated: This API is deprecated in v1.33+.
 
-### Public methods
+## Constructor
 
-- [`V1EndpointSubset$new()`](#method-V1EndpointSubset-new)
 
-- [`V1EndpointSubset$to_list()`](#method-V1EndpointSubset-to_list)
+    V1EndpointSubset$new(addresses = NULL, not_ready_addresses = NULL,
+      ports = NULL)
+    x <- V1EndpointSubset$from_list(list(...))
+    x$to_list()
 
-- [`V1EndpointSubset$clone()`](#method-V1EndpointSubset-clone)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-------------------------------------------------------------------------
+## Fields
 
-### Method `new()`
+- `addresses`:
 
-Construct.
+  List of
+  [V1EndpointAddress](https://ian-flores.github.io/rk8s/reference/V1EndpointAddress.md).
 
-#### Usage
+- `not_ready_addresses`:
 
-    V1EndpointSubset$new(
-      addresses = NULL,
-      not_ready_addresses = NULL,
-      ports = NULL
-    )
+  List of
+  [V1EndpointAddress](https://ian-flores.github.io/rk8s/reference/V1EndpointAddress.md).
 
-------------------------------------------------------------------------
+- `ports`:
 
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1EndpointSubset$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EndpointSubset$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [CoreV1EndpointPort](https://ian-flores.github.io/rk8s/reference/CoreV1EndpointPort.md).

@@ -1,69 +1,65 @@
 # V1ISCSIVolumeSource
 
-V1ISCSIVolumeSource
-
-V1ISCSIVolumeSource
-
-## Details
-
 Represents an ISCSI disk. ISCSI volumes can only be mounted as
 read/write once. ISCSI volumes support ownership management and SELinux
 relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ISCSIVolumeSource$new()`](#method-V1ISCSIVolumeSource-new)
+    V1ISCSIVolumeSource$new(chap_auth_discovery = NULL,
+      chap_auth_session = NULL, fs_type = NULL, initiator_name = NULL,
+      iqn = NULL, iscsi_interface = NULL, lun = NULL, portals = NULL,
+      read_only = NULL, secret_ref = NULL, target_portal = NULL)
+    x <- V1ISCSIVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1ISCSIVolumeSource$to_list()`](#method-V1ISCSIVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ISCSIVolumeSource$clone()`](#method-V1ISCSIVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `chap_auth_discovery`:
 
-### Method `new()`
+  Logical.
 
-Construct.
+- `chap_auth_session`:
 
-#### Usage
+  Logical.
 
-    V1ISCSIVolumeSource$new(
-      chap_auth_discovery = NULL,
-      chap_auth_session = NULL,
-      fs_type = NULL,
-      initiator_name = NULL,
-      iqn = NULL,
-      iscsi_interface = NULL,
-      lun = NULL,
-      portals = NULL,
-      read_only = NULL,
-      secret_ref = NULL,
-      target_portal = NULL
-    )
+- `fs_type`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `initiator_name`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `iqn`:
 
-    V1ISCSIVolumeSource$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `iscsi_interface`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `lun`:
 
-#### Usage
+  Integer. Required.
 
-    V1ISCSIVolumeSource$clone(deep = FALSE)
+- `portals`:
 
-#### Arguments
+  List of strings.
 
-- `deep`:
+- `read_only`:
 
-  Whether to make a deep clone.
+  Logical.
+
+- `secret_ref`:
+
+  [V1LocalObjectReference](https://ian-flores.github.io/rk8s/reference/V1LocalObjectReference.md).
+
+- `target_portal`:
+
+  String. Required.

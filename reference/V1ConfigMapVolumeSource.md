@@ -1,12 +1,8 @@
 # V1ConfigMapVolumeSource
 
-V1ConfigMapVolumeSource
-
-V1ConfigMapVolumeSource
+Adapts a ConfigMap into a volume.
 
 ## Details
-
-Adapts a ConfigMap into a volume.
 
 The contents of the target ConfigMap's Data field will be presented in a
 volume as files using the keys in the Data field as the file names,
@@ -14,53 +10,37 @@ unless the items element is populated with specific mappings of keys to
 paths. ConfigMap volumes support ownership management and SELinux
 relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ConfigMapVolumeSource$new()`](#method-V1ConfigMapVolumeSource-new)
+    V1ConfigMapVolumeSource$new(default_mode = NULL, default_user = NULL,
+      items = NULL, name = NULL, optional = NULL)
+    x <- V1ConfigMapVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1ConfigMapVolumeSource$to_list()`](#method-V1ConfigMapVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ConfigMapVolumeSource$clone()`](#method-V1ConfigMapVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `default_mode`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `default_user`:
 
-#### Usage
+  Integer.
 
-    V1ConfigMapVolumeSource$new(
-      default_mode = NULL,
-      items = NULL,
-      name = NULL,
-      optional = NULL
-    )
+- `items`:
 
-------------------------------------------------------------------------
+  List of
+  [V1KeyToPath](https://ian-flores.github.io/rk8s/reference/V1KeyToPath.md).
 
-### Method `to_list()`
+- `name`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `optional`:
 
-    V1ConfigMapVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ConfigMapVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

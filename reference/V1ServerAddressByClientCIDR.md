@@ -1,57 +1,27 @@
 # V1ServerAddressByClientCIDR
 
-V1ServerAddressByClientCIDR
-
-V1ServerAddressByClientCIDR
-
-## Details
-
 ServerAddressByClientCIDR helps the client to determine the server
 address that they should use, depending on the clientCIDR that they
 match.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ServerAddressByClientCIDR$new()`](#method-V1ServerAddressByClientCIDR-new)
+    V1ServerAddressByClientCIDR$new(client_cidr = NULL,
+      server_address = NULL)
+    x <- V1ServerAddressByClientCIDR$from_list(list(...))
+    x$to_list()
 
-- [`V1ServerAddressByClientCIDR$to_list()`](#method-V1ServerAddressByClientCIDR-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ServerAddressByClientCIDR$clone()`](#method-V1ServerAddressByClientCIDR-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `client_cidr`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `server_address`:
 
-#### Usage
-
-    V1ServerAddressByClientCIDR$new(client_cidr = NULL, server_address = NULL)
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ServerAddressByClientCIDR$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ServerAddressByClientCIDR$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

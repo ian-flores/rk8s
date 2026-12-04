@@ -1,57 +1,27 @@
 # V2HorizontalPodAutoscalerBehavior
 
-V2HorizontalPodAutoscalerBehavior
-
-V2HorizontalPodAutoscalerBehavior
-
-## Details
-
 HorizontalPodAutoscalerBehavior configures the scaling behavior of the
 target in both Up and Down directions (scaleUp and scaleDown fields
 respectively).
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V2HorizontalPodAutoscalerBehavior$new()`](#method-V2HorizontalPodAutoscalerBehavior-new)
+    V2HorizontalPodAutoscalerBehavior$new(scale_down = NULL,
+      scale_up = NULL)
+    x <- V2HorizontalPodAutoscalerBehavior$from_list(list(...))
+    x$to_list()
 
-- [`V2HorizontalPodAutoscalerBehavior$to_list()`](#method-V2HorizontalPodAutoscalerBehavior-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V2HorizontalPodAutoscalerBehavior$clone()`](#method-V2HorizontalPodAutoscalerBehavior-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `scale_down`:
 
-### Method `new()`
+  [V2HPAScalingRules](https://ian-flores.github.io/rk8s/reference/V2HPAScalingRules.md).
 
-Construct.
+- `scale_up`:
 
-#### Usage
-
-    V2HorizontalPodAutoscalerBehavior$new(scale_down = NULL, scale_up = NULL)
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V2HorizontalPodAutoscalerBehavior$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2HorizontalPodAutoscalerBehavior$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V2HPAScalingRules](https://ian-flores.github.io/rk8s/reference/V2HPAScalingRules.md).

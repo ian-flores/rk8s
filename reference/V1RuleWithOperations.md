@@ -1,62 +1,38 @@
 # V1RuleWithOperations
 
-V1RuleWithOperations
-
-V1RuleWithOperations
-
-## Details
-
 RuleWithOperations is a tuple of Operations and Resources. It is
 recommended to make sure that all the tuple expansions are valid.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1RuleWithOperations$new()`](#method-V1RuleWithOperations-new)
+    V1RuleWithOperations$new(api_groups = NULL, api_versions = NULL,
+      operations = NULL, resources = NULL, scope = NULL)
+    x <- V1RuleWithOperations$from_list(list(...))
+    x$to_list()
 
-- [`V1RuleWithOperations$to_list()`](#method-V1RuleWithOperations-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1RuleWithOperations$clone()`](#method-V1RuleWithOperations-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_groups`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `api_versions`:
 
-#### Usage
+  List of strings.
 
-    V1RuleWithOperations$new(
-      api_groups = NULL,
-      api_versions = NULL,
-      operations = NULL,
-      resources = NULL,
-      scope = NULL
-    )
+- `operations`:
 
-------------------------------------------------------------------------
+  List of strings.
 
-### Method `to_list()`
+- `resources`:
 
-Convert to a plain named list (JSON keys).
+  List of strings.
 
-#### Usage
+- `scope`:
 
-    V1RuleWithOperations$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1RuleWithOperations$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

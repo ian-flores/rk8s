@@ -1,61 +1,35 @@
 # V1alpha1ServerStorageVersion
 
-V1alpha1ServerStorageVersion
-
-V1alpha1ServerStorageVersion
-
-## Details
-
 An API server instance reports the version it can decode and the version
 it encodes objects to when persisting objects in the backend.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1alpha1ServerStorageVersion$new()`](#method-V1alpha1ServerStorageVersion-new)
+    V1alpha1ServerStorageVersion$new(api_server_id = NULL,
+      decodable_versions = NULL, encoding_version = NULL,
+      served_versions = NULL)
+    x <- V1alpha1ServerStorageVersion$from_list(list(...))
+    x$to_list()
 
-- [`V1alpha1ServerStorageVersion$to_list()`](#method-V1alpha1ServerStorageVersion-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1alpha1ServerStorageVersion$clone()`](#method-V1alpha1ServerStorageVersion-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_server_id`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `decodable_versions`:
 
-#### Usage
+  List of strings. Required.
 
-    V1alpha1ServerStorageVersion$new(
-      api_server_id = NULL,
-      decodable_versions = NULL,
-      encoding_version = NULL,
-      served_versions = NULL
-    )
+- `encoding_version`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `served_versions`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1alpha1ServerStorageVersion$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1alpha1ServerStorageVersion$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

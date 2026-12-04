@@ -1,55 +1,24 @@
 # V1ObjectFieldSelector
 
-V1ObjectFieldSelector
-
-V1ObjectFieldSelector
-
-## Details
-
 ObjectFieldSelector selects an APIVersioned field of an object.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ObjectFieldSelector$new()`](#method-V1ObjectFieldSelector-new)
-
-- [`V1ObjectFieldSelector$to_list()`](#method-V1ObjectFieldSelector-to_list)
-
-- [`V1ObjectFieldSelector$clone()`](#method-V1ObjectFieldSelector-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ObjectFieldSelector$new(api_version = NULL, field_path = NULL)
+    x <- V1ObjectFieldSelector$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1ObjectFieldSelector$to_list()
+- `field_path`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ObjectFieldSelector$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

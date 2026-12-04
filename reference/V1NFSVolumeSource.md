@@ -1,56 +1,29 @@
 # V1NFSVolumeSource
 
-V1NFSVolumeSource
-
-V1NFSVolumeSource
-
-## Details
-
 Represents an NFS mount that lasts the lifetime of a pod. NFS volumes do
 not support ownership management or SELinux relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1NFSVolumeSource$new()`](#method-V1NFSVolumeSource-new)
-
-- [`V1NFSVolumeSource$to_list()`](#method-V1NFSVolumeSource-to_list)
-
-- [`V1NFSVolumeSource$clone()`](#method-V1NFSVolumeSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NFSVolumeSource$new(path = NULL, read_only = NULL, server = NULL)
+    x <- V1NFSVolumeSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `path`:
 
-#### Usage
+  String. Required.
 
-    V1NFSVolumeSource$to_list()
+- `read_only`:
 
-------------------------------------------------------------------------
+  Logical.
 
-### Method `clone()`
+- `server`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NFSVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

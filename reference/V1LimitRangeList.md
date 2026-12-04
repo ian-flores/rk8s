@@ -1,60 +1,35 @@
 # V1LimitRangeList
 
-V1LimitRangeList
-
-V1LimitRangeList
-
-## Details
-
 LimitRangeList is a list of LimitRange items.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1LimitRangeList$new()`](#method-V1LimitRangeList-new)
+    V1LimitRangeList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1LimitRangeList$from_list(list(...))
+    x$to_list()
 
-- [`V1LimitRangeList$to_list()`](#method-V1LimitRangeList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1LimitRangeList$clone()`](#method-V1LimitRangeList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1LimitRange](https://ian-flores.github.io/rk8s/reference/V1LimitRange.md).
+  Required.
 
-    V1LimitRangeList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1LimitRangeList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LimitRangeList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

@@ -1,58 +1,27 @@
 # V1PodAffinity
 
-V1PodAffinity
-
-V1PodAffinity
-
-## Details
-
 Pod affinity is a group of inter pod affinity scheduling rules.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PodAffinity$new()`](#method-V1PodAffinity-new)
+    V1PodAffinity$new(preferred_during_scheduling_ignored_during_execution = NULL,
+      required_during_scheduling_ignored_during_execution = NULL)
+    x <- V1PodAffinity$from_list(list(...))
+    x$to_list()
 
-- [`V1PodAffinity$to_list()`](#method-V1PodAffinity-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PodAffinity$clone()`](#method-V1PodAffinity-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `preferred_during_scheduling_ignored_during_execution`:
 
-### Method `new()`
+  List of
+  [V1WeightedPodAffinityTerm](https://ian-flores.github.io/rk8s/reference/V1WeightedPodAffinityTerm.md).
 
-Construct.
+- `required_during_scheduling_ignored_during_execution`:
 
-#### Usage
-
-    V1PodAffinity$new(
-      preferred_during_scheduling_ignored_during_execution = NULL,
-      required_during_scheduling_ignored_during_execution = NULL
-    )
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1PodAffinity$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodAffinity$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1PodAffinityTerm](https://ian-flores.github.io/rk8s/reference/V1PodAffinityTerm.md).

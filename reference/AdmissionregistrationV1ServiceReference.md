@@ -1,60 +1,33 @@
 # AdmissionregistrationV1ServiceReference
 
-AdmissionregistrationV1ServiceReference
-
-AdmissionregistrationV1ServiceReference
-
-## Details
-
 ServiceReference holds a reference to Service.legacy.k8s.io
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`AdmissionregistrationV1ServiceReference$new()`](#method-AdmissionregistrationV1ServiceReference-new)
+    AdmissionregistrationV1ServiceReference$new(name = NULL,
+      namespace = NULL, path = NULL, port = NULL)
+    x <- AdmissionregistrationV1ServiceReference$from_list(list(...))
+    x$to_list()
 
-- [`AdmissionregistrationV1ServiceReference$to_list()`](#method-AdmissionregistrationV1ServiceReference-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`AdmissionregistrationV1ServiceReference$clone()`](#method-AdmissionregistrationV1ServiceReference-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `name`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `namespace`:
 
-#### Usage
+  String. Required.
 
-    AdmissionregistrationV1ServiceReference$new(
-      name = NULL,
-      namespace = NULL,
-      path = NULL,
-      port = NULL
-    )
+- `path`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `port`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    AdmissionregistrationV1ServiceReference$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    AdmissionregistrationV1ServiceReference$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

@@ -1,55 +1,25 @@
 # V1ServiceStatus
 
-V1ServiceStatus
-
-V1ServiceStatus
-
-## Details
-
 ServiceStatus represents the current status of a service.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ServiceStatus$new()`](#method-V1ServiceStatus-new)
-
-- [`V1ServiceStatus$to_list()`](#method-V1ServiceStatus-to_list)
-
-- [`V1ServiceStatus$clone()`](#method-V1ServiceStatus-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ServiceStatus$new(conditions = NULL, load_balancer = NULL)
+    x <- V1ServiceStatus$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `conditions`:
 
-#### Usage
+  List of
+  [V1Condition](https://ian-flores.github.io/rk8s/reference/V1Condition.md).
 
-    V1ServiceStatus$to_list()
+- `load_balancer`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ServiceStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1LoadBalancerStatus](https://ian-flores.github.io/rk8s/reference/V1LoadBalancerStatus.md).

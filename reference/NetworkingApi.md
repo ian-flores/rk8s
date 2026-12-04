@@ -1,64 +1,21 @@
 # NetworkingApi
 
-NetworkingApi
+Typed client for the `Networking` operations of the Kubernetes API.
 
-NetworkingApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Networking\` surface. See
-generated methods for available operations.
+    api <- NetworkingApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`NetworkingApi$new()`](#method-NetworkingApi-new)
+Get information of a group
 
-- [`NetworkingApi$get_api_group()`](#method-NetworkingApi-get_api_group)
 
-- [`NetworkingApi$clone()`](#method-NetworkingApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    NetworkingApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getNetworkingAPIGroup get information of a group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    NetworkingApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    NetworkingApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

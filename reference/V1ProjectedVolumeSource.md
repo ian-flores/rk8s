@@ -1,55 +1,30 @@
 # V1ProjectedVolumeSource
 
-V1ProjectedVolumeSource
-
-V1ProjectedVolumeSource
-
-## Details
-
 Represents a projected volume source
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ProjectedVolumeSource$new()`](#method-V1ProjectedVolumeSource-new)
+    V1ProjectedVolumeSource$new(default_mode = NULL, default_user = NULL,
+      sources = NULL)
+    x <- V1ProjectedVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1ProjectedVolumeSource$to_list()`](#method-V1ProjectedVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ProjectedVolumeSource$clone()`](#method-V1ProjectedVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `default_mode`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `default_user`:
 
-#### Usage
+  Integer.
 
-    V1ProjectedVolumeSource$new(default_mode = NULL, sources = NULL)
+- `sources`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ProjectedVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ProjectedVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1VolumeProjection](https://ian-flores.github.io/rk8s/reference/V1VolumeProjection.md).

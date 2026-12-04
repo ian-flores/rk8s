@@ -1,56 +1,25 @@
 # V1IngressTLS
 
-V1IngressTLS
-
-V1IngressTLS
-
-## Details
-
 IngressTLS describes the transport layer security associated with an
 ingress.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1IngressTLS$new()`](#method-V1IngressTLS-new)
-
-- [`V1IngressTLS$to_list()`](#method-V1IngressTLS-to_list)
-
-- [`V1IngressTLS$clone()`](#method-V1IngressTLS-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1IngressTLS$new(hosts = NULL, secret_name = NULL)
+    x <- V1IngressTLS$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `hosts`:
 
-#### Usage
+  List of strings.
 
-    V1IngressTLS$to_list()
+- `secret_name`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressTLS$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

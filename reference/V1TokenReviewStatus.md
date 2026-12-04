@@ -1,60 +1,33 @@
 # V1TokenReviewStatus
 
-V1TokenReviewStatus
-
-V1TokenReviewStatus
-
-## Details
-
 TokenReviewStatus is the result of the token authentication request.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1TokenReviewStatus$new()`](#method-V1TokenReviewStatus-new)
+    V1TokenReviewStatus$new(audiences = NULL, authenticated = NULL,
+      error = NULL, user = NULL)
+    x <- V1TokenReviewStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1TokenReviewStatus$to_list()`](#method-V1TokenReviewStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1TokenReviewStatus$clone()`](#method-V1TokenReviewStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `audiences`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `authenticated`:
 
-#### Usage
+  Logical.
 
-    V1TokenReviewStatus$new(
-      audiences = NULL,
-      authenticated = NULL,
-      error = NULL,
-      user = NULL
-    )
+- `error`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `user`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1TokenReviewStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1TokenReviewStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1UserInfo](https://ian-flores.github.io/rk8s/reference/V1UserInfo.md).

@@ -1,62 +1,35 @@
 # V1ResourceRule
 
-V1ResourceRule
-
-V1ResourceRule
-
-## Details
-
 ResourceRule is the list of actions the subject is allowed to perform on
 resources. The list ordering isn't significant, may contain duplicates,
 and possibly be incomplete.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ResourceRule$new()`](#method-V1ResourceRule-new)
+    V1ResourceRule$new(api_groups = NULL, resource_names = NULL,
+      resources = NULL, verbs = NULL)
+    x <- V1ResourceRule$from_list(list(...))
+    x$to_list()
 
-- [`V1ResourceRule$to_list()`](#method-V1ResourceRule-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ResourceRule$clone()`](#method-V1ResourceRule-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_groups`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `resource_names`:
 
-#### Usage
+  List of strings.
 
-    V1ResourceRule$new(
-      api_groups = NULL,
-      resource_names = NULL,
-      resources = NULL,
-      verbs = NULL
-    )
+- `resources`:
 
-------------------------------------------------------------------------
+  List of strings.
 
-### Method `to_list()`
+- `verbs`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ResourceRule$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ResourceRule$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings. Required.

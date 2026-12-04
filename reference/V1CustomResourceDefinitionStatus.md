@@ -1,60 +1,35 @@
 # V1CustomResourceDefinitionStatus
 
-V1CustomResourceDefinitionStatus
-
-V1CustomResourceDefinitionStatus
-
-## Details
-
 CustomResourceDefinitionStatus indicates the state of the
 CustomResourceDefinition
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CustomResourceDefinitionStatus$new()`](#method-V1CustomResourceDefinitionStatus-new)
+    V1CustomResourceDefinitionStatus$new(accepted_names = NULL,
+      conditions = NULL, observed_generation = NULL, stored_versions = NULL)
+    x <- V1CustomResourceDefinitionStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1CustomResourceDefinitionStatus$to_list()`](#method-V1CustomResourceDefinitionStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CustomResourceDefinitionStatus$clone()`](#method-V1CustomResourceDefinitionStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `accepted_names`:
 
-### Method `new()`
+  [V1CustomResourceDefinitionNames](https://ian-flores.github.io/rk8s/reference/V1CustomResourceDefinitionNames.md).
 
-Construct.
+- `conditions`:
 
-#### Usage
+  List of
+  [V1CustomResourceDefinitionCondition](https://ian-flores.github.io/rk8s/reference/V1CustomResourceDefinitionCondition.md).
 
-    V1CustomResourceDefinitionStatus$new(
-      accepted_names = NULL,
-      conditions = NULL,
-      stored_versions = NULL
-    )
+- `observed_generation`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `stored_versions`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1CustomResourceDefinitionStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CustomResourceDefinitionStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

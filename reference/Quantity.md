@@ -1,14 +1,10 @@
 # Quantity
 
-Quantity
-
-Quantity
-
-## Details
-
 Quantity is a fixed-point representation of a number. It provides
 convenient marshaling/unmarshaling in JSON and YAML, in addition to
 String() and AsInt64() accessors.
+
+## Details
 
 The serialization format is:
 
@@ -67,60 +63,19 @@ This format is intended to make it difficult to use these numbers
 without writing some sort of special handling code in the hopes that
 that will cause implementors to also use a fixed point implementation.
 
-## Public fields
+## Constructor
 
-- `value`:
-
-  Underlying scalar / unstructured value.
-
-## Methods
-
-### Public methods
-
-- [`Quantity$new()`](#method-Quantity-new)
-
-- [`Quantity$to_list()`](#method-Quantity-to_list)
-
-- [`Quantity$clone()`](#method-Quantity-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     Quantity$new(value = NULL)
+    x <- Quantity$from_list(list(...))
+    x$to_list()
 
-#### Arguments
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
+
+## Fields
 
 - `value`:
 
-  The underlying value.
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Return the underlying value (no key wrapping).
-
-#### Usage
-
-    Quantity$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    Quantity$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  The value as sent on the wire (a string, number or list).

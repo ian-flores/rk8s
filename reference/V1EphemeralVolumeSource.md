@@ -1,56 +1,21 @@
 # V1EphemeralVolumeSource
 
-V1EphemeralVolumeSource
-
-V1EphemeralVolumeSource
-
-## Details
-
 Represents an ephemeral volume that is handled by a normal storage
 driver.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1EphemeralVolumeSource$new()`](#method-V1EphemeralVolumeSource-new)
-
-- [`V1EphemeralVolumeSource$to_list()`](#method-V1EphemeralVolumeSource-to_list)
-
-- [`V1EphemeralVolumeSource$clone()`](#method-V1EphemeralVolumeSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1EphemeralVolumeSource$new(volume_claim_template = NULL)
+    x <- V1EphemeralVolumeSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `volume_claim_template`:
 
-#### Usage
-
-    V1EphemeralVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EphemeralVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1PersistentVolumeClaimTemplate](https://ian-flores.github.io/rk8s/reference/V1PersistentVolumeClaimTemplate.md).

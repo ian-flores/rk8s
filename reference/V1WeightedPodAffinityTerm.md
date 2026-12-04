@@ -1,56 +1,26 @@
 # V1WeightedPodAffinityTerm
 
-V1WeightedPodAffinityTerm
-
-V1WeightedPodAffinityTerm
-
-## Details
-
 The weights of all of the matched WeightedPodAffinityTerm fields are
 added per-node to find the most preferred node(s)
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1WeightedPodAffinityTerm$new()`](#method-V1WeightedPodAffinityTerm-new)
-
-- [`V1WeightedPodAffinityTerm$to_list()`](#method-V1WeightedPodAffinityTerm-to_list)
-
-- [`V1WeightedPodAffinityTerm$clone()`](#method-V1WeightedPodAffinityTerm-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1WeightedPodAffinityTerm$new(pod_affinity_term = NULL, weight = NULL)
+    x <- V1WeightedPodAffinityTerm$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `pod_affinity_term`:
 
-#### Usage
+  [V1PodAffinityTerm](https://ian-flores.github.io/rk8s/reference/V1PodAffinityTerm.md).
+  Required.
 
-    V1WeightedPodAffinityTerm$to_list()
+- `weight`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1WeightedPodAffinityTerm$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer. Required.

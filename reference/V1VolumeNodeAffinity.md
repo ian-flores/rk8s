@@ -1,56 +1,21 @@
 # V1VolumeNodeAffinity
 
-V1VolumeNodeAffinity
-
-V1VolumeNodeAffinity
-
-## Details
-
 VolumeNodeAffinity defines constraints that limit what nodes this volume
 can be accessed from.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1VolumeNodeAffinity$new()`](#method-V1VolumeNodeAffinity-new)
-
-- [`V1VolumeNodeAffinity$to_list()`](#method-V1VolumeNodeAffinity-to_list)
-
-- [`V1VolumeNodeAffinity$clone()`](#method-V1VolumeNodeAffinity-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1VolumeNodeAffinity$new(required = NULL)
+    x <- V1VolumeNodeAffinity$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `required`:
 
-#### Usage
-
-    V1VolumeNodeAffinity$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1VolumeNodeAffinity$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1NodeSelector](https://ian-flores.github.io/rk8s/reference/V1NodeSelector.md).

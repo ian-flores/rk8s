@@ -63,6 +63,12 @@ the informer resumes from the last observed resourceVersion.</p></li>
 the same work without blocking, so one process can drive several
 informers (and other work) from a single loop. <code>poll()</code> handles events
 that have arrived, firing handlers, and returns.</p></li>
+<li><p>Transient failures (the API server unreachable or restarting: connection
+errors, HTTP 429 and 5xx) are retried with jittered backoff capped at
+30 seconds, by default forever (<code>max_retries</code>), as client-go does.
+Each watch connection asks the server to end it after a random 5 to 10
+minutes and has a client-side limit shortly after, so a connection that
+went silently dead is replaced.</p></li>
 <li><p>On 410 Gone (the watch fell too far behind), the informer re-lists and
 reconciles the cache against the fresh list: objects that disappeared
 fire <code>on_delete</code>, new ones <code>on_add</code>, and changed ones (different
@@ -124,7 +130,8 @@ when supplied, cached objects are R6 instances. Otherwise raw lists.</p></dd>
 <span>  query_params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  object_from_list <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  page_size <span class="op">=</span> <span class="fl">500L</span>,</span>
-<span>  on_error <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"stop"</span>, <span class="st">"warn"</span><span class="op">)</span></span>
+<span>  on_error <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"stop"</span>, <span class="st">"warn"</span><span class="op">)</span>,</span>
+<span>  max_retries <span class="op">=</span> <span class="cn">Inf</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -156,6 +163,12 @@ used).</p></dd>
 <dd><p>What to do when an event handler signals an error:
 <code>"stop"</code> (default) propagates it; <code>"warn"</code> turns it into a warning
 and carries on.</p></dd>
+
+
+<dt><code>max_retries</code></dt>
+<dd><p>How many consecutive transient failures of the
+watch, or of a re-list after 410 Gone, to retry before raising the
+error (<code>rk8s_connection_error</code> or the HTTP error). Default <code>Inf</code>.</p></dd>
 
 
 </dl><p></p></div>

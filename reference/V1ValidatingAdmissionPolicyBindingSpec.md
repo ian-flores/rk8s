@@ -1,61 +1,38 @@
 # V1ValidatingAdmissionPolicyBindingSpec
 
-V1ValidatingAdmissionPolicyBindingSpec
-
-V1ValidatingAdmissionPolicyBindingSpec
-
-## Details
-
 ValidatingAdmissionPolicyBindingSpec is the specification of the
 ValidatingAdmissionPolicyBinding.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1ValidatingAdmissionPolicyBindingSpec$new()`](#method-V1ValidatingAdmissionPolicyBindingSpec-new)
+## Constructor
 
-- [`V1ValidatingAdmissionPolicyBindingSpec$to_list()`](#method-V1ValidatingAdmissionPolicyBindingSpec-to_list)
 
-- [`V1ValidatingAdmissionPolicyBindingSpec$clone()`](#method-V1ValidatingAdmissionPolicyBindingSpec-clone)
+    V1ValidatingAdmissionPolicyBindingSpec$new(match_resources = NULL,
+      param_ref = NULL, policy_name = NULL, validation_actions = NULL)
+    x <- V1ValidatingAdmissionPolicyBindingSpec$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `match_resources`:
 
-#### Usage
+  [V1MatchResources](https://ian-flores.github.io/rk8s/reference/V1MatchResources.md).
 
-    V1ValidatingAdmissionPolicyBindingSpec$new(
-      match_resources = NULL,
-      param_ref = NULL,
-      policy_name = NULL,
-      validation_actions = NULL
-    )
+- `param_ref`:
 
-------------------------------------------------------------------------
+  [V1ParamRef](https://ian-flores.github.io/rk8s/reference/V1ParamRef.md).
 
-### Method `to_list()`
+- `policy_name`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `validation_actions`:
 
-    V1ValidatingAdmissionPolicyBindingSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ValidatingAdmissionPolicyBindingSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings. Required.

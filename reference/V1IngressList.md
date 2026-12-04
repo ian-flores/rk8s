@@ -1,60 +1,35 @@
 # V1IngressList
 
-V1IngressList
-
-V1IngressList
-
-## Details
-
 IngressList is a collection of Ingress.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1IngressList$new()`](#method-V1IngressList-new)
+    V1IngressList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1IngressList$from_list(list(...))
+    x$to_list()
 
-- [`V1IngressList$to_list()`](#method-V1IngressList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1IngressList$clone()`](#method-V1IngressList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1Ingress](https://ian-flores.github.io/rk8s/reference/V1Ingress.md).
+  Required.
 
-    V1IngressList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1IngressList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

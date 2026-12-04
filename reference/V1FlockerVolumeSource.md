@@ -1,57 +1,26 @@
 # V1FlockerVolumeSource
 
-V1FlockerVolumeSource
-
-V1FlockerVolumeSource
-
-## Details
-
 Represents a Flocker volume mounted by the Flocker agent. One and only
 one of datasetName and datasetUUID should be set. Flocker volumes do not
 support ownership management or SELinux relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1FlockerVolumeSource$new()`](#method-V1FlockerVolumeSource-new)
-
-- [`V1FlockerVolumeSource$to_list()`](#method-V1FlockerVolumeSource-to_list)
-
-- [`V1FlockerVolumeSource$clone()`](#method-V1FlockerVolumeSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1FlockerVolumeSource$new(dataset_name = NULL, dataset_uuid = NULL)
+    x <- V1FlockerVolumeSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `dataset_name`:
 
-#### Usage
+  String.
 
-    V1FlockerVolumeSource$to_list()
+- `dataset_uuid`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1FlockerVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

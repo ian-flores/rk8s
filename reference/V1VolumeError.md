@@ -1,55 +1,28 @@
 # V1VolumeError
 
-V1VolumeError
-
-V1VolumeError
-
-## Details
-
 VolumeError captures an error encountered during a volume operation.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1VolumeError$new()`](#method-V1VolumeError-new)
+    V1VolumeError$new(error_code = NULL, message = NULL, time = NULL)
+    x <- V1VolumeError$from_list(list(...))
+    x$to_list()
 
-- [`V1VolumeError$to_list()`](#method-V1VolumeError-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1VolumeError$clone()`](#method-V1VolumeError-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `error_code`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V1VolumeError$new(message = NULL, time = NULL)
+- `time`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1VolumeError$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1VolumeError$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).

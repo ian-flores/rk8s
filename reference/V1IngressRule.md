@@ -1,58 +1,27 @@
 # V1IngressRule
 
-V1IngressRule
-
-V1IngressRule
-
-## Details
-
 IngressRule represents the rules mapping the paths under a specified
 host to the related backend services. Incoming requests are first
 evaluated for a host match, then routed to the backend associated with
 the matching IngressRuleValue.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1IngressRule$new()`](#method-V1IngressRule-new)
-
-- [`V1IngressRule$to_list()`](#method-V1IngressRule-to_list)
-
-- [`V1IngressRule$clone()`](#method-V1IngressRule-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1IngressRule$new(host = NULL, http = NULL)
+    x <- V1IngressRule$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `host`:
 
-#### Usage
+  String.
 
-    V1IngressRule$to_list()
+- `http`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressRule$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1HTTPIngressRuleValue](https://ian-flores.github.io/rk8s/reference/V1HTTPIngressRuleValue.md).

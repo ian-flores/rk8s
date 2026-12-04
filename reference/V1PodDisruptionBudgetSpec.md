@@ -1,60 +1,34 @@
 # V1PodDisruptionBudgetSpec
 
-V1PodDisruptionBudgetSpec
-
-V1PodDisruptionBudgetSpec
-
-## Details
-
 PodDisruptionBudgetSpec is a description of a PodDisruptionBudget.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PodDisruptionBudgetSpec$new()`](#method-V1PodDisruptionBudgetSpec-new)
+    V1PodDisruptionBudgetSpec$new(max_unavailable = NULL,
+      min_available = NULL, selector = NULL,
+      unhealthy_pod_eviction_policy = NULL)
+    x <- V1PodDisruptionBudgetSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1PodDisruptionBudgetSpec$to_list()`](#method-V1PodDisruptionBudgetSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PodDisruptionBudgetSpec$clone()`](#method-V1PodDisruptionBudgetSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `max_unavailable`:
 
-### Method `new()`
+  [IntOrString](https://ian-flores.github.io/rk8s/reference/IntOrString.md).
 
-Construct.
+- `min_available`:
 
-#### Usage
+  [IntOrString](https://ian-flores.github.io/rk8s/reference/IntOrString.md).
 
-    V1PodDisruptionBudgetSpec$new(
-      max_unavailable = NULL,
-      min_available = NULL,
-      selector = NULL,
-      unhealthy_pod_eviction_policy = NULL
-    )
+- `selector`:
 
-------------------------------------------------------------------------
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-### Method `to_list()`
+- `unhealthy_pod_eviction_policy`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1PodDisruptionBudgetSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodDisruptionBudgetSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

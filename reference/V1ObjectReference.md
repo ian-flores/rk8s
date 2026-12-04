@@ -1,64 +1,47 @@
 # V1ObjectReference
 
-V1ObjectReference
-
-V1ObjectReference
-
-## Details
-
 ObjectReference contains enough information to let you inspect or modify
 the referred object.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ObjectReference$new()`](#method-V1ObjectReference-new)
+    V1ObjectReference$new(api_version = NULL, field_path = NULL,
+      kind = NULL, name = NULL, namespace = NULL, resource_version = NULL,
+      uid = NULL)
+    x <- V1ObjectReference$from_list(list(...))
+    x$to_list()
 
-- [`V1ObjectReference$to_list()`](#method-V1ObjectReference-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ObjectReference$clone()`](#method-V1ObjectReference-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `field_path`:
 
-#### Usage
+  String.
 
-    V1ObjectReference$new(
-      api_version = NULL,
-      field_path = NULL,
-      kind = NULL,
-      name = NULL,
-      namespace = NULL,
-      resource_version = NULL,
-      uid = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `name`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `namespace`:
 
-    V1ObjectReference$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `resource_version`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `uid`:
 
-#### Usage
-
-    V1ObjectReference$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

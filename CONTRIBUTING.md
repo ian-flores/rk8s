@@ -10,7 +10,8 @@ a PR.
 | Path | Hand-written? |
 |----|----|
 | `R/client.R`, `R/configuration.R`, `R/config.R`, `R/exceptions.R`, `R/exec_plugin.R`, `R/watch.R`, `R/dynamic.R`, `R/informer.R`, `R/leader_election.R`, `R/utils.R`, `R/rk8s-package.R` | Yes — runtime. |
-| `R/gen_model_*.R`, `R/gen_api_*.R` | **Generated.** Do not edit. |
+| `R/typed_classes.R`, `R/zzz.R` | Yes. Build the generated classes from `R/gen_tables.R` when the package loads. |
+| `R/gen_*.R` (tables, help pages) | **Generated.** Do not edit. |
 | `tools/gen/` | Yes — generator and its tests. |
 | `tools/gen/spec/swagger.json` | Pinned OpenAPI spec (committed). |
 | `NAMESPACE` | Runtime exports hand-maintained; generated exports live between `# >>> generated exports` / `# <<< generated exports <<<` sentinels and are rewritten by the generator. Do not edit inside the sentinels. |
@@ -47,9 +48,8 @@ RK8S_E2E=1 Rscript tests/integration/run.R
 ## Regenerating from a newer Kubernetes OpenAPI spec
 
 ``` sh
-curl -L -o tools/gen/spec/swagger.json \
-  https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.31/api/openapi-spec/swagger.json
-Rscript tools/gen/generate.R tools/gen/spec/swagger.json R
+tools/gen/bump-spec.sh 1.38
+Rscript -e 'roxygen2::roxygenise()'
 R CMD build --no-build-vignettes --no-manual .
 ```
 

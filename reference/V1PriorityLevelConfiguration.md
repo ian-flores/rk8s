@@ -1,62 +1,43 @@
 # V1PriorityLevelConfiguration
 
-V1PriorityLevelConfiguration
-
-V1PriorityLevelConfiguration
-
-## Details
-
 PriorityLevelConfiguration represents the configuration of a priority
 level.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1PriorityLevelConfiguration$new()`](#method-V1PriorityLevelConfiguration-new)
+## Constructor
 
-- [`V1PriorityLevelConfiguration$to_list()`](#method-V1PriorityLevelConfiguration-to_list)
 
-- [`V1PriorityLevelConfiguration$clone()`](#method-V1PriorityLevelConfiguration-clone)
+    V1PriorityLevelConfiguration$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V1PriorityLevelConfiguration$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1PriorityLevelConfiguration$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-#### Usage
+- `spec`:
 
-    V1PriorityLevelConfiguration$to_list()
+  [V1PriorityLevelConfigurationSpec](https://ian-flores.github.io/rk8s/reference/V1PriorityLevelConfigurationSpec.md).
+  Required.
 
-------------------------------------------------------------------------
+- `status`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PriorityLevelConfiguration$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1PriorityLevelConfigurationStatus](https://ian-flores.github.io/rk8s/reference/V1PriorityLevelConfigurationStatus.md).

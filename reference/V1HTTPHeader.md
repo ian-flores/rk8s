@@ -1,55 +1,24 @@
 # V1HTTPHeader
 
-V1HTTPHeader
-
-V1HTTPHeader
-
-## Details
-
 HTTPHeader describes a custom header to be used in HTTP probes
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1HTTPHeader$new()`](#method-V1HTTPHeader-new)
-
-- [`V1HTTPHeader$to_list()`](#method-V1HTTPHeader-to_list)
-
-- [`V1HTTPHeader$clone()`](#method-V1HTTPHeader-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1HTTPHeader$new(name = NULL, value = NULL)
+    x <- V1HTTPHeader$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V1HTTPHeader$to_list()
+- `value`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1HTTPHeader$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

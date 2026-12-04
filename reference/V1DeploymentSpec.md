@@ -1,65 +1,54 @@
 # V1DeploymentSpec
 
-V1DeploymentSpec
-
-V1DeploymentSpec
-
-## Details
-
 DeploymentSpec is the specification of the desired behavior of the
 Deployment.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1DeploymentSpec$new()`](#method-V1DeploymentSpec-new)
+    V1DeploymentSpec$new(min_ready_seconds = NULL, paused = NULL,
+      progress_deadline_seconds = NULL, replicas = NULL,
+      revision_history_limit = NULL, selector = NULL, strategy = NULL,
+      template = NULL)
+    x <- V1DeploymentSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1DeploymentSpec$to_list()`](#method-V1DeploymentSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1DeploymentSpec$clone()`](#method-V1DeploymentSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `min_ready_seconds`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `paused`:
 
-#### Usage
+  Logical.
 
-    V1DeploymentSpec$new(
-      min_ready_seconds = NULL,
-      paused = NULL,
-      progress_deadline_seconds = NULL,
-      replicas = NULL,
-      revision_history_limit = NULL,
-      selector = NULL,
-      strategy = NULL,
-      template = NULL
-    )
+- `progress_deadline_seconds`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `replicas`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `revision_history_limit`:
 
-    V1DeploymentSpec$to_list()
+  Integer.
 
-------------------------------------------------------------------------
+- `selector`:
 
-### Method `clone()`
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
+  Required.
 
-The objects of this class are cloneable with this method.
+- `strategy`:
 
-#### Usage
+  [V1DeploymentStrategy](https://ian-flores.github.io/rk8s/reference/V1DeploymentStrategy.md).
 
-    V1DeploymentSpec$clone(deep = FALSE)
+- `template`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1PodTemplateSpec](https://ian-flores.github.io/rk8s/reference/V1PodTemplateSpec.md).
+  Required.

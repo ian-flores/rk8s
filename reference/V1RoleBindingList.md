@@ -1,60 +1,35 @@
 # V1RoleBindingList
 
-V1RoleBindingList
-
-V1RoleBindingList
-
-## Details
-
 RoleBindingList is a collection of RoleBindings
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1RoleBindingList$new()`](#method-V1RoleBindingList-new)
+    V1RoleBindingList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1RoleBindingList$from_list(list(...))
+    x$to_list()
 
-- [`V1RoleBindingList$to_list()`](#method-V1RoleBindingList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1RoleBindingList$clone()`](#method-V1RoleBindingList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1RoleBinding](https://ian-flores.github.io/rk8s/reference/V1RoleBinding.md).
+  Required.
 
-    V1RoleBindingList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1RoleBindingList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1RoleBindingList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

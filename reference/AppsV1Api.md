@@ -1,3869 +1,792 @@
 # AppsV1Api
 
-AppsV1Api
+Typed client for the `AppsV1` operations of the Kubernetes API.
 
-AppsV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`AppsV1\` surface. See generated
-methods for available operations.
+    api <- AppsV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`AppsV1Api$new()`](#method-AppsV1Api-new)
+Get available resources
 
-- [`AppsV1Api$get_api_resources()`](#method-AppsV1Api-get_api_resources)
 
-- [`AppsV1Api$list_controller_revision_for_all_namespaces()`](#method-AppsV1Api-list_controller_revision_for_all_namespaces)
+    api$get_api_resources()
 
-- [`AppsV1Api$list_daemon_set_for_all_namespaces()`](#method-AppsV1Api-list_daemon_set_for_all_namespaces)
+### list_controller_revision_for_all_namespaces()
 
-- [`AppsV1Api$list_deployment_for_all_namespaces()`](#method-AppsV1Api-list_deployment_for_all_namespaces)
+List or watch objects of kind ControllerRevision
 
-- [`AppsV1Api$list_namespaced_controller_revision()`](#method-AppsV1Api-list_namespaced_controller_revision)
 
-- [`AppsV1Api$create_namespaced_controller_revision()`](#method-AppsV1Api-create_namespaced_controller_revision)
+    api$list_controller_revision_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`AppsV1Api$delete_collection_namespaced_controller_revision()`](#method-AppsV1Api-delete_collection_namespaced_controller_revision)
+### list_daemon_set_for_all_namespaces()
 
-- [`AppsV1Api$read_namespaced_controller_revision()`](#method-AppsV1Api-read_namespaced_controller_revision)
+List or watch objects of kind DaemonSet
 
-- [`AppsV1Api$replace_namespaced_controller_revision()`](#method-AppsV1Api-replace_namespaced_controller_revision)
 
-- [`AppsV1Api$patch_namespaced_controller_revision()`](#method-AppsV1Api-patch_namespaced_controller_revision)
+    api$list_daemon_set_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`AppsV1Api$delete_namespaced_controller_revision()`](#method-AppsV1Api-delete_namespaced_controller_revision)
+### list_deployment_for_all_namespaces()
 
-- [`AppsV1Api$list_namespaced_daemon_set()`](#method-AppsV1Api-list_namespaced_daemon_set)
+List or watch objects of kind Deployment
 
-- [`AppsV1Api$create_namespaced_daemon_set()`](#method-AppsV1Api-create_namespaced_daemon_set)
 
-- [`AppsV1Api$delete_collection_namespaced_daemon_set()`](#method-AppsV1Api-delete_collection_namespaced_daemon_set)
+    api$list_deployment_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`AppsV1Api$read_namespaced_daemon_set()`](#method-AppsV1Api-read_namespaced_daemon_set)
+### list_namespaced_controller_revision()
 
-- [`AppsV1Api$replace_namespaced_daemon_set()`](#method-AppsV1Api-replace_namespaced_daemon_set)
+List or watch objects of kind ControllerRevision
 
-- [`AppsV1Api$patch_namespaced_daemon_set()`](#method-AppsV1Api-patch_namespaced_daemon_set)
 
-- [`AppsV1Api$delete_namespaced_daemon_set()`](#method-AppsV1Api-delete_namespaced_daemon_set)
+    api$list_namespaced_controller_revision(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`AppsV1Api$read_namespaced_daemon_set_status()`](#method-AppsV1Api-read_namespaced_daemon_set_status)
+### create_namespaced_controller_revision()
 
-- [`AppsV1Api$replace_namespaced_daemon_set_status()`](#method-AppsV1Api-replace_namespaced_daemon_set_status)
+Create a ControllerRevision
 
-- [`AppsV1Api$patch_namespaced_daemon_set_status()`](#method-AppsV1Api-patch_namespaced_daemon_set_status)
 
-- [`AppsV1Api$list_namespaced_deployment()`](#method-AppsV1Api-list_namespaced_deployment)
+    api$create_namespaced_controller_revision(namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-- [`AppsV1Api$create_namespaced_deployment()`](#method-AppsV1Api-create_namespaced_deployment)
+### delete_collection_namespaced_controller_revision()
 
-- [`AppsV1Api$delete_collection_namespaced_deployment()`](#method-AppsV1Api-delete_collection_namespaced_deployment)
+Delete collection of ControllerRevision
 
-- [`AppsV1Api$read_namespaced_deployment()`](#method-AppsV1Api-read_namespaced_deployment)
 
-- [`AppsV1Api$replace_namespaced_deployment()`](#method-AppsV1Api-replace_namespaced_deployment)
-
-- [`AppsV1Api$patch_namespaced_deployment()`](#method-AppsV1Api-patch_namespaced_deployment)
-
-- [`AppsV1Api$delete_namespaced_deployment()`](#method-AppsV1Api-delete_namespaced_deployment)
-
-- [`AppsV1Api$read_namespaced_deployment_scale()`](#method-AppsV1Api-read_namespaced_deployment_scale)
-
-- [`AppsV1Api$replace_namespaced_deployment_scale()`](#method-AppsV1Api-replace_namespaced_deployment_scale)
-
-- [`AppsV1Api$patch_namespaced_deployment_scale()`](#method-AppsV1Api-patch_namespaced_deployment_scale)
-
-- [`AppsV1Api$read_namespaced_deployment_status()`](#method-AppsV1Api-read_namespaced_deployment_status)
-
-- [`AppsV1Api$replace_namespaced_deployment_status()`](#method-AppsV1Api-replace_namespaced_deployment_status)
-
-- [`AppsV1Api$patch_namespaced_deployment_status()`](#method-AppsV1Api-patch_namespaced_deployment_status)
-
-- [`AppsV1Api$list_namespaced_replica_set()`](#method-AppsV1Api-list_namespaced_replica_set)
-
-- [`AppsV1Api$create_namespaced_replica_set()`](#method-AppsV1Api-create_namespaced_replica_set)
-
-- [`AppsV1Api$delete_collection_namespaced_replica_set()`](#method-AppsV1Api-delete_collection_namespaced_replica_set)
-
-- [`AppsV1Api$read_namespaced_replica_set()`](#method-AppsV1Api-read_namespaced_replica_set)
-
-- [`AppsV1Api$replace_namespaced_replica_set()`](#method-AppsV1Api-replace_namespaced_replica_set)
-
-- [`AppsV1Api$patch_namespaced_replica_set()`](#method-AppsV1Api-patch_namespaced_replica_set)
-
-- [`AppsV1Api$delete_namespaced_replica_set()`](#method-AppsV1Api-delete_namespaced_replica_set)
-
-- [`AppsV1Api$read_namespaced_replica_set_scale()`](#method-AppsV1Api-read_namespaced_replica_set_scale)
-
-- [`AppsV1Api$replace_namespaced_replica_set_scale()`](#method-AppsV1Api-replace_namespaced_replica_set_scale)
-
-- [`AppsV1Api$patch_namespaced_replica_set_scale()`](#method-AppsV1Api-patch_namespaced_replica_set_scale)
-
-- [`AppsV1Api$read_namespaced_replica_set_status()`](#method-AppsV1Api-read_namespaced_replica_set_status)
-
-- [`AppsV1Api$replace_namespaced_replica_set_status()`](#method-AppsV1Api-replace_namespaced_replica_set_status)
-
-- [`AppsV1Api$patch_namespaced_replica_set_status()`](#method-AppsV1Api-patch_namespaced_replica_set_status)
-
-- [`AppsV1Api$list_namespaced_stateful_set()`](#method-AppsV1Api-list_namespaced_stateful_set)
-
-- [`AppsV1Api$create_namespaced_stateful_set()`](#method-AppsV1Api-create_namespaced_stateful_set)
-
-- [`AppsV1Api$delete_collection_namespaced_stateful_set()`](#method-AppsV1Api-delete_collection_namespaced_stateful_set)
-
-- [`AppsV1Api$read_namespaced_stateful_set()`](#method-AppsV1Api-read_namespaced_stateful_set)
-
-- [`AppsV1Api$replace_namespaced_stateful_set()`](#method-AppsV1Api-replace_namespaced_stateful_set)
-
-- [`AppsV1Api$patch_namespaced_stateful_set()`](#method-AppsV1Api-patch_namespaced_stateful_set)
-
-- [`AppsV1Api$delete_namespaced_stateful_set()`](#method-AppsV1Api-delete_namespaced_stateful_set)
-
-- [`AppsV1Api$read_namespaced_stateful_set_scale()`](#method-AppsV1Api-read_namespaced_stateful_set_scale)
-
-- [`AppsV1Api$replace_namespaced_stateful_set_scale()`](#method-AppsV1Api-replace_namespaced_stateful_set_scale)
-
-- [`AppsV1Api$patch_namespaced_stateful_set_scale()`](#method-AppsV1Api-patch_namespaced_stateful_set_scale)
-
-- [`AppsV1Api$read_namespaced_stateful_set_status()`](#method-AppsV1Api-read_namespaced_stateful_set_status)
-
-- [`AppsV1Api$replace_namespaced_stateful_set_status()`](#method-AppsV1Api-replace_namespaced_stateful_set_status)
-
-- [`AppsV1Api$patch_namespaced_stateful_set_status()`](#method-AppsV1Api-patch_namespaced_stateful_set_status)
-
-- [`AppsV1Api$list_replica_set_for_all_namespaces()`](#method-AppsV1Api-list_replica_set_for_all_namespaces)
-
-- [`AppsV1Api$list_stateful_set_for_all_namespaces()`](#method-AppsV1Api-list_stateful_set_for_all_namespaces)
-
-- [`AppsV1Api$watch_controller_revision_list_for_all_namespaces()`](#method-AppsV1Api-watch_controller_revision_list_for_all_namespaces)
-
-- [`AppsV1Api$watch_daemon_set_list_for_all_namespaces()`](#method-AppsV1Api-watch_daemon_set_list_for_all_namespaces)
-
-- [`AppsV1Api$watch_deployment_list_for_all_namespaces()`](#method-AppsV1Api-watch_deployment_list_for_all_namespaces)
-
-- [`AppsV1Api$watch_namespaced_controller_revision_list()`](#method-AppsV1Api-watch_namespaced_controller_revision_list)
-
-- [`AppsV1Api$watch_namespaced_controller_revision()`](#method-AppsV1Api-watch_namespaced_controller_revision)
-
-- [`AppsV1Api$watch_namespaced_daemon_set_list()`](#method-AppsV1Api-watch_namespaced_daemon_set_list)
-
-- [`AppsV1Api$watch_namespaced_daemon_set()`](#method-AppsV1Api-watch_namespaced_daemon_set)
-
-- [`AppsV1Api$watch_namespaced_deployment_list()`](#method-AppsV1Api-watch_namespaced_deployment_list)
-
-- [`AppsV1Api$watch_namespaced_deployment()`](#method-AppsV1Api-watch_namespaced_deployment)
-
-- [`AppsV1Api$watch_namespaced_replica_set_list()`](#method-AppsV1Api-watch_namespaced_replica_set_list)
-
-- [`AppsV1Api$watch_namespaced_replica_set()`](#method-AppsV1Api-watch_namespaced_replica_set)
-
-- [`AppsV1Api$watch_namespaced_stateful_set_list()`](#method-AppsV1Api-watch_namespaced_stateful_set_list)
-
-- [`AppsV1Api$watch_namespaced_stateful_set()`](#method-AppsV1Api-watch_namespaced_stateful_set)
-
-- [`AppsV1Api$watch_replica_set_list_for_all_namespaces()`](#method-AppsV1Api-watch_replica_set_list_for_all_namespaces)
-
-- [`AppsV1Api$watch_stateful_set_list_for_all_namespaces()`](#method-AppsV1Api-watch_stateful_set_list_for_all_namespaces)
-
-- [`AppsV1Api$clone()`](#method-AppsV1Api-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    AppsV1Api$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getAppsV1APIResources get available resources
-  listAppsV1ControllerRevisionForAllNamespaces list or watch objects of
-  kind ControllerRevision
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    AppsV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `list_controller_revision_for_all_namespaces()`
-
-#### Usage
-
-    AppsV1Api$list_controller_revision_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listAppsV1DaemonSetForAllNamespaces list or watch objects of
-  kind DaemonSet
-
-------------------------------------------------------------------------
-
-### Method `list_daemon_set_for_all_namespaces()`
-
-#### Usage
-
-    AppsV1Api$list_daemon_set_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listAppsV1DeploymentForAllNamespaces list or watch objects of
-  kind Deployment
-
-------------------------------------------------------------------------
-
-### Method `list_deployment_for_all_namespaces()`
-
-#### Usage
-
-    AppsV1Api$list_deployment_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listAppsV1NamespacedControllerRevision list or watch objects of
-  kind ControllerRevision
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_controller_revision()`
-
-#### Usage
-
-    AppsV1Api$list_namespaced_controller_revision(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createAppsV1NamespacedControllerRevision create a
-  ControllerRevision
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_controller_revision()`
-
-#### Usage
-
-    AppsV1Api$create_namespaced_controller_revision(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteAppsV1CollectionNamespacedControllerRevision delete
-  collection of ControllerRevision
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_controller_revision()`
-
-#### Usage
-
-    AppsV1Api$delete_collection_namespaced_controller_revision(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_controller_revision(namespace,
+      pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_controller_revision()
 
-- `pretty`:
+Read the specified ControllerRevision
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_controller_revision(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_controller_revision()
 
-- `dry_run`:
+Replace the specified ControllerRevision
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_controller_revision(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_controller_revision()
 
-- `grace_period_seconds`:
+Partially update the specified ControllerRevision
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_controller_revision(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_controller_revision()
 
-- `limit`:
+Delete a ControllerRevision
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_controller_revision(name, namespace,
+      pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### list_namespaced_daemon_set()
 
-- `propagation_policy`:
+List or watch objects of kind DaemonSet
 
-  = NULL
 
-- `resource_version`:
+    api$list_namespaced_daemon_set(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_namespaced_daemon_set()
 
-- `resource_version_match`:
+Create a DaemonSet
 
-  = NULL
 
-- `send_initial_events`:
+    api$create_namespaced_daemon_set(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_namespaced_daemon_set()
 
-- `timeout_seconds`:
+Delete collection of DaemonSet
 
-  = NULL
 
-- `body`:
-
-  = NULL readAppsV1NamespacedControllerRevision read the specified
-  ControllerRevision
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_controller_revision()`
-
-#### Usage
-
-    AppsV1Api$read_namespaced_controller_revision(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAppsV1NamespacedControllerRevision replace the specified
-  ControllerRevision
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_controller_revision()`
-
-#### Usage
-
-    AppsV1Api$replace_namespaced_controller_revision(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAppsV1NamespacedControllerRevision partially update the
-  specified ControllerRevision
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_controller_revision()`
-
-#### Usage
-
-    AppsV1Api$patch_namespaced_controller_revision(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteAppsV1NamespacedControllerRevision delete a ControllerRevision
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_controller_revision()`
-
-#### Usage
-
-    AppsV1Api$delete_namespaced_controller_revision(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_daemon_set(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_daemon_set()
 
-- `pretty`:
+Read the specified DaemonSet
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_daemon_set(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_daemon_set()
 
-- `grace_period_seconds`:
+Replace the specified DaemonSet
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_daemon_set(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_daemon_set()
 
-- `propagation_policy`:
+Partially update the specified DaemonSet
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_daemon_set(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL listAppsV1NamespacedDaemonSet list or watch objects of kind
-  DaemonSet
+### delete_namespaced_daemon_set()
 
-------------------------------------------------------------------------
+Delete a DaemonSet
 
-### Method `list_namespaced_daemon_set()`
 
-#### Usage
+    api$delete_namespaced_daemon_set(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    AppsV1Api$list_namespaced_daemon_set(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### read_namespaced_daemon_set_status()
 
-#### Arguments
+Read status of the specified DaemonSet
 
-- `pretty`:
 
-  = NULL
+    api$read_namespaced_daemon_set_status(name, namespace, pretty = NULL)
 
-- `allow_watch_bookmarks`:
+### replace_namespaced_daemon_set_status()
 
-  = NULL
+Replace status of the specified DaemonSet
 
-- `continue`:
 
-  = NULL
+    api$replace_namespaced_daemon_set_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-- `field_selector`:
+### patch_namespaced_daemon_set_status()
 
-  = NULL
+Partially update status of the specified DaemonSet
 
-- `label_selector`:
 
-  = NULL
+    api$patch_namespaced_daemon_set_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-- `limit`:
+### list_namespaced_deployment()
 
-  = NULL
+List or watch objects of kind Deployment
 
-- `resource_version`:
 
-  = NULL
+    api$list_namespaced_deployment(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `resource_version_match`:
+### create_namespaced_deployment()
 
-  = NULL
+Create a Deployment
 
-- `send_initial_events`:
 
-  = NULL
+    api$create_namespaced_deployment(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-- `timeout_seconds`:
+### delete_collection_namespaced_deployment()
 
-  = NULL
+Delete collection of Deployment
 
-- `watch`:
 
-  = NULL createAppsV1NamespacedDaemonSet create a DaemonSet
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_daemon_set()`
-
-#### Usage
-
-    AppsV1Api$create_namespaced_daemon_set(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteAppsV1CollectionNamespacedDaemonSet delete collection of
-  DaemonSet
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_daemon_set()`
-
-#### Usage
-
-    AppsV1Api$delete_collection_namespaced_daemon_set(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_deployment(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_deployment()
 
-- `pretty`:
+Read the specified Deployment
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_deployment(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_deployment()
 
-- `dry_run`:
+Replace the specified Deployment
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_deployment(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_deployment()
 
-- `grace_period_seconds`:
+Partially update the specified Deployment
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_deployment(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_deployment()
 
-- `limit`:
+Delete a Deployment
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_deployment(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### read_namespaced_deployment_scale()
 
-- `propagation_policy`:
+Read scale of the specified Deployment
 
-  = NULL
 
-- `resource_version`:
+    api$read_namespaced_deployment_scale(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_deployment_scale()
 
-- `resource_version_match`:
+Replace scale of the specified Deployment
 
-  = NULL
 
-- `send_initial_events`:
+    api$replace_namespaced_deployment_scale(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_deployment_scale()
 
-- `timeout_seconds`:
+Partially update scale of the specified Deployment
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_deployment_scale(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL readAppsV1NamespacedDaemonSet read the specified DaemonSet
+### read_namespaced_deployment_status()
 
-------------------------------------------------------------------------
+Read status of the specified Deployment
 
-### Method `read_namespaced_daemon_set()`
 
-#### Usage
+    api$read_namespaced_deployment_status(name, namespace, pretty = NULL)
 
-    AppsV1Api$read_namespaced_daemon_set(name, namespace, pretty = NULL)
+### replace_namespaced_deployment_status()
 
-#### Arguments
+Replace status of the specified Deployment
 
-- `pretty`:
 
-  = NULL replaceAppsV1NamespacedDaemonSet replace the specified
-  DaemonSet
+    api$replace_namespaced_deployment_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-------------------------------------------------------------------------
+### patch_namespaced_deployment_status()
 
-### Method `replace_namespaced_daemon_set()`
+Partially update status of the specified Deployment
 
-#### Usage
 
-    AppsV1Api$replace_namespaced_daemon_set(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$patch_namespaced_deployment_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-#### Arguments
+### list_namespaced_replica_set()
 
-- `pretty`:
+List or watch objects of kind ReplicaSet
 
-  = NULL
 
-- `dry_run`:
+    api$list_namespaced_replica_set(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_namespaced_replica_set()
 
-- `field_manager`:
+Create a ReplicaSet
 
-  = NULL
 
-- `field_validation`:
+    api$create_namespaced_replica_set(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL patchAppsV1NamespacedDaemonSet partially update the specified
-  DaemonSet
+### delete_collection_namespaced_replica_set()
 
-------------------------------------------------------------------------
+Delete collection of ReplicaSet
 
-### Method `patch_namespaced_daemon_set()`
 
-#### Usage
-
-    AppsV1Api$patch_namespaced_daemon_set(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteAppsV1NamespacedDaemonSet delete
-  a DaemonSet
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_daemon_set()`
-
-#### Usage
-
-    AppsV1Api$delete_namespaced_daemon_set(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_replica_set(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_replica_set()
 
-- `pretty`:
+Read the specified ReplicaSet
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_replica_set(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_replica_set()
 
-- `grace_period_seconds`:
+Replace the specified ReplicaSet
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_replica_set(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_replica_set()
 
-- `propagation_policy`:
+Partially update the specified ReplicaSet
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_replica_set(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL readAppsV1NamespacedDaemonSetStatus read status of the
-  specified DaemonSet
+### delete_namespaced_replica_set()
 
-------------------------------------------------------------------------
+Delete a ReplicaSet
 
-### Method `read_namespaced_daemon_set_status()`
 
-#### Usage
+    api$delete_namespaced_replica_set(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    AppsV1Api$read_namespaced_daemon_set_status(name, namespace, pretty = NULL)
+### read_namespaced_replica_set_scale()
 
-#### Arguments
+Read scale of the specified ReplicaSet
 
-- `pretty`:
 
-  = NULL replaceAppsV1NamespacedDaemonSetStatus replace status of the
-  specified DaemonSet
+    api$read_namespaced_replica_set_scale(name, namespace, pretty = NULL)
 
-------------------------------------------------------------------------
+### replace_namespaced_replica_set_scale()
 
-### Method `replace_namespaced_daemon_set_status()`
+Replace scale of the specified ReplicaSet
 
-#### Usage
 
-    AppsV1Api$replace_namespaced_daemon_set_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$replace_namespaced_replica_set_scale(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-#### Arguments
+### patch_namespaced_replica_set_scale()
 
-- `pretty`:
+Partially update scale of the specified ReplicaSet
 
-  = NULL
 
-- `dry_run`:
+    api$patch_namespaced_replica_set_scale(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### read_namespaced_replica_set_status()
 
-- `field_manager`:
+Read status of the specified ReplicaSet
 
-  = NULL
 
-- `field_validation`:
+    api$read_namespaced_replica_set_status(name, namespace, pretty = NULL)
 
-  = NULL patchAppsV1NamespacedDaemonSetStatus partially update status of
-  the specified DaemonSet
+### replace_namespaced_replica_set_status()
 
-------------------------------------------------------------------------
+Replace status of the specified ReplicaSet
 
-### Method `patch_namespaced_daemon_set_status()`
 
-#### Usage
+    api$replace_namespaced_replica_set_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-    AppsV1Api$patch_namespaced_daemon_set_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+### patch_namespaced_replica_set_status()
 
-#### Arguments
+Partially update status of the specified ReplicaSet
 
-- `pretty`:
 
-  = NULL
+    api$patch_namespaced_replica_set_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-- `dry_run`:
+### list_namespaced_stateful_set()
 
-  = NULL
+List or watch objects of kind StatefulSet
 
-- `field_manager`:
 
-  = NULL
+    api$list_namespaced_stateful_set(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `field_validation`:
+### create_namespaced_stateful_set()
 
-  = NULL
+Create a StatefulSet
 
-- `force`:
 
-  = NULL
+    api$create_namespaced_stateful_set(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-- `content_type`:
+### delete_collection_namespaced_stateful_set()
 
-  = "application/json-patch+json" listAppsV1NamespacedDeployment list or
-  watch objects of kind Deployment
+Delete collection of StatefulSet
 
-------------------------------------------------------------------------
 
-### Method `list_namespaced_deployment()`
-
-#### Usage
-
-    AppsV1Api$list_namespaced_deployment(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createAppsV1NamespacedDeployment create a Deployment
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_deployment()`
-
-#### Usage
-
-    AppsV1Api$create_namespaced_deployment(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteAppsV1CollectionNamespacedDeployment delete collection of
-  Deployment
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_deployment()`
-
-#### Usage
-
-    AppsV1Api$delete_collection_namespaced_deployment(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_stateful_set(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_stateful_set()
 
-- `pretty`:
+Read the specified StatefulSet
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_stateful_set(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_stateful_set()
 
-- `dry_run`:
+Replace the specified StatefulSet
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_stateful_set(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_stateful_set()
 
-- `grace_period_seconds`:
+Partially update the specified StatefulSet
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_stateful_set(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_stateful_set()
 
-- `limit`:
+Delete a StatefulSet
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_stateful_set(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### read_namespaced_stateful_set_scale()
 
-- `propagation_policy`:
+Read scale of the specified StatefulSet
 
-  = NULL
 
-- `resource_version`:
+    api$read_namespaced_stateful_set_scale(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_stateful_set_scale()
 
-- `resource_version_match`:
+Replace scale of the specified StatefulSet
 
-  = NULL
 
-- `send_initial_events`:
+    api$replace_namespaced_stateful_set_scale(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_stateful_set_scale()
 
-- `timeout_seconds`:
+Partially update scale of the specified StatefulSet
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_stateful_set_scale(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL readAppsV1NamespacedDeployment read the specified Deployment
+### read_namespaced_stateful_set_status()
 
-------------------------------------------------------------------------
+Read status of the specified StatefulSet
 
-### Method `read_namespaced_deployment()`
 
-#### Usage
+    api$read_namespaced_stateful_set_status(name, namespace, pretty = NULL)
 
-    AppsV1Api$read_namespaced_deployment(name, namespace, pretty = NULL)
+### replace_namespaced_stateful_set_status()
 
-#### Arguments
+Replace status of the specified StatefulSet
 
-- `pretty`:
 
-  = NULL replaceAppsV1NamespacedDeployment replace the specified
-  Deployment
+    api$replace_namespaced_stateful_set_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-------------------------------------------------------------------------
+### patch_namespaced_stateful_set_status()
 
-### Method `replace_namespaced_deployment()`
+Partially update status of the specified StatefulSet
 
-#### Usage
 
-    AppsV1Api$replace_namespaced_deployment(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$patch_namespaced_stateful_set_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-#### Arguments
+### list_replica_set_for_all_namespaces()
 
-- `pretty`:
+List or watch objects of kind ReplicaSet
 
-  = NULL
 
-- `dry_run`:
+    api$list_replica_set_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### list_stateful_set_for_all_namespaces()
 
-- `field_manager`:
+List or watch objects of kind StatefulSet
 
-  = NULL
 
-- `field_validation`:
+    api$list_stateful_set_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL patchAppsV1NamespacedDeployment partially update the specified
-  Deployment
+### watch_controller_revision_list_for_all_namespaces()
 
-------------------------------------------------------------------------
+Watch individual changes to a list of ControllerRevision. deprecated:
+use the 'watch' parameter with a list operation instead
 
-### Method `patch_namespaced_deployment()`
 
-#### Usage
+    api$watch_controller_revision_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    AppsV1Api$patch_namespaced_deployment(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+### watch_daemon_set_list_for_all_namespaces()
 
-#### Arguments
+Watch individual changes to a list of DaemonSet. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `pretty`:
 
-  = NULL
+    api$watch_daemon_set_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `dry_run`:
+### watch_deployment_list_for_all_namespaces()
 
-  = NULL
+Watch individual changes to a list of Deployment. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `field_manager`:
 
-  = NULL
+    api$watch_deployment_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `field_validation`:
+### watch_namespaced_controller_revision_list()
 
-  = NULL
+Watch individual changes to a list of ControllerRevision. deprecated:
+use the 'watch' parameter with a list operation instead
 
-- `force`:
 
-  = NULL
+    api$watch_namespaced_controller_revision_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `content_type`:
+### watch_namespaced_controller_revision()
 
-  = "application/json-patch+json" deleteAppsV1NamespacedDeployment
-  delete a Deployment
+Watch changes to an object of kind ControllerRevision. deprecated: use
+the 'watch' parameter with a list operation instead, filtered to a
+single item with the 'fieldSelector' parameter
 
-------------------------------------------------------------------------
 
-### Method `delete_namespaced_deployment()`
+    api$watch_namespaced_controller_revision(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-#### Usage
+### watch_namespaced_daemon_set_list()
 
-    AppsV1Api$delete_namespaced_deployment(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+Watch individual changes to a list of DaemonSet. deprecated: use the
+'watch' parameter with a list operation instead
 
-#### Arguments
 
-- `pretty`:
+    api$watch_namespaced_daemon_set_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_daemon_set()
 
-- `dry_run`:
+Watch changes to an object of kind DaemonSet. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `grace_period_seconds`:
+    api$watch_namespaced_daemon_set(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_deployment_list()
 
-- `orphan_dependents`:
+Watch individual changes to a list of Deployment. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `propagation_policy`:
+    api$watch_namespaced_deployment_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_deployment()
 
-- `body`:
+Watch changes to an object of kind Deployment. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL readAppsV1NamespacedDeploymentScale read scale of the specified
-  Deployment
 
-------------------------------------------------------------------------
+    api$watch_namespaced_deployment(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-### Method `read_namespaced_deployment_scale()`
+### watch_namespaced_replica_set_list()
 
-#### Usage
+Watch individual changes to a list of ReplicaSet. deprecated: use the
+'watch' parameter with a list operation instead
 
-    AppsV1Api$read_namespaced_deployment_scale(name, namespace, pretty = NULL)
 
-#### Arguments
+    api$watch_namespaced_replica_set_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `pretty`:
+### watch_namespaced_replica_set()
 
-  = NULL replaceAppsV1NamespacedDeploymentScale replace scale of the
-  specified Deployment
+Watch changes to an object of kind ReplicaSet. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-------------------------------------------------------------------------
 
-### Method `replace_namespaced_deployment_scale()`
+    api$watch_namespaced_replica_set(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-#### Usage
+### watch_namespaced_stateful_set_list()
 
-    AppsV1Api$replace_namespaced_deployment_scale(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+Watch individual changes to a list of StatefulSet. deprecated: use the
+'watch' parameter with a list operation instead
 
-#### Arguments
 
-- `pretty`:
+    api$watch_namespaced_stateful_set_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_stateful_set()
 
-- `dry_run`:
+Watch changes to an object of kind StatefulSet. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `field_manager`:
+    api$watch_namespaced_stateful_set(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_replica_set_list_for_all_namespaces()
 
-- `field_validation`:
+Watch individual changes to a list of ReplicaSet. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL patchAppsV1NamespacedDeploymentScale partially update scale of
-  the specified Deployment
 
-------------------------------------------------------------------------
+    api$watch_replica_set_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-### Method `patch_namespaced_deployment_scale()`
+### watch_stateful_set_list_for_all_namespaces()
 
-#### Usage
+Watch individual changes to a list of StatefulSet. deprecated: use the
+'watch' parameter with a list operation instead
 
-    AppsV1Api$patch_namespaced_deployment_scale(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
 
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" readAppsV1NamespacedDeploymentStatus
-  read status of the specified Deployment
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_deployment_status()`
-
-#### Usage
-
-    AppsV1Api$read_namespaced_deployment_status(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAppsV1NamespacedDeploymentStatus replace status of the
-  specified Deployment
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_deployment_status()`
-
-#### Usage
-
-    AppsV1Api$replace_namespaced_deployment_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAppsV1NamespacedDeploymentStatus partially update status
-  of the specified Deployment
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_deployment_status()`
-
-#### Usage
-
-    AppsV1Api$patch_namespaced_deployment_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" listAppsV1NamespacedReplicaSet list or
-  watch objects of kind ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_replica_set()`
-
-#### Usage
-
-    AppsV1Api$list_namespaced_replica_set(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createAppsV1NamespacedReplicaSet create a ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_replica_set()`
-
-#### Usage
-
-    AppsV1Api$create_namespaced_replica_set(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteAppsV1CollectionNamespacedReplicaSet delete collection of
-  ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_replica_set()`
-
-#### Usage
-
-    AppsV1Api$delete_collection_namespaced_replica_set(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readAppsV1NamespacedReplicaSet read the specified ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_replica_set()`
-
-#### Usage
-
-    AppsV1Api$read_namespaced_replica_set(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAppsV1NamespacedReplicaSet replace the specified
-  ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_replica_set()`
-
-#### Usage
-
-    AppsV1Api$replace_namespaced_replica_set(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAppsV1NamespacedReplicaSet partially update the specified
-  ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_replica_set()`
-
-#### Usage
-
-    AppsV1Api$patch_namespaced_replica_set(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteAppsV1NamespacedReplicaSet
-  delete a ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_replica_set()`
-
-#### Usage
-
-    AppsV1Api$delete_namespaced_replica_set(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readAppsV1NamespacedReplicaSetScale read scale of the specified
-  ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_replica_set_scale()`
-
-#### Usage
-
-    AppsV1Api$read_namespaced_replica_set_scale(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAppsV1NamespacedReplicaSetScale replace scale of the
-  specified ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_replica_set_scale()`
-
-#### Usage
-
-    AppsV1Api$replace_namespaced_replica_set_scale(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAppsV1NamespacedReplicaSetScale partially update scale of
-  the specified ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_replica_set_scale()`
-
-#### Usage
-
-    AppsV1Api$patch_namespaced_replica_set_scale(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" readAppsV1NamespacedReplicaSetStatus
-  read status of the specified ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_replica_set_status()`
-
-#### Usage
-
-    AppsV1Api$read_namespaced_replica_set_status(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAppsV1NamespacedReplicaSetStatus replace status of the
-  specified ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_replica_set_status()`
-
-#### Usage
-
-    AppsV1Api$replace_namespaced_replica_set_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAppsV1NamespacedReplicaSetStatus partially update status
-  of the specified ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_replica_set_status()`
-
-#### Usage
-
-    AppsV1Api$patch_namespaced_replica_set_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" listAppsV1NamespacedStatefulSet list
-  or watch objects of kind StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_stateful_set()`
-
-#### Usage
-
-    AppsV1Api$list_namespaced_stateful_set(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createAppsV1NamespacedStatefulSet create a StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_stateful_set()`
-
-#### Usage
-
-    AppsV1Api$create_namespaced_stateful_set(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteAppsV1CollectionNamespacedStatefulSet delete collection
-  of StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_stateful_set()`
-
-#### Usage
-
-    AppsV1Api$delete_collection_namespaced_stateful_set(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readAppsV1NamespacedStatefulSet read the specified StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_stateful_set()`
-
-#### Usage
-
-    AppsV1Api$read_namespaced_stateful_set(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAppsV1NamespacedStatefulSet replace the specified
-  StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_stateful_set()`
-
-#### Usage
-
-    AppsV1Api$replace_namespaced_stateful_set(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAppsV1NamespacedStatefulSet partially update the specified
-  StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_stateful_set()`
-
-#### Usage
-
-    AppsV1Api$patch_namespaced_stateful_set(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteAppsV1NamespacedStatefulSet
-  delete a StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_stateful_set()`
-
-#### Usage
-
-    AppsV1Api$delete_namespaced_stateful_set(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readAppsV1NamespacedStatefulSetScale read scale of the
-  specified StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_stateful_set_scale()`
-
-#### Usage
-
-    AppsV1Api$read_namespaced_stateful_set_scale(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAppsV1NamespacedStatefulSetScale replace scale of the
-  specified StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_stateful_set_scale()`
-
-#### Usage
-
-    AppsV1Api$replace_namespaced_stateful_set_scale(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAppsV1NamespacedStatefulSetScale partially update scale of
-  the specified StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_stateful_set_scale()`
-
-#### Usage
-
-    AppsV1Api$patch_namespaced_stateful_set_scale(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" readAppsV1NamespacedStatefulSetStatus
-  read status of the specified StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_stateful_set_status()`
-
-#### Usage
-
-    AppsV1Api$read_namespaced_stateful_set_status(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceAppsV1NamespacedStatefulSetStatus replace status of the
-  specified StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_stateful_set_status()`
-
-#### Usage
-
-    AppsV1Api$replace_namespaced_stateful_set_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchAppsV1NamespacedStatefulSetStatus partially update status
-  of the specified StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_stateful_set_status()`
-
-#### Usage
-
-    AppsV1Api$patch_namespaced_stateful_set_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" listAppsV1ReplicaSetForAllNamespaces
-  list or watch objects of kind ReplicaSet
-
-------------------------------------------------------------------------
-
-### Method `list_replica_set_for_all_namespaces()`
-
-#### Usage
-
-    AppsV1Api$list_replica_set_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listAppsV1StatefulSetForAllNamespaces list or watch objects of
-  kind StatefulSet
-
-------------------------------------------------------------------------
-
-### Method `list_stateful_set_for_all_namespaces()`
-
-#### Usage
-
-    AppsV1Api$list_stateful_set_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1ControllerRevisionListForAllNamespaces watch
-  individual changes to a list of ControllerRevision. deprecated: use
-  the 'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_controller_revision_list_for_all_namespaces()`
-
-#### Usage
-
-    AppsV1Api$watch_controller_revision_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1DaemonSetListForAllNamespaces watch individual
-  changes to a list of DaemonSet. deprecated: use the 'watch' parameter
-  with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_daemon_set_list_for_all_namespaces()`
-
-#### Usage
-
-    AppsV1Api$watch_daemon_set_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1DeploymentListForAllNamespaces watch individual
-  changes to a list of Deployment. deprecated: use the 'watch' parameter
-  with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_deployment_list_for_all_namespaces()`
-
-#### Usage
-
-    AppsV1Api$watch_deployment_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1NamespacedControllerRevisionList watch individual
-  changes to a list of ControllerRevision. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_controller_revision_list()`
-
-#### Usage
-
-    AppsV1Api$watch_namespaced_controller_revision_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1NamespacedControllerRevision watch changes to an
-  object of kind ControllerRevision. deprecated: use the 'watch'
-  parameter with a list operation instead, filtered to a single item
-  with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_controller_revision()`
-
-#### Usage
-
-    AppsV1Api$watch_namespaced_controller_revision(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1NamespacedDaemonSetList watch individual changes to
-  a list of DaemonSet. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_daemon_set_list()`
-
-#### Usage
-
-    AppsV1Api$watch_namespaced_daemon_set_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1NamespacedDaemonSet watch changes to an object of
-  kind DaemonSet. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_daemon_set()`
-
-#### Usage
-
-    AppsV1Api$watch_namespaced_daemon_set(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1NamespacedDeploymentList watch individual changes to
-  a list of Deployment. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_deployment_list()`
-
-#### Usage
-
-    AppsV1Api$watch_namespaced_deployment_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1NamespacedDeployment watch changes to an object of
-  kind Deployment. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_deployment()`
-
-#### Usage
-
-    AppsV1Api$watch_namespaced_deployment(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1NamespacedReplicaSetList watch individual changes to
-  a list of ReplicaSet. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_replica_set_list()`
-
-#### Usage
-
-    AppsV1Api$watch_namespaced_replica_set_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1NamespacedReplicaSet watch changes to an object of
-  kind ReplicaSet. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_replica_set()`
-
-#### Usage
-
-    AppsV1Api$watch_namespaced_replica_set(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1NamespacedStatefulSetList watch individual changes
-  to a list of StatefulSet. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_stateful_set_list()`
-
-#### Usage
-
-    AppsV1Api$watch_namespaced_stateful_set_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1NamespacedStatefulSet watch changes to an object of
-  kind StatefulSet. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_stateful_set()`
-
-#### Usage
-
-    AppsV1Api$watch_namespaced_stateful_set(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1ReplicaSetListForAllNamespaces watch individual
-  changes to a list of ReplicaSet. deprecated: use the 'watch' parameter
-  with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_replica_set_list_for_all_namespaces()`
-
-#### Usage
-
-    AppsV1Api$watch_replica_set_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchAppsV1StatefulSetListForAllNamespaces watch individual
-  changes to a list of StatefulSet. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_stateful_set_list_for_all_namespaces()`
-
-#### Usage
-
-    AppsV1Api$watch_stateful_set_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    AppsV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_stateful_set_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)

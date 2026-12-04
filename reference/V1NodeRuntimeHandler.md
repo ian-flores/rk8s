@@ -1,55 +1,28 @@
 # V1NodeRuntimeHandler
 
-V1NodeRuntimeHandler
-
-V1NodeRuntimeHandler
+NodeRuntimeHandler is a set of runtime handler information.
 
 ## Details
 
-NodeRuntimeHandler is a set of runtime handler information.
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1NodeRuntimeHandler$new()`](#method-V1NodeRuntimeHandler-new)
-
-- [`V1NodeRuntimeHandler$to_list()`](#method-V1NodeRuntimeHandler-to_list)
-
-- [`V1NodeRuntimeHandler$clone()`](#method-V1NodeRuntimeHandler-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NodeRuntimeHandler$new(features = NULL, name = NULL)
+    x <- V1NodeRuntimeHandler$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `features`:
 
-#### Usage
+  [V1NodeRuntimeHandlerFeatures](https://ian-flores.github.io/rk8s/reference/V1NodeRuntimeHandlerFeatures.md).
 
-    V1NodeRuntimeHandler$to_list()
+- `name`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NodeRuntimeHandler$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

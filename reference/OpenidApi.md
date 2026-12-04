@@ -1,66 +1,22 @@
 # OpenidApi
 
-OpenidApi
+Typed client for the `Openid` operations of the Kubernetes API.
 
-OpenidApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Openid\` surface. See generated
-methods for available operations.
+    api <- OpenidApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_service_account_issuer_open_id_keyset()
 
-- [`OpenidApi$new()`](#method-OpenidApi-new)
+Get service account issuer OpenID JSON Web Key Set (contains public
+token verification keys)
 
-- [`OpenidApi$get_service_account_issuer_open_id_keyset()`](#method-OpenidApi-get_service_account_issuer_open_id_keyset)
 
-- [`OpenidApi$clone()`](#method-OpenidApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    OpenidApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getServiceAccountIssuerOpenIDKeyset get service
-  account issuer OpenID JSON Web Key Set (contains public token
-  verification keys)
-
-------------------------------------------------------------------------
-
-### Method `get_service_account_issuer_open_id_keyset()`
-
-#### Usage
-
-    OpenidApi$get_service_account_issuer_open_id_keyset()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    OpenidApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_service_account_issuer_open_id_keyset()

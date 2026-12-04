@@ -1,63 +1,50 @@
 # V1VolumeMount
 
-V1VolumeMount
-
-V1VolumeMount
-
-## Details
-
 VolumeMount describes a mounting of a Volume within a container.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1VolumeMount$new()`](#method-V1VolumeMount-new)
+    V1VolumeMount$new(bind_mount_options = NULL, mount_path = NULL,
+      mount_propagation = NULL, name = NULL, read_only = NULL,
+      recursive_read_only = NULL, sub_path = NULL, sub_path_expr = NULL)
+    x <- V1VolumeMount$from_list(list(...))
+    x$to_list()
 
-- [`V1VolumeMount$to_list()`](#method-V1VolumeMount-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1VolumeMount$clone()`](#method-V1VolumeMount-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `bind_mount_options`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `mount_path`:
 
-#### Usage
+  String. Required.
 
-    V1VolumeMount$new(
-      mount_path = NULL,
-      mount_propagation = NULL,
-      name = NULL,
-      read_only = NULL,
-      recursive_read_only = NULL,
-      sub_path = NULL,
-      sub_path_expr = NULL
-    )
+- `mount_propagation`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `name`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `read_only`:
 
-    V1VolumeMount$to_list()
+  Logical.
 
-------------------------------------------------------------------------
+- `recursive_read_only`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `sub_path`:
 
-#### Usage
+  String.
 
-    V1VolumeMount$clone(deep = FALSE)
+- `sub_path_expr`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

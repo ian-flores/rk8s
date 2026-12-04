@@ -1,55 +1,24 @@
 # V1Capabilities
 
-V1Capabilities
-
-V1Capabilities
-
-## Details
-
 Adds and removes POSIX capabilities from running containers.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1Capabilities$new()`](#method-V1Capabilities-new)
-
-- [`V1Capabilities$to_list()`](#method-V1Capabilities-to_list)
-
-- [`V1Capabilities$clone()`](#method-V1Capabilities-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1Capabilities$new(add = NULL, drop = NULL)
+    x <- V1Capabilities$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `add`:
 
-#### Usage
+  List of strings.
 
-    V1Capabilities$to_list()
+- `drop`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Capabilities$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

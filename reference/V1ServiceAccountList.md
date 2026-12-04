@@ -1,60 +1,35 @@
 # V1ServiceAccountList
 
-V1ServiceAccountList
-
-V1ServiceAccountList
-
-## Details
-
 ServiceAccountList is a list of ServiceAccount objects
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ServiceAccountList$new()`](#method-V1ServiceAccountList-new)
+    V1ServiceAccountList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1ServiceAccountList$from_list(list(...))
+    x$to_list()
 
-- [`V1ServiceAccountList$to_list()`](#method-V1ServiceAccountList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ServiceAccountList$clone()`](#method-V1ServiceAccountList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1ServiceAccount](https://ian-flores.github.io/rk8s/reference/V1ServiceAccount.md).
+  Required.
 
-    V1ServiceAccountList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ServiceAccountList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ServiceAccountList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

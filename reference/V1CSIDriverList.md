@@ -1,60 +1,35 @@
 # V1CSIDriverList
 
-V1CSIDriverList
-
-V1CSIDriverList
-
-## Details
-
 CSIDriverList is a collection of CSIDriver objects.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CSIDriverList$new()`](#method-V1CSIDriverList-new)
+    V1CSIDriverList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1CSIDriverList$from_list(list(...))
+    x$to_list()
 
-- [`V1CSIDriverList$to_list()`](#method-V1CSIDriverList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CSIDriverList$clone()`](#method-V1CSIDriverList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1CSIDriver](https://ian-flores.github.io/rk8s/reference/V1CSIDriver.md).
+  Required.
 
-    V1CSIDriverList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1CSIDriverList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CSIDriverList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

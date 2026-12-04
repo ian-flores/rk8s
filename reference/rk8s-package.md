@@ -34,9 +34,10 @@ rk8s talks to a Kubernetes cluster from R. It has three layers:
   writes an operator project to start from.
 
 - Typed API classes (`CoreV1Api`, ...) and model classes (`V1Pod`, ...)
-  generated from the Kubernetes 1.31 OpenAPI specification, with method
-  names matching the official Python client. Newer API groups are
-  reachable through the verbs and
+  generated from the Kubernetes 1.37 OpenAPI specification, with method
+  names matching the official Python client; see
+  [rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md).
+  API groups they don't cover are reachable through the verbs and
   [DynamicClient](https://ian-flores.github.io/rk8s/reference/DynamicClient.md).
 
 Connection settings come from a kubeconfig

@@ -1,65 +1,51 @@
 # V1RBDVolumeSource
 
-V1RBDVolumeSource
-
-V1RBDVolumeSource
-
-## Details
-
 Represents a Rados Block Device mount that lasts the lifetime of a pod.
 RBD volumes support ownership management and SELinux relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1RBDVolumeSource$new()`](#method-V1RBDVolumeSource-new)
+    V1RBDVolumeSource$new(fs_type = NULL, image = NULL, keyring = NULL,
+      monitors = NULL, pool = NULL, read_only = NULL, secret_ref = NULL,
+      user = NULL)
+    x <- V1RBDVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1RBDVolumeSource$to_list()`](#method-V1RBDVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1RBDVolumeSource$clone()`](#method-V1RBDVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `fs_type`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `image`:
 
-#### Usage
+  String. Required.
 
-    V1RBDVolumeSource$new(
-      fs_type = NULL,
-      image = NULL,
-      keyring = NULL,
-      monitors = NULL,
-      pool = NULL,
-      read_only = NULL,
-      secret_ref = NULL,
-      user = NULL
-    )
+- `keyring`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `monitors`:
 
-Convert to a plain named list (JSON keys).
+  List of strings. Required.
 
-#### Usage
+- `pool`:
 
-    V1RBDVolumeSource$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `read_only`:
 
-### Method `clone()`
+  Logical.
 
-The objects of this class are cloneable with this method.
+- `secret_ref`:
 
-#### Usage
+  [V1LocalObjectReference](https://ian-flores.github.io/rk8s/reference/V1LocalObjectReference.md).
 
-    V1RBDVolumeSource$clone(deep = FALSE)
+- `user`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

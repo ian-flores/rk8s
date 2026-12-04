@@ -1,66 +1,61 @@
 # V1StatefulSetStatus
 
-V1StatefulSetStatus
-
-V1StatefulSetStatus
-
-## Details
-
 StatefulSetStatus represents the current state of a StatefulSet.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1StatefulSetStatus$new()`](#method-V1StatefulSetStatus-new)
+    V1StatefulSetStatus$new(available_replicas = NULL,
+      collision_count = NULL, conditions = NULL, current_replicas = NULL,
+      current_revision = NULL, observed_generation = NULL,
+      ready_replicas = NULL, replicas = NULL, update_revision = NULL,
+      updated_replicas = NULL)
+    x <- V1StatefulSetStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1StatefulSetStatus$to_list()`](#method-V1StatefulSetStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1StatefulSetStatus$clone()`](#method-V1StatefulSetStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `available_replicas`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `collision_count`:
 
-#### Usage
+  Integer.
 
-    V1StatefulSetStatus$new(
-      available_replicas = NULL,
-      collision_count = NULL,
-      conditions = NULL,
-      current_replicas = NULL,
-      current_revision = NULL,
-      observed_generation = NULL,
-      ready_replicas = NULL,
-      replicas = NULL,
-      update_revision = NULL,
-      updated_replicas = NULL
-    )
+- `conditions`:
 
-------------------------------------------------------------------------
+  List of
+  [V1StatefulSetCondition](https://ian-flores.github.io/rk8s/reference/V1StatefulSetCondition.md).
 
-### Method `to_list()`
+- `current_replicas`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `current_revision`:
 
-    V1StatefulSetStatus$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `observed_generation`:
 
-### Method `clone()`
+  Integer.
 
-The objects of this class are cloneable with this method.
+- `ready_replicas`:
 
-#### Usage
+  Integer.
 
-    V1StatefulSetStatus$clone(deep = FALSE)
+- `replicas`:
 
-#### Arguments
+  Integer. Required.
 
-- `deep`:
+- `update_revision`:
 
-  Whether to make a deep clone.
+  String.
+
+- `updated_replicas`:
+
+  Integer.

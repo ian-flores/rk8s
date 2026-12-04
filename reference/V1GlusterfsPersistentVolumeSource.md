@@ -1,61 +1,34 @@
 # V1GlusterfsPersistentVolumeSource
 
-V1GlusterfsPersistentVolumeSource
-
-V1GlusterfsPersistentVolumeSource
-
-## Details
-
 Represents a Glusterfs mount that lasts the lifetime of a pod. Glusterfs
 volumes do not support ownership management or SELinux relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1GlusterfsPersistentVolumeSource$new()`](#method-V1GlusterfsPersistentVolumeSource-new)
+    V1GlusterfsPersistentVolumeSource$new(endpoints = NULL,
+      endpoints_namespace = NULL, path = NULL, read_only = NULL)
+    x <- V1GlusterfsPersistentVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1GlusterfsPersistentVolumeSource$to_list()`](#method-V1GlusterfsPersistentVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1GlusterfsPersistentVolumeSource$clone()`](#method-V1GlusterfsPersistentVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `endpoints`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `endpoints_namespace`:
 
-#### Usage
+  String.
 
-    V1GlusterfsPersistentVolumeSource$new(
-      endpoints = NULL,
-      endpoints_namespace = NULL,
-      path = NULL,
-      read_only = NULL
-    )
+- `path`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `read_only`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1GlusterfsPersistentVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1GlusterfsPersistentVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

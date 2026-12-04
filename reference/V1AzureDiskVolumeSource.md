@@ -1,63 +1,42 @@
 # V1AzureDiskVolumeSource
 
-V1AzureDiskVolumeSource
-
-V1AzureDiskVolumeSource
-
-## Details
-
 AzureDisk represents an Azure Data Disk mount on the host and bind mount
 to the pod.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1AzureDiskVolumeSource$new()`](#method-V1AzureDiskVolumeSource-new)
+    V1AzureDiskVolumeSource$new(caching_mode = NULL, disk_name = NULL,
+      disk_uri = NULL, fs_type = NULL, kind = NULL, read_only = NULL)
+    x <- V1AzureDiskVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1AzureDiskVolumeSource$to_list()`](#method-V1AzureDiskVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1AzureDiskVolumeSource$clone()`](#method-V1AzureDiskVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `caching_mode`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `disk_name`:
 
-#### Usage
+  String. Required.
 
-    V1AzureDiskVolumeSource$new(
-      caching_mode = NULL,
-      disk_name = NULL,
-      disk_uri = NULL,
-      fs_type = NULL,
-      kind = NULL,
-      read_only = NULL
-    )
+- `disk_uri`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `fs_type`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `kind`:
 
-    V1AzureDiskVolumeSource$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `read_only`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1AzureDiskVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

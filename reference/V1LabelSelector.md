@@ -1,57 +1,27 @@
 # V1LabelSelector
 
-V1LabelSelector
-
-V1LabelSelector
-
-## Details
-
 A label selector is a label query over a set of resources. The result of
 matchLabels and matchExpressions are ANDed. An empty label selector
 matches all objects. A null label selector matches no objects.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1LabelSelector$new()`](#method-V1LabelSelector-new)
-
-- [`V1LabelSelector$to_list()`](#method-V1LabelSelector-to_list)
-
-- [`V1LabelSelector$clone()`](#method-V1LabelSelector-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1LabelSelector$new(match_expressions = NULL, match_labels = NULL)
+    x <- V1LabelSelector$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `match_expressions`:
 
-#### Usage
+  List of
+  [V1LabelSelectorRequirement](https://ian-flores.github.io/rk8s/reference/V1LabelSelectorRequirement.md).
 
-    V1LabelSelector$to_list()
+- `match_labels`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LabelSelector$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Named list of strings.

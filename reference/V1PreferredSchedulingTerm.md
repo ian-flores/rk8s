@@ -1,57 +1,27 @@
 # V1PreferredSchedulingTerm
 
-V1PreferredSchedulingTerm
-
-V1PreferredSchedulingTerm
-
-## Details
-
 An empty preferred scheduling term matches all objects with implicit
 weight 0 (i.e. it's a no-op). A null preferred scheduling term matches
 no objects (i.e. is also a no-op).
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1PreferredSchedulingTerm$new()`](#method-V1PreferredSchedulingTerm-new)
-
-- [`V1PreferredSchedulingTerm$to_list()`](#method-V1PreferredSchedulingTerm-to_list)
-
-- [`V1PreferredSchedulingTerm$clone()`](#method-V1PreferredSchedulingTerm-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1PreferredSchedulingTerm$new(preference = NULL, weight = NULL)
+    x <- V1PreferredSchedulingTerm$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `preference`:
 
-#### Usage
+  [V1NodeSelectorTerm](https://ian-flores.github.io/rk8s/reference/V1NodeSelectorTerm.md).
+  Required.
 
-    V1PreferredSchedulingTerm$to_list()
+- `weight`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PreferredSchedulingTerm$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer. Required.

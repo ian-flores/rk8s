@@ -1,60 +1,35 @@
 # V1PriorityClassList
 
-V1PriorityClassList
-
-V1PriorityClassList
-
-## Details
-
 PriorityClassList is a collection of priority classes.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PriorityClassList$new()`](#method-V1PriorityClassList-new)
+    V1PriorityClassList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1PriorityClassList$from_list(list(...))
+    x$to_list()
 
-- [`V1PriorityClassList$to_list()`](#method-V1PriorityClassList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PriorityClassList$clone()`](#method-V1PriorityClassList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1PriorityClass](https://ian-flores.github.io/rk8s/reference/V1PriorityClass.md).
+  Required.
 
-    V1PriorityClassList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1PriorityClassList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PriorityClassList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

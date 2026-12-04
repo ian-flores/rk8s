@@ -1,11 +1,5 @@
 # V2ContainerResourceMetricStatus
 
-V2ContainerResourceMetricStatus
-
-V2ContainerResourceMetricStatus
-
-## Details
-
 ContainerResourceMetricStatus indicates the current value of a resource
 metric known to Kubernetes, as specified in requests and limits,
 describing a single container in each pod in the current scale target
@@ -13,52 +7,29 @@ describing a single container in each pod in the current scale target
 special scaling options on top of those available to normal per-pod
 metrics using the "pods" source.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V2ContainerResourceMetricStatus$new()`](#method-V2ContainerResourceMetricStatus-new)
+    V2ContainerResourceMetricStatus$new(container = NULL, current = NULL,
+      name = NULL)
+    x <- V2ContainerResourceMetricStatus$from_list(list(...))
+    x$to_list()
 
-- [`V2ContainerResourceMetricStatus$to_list()`](#method-V2ContainerResourceMetricStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V2ContainerResourceMetricStatus$clone()`](#method-V2ContainerResourceMetricStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `container`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `current`:
 
-#### Usage
+  [V2MetricValueStatus](https://ian-flores.github.io/rk8s/reference/V2MetricValueStatus.md).
+  Required.
 
-    V2ContainerResourceMetricStatus$new(
-      container = NULL,
-      current = NULL,
-      name = NULL
-    )
+- `name`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V2ContainerResourceMetricStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2ContainerResourceMetricStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

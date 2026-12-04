@@ -1,70 +1,66 @@
 # V1StorageClass
 
-V1StorageClass
-
-V1StorageClass
-
-## Details
-
 StorageClass describes the parameters for a class of storage for which
 PersistentVolumes can be dynamically provisioned.
+
+## Details
 
 StorageClasses are non-namespaced; the name of the storage class
 according to etcd is in ObjectMeta.Name.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1StorageClass$new()`](#method-V1StorageClass-new)
+    V1StorageClass$new(allow_volume_expansion = NULL,
+      allowed_topologies = NULL, api_version = NULL, kind = NULL,
+      metadata = NULL, mount_options = NULL, parameters = NULL,
+      provisioner = NULL, reclaim_policy = NULL, volume_binding_mode = NULL)
+    x <- V1StorageClass$from_list(list(...))
+    x$to_list()
 
-- [`V1StorageClass$to_list()`](#method-V1StorageClass-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1StorageClass$clone()`](#method-V1StorageClass-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `allow_volume_expansion`:
 
-### Method `new()`
+  Logical.
 
-Construct.
+- `allowed_topologies`:
 
-#### Usage
+  List of
+  [V1TopologySelectorTerm](https://ian-flores.github.io/rk8s/reference/V1TopologySelectorTerm.md).
 
-    V1StorageClass$new(
-      allow_volume_expansion = NULL,
-      allowed_topologies = NULL,
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      mount_options = NULL,
-      parameters = NULL,
-      provisioner = NULL,
-      reclaim_policy = NULL,
-      volume_binding_mode = NULL
-    )
+- `api_version`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `kind`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `metadata`:
 
-    V1StorageClass$to_list()
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-------------------------------------------------------------------------
+- `mount_options`:
 
-### Method `clone()`
+  List of strings.
 
-The objects of this class are cloneable with this method.
+- `parameters`:
 
-#### Usage
+  Named list of strings.
 
-    V1StorageClass$clone(deep = FALSE)
+- `provisioner`:
 
-#### Arguments
+  String. Required.
 
-- `deep`:
+- `reclaim_policy`:
 
-  Whether to make a deep clone.
+  String.
+
+- `volume_binding_mode`:
+
+  String.

@@ -1,55 +1,24 @@
 # V1ContainerImage
 
-V1ContainerImage
-
-V1ContainerImage
-
-## Details
-
 Describe a container image
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ContainerImage$new()`](#method-V1ContainerImage-new)
-
-- [`V1ContainerImage$to_list()`](#method-V1ContainerImage-to_list)
-
-- [`V1ContainerImage$clone()`](#method-V1ContainerImage-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ContainerImage$new(names = NULL, size_bytes = NULL)
+    x <- V1ContainerImage$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `names`:
 
-#### Usage
+  List of strings.
 
-    V1ContainerImage$to_list()
+- `size_bytes`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ContainerImage$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

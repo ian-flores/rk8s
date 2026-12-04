@@ -1,55 +1,28 @@
 # V1ConfigMapKeySelector
 
-V1ConfigMapKeySelector
-
-V1ConfigMapKeySelector
-
-## Details
-
 Selects a key from a ConfigMap.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ConfigMapKeySelector$new()`](#method-V1ConfigMapKeySelector-new)
-
-- [`V1ConfigMapKeySelector$to_list()`](#method-V1ConfigMapKeySelector-to_list)
-
-- [`V1ConfigMapKeySelector$clone()`](#method-V1ConfigMapKeySelector-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ConfigMapKeySelector$new(key = NULL, name = NULL, optional = NULL)
+    x <- V1ConfigMapKeySelector$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `key`:
 
-#### Usage
+  String. Required.
 
-    V1ConfigMapKeySelector$to_list()
+- `name`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `clone()`
+- `optional`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ConfigMapKeySelector$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

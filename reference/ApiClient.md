@@ -141,7 +141,13 @@ Perform an HTTP call against the API server.
 
 ### Method `select_path()`
 
-Substitute `{name}` placeholders in a path template.
+Substitute `{name}` placeholders in a path template. Each value is
+percent-encoded as one path segment, and a value that is empty, `"."` or
+`".."`, or contains `"/"`, is an error, so it cannot reach a different
+endpoint. The exceptions are `path` (the path behind a `proxy`
+operation) and `logpath` (a node log file), which may contain `"/"`:
+each of their segments is encoded and checked for `"."` and `".."`, and
+the slashes are kept.
 
 #### Usage
 

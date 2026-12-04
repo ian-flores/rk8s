@@ -1,14 +1,10 @@
 # V1CertificateSigningRequest
 
-V1CertificateSigningRequest
-
-V1CertificateSigningRequest
-
-## Details
-
 CertificateSigningRequest objects provide a mechanism to obtain x509
 certificates by submitting a certificate signing request, and having it
 asynchronously approved and issued.
+
+## Details
 
 Kubelets use this API to obtain: 1. client certificates to authenticate
 to kube-apiserver (with the
@@ -21,54 +17,37 @@ kube-apiserver (with the "kubernetes.io/kube-apiserver-client"
 signerName), or to obtain certificates from custom non-Kubernetes
 signers.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CertificateSigningRequest$new()`](#method-V1CertificateSigningRequest-new)
+    V1CertificateSigningRequest$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V1CertificateSigningRequest$from_list(list(...))
+    x$to_list()
 
-- [`V1CertificateSigningRequest$to_list()`](#method-V1CertificateSigningRequest-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CertificateSigningRequest$clone()`](#method-V1CertificateSigningRequest-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1CertificateSigningRequest$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1CertificateSigningRequestSpec](https://ian-flores.github.io/rk8s/reference/V1CertificateSigningRequestSpec.md).
+  Required.
 
-#### Usage
+- `status`:
 
-    V1CertificateSigningRequest$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CertificateSigningRequest$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1CertificateSigningRequestStatus](https://ian-flores.github.io/rk8s/reference/V1CertificateSigningRequestStatus.md).

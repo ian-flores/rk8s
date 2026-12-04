@@ -1,55 +1,32 @@
 # V1ResourceRequirements
 
-V1ResourceRequirements
-
-V1ResourceRequirements
-
-## Details
-
 ResourceRequirements describes the compute resource requirements.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ResourceRequirements$new()`](#method-V1ResourceRequirements-new)
+    V1ResourceRequirements$new(claims = NULL, limits = NULL,
+      requests = NULL)
+    x <- V1ResourceRequirements$from_list(list(...))
+    x$to_list()
 
-- [`V1ResourceRequirements$to_list()`](#method-V1ResourceRequirements-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ResourceRequirements$clone()`](#method-V1ResourceRequirements-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `claims`:
 
-### Method `new()`
+  List of
+  [V1ResourceClaim](https://ian-flores.github.io/rk8s/reference/V1ResourceClaim.md).
 
-Construct.
+- `limits`:
 
-#### Usage
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-    V1ResourceRequirements$new(claims = NULL, limits = NULL, requests = NULL)
+- `requests`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ResourceRequirements$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ResourceRequirements$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).

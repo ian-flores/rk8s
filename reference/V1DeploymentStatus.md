@@ -1,64 +1,56 @@
 # V1DeploymentStatus
 
-V1DeploymentStatus
-
-V1DeploymentStatus
-
-## Details
-
 DeploymentStatus is the most recently observed status of the Deployment.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1DeploymentStatus$new()`](#method-V1DeploymentStatus-new)
+    V1DeploymentStatus$new(available_replicas = NULL,
+      collision_count = NULL, conditions = NULL, observed_generation = NULL,
+      ready_replicas = NULL, replicas = NULL, terminating_replicas = NULL,
+      unavailable_replicas = NULL, updated_replicas = NULL)
+    x <- V1DeploymentStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1DeploymentStatus$to_list()`](#method-V1DeploymentStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1DeploymentStatus$clone()`](#method-V1DeploymentStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `available_replicas`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `collision_count`:
 
-#### Usage
+  Integer.
 
-    V1DeploymentStatus$new(
-      available_replicas = NULL,
-      collision_count = NULL,
-      conditions = NULL,
-      observed_generation = NULL,
-      ready_replicas = NULL,
-      replicas = NULL,
-      unavailable_replicas = NULL,
-      updated_replicas = NULL
-    )
+- `conditions`:
 
-------------------------------------------------------------------------
+  List of
+  [V1DeploymentCondition](https://ian-flores.github.io/rk8s/reference/V1DeploymentCondition.md).
 
-### Method `to_list()`
+- `observed_generation`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `ready_replicas`:
 
-    V1DeploymentStatus$to_list()
+  Integer.
 
-------------------------------------------------------------------------
+- `replicas`:
 
-### Method `clone()`
+  Integer.
 
-The objects of this class are cloneable with this method.
+- `terminating_replicas`:
 
-#### Usage
+  Integer.
 
-    V1DeploymentStatus$clone(deep = FALSE)
+- `unavailable_replicas`:
 
-#### Arguments
+  Integer.
 
-- `deep`:
+- `updated_replicas`:
 
-  Whether to make a deep clone.
+  Integer.

@@ -1,57 +1,23 @@
 # V1DownwardAPIProjection
 
-V1DownwardAPIProjection
-
-V1DownwardAPIProjection
-
-## Details
-
 Represents downward API info for projecting into a projected volume.
 Note that this is identical to a downwardAPI volume source without the
 default mode.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1DownwardAPIProjection$new()`](#method-V1DownwardAPIProjection-new)
-
-- [`V1DownwardAPIProjection$to_list()`](#method-V1DownwardAPIProjection-to_list)
-
-- [`V1DownwardAPIProjection$clone()`](#method-V1DownwardAPIProjection-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1DownwardAPIProjection$new(items = NULL)
+    x <- V1DownwardAPIProjection$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `items`:
 
-#### Usage
-
-    V1DownwardAPIProjection$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1DownwardAPIProjection$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1DownwardAPIVolumeFile](https://ian-flores.github.io/rk8s/reference/V1DownwardAPIVolumeFile.md).

@@ -1,55 +1,24 @@
 # V1DeploymentStrategy
 
-V1DeploymentStrategy
-
-V1DeploymentStrategy
-
-## Details
-
 DeploymentStrategy describes how to replace existing pods with new ones.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1DeploymentStrategy$new()`](#method-V1DeploymentStrategy-new)
-
-- [`V1DeploymentStrategy$to_list()`](#method-V1DeploymentStrategy-to_list)
-
-- [`V1DeploymentStrategy$clone()`](#method-V1DeploymentStrategy-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1DeploymentStrategy$new(rolling_update = NULL, type = NULL)
+    x <- V1DeploymentStrategy$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `rolling_update`:
 
-#### Usage
+  [V1RollingUpdateDeployment](https://ian-flores.github.io/rk8s/reference/V1RollingUpdateDeployment.md).
 
-    V1DeploymentStrategy$to_list()
+- `type`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1DeploymentStrategy$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

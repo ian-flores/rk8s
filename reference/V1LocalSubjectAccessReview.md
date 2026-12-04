@@ -1,64 +1,41 @@
 # V1LocalSubjectAccessReview
 
-V1LocalSubjectAccessReview
-
-V1LocalSubjectAccessReview
-
-## Details
-
 LocalSubjectAccessReview checks whether or not a user or group can
 perform an action in a given namespace. Having a namespace scoped
 resource makes it much easier to grant namespace scoped policy that
 includes permissions checking.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1LocalSubjectAccessReview$new()`](#method-V1LocalSubjectAccessReview-new)
+    V1LocalSubjectAccessReview$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V1LocalSubjectAccessReview$from_list(list(...))
+    x$to_list()
 
-- [`V1LocalSubjectAccessReview$to_list()`](#method-V1LocalSubjectAccessReview-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1LocalSubjectAccessReview$clone()`](#method-V1LocalSubjectAccessReview-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1LocalSubjectAccessReview$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1SubjectAccessReviewSpec](https://ian-flores.github.io/rk8s/reference/V1SubjectAccessReviewSpec.md).
+  Required.
 
-#### Usage
+- `status`:
 
-    V1LocalSubjectAccessReview$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LocalSubjectAccessReview$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1SubjectAccessReviewStatus](https://ian-flores.github.io/rk8s/reference/V1SubjectAccessReviewStatus.md).

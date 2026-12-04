@@ -1,55 +1,24 @@
 # V1RollingUpdateDaemonSet
 
-V1RollingUpdateDaemonSet
-
-V1RollingUpdateDaemonSet
-
-## Details
-
 Spec to control the desired behavior of daemon set rolling update.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1RollingUpdateDaemonSet$new()`](#method-V1RollingUpdateDaemonSet-new)
-
-- [`V1RollingUpdateDaemonSet$to_list()`](#method-V1RollingUpdateDaemonSet-to_list)
-
-- [`V1RollingUpdateDaemonSet$clone()`](#method-V1RollingUpdateDaemonSet-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1RollingUpdateDaemonSet$new(max_surge = NULL, max_unavailable = NULL)
+    x <- V1RollingUpdateDaemonSet$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `max_surge`:
 
-#### Usage
+  [IntOrString](https://ian-flores.github.io/rk8s/reference/IntOrString.md).
 
-    V1RollingUpdateDaemonSet$to_list()
+- `max_unavailable`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1RollingUpdateDaemonSet$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [IntOrString](https://ian-flores.github.io/rk8s/reference/IntOrString.md).

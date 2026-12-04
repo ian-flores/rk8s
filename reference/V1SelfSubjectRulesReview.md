@@ -1,11 +1,5 @@
 # V1SelfSubjectRulesReview
 
-V1SelfSubjectRulesReview
-
-V1SelfSubjectRulesReview
-
-## Details
-
 SelfSubjectRulesReview enumerates the set of actions the current user
 can perform within a namespace. The returned list of actions may be
 incomplete depending on the server's authorization mode, and any errors
@@ -17,54 +11,37 @@ lifetime/revocation, and correctness concerns. SubjectAccessReview, and
 LocalAccessReview are the correct way to defer authorization decisions
 to the API server.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1SelfSubjectRulesReview$new()`](#method-V1SelfSubjectRulesReview-new)
+    V1SelfSubjectRulesReview$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V1SelfSubjectRulesReview$from_list(list(...))
+    x$to_list()
 
-- [`V1SelfSubjectRulesReview$to_list()`](#method-V1SelfSubjectRulesReview-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1SelfSubjectRulesReview$clone()`](#method-V1SelfSubjectRulesReview-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1SelfSubjectRulesReview$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1SelfSubjectRulesReviewSpec](https://ian-flores.github.io/rk8s/reference/V1SelfSubjectRulesReviewSpec.md).
+  Required.
 
-#### Usage
+- `status`:
 
-    V1SelfSubjectRulesReview$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SelfSubjectRulesReview$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1SubjectRulesReviewStatus](https://ian-flores.github.io/rk8s/reference/V1SubjectRulesReviewStatus.md).

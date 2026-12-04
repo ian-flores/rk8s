@@ -1,66 +1,60 @@
 # V1ScaleIOVolumeSource
 
-V1ScaleIOVolumeSource
-
-V1ScaleIOVolumeSource
-
-## Details
-
 ScaleIOVolumeSource represents a persistent ScaleIO volume
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ScaleIOVolumeSource$new()`](#method-V1ScaleIOVolumeSource-new)
+    V1ScaleIOVolumeSource$new(fs_type = NULL, gateway = NULL,
+      protection_domain = NULL, read_only = NULL, secret_ref = NULL,
+      ssl_enabled = NULL, storage_mode = NULL, storage_pool = NULL,
+      system = NULL, volume_name = NULL)
+    x <- V1ScaleIOVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1ScaleIOVolumeSource$to_list()`](#method-V1ScaleIOVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ScaleIOVolumeSource$clone()`](#method-V1ScaleIOVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `fs_type`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `gateway`:
 
-#### Usage
+  String. Required.
 
-    V1ScaleIOVolumeSource$new(
-      fs_type = NULL,
-      gateway = NULL,
-      protection_domain = NULL,
-      read_only = NULL,
-      secret_ref = NULL,
-      ssl_enabled = NULL,
-      storage_mode = NULL,
-      storage_pool = NULL,
-      system = NULL,
-      volume_name = NULL
-    )
+- `protection_domain`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `read_only`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `secret_ref`:
 
-    V1ScaleIOVolumeSource$to_list()
+  [V1LocalObjectReference](https://ian-flores.github.io/rk8s/reference/V1LocalObjectReference.md).
+  Required.
 
-------------------------------------------------------------------------
+- `ssl_enabled`:
 
-### Method `clone()`
+  Logical.
 
-The objects of this class are cloneable with this method.
+- `storage_mode`:
 
-#### Usage
+  String.
 
-    V1ScaleIOVolumeSource$clone(deep = FALSE)
+- `storage_pool`:
 
-#### Arguments
+  String.
 
-- `deep`:
+- `system`:
 
-  Whether to make a deep clone.
+  String. Required.
+
+- `volume_name`:
+
+  String.

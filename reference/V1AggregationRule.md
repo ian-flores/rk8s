@@ -1,56 +1,22 @@
 # V1AggregationRule
 
-V1AggregationRule
-
-V1AggregationRule
-
-## Details
-
 AggregationRule describes how to locate ClusterRoles to aggregate into
 the ClusterRole
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1AggregationRule$new()`](#method-V1AggregationRule-new)
-
-- [`V1AggregationRule$to_list()`](#method-V1AggregationRule-to_list)
-
-- [`V1AggregationRule$clone()`](#method-V1AggregationRule-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1AggregationRule$new(cluster_role_selectors = NULL)
+    x <- V1AggregationRule$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `cluster_role_selectors`:
 
-#### Usage
-
-    V1AggregationRule$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1AggregationRule$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).

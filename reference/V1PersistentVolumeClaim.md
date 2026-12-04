@@ -1,62 +1,38 @@
 # V1PersistentVolumeClaim
 
-V1PersistentVolumeClaim
-
-V1PersistentVolumeClaim
-
-## Details
-
 PersistentVolumeClaim is a user's request for and claim to a persistent
 volume
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PersistentVolumeClaim$new()`](#method-V1PersistentVolumeClaim-new)
+    V1PersistentVolumeClaim$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V1PersistentVolumeClaim$from_list(list(...))
+    x$to_list()
 
-- [`V1PersistentVolumeClaim$to_list()`](#method-V1PersistentVolumeClaim-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PersistentVolumeClaim$clone()`](#method-V1PersistentVolumeClaim-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1PersistentVolumeClaim$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1PersistentVolumeClaimSpec](https://ian-flores.github.io/rk8s/reference/V1PersistentVolumeClaimSpec.md).
 
-#### Usage
+- `status`:
 
-    V1PersistentVolumeClaim$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PersistentVolumeClaim$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1PersistentVolumeClaimStatus](https://ian-flores.github.io/rk8s/reference/V1PersistentVolumeClaimStatus.md).

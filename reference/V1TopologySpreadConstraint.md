@@ -1,65 +1,52 @@
 # V1TopologySpreadConstraint
 
-V1TopologySpreadConstraint
-
-V1TopologySpreadConstraint
-
-## Details
-
 TopologySpreadConstraint specifies how to spread matching pods among the
 given topology.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1TopologySpreadConstraint$new()`](#method-V1TopologySpreadConstraint-new)
+    V1TopologySpreadConstraint$new(label_selector = NULL,
+      match_label_keys = NULL, max_skew = NULL, min_domains = NULL,
+      node_affinity_policy = NULL, node_taints_policy = NULL,
+      topology_key = NULL, when_unsatisfiable = NULL)
+    x <- V1TopologySpreadConstraint$from_list(list(...))
+    x$to_list()
 
-- [`V1TopologySpreadConstraint$to_list()`](#method-V1TopologySpreadConstraint-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1TopologySpreadConstraint$clone()`](#method-V1TopologySpreadConstraint-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `label_selector`:
 
-### Method `new()`
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-Construct.
+- `match_label_keys`:
 
-#### Usage
+  List of strings.
 
-    V1TopologySpreadConstraint$new(
-      label_selector = NULL,
-      match_label_keys = NULL,
-      max_skew = NULL,
-      min_domains = NULL,
-      node_affinity_policy = NULL,
-      node_taints_policy = NULL,
-      topology_key = NULL,
-      when_unsatisfiable = NULL
-    )
+- `max_skew`:
 
-------------------------------------------------------------------------
+  Integer. Required.
 
-### Method `to_list()`
+- `min_domains`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `node_affinity_policy`:
 
-    V1TopologySpreadConstraint$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `node_taints_policy`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `topology_key`:
 
-#### Usage
+  String. Required.
 
-    V1TopologySpreadConstraint$clone(deep = FALSE)
+- `when_unsatisfiable`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

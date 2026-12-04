@@ -1,60 +1,35 @@
 # V1DaemonSetList
 
-V1DaemonSetList
-
-V1DaemonSetList
-
-## Details
-
 DaemonSetList is a collection of daemon sets.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1DaemonSetList$new()`](#method-V1DaemonSetList-new)
+    V1DaemonSetList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1DaemonSetList$from_list(list(...))
+    x$to_list()
 
-- [`V1DaemonSetList$to_list()`](#method-V1DaemonSetList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1DaemonSetList$clone()`](#method-V1DaemonSetList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1DaemonSet](https://ian-flores.github.io/rk8s/reference/V1DaemonSet.md).
+  Required.
 
-    V1DaemonSetList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1DaemonSetList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1DaemonSetList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

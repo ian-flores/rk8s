@@ -1,55 +1,20 @@
 # V1PodOS
 
-V1PodOS
-
-V1PodOS
-
-## Details
-
 PodOS defines the OS parameters of a pod.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1PodOS$new()`](#method-V1PodOS-new)
-
-- [`V1PodOS$to_list()`](#method-V1PodOS-to_list)
-
-- [`V1PodOS$clone()`](#method-V1PodOS-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1PodOS$new(name = NULL)
+    x <- V1PodOS$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
-
-    V1PodOS$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodOS$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

@@ -1,63 +1,42 @@
 # V1CustomResourceDefinitionNames
 
-V1CustomResourceDefinitionNames
-
-V1CustomResourceDefinitionNames
-
-## Details
-
 CustomResourceDefinitionNames indicates the names to serve this
 CustomResourceDefinition
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CustomResourceDefinitionNames$new()`](#method-V1CustomResourceDefinitionNames-new)
+    V1CustomResourceDefinitionNames$new(categories = NULL, kind = NULL,
+      list_kind = NULL, plural = NULL, short_names = NULL, singular = NULL)
+    x <- V1CustomResourceDefinitionNames$from_list(list(...))
+    x$to_list()
 
-- [`V1CustomResourceDefinitionNames$to_list()`](#method-V1CustomResourceDefinitionNames-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CustomResourceDefinitionNames$clone()`](#method-V1CustomResourceDefinitionNames-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `categories`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String. Required.
 
-    V1CustomResourceDefinitionNames$new(
-      categories = NULL,
-      kind = NULL,
-      list_kind = NULL,
-      plural = NULL,
-      short_names = NULL,
-      singular = NULL
-    )
+- `list_kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `plural`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `short_names`:
 
-    V1CustomResourceDefinitionNames$to_list()
+  List of strings.
 
-------------------------------------------------------------------------
+- `singular`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CustomResourceDefinitionNames$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

@@ -1,56 +1,21 @@
 # V1CustomResourceValidation
 
-V1CustomResourceValidation
-
-V1CustomResourceValidation
-
-## Details
-
 CustomResourceValidation is a list of validation methods for
 CustomResources.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1CustomResourceValidation$new()`](#method-V1CustomResourceValidation-new)
-
-- [`V1CustomResourceValidation$to_list()`](#method-V1CustomResourceValidation-to_list)
-
-- [`V1CustomResourceValidation$clone()`](#method-V1CustomResourceValidation-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1CustomResourceValidation$new(open_apiv3_schema = NULL)
+    x <- V1CustomResourceValidation$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `open_apiv3_schema`:
 
-#### Usage
-
-    V1CustomResourceValidation$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CustomResourceValidation$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1JSONSchemaProps](https://ian-flores.github.io/rk8s/reference/V1JSONSchemaProps.md).

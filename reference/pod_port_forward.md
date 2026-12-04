@@ -1,14 +1,18 @@
 # Forward a pod port to a local TCP listener (kubectl-style)
 
-Stands up a local TCP server bound to `127.0.0.1` in a `callr` child
+Stands up a local TCP listener on the loopback interface (`127.0.0.1`
+only, like kubectl; other hosts cannot connect) in a `callr` child
 process and bridges every accepted connection to a port on a pod. Each
 local connection gets its own port-forward WebSocket, so one failed
 upstream connection (pod restarting, remote port closed, token rejected)
 only drops that local connection: the failure is written to the bridge's
-log (`$log()`) and the bridge keeps accepting. Connections are served
-one at a time. Returns once the listener is up; the bridge lives until
-you call `$close()` (or the bridge object is garbage collected, or R
-exits).
+log (`$log()`) and the bridge keeps accepting. Connections are served at
+the same time (a browser's parallel requests work), and each stays open,
+however long it is idle, until the local client closes it or the pod
+side fails. The listener is a small piece of C code in rk8s, since R
+itself can only listen on every interface. Returns once the listener is
+up; the bridge lives until you call `$close()` (or the bridge object is
+garbage collected, or R exits).
 [`kube_port_forward()`](https://ian-flores.github.io/rk8s/reference/kube_port_forward.md)
 is the same call on a `Kube` session.
 

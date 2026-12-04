@@ -1,59 +1,30 @@
 # V1SecretEnvSource
 
-V1SecretEnvSource
-
-V1SecretEnvSource
-
-## Details
-
 SecretEnvSource selects a Secret to populate the environment variables
 with.
+
+## Details
 
 The contents of the target Secret's Data field will represent the
 key-value pairs as environment variables.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1SecretEnvSource$new()`](#method-V1SecretEnvSource-new)
-
-- [`V1SecretEnvSource$to_list()`](#method-V1SecretEnvSource-to_list)
-
-- [`V1SecretEnvSource$clone()`](#method-V1SecretEnvSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1SecretEnvSource$new(name = NULL, optional = NULL)
+    x <- V1SecretEnvSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String.
 
-    V1SecretEnvSource$to_list()
+- `optional`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SecretEnvSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

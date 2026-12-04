@@ -70,6 +70,8 @@ Condition classes, retries and timeouts.
   : Shorthand for loading config + constructing an ApiClient.
 - [`kube_token()`](https://ian-flores.github.io/rk8s/reference/kube_token.md)
   : A session that authenticates with a ServiceAccount token
+- [`kube_version()`](https://ian-flores.github.io/rk8s/reference/kube_version.md)
+  : Kubernetes versions of the cluster and of rk8s
 - [`Configuration`](https://ian-flores.github.io/rk8s/reference/Configuration.md)
   : Kubernetes client configuration
 - [`ApiClient`](https://ian-flores.github.io/rk8s/reference/ApiClient.md)
@@ -162,8 +164,10 @@ needs `callr`; parallel reconciles (`workers`) need `mirai`.
 
 One R6 class per API group and version, generated from the Kubernetes
 OpenAPI spec. Methods mirror the operation names of the official Python
-client.
+client; `rk8s_api_classes` describes their arguments.
 
+- [`rk8s_api_classes`](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+  : API classes
 - [`AdmissionregistrationApi`](https://ian-flores.github.io/rk8s/reference/AdmissionregistrationApi.md)
   : AdmissionregistrationApi
 - [`AdmissionregistrationV1Api`](https://ian-flores.github.io/rk8s/reference/AdmissionregistrationV1Api.md)
@@ -190,10 +194,6 @@ client.
   : AuthenticationApi
 - [`AuthenticationV1Api`](https://ian-flores.github.io/rk8s/reference/AuthenticationV1Api.md)
   : AuthenticationV1Api
-- [`AuthenticationV1alpha1Api`](https://ian-flores.github.io/rk8s/reference/AuthenticationV1alpha1Api.md)
-  : AuthenticationV1alpha1Api
-- [`AuthenticationV1beta1Api`](https://ian-flores.github.io/rk8s/reference/AuthenticationV1beta1Api.md)
-  : AuthenticationV1beta1Api
 - [`AuthorizationApi`](https://ian-flores.github.io/rk8s/reference/AuthorizationApi.md)
   : AuthorizationApi
 - [`AuthorizationV1Api`](https://ian-flores.github.io/rk8s/reference/AuthorizationV1Api.md)
@@ -212,14 +212,16 @@ client.
   : CertificatesApi
 - [`CertificatesV1Api`](https://ian-flores.github.io/rk8s/reference/CertificatesV1Api.md)
   : CertificatesV1Api
-- [`CertificatesV1alpha1Api`](https://ian-flores.github.io/rk8s/reference/CertificatesV1alpha1Api.md)
-  : CertificatesV1alpha1Api
+- [`CertificatesV1beta1Api`](https://ian-flores.github.io/rk8s/reference/CertificatesV1beta1Api.md)
+  : CertificatesV1beta1Api
 - [`CoordinationApi`](https://ian-flores.github.io/rk8s/reference/CoordinationApi.md)
   : CoordinationApi
 - [`CoordinationV1Api`](https://ian-flores.github.io/rk8s/reference/CoordinationV1Api.md)
   : CoordinationV1Api
-- [`CoordinationV1alpha1Api`](https://ian-flores.github.io/rk8s/reference/CoordinationV1alpha1Api.md)
-  : CoordinationV1alpha1Api
+- [`CoordinationV1alpha2Api`](https://ian-flores.github.io/rk8s/reference/CoordinationV1alpha2Api.md)
+  : CoordinationV1alpha2Api
+- [`CoordinationV1beta1Api`](https://ian-flores.github.io/rk8s/reference/CoordinationV1beta1Api.md)
+  : CoordinationV1beta1Api
 - [`CoreApi`](https://ian-flores.github.io/rk8s/reference/CoreApi.md) :
   CoreApi
 - [`CoreV1Api`](https://ian-flores.github.io/rk8s/reference/CoreV1Api.md)
@@ -236,20 +238,20 @@ client.
   : FlowcontrolApiserverApi
 - [`FlowcontrolApiserverV1Api`](https://ian-flores.github.io/rk8s/reference/FlowcontrolApiserverV1Api.md)
   : FlowcontrolApiserverV1Api
-- [`FlowcontrolApiserverV1beta3Api`](https://ian-flores.github.io/rk8s/reference/FlowcontrolApiserverV1beta3Api.md)
-  : FlowcontrolApiserverV1beta3Api
 - [`InternalApiserverApi`](https://ian-flores.github.io/rk8s/reference/InternalApiserverApi.md)
   : InternalApiserverApi
 - [`InternalApiserverV1alpha1Api`](https://ian-flores.github.io/rk8s/reference/InternalApiserverV1alpha1Api.md)
   : InternalApiserverV1alpha1Api
+- [`LifecycleApi`](https://ian-flores.github.io/rk8s/reference/LifecycleApi.md)
+  : LifecycleApi
+- [`LifecycleV1alpha1Api`](https://ian-flores.github.io/rk8s/reference/LifecycleV1alpha1Api.md)
+  : LifecycleV1alpha1Api
 - [`LogsApi`](https://ian-flores.github.io/rk8s/reference/LogsApi.md) :
   LogsApi
 - [`NetworkingApi`](https://ian-flores.github.io/rk8s/reference/NetworkingApi.md)
   : NetworkingApi
 - [`NetworkingV1Api`](https://ian-flores.github.io/rk8s/reference/NetworkingV1Api.md)
   : NetworkingV1Api
-- [`NetworkingV1beta1Api`](https://ian-flores.github.io/rk8s/reference/NetworkingV1beta1Api.md)
-  : NetworkingV1beta1Api
 - [`NodeApi`](https://ian-flores.github.io/rk8s/reference/NodeApi.md) :
   NodeApi
 - [`NodeV1Api`](https://ian-flores.github.io/rk8s/reference/NodeV1Api.md)
@@ -266,24 +268,32 @@ client.
   : RbacAuthorizationV1Api
 - [`ResourceApi`](https://ian-flores.github.io/rk8s/reference/ResourceApi.md)
   : ResourceApi
+- [`ResourceV1Api`](https://ian-flores.github.io/rk8s/reference/ResourceV1Api.md)
+  : ResourceV1Api
 - [`ResourceV1alpha3Api`](https://ian-flores.github.io/rk8s/reference/ResourceV1alpha3Api.md)
   : ResourceV1alpha3Api
+- [`ResourceV1beta1Api`](https://ian-flores.github.io/rk8s/reference/ResourceV1beta1Api.md)
+  : ResourceV1beta1Api
+- [`ResourceV1beta2Api`](https://ian-flores.github.io/rk8s/reference/ResourceV1beta2Api.md)
+  : ResourceV1beta2Api
 - [`SchedulingApi`](https://ian-flores.github.io/rk8s/reference/SchedulingApi.md)
   : SchedulingApi
 - [`SchedulingV1Api`](https://ian-flores.github.io/rk8s/reference/SchedulingV1Api.md)
   : SchedulingV1Api
+- [`SchedulingV1alpha3Api`](https://ian-flores.github.io/rk8s/reference/SchedulingV1alpha3Api.md)
+  : SchedulingV1alpha3Api
+- [`SchedulingV1beta1Api`](https://ian-flores.github.io/rk8s/reference/SchedulingV1beta1Api.md)
+  : SchedulingV1beta1Api
 - [`StorageApi`](https://ian-flores.github.io/rk8s/reference/StorageApi.md)
   : StorageApi
 - [`StorageV1Api`](https://ian-flores.github.io/rk8s/reference/StorageV1Api.md)
   : StorageV1Api
-- [`StorageV1alpha1Api`](https://ian-flores.github.io/rk8s/reference/StorageV1alpha1Api.md)
-  : StorageV1alpha1Api
-- [`StorageV1beta1Api`](https://ian-flores.github.io/rk8s/reference/StorageV1beta1Api.md)
-  : StorageV1beta1Api
 - [`StoragemigrationApi`](https://ian-flores.github.io/rk8s/reference/StoragemigrationApi.md)
   : StoragemigrationApi
-- [`StoragemigrationV1alpha1Api`](https://ian-flores.github.io/rk8s/reference/StoragemigrationV1alpha1Api.md)
-  : StoragemigrationV1alpha1Api
+- [`StoragemigrationV1Api`](https://ian-flores.github.io/rk8s/reference/StoragemigrationV1Api.md)
+  : StoragemigrationV1Api
+- [`StoragemigrationV1beta1Api`](https://ian-flores.github.io/rk8s/reference/StoragemigrationV1beta1Api.md)
+  : StoragemigrationV1beta1Api
 - [`VersionApi`](https://ian-flores.github.io/rk8s/reference/VersionApi.md)
   : VersionApi
 - [`WellKnownApi`](https://ian-flores.github.io/rk8s/reference/WellKnownApi.md)
@@ -292,8 +302,11 @@ client.
 ## Models
 
 R6 model classes for every Kubernetes object, generated from the OpenAPI
-spec. Each has `$new()`, `$to_list()` and `$from_list()`.
+spec. Each has `$new()`, `$to_list()` and `$from_list()`; `rk8s_models`
+explains how they work.
 
+- [`rk8s_models`](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+  : Model classes
 - [`V1APIGroup`](https://ian-flores.github.io/rk8s/reference/V1APIGroup.md)
   : V1APIGroup
 - [`V1APIGroupList`](https://ian-flores.github.io/rk8s/reference/V1APIGroupList.md)
@@ -320,8 +333,14 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1Affinity
 - [`V1AggregationRule`](https://ian-flores.github.io/rk8s/reference/V1AggregationRule.md)
   : V1AggregationRule
+- [`V1AllocatedDeviceStatus`](https://ian-flores.github.io/rk8s/reference/V1AllocatedDeviceStatus.md)
+  : V1AllocatedDeviceStatus
+- [`V1AllocationResult`](https://ian-flores.github.io/rk8s/reference/V1AllocationResult.md)
+  : V1AllocationResult
 - [`V1AppArmorProfile`](https://ian-flores.github.io/rk8s/reference/V1AppArmorProfile.md)
   : V1AppArmorProfile
+- [`V1ApplyConfiguration`](https://ian-flores.github.io/rk8s/reference/V1ApplyConfiguration.md)
+  : V1ApplyConfiguration
 - [`V1AttachedVolume`](https://ian-flores.github.io/rk8s/reference/V1AttachedVolume.md)
   : V1AttachedVolume
 - [`V1AuditAnnotation`](https://ian-flores.github.io/rk8s/reference/V1AuditAnnotation.md)
@@ -336,6 +355,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1Binding
 - [`V1BoundObjectReference`](https://ian-flores.github.io/rk8s/reference/V1BoundObjectReference.md)
   : V1BoundObjectReference
+- [`V1CELDeviceSelector`](https://ian-flores.github.io/rk8s/reference/V1CELDeviceSelector.md)
+  : V1CELDeviceSelector
 - [`V1CSIDriver`](https://ian-flores.github.io/rk8s/reference/V1CSIDriver.md)
   : V1CSIDriver
 - [`V1CSIDriverList`](https://ian-flores.github.io/rk8s/reference/V1CSIDriverList.md)
@@ -350,6 +371,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1CSINodeList
 - [`V1CSINodeSpec`](https://ian-flores.github.io/rk8s/reference/V1CSINodeSpec.md)
   : V1CSINodeSpec
+- [`V1CSINodeStatus`](https://ian-flores.github.io/rk8s/reference/V1CSINodeStatus.md)
+  : V1CSINodeStatus
 - [`V1CSIPersistentVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1CSIPersistentVolumeSource.md)
   : V1CSIPersistentVolumeSource
 - [`V1CSIStorageCapacity`](https://ian-flores.github.io/rk8s/reference/V1CSIStorageCapacity.md)
@@ -360,6 +383,12 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1CSIVolumeSource
 - [`V1Capabilities`](https://ian-flores.github.io/rk8s/reference/V1Capabilities.md)
   : V1Capabilities
+- [`V1CapacityRequestPolicy`](https://ian-flores.github.io/rk8s/reference/V1CapacityRequestPolicy.md)
+  : V1CapacityRequestPolicy
+- [`V1CapacityRequestPolicyRange`](https://ian-flores.github.io/rk8s/reference/V1CapacityRequestPolicyRange.md)
+  : V1CapacityRequestPolicyRange
+- [`V1CapacityRequirements`](https://ian-flores.github.io/rk8s/reference/V1CapacityRequirements.md)
+  : V1CapacityRequirements
 - [`V1CephFSPersistentVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1CephFSPersistentVolumeSource.md)
   : V1CephFSPersistentVolumeSource
 - [`V1CephFSVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1CephFSVolumeSource.md)
@@ -388,8 +417,14 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1ClusterRoleBindingList
 - [`V1ClusterRoleList`](https://ian-flores.github.io/rk8s/reference/V1ClusterRoleList.md)
   : V1ClusterRoleList
+- [`V1ClusterTrustBundle`](https://ian-flores.github.io/rk8s/reference/V1ClusterTrustBundle.md)
+  : V1ClusterTrustBundle
+- [`V1ClusterTrustBundleList`](https://ian-flores.github.io/rk8s/reference/V1ClusterTrustBundleList.md)
+  : V1ClusterTrustBundleList
 - [`V1ClusterTrustBundleProjection`](https://ian-flores.github.io/rk8s/reference/V1ClusterTrustBundleProjection.md)
   : V1ClusterTrustBundleProjection
+- [`V1ClusterTrustBundleSpec`](https://ian-flores.github.io/rk8s/reference/V1ClusterTrustBundleSpec.md)
+  : V1ClusterTrustBundleSpec
 - [`V1ComponentCondition`](https://ian-flores.github.io/rk8s/reference/V1ComponentCondition.md)
   : V1ComponentCondition
 - [`V1ComponentStatus`](https://ian-flores.github.io/rk8s/reference/V1ComponentStatus.md)
@@ -414,12 +449,18 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1ConfigMapVolumeSource
 - [`V1Container`](https://ian-flores.github.io/rk8s/reference/V1Container.md)
   : V1Container
+- [`V1ContainerExtendedResourceRequest`](https://ian-flores.github.io/rk8s/reference/V1ContainerExtendedResourceRequest.md)
+  : V1ContainerExtendedResourceRequest
 - [`V1ContainerImage`](https://ian-flores.github.io/rk8s/reference/V1ContainerImage.md)
   : V1ContainerImage
 - [`V1ContainerPort`](https://ian-flores.github.io/rk8s/reference/V1ContainerPort.md)
   : V1ContainerPort
 - [`V1ContainerResizePolicy`](https://ian-flores.github.io/rk8s/reference/V1ContainerResizePolicy.md)
   : V1ContainerResizePolicy
+- [`V1ContainerRestartRule`](https://ian-flores.github.io/rk8s/reference/V1ContainerRestartRule.md)
+  : V1ContainerRestartRule
+- [`V1ContainerRestartRuleOnExitCodes`](https://ian-flores.github.io/rk8s/reference/V1ContainerRestartRuleOnExitCodes.md)
+  : V1ContainerRestartRuleOnExitCodes
 - [`V1ContainerState`](https://ian-flores.github.io/rk8s/reference/V1ContainerState.md)
   : V1ContainerState
 - [`V1ContainerStateRunning`](https://ian-flores.github.io/rk8s/reference/V1ContainerStateRunning.md)
@@ -436,6 +477,10 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1ControllerRevision
 - [`V1ControllerRevisionList`](https://ian-flores.github.io/rk8s/reference/V1ControllerRevisionList.md)
   : V1ControllerRevisionList
+- [`V1Counter`](https://ian-flores.github.io/rk8s/reference/V1Counter.md)
+  : V1Counter
+- [`V1CounterSet`](https://ian-flores.github.io/rk8s/reference/V1CounterSet.md)
+  : V1CounterSet
 - [`V1CronJob`](https://ian-flores.github.io/rk8s/reference/V1CronJob.md)
   : V1CronJob
 - [`V1CronJobList`](https://ian-flores.github.io/rk8s/reference/V1CronJobList.md)
@@ -500,6 +545,56 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1DeploymentStatus
 - [`V1DeploymentStrategy`](https://ian-flores.github.io/rk8s/reference/V1DeploymentStrategy.md)
   : V1DeploymentStrategy
+- [`V1Device`](https://ian-flores.github.io/rk8s/reference/V1Device.md)
+  : V1Device
+- [`V1DeviceAllocationConfiguration`](https://ian-flores.github.io/rk8s/reference/V1DeviceAllocationConfiguration.md)
+  : V1DeviceAllocationConfiguration
+- [`V1DeviceAllocationResult`](https://ian-flores.github.io/rk8s/reference/V1DeviceAllocationResult.md)
+  : V1DeviceAllocationResult
+- [`V1DeviceAttribute`](https://ian-flores.github.io/rk8s/reference/V1DeviceAttribute.md)
+  : V1DeviceAttribute
+- [`V1DeviceCapacity`](https://ian-flores.github.io/rk8s/reference/V1DeviceCapacity.md)
+  : V1DeviceCapacity
+- [`V1DeviceClaim`](https://ian-flores.github.io/rk8s/reference/V1DeviceClaim.md)
+  : V1DeviceClaim
+- [`V1DeviceClaimConfiguration`](https://ian-flores.github.io/rk8s/reference/V1DeviceClaimConfiguration.md)
+  : V1DeviceClaimConfiguration
+- [`V1DeviceClass`](https://ian-flores.github.io/rk8s/reference/V1DeviceClass.md)
+  : V1DeviceClass
+- [`V1DeviceClassConfiguration`](https://ian-flores.github.io/rk8s/reference/V1DeviceClassConfiguration.md)
+  : V1DeviceClassConfiguration
+- [`V1DeviceClassList`](https://ian-flores.github.io/rk8s/reference/V1DeviceClassList.md)
+  : V1DeviceClassList
+- [`V1DeviceClassSpec`](https://ian-flores.github.io/rk8s/reference/V1DeviceClassSpec.md)
+  : V1DeviceClassSpec
+- [`V1DeviceConstraint`](https://ian-flores.github.io/rk8s/reference/V1DeviceConstraint.md)
+  : V1DeviceConstraint
+- [`V1DeviceCounterConsumption`](https://ian-flores.github.io/rk8s/reference/V1DeviceCounterConsumption.md)
+  : V1DeviceCounterConsumption
+- [`V1DeviceDerivedAttribute`](https://ian-flores.github.io/rk8s/reference/V1DeviceDerivedAttribute.md)
+  : V1DeviceDerivedAttribute
+- [`V1DeviceRequest`](https://ian-flores.github.io/rk8s/reference/V1DeviceRequest.md)
+  : V1DeviceRequest
+- [`V1DeviceRequestAllocationResult`](https://ian-flores.github.io/rk8s/reference/V1DeviceRequestAllocationResult.md)
+  : V1DeviceRequestAllocationResult
+- [`V1DeviceSelector`](https://ian-flores.github.io/rk8s/reference/V1DeviceSelector.md)
+  : V1DeviceSelector
+- [`V1DeviceSubRequest`](https://ian-flores.github.io/rk8s/reference/V1DeviceSubRequest.md)
+  : V1DeviceSubRequest
+- [`V1DeviceTaint`](https://ian-flores.github.io/rk8s/reference/V1DeviceTaint.md)
+  : V1DeviceTaint
+- [`V1DeviceTaintRule`](https://ian-flores.github.io/rk8s/reference/V1DeviceTaintRule.md)
+  : V1DeviceTaintRule
+- [`V1DeviceTaintRuleList`](https://ian-flores.github.io/rk8s/reference/V1DeviceTaintRuleList.md)
+  : V1DeviceTaintRuleList
+- [`V1DeviceTaintRuleSpec`](https://ian-flores.github.io/rk8s/reference/V1DeviceTaintRuleSpec.md)
+  : V1DeviceTaintRuleSpec
+- [`V1DeviceTaintRuleStatus`](https://ian-flores.github.io/rk8s/reference/V1DeviceTaintRuleStatus.md)
+  : V1DeviceTaintRuleStatus
+- [`V1DeviceTaintSelector`](https://ian-flores.github.io/rk8s/reference/V1DeviceTaintSelector.md)
+  : V1DeviceTaintSelector
+- [`V1DeviceToleration`](https://ian-flores.github.io/rk8s/reference/V1DeviceToleration.md)
+  : V1DeviceToleration
 - [`V1DownwardAPIProjection`](https://ian-flores.github.io/rk8s/reference/V1DownwardAPIProjection.md)
   : V1DownwardAPIProjection
 - [`V1DownwardAPIVolumeFile`](https://ian-flores.github.io/rk8s/reference/V1DownwardAPIVolumeFile.md)
@@ -540,6 +635,10 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1EventSource
 - [`V1Eviction`](https://ian-flores.github.io/rk8s/reference/V1Eviction.md)
   : V1Eviction
+- [`V1EvictionResponder`](https://ian-flores.github.io/rk8s/reference/V1EvictionResponder.md)
+  : V1EvictionResponder
+- [`V1ExactDeviceRequest`](https://ian-flores.github.io/rk8s/reference/V1ExactDeviceRequest.md)
+  : V1ExactDeviceRequest
 - [`V1ExecAction`](https://ian-flores.github.io/rk8s/reference/V1ExecAction.md)
   : V1ExecAction
 - [`V1ExemptPriorityLevelConfiguration`](https://ian-flores.github.io/rk8s/reference/V1ExemptPriorityLevelConfiguration.md)
@@ -556,6 +655,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1FieldSelectorRequirement
 - [`V1FieldsV1`](https://ian-flores.github.io/rk8s/reference/V1FieldsV1.md)
   : V1FieldsV1
+- [`V1FileKeySelector`](https://ian-flores.github.io/rk8s/reference/V1FileKeySelector.md)
+  : V1FileKeySelector
 - [`V1FlexPersistentVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1FlexPersistentVolumeSource.md)
   : V1FlexPersistentVolumeSource
 - [`V1FlexVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1FlexVolumeSource.md)
@@ -574,6 +675,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1FlowSchemaSpec
 - [`V1FlowSchemaStatus`](https://ian-flores.github.io/rk8s/reference/V1FlowSchemaStatus.md)
   : V1FlowSchemaStatus
+- [`V1ForNode`](https://ian-flores.github.io/rk8s/reference/V1ForNode.md)
+  : V1ForNode
 - [`V1ForZone`](https://ian-flores.github.io/rk8s/reference/V1ForZone.md)
   : V1ForZone
 - [`V1GCEPersistentDiskVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1GCEPersistentDiskVolumeSource.md)
@@ -586,6 +689,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1GlusterfsPersistentVolumeSource
 - [`V1GlusterfsVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1GlusterfsVolumeSource.md)
   : V1GlusterfsVolumeSource
+- [`V1GroupResource`](https://ian-flores.github.io/rk8s/reference/V1GroupResource.md)
+  : V1GroupResource
 - [`V1GroupSubject`](https://ian-flores.github.io/rk8s/reference/V1GroupSubject.md)
   : V1GroupSubject
 - [`V1GroupVersionForDiscovery`](https://ian-flores.github.io/rk8s/reference/V1GroupVersionForDiscovery.md)
@@ -612,6 +717,12 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1HostIP
 - [`V1HostPathVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1HostPathVolumeSource.md)
   : V1HostPathVolumeSource
+- [`V1IPAddress`](https://ian-flores.github.io/rk8s/reference/V1IPAddress.md)
+  : V1IPAddress
+- [`V1IPAddressList`](https://ian-flores.github.io/rk8s/reference/V1IPAddressList.md)
+  : V1IPAddressList
+- [`V1IPAddressSpec`](https://ian-flores.github.io/rk8s/reference/V1IPAddressSpec.md)
+  : V1IPAddressSpec
 - [`V1IPBlock`](https://ian-flores.github.io/rk8s/reference/V1IPBlock.md)
   : V1IPBlock
 - [`V1ISCSIPersistentVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1ISCSIPersistentVolumeSource.md)
@@ -620,6 +731,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1ISCSIVolumeSource
 - [`V1ImageVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1ImageVolumeSource.md)
   : V1ImageVolumeSource
+- [`V1ImageVolumeStatus`](https://ian-flores.github.io/rk8s/reference/V1ImageVolumeStatus.md)
+  : V1ImageVolumeStatus
 - [`V1Ingress`](https://ian-flores.github.io/rk8s/reference/V1Ingress.md)
   : V1Ingress
 - [`V1IngressBackend`](https://ian-flores.github.io/rk8s/reference/V1IngressBackend.md)
@@ -652,6 +765,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1IngressTLS
 - [`V1JSON`](https://ian-flores.github.io/rk8s/reference/V1JSON.md) :
   V1JSON
+- [`V1JSONPatch`](https://ian-flores.github.io/rk8s/reference/V1JSONPatch.md)
+  : V1JSONPatch
 - [`V1JSONSchemaProps`](https://ian-flores.github.io/rk8s/reference/V1JSONSchemaProps.md)
   : V1JSONSchemaProps
 - [`V1JSONSchemaPropsOrArray`](https://ian-flores.github.io/rk8s/reference/V1JSONSchemaPropsOrArray.md)
@@ -666,6 +781,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1JobCondition
 - [`V1JobList`](https://ian-flores.github.io/rk8s/reference/V1JobList.md)
   : V1JobList
+- [`V1JobSchedulingConfiguration`](https://ian-flores.github.io/rk8s/reference/V1JobSchedulingConfiguration.md)
+  : V1JobSchedulingConfiguration
 - [`V1JobSpec`](https://ian-flores.github.io/rk8s/reference/V1JobSpec.md)
   : V1JobSpec
 - [`V1JobStatus`](https://ian-flores.github.io/rk8s/reference/V1JobStatus.md)
@@ -726,12 +843,26 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1MicroTime
 - [`V1ModifyVolumeStatus`](https://ian-flores.github.io/rk8s/reference/V1ModifyVolumeStatus.md)
   : V1ModifyVolumeStatus
+- [`V1MutatingAdmissionPolicy`](https://ian-flores.github.io/rk8s/reference/V1MutatingAdmissionPolicy.md)
+  : V1MutatingAdmissionPolicy
+- [`V1MutatingAdmissionPolicyBinding`](https://ian-flores.github.io/rk8s/reference/V1MutatingAdmissionPolicyBinding.md)
+  : V1MutatingAdmissionPolicyBinding
+- [`V1MutatingAdmissionPolicyBindingList`](https://ian-flores.github.io/rk8s/reference/V1MutatingAdmissionPolicyBindingList.md)
+  : V1MutatingAdmissionPolicyBindingList
+- [`V1MutatingAdmissionPolicyBindingSpec`](https://ian-flores.github.io/rk8s/reference/V1MutatingAdmissionPolicyBindingSpec.md)
+  : V1MutatingAdmissionPolicyBindingSpec
+- [`V1MutatingAdmissionPolicyList`](https://ian-flores.github.io/rk8s/reference/V1MutatingAdmissionPolicyList.md)
+  : V1MutatingAdmissionPolicyList
+- [`V1MutatingAdmissionPolicySpec`](https://ian-flores.github.io/rk8s/reference/V1MutatingAdmissionPolicySpec.md)
+  : V1MutatingAdmissionPolicySpec
 - [`V1MutatingWebhook`](https://ian-flores.github.io/rk8s/reference/V1MutatingWebhook.md)
   : V1MutatingWebhook
 - [`V1MutatingWebhookConfiguration`](https://ian-flores.github.io/rk8s/reference/V1MutatingWebhookConfiguration.md)
   : V1MutatingWebhookConfiguration
 - [`V1MutatingWebhookConfigurationList`](https://ian-flores.github.io/rk8s/reference/V1MutatingWebhookConfigurationList.md)
   : V1MutatingWebhookConfigurationList
+- [`V1Mutation`](https://ian-flores.github.io/rk8s/reference/V1Mutation.md)
+  : V1Mutation
 - [`V1NFSVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1NFSVolumeSource.md)
   : V1NFSVolumeSource
 - [`V1NamedRuleWithOperations`](https://ian-flores.github.io/rk8s/reference/V1NamedRuleWithOperations.md)
@@ -746,6 +877,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1NamespaceSpec
 - [`V1NamespaceStatus`](https://ian-flores.github.io/rk8s/reference/V1NamespaceStatus.md)
   : V1NamespaceStatus
+- [`V1NetworkDeviceData`](https://ian-flores.github.io/rk8s/reference/V1NetworkDeviceData.md)
+  : V1NetworkDeviceData
 - [`V1NetworkPolicy`](https://ian-flores.github.io/rk8s/reference/V1NetworkPolicy.md)
   : V1NetworkPolicy
 - [`V1NetworkPolicyEgressRule`](https://ian-flores.github.io/rk8s/reference/V1NetworkPolicyEgressRule.md)
@@ -766,6 +899,18 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1NodeAddress
 - [`V1NodeAffinity`](https://ian-flores.github.io/rk8s/reference/V1NodeAffinity.md)
   : V1NodeAffinity
+- [`V1NodeAllocatableMappedResources`](https://ian-flores.github.io/rk8s/reference/V1NodeAllocatableMappedResources.md)
+  : V1NodeAllocatableMappedResources
+- [`V1NodeAllocatableMapping`](https://ian-flores.github.io/rk8s/reference/V1NodeAllocatableMapping.md)
+  : V1NodeAllocatableMapping
+- [`V1NodeAllocatableOverhead`](https://ian-flores.github.io/rk8s/reference/V1NodeAllocatableOverhead.md)
+  : V1NodeAllocatableOverhead
+- [`V1NodeAllocatableOverheadResources`](https://ian-flores.github.io/rk8s/reference/V1NodeAllocatableOverheadResources.md)
+  : V1NodeAllocatableOverheadResources
+- [`V1NodeAllocatableResource`](https://ian-flores.github.io/rk8s/reference/V1NodeAllocatableResource.md)
+  : V1NodeAllocatableResource
+- [`V1NodeAllocatableResourceClaimStatus`](https://ian-flores.github.io/rk8s/reference/V1NodeAllocatableResourceClaimStatus.md)
+  : V1NodeAllocatableResourceClaimStatus
 - [`V1NodeCondition`](https://ian-flores.github.io/rk8s/reference/V1NodeCondition.md)
   : V1NodeCondition
 - [`V1NodeConfigSource`](https://ian-flores.github.io/rk8s/reference/V1NodeConfigSource.md)
@@ -778,6 +923,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1NodeFeatures
 - [`V1NodeList`](https://ian-flores.github.io/rk8s/reference/V1NodeList.md)
   : V1NodeList
+- [`V1NodePodPreemptionPolicy`](https://ian-flores.github.io/rk8s/reference/V1NodePodPreemptionPolicy.md)
+  : V1NodePodPreemptionPolicy
 - [`V1NodeRuntimeHandler`](https://ian-flores.github.io/rk8s/reference/V1NodeRuntimeHandler.md)
   : V1NodeRuntimeHandler
 - [`V1NodeRuntimeHandlerFeatures`](https://ian-flores.github.io/rk8s/reference/V1NodeRuntimeHandlerFeatures.md)
@@ -792,6 +939,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1NodeSpec
 - [`V1NodeStatus`](https://ian-flores.github.io/rk8s/reference/V1NodeStatus.md)
   : V1NodeStatus
+- [`V1NodeSwapStatus`](https://ian-flores.github.io/rk8s/reference/V1NodeSwapStatus.md)
+  : V1NodeSwapStatus
 - [`V1NodeSystemInfo`](https://ian-flores.github.io/rk8s/reference/V1NodeSystemInfo.md)
   : V1NodeSystemInfo
 - [`V1NonResourceAttributes`](https://ian-flores.github.io/rk8s/reference/V1NonResourceAttributes.md)
@@ -806,6 +955,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1ObjectMeta
 - [`V1ObjectReference`](https://ian-flores.github.io/rk8s/reference/V1ObjectReference.md)
   : V1ObjectReference
+- [`V1OpaqueDeviceConfiguration`](https://ian-flores.github.io/rk8s/reference/V1OpaqueDeviceConfiguration.md)
+  : V1OpaqueDeviceConfiguration
 - [`V1Overhead`](https://ian-flores.github.io/rk8s/reference/V1Overhead.md)
   : V1Overhead
 - [`V1OwnerReference`](https://ian-flores.github.io/rk8s/reference/V1OwnerReference.md)
@@ -814,6 +965,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1ParamKind
 - [`V1ParamRef`](https://ian-flores.github.io/rk8s/reference/V1ParamRef.md)
   : V1ParamRef
+- [`V1ParentReference`](https://ian-flores.github.io/rk8s/reference/V1ParentReference.md)
+  : V1ParentReference
 - [`V1Patch`](https://ian-flores.github.io/rk8s/reference/V1Patch.md) :
   V1Patch
 - [`V1PersistentVolume`](https://ian-flores.github.io/rk8s/reference/V1PersistentVolume.md)
@@ -848,6 +1001,16 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1PodAffinityTerm
 - [`V1PodAntiAffinity`](https://ian-flores.github.io/rk8s/reference/V1PodAntiAffinity.md)
   : V1PodAntiAffinity
+- [`V1PodCertificateProjection`](https://ian-flores.github.io/rk8s/reference/V1PodCertificateProjection.md)
+  : V1PodCertificateProjection
+- [`V1PodCertificateRequest`](https://ian-flores.github.io/rk8s/reference/V1PodCertificateRequest.md)
+  : V1PodCertificateRequest
+- [`V1PodCertificateRequestList`](https://ian-flores.github.io/rk8s/reference/V1PodCertificateRequestList.md)
+  : V1PodCertificateRequestList
+- [`V1PodCertificateRequestSpec`](https://ian-flores.github.io/rk8s/reference/V1PodCertificateRequestSpec.md)
+  : V1PodCertificateRequestSpec
+- [`V1PodCertificateRequestStatus`](https://ian-flores.github.io/rk8s/reference/V1PodCertificateRequestStatus.md)
+  : V1PodCertificateRequestStatus
 - [`V1PodCondition`](https://ian-flores.github.io/rk8s/reference/V1PodCondition.md)
   : V1PodCondition
 - [`V1PodDNSConfig`](https://ian-flores.github.io/rk8s/reference/V1PodDNSConfig.md)
@@ -862,6 +1025,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1PodDisruptionBudgetSpec
 - [`V1PodDisruptionBudgetStatus`](https://ian-flores.github.io/rk8s/reference/V1PodDisruptionBudgetStatus.md)
   : V1PodDisruptionBudgetStatus
+- [`V1PodExtendedResourceClaimStatus`](https://ian-flores.github.io/rk8s/reference/V1PodExtendedResourceClaimStatus.md)
+  : V1PodExtendedResourceClaimStatus
 - [`V1PodFailurePolicy`](https://ian-flores.github.io/rk8s/reference/V1PodFailurePolicy.md)
   : V1PodFailurePolicy
 - [`V1PodFailurePolicyOnExitCodesRequirement`](https://ian-flores.github.io/rk8s/reference/V1PodFailurePolicyOnExitCodesRequirement.md)
@@ -884,6 +1049,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1PodResourceClaimStatus
 - [`V1PodSchedulingGate`](https://ian-flores.github.io/rk8s/reference/V1PodSchedulingGate.md)
   : V1PodSchedulingGate
+- [`V1PodSchedulingGroup`](https://ian-flores.github.io/rk8s/reference/V1PodSchedulingGroup.md)
+  : V1PodSchedulingGroup
 - [`V1PodSecurityContext`](https://ian-flores.github.io/rk8s/reference/V1PodSecurityContext.md)
   : V1PodSecurityContext
 - [`V1PodSpec`](https://ian-flores.github.io/rk8s/reference/V1PodSpec.md)
@@ -896,6 +1063,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1PodTemplateList
 - [`V1PodTemplateSpec`](https://ian-flores.github.io/rk8s/reference/V1PodTemplateSpec.md)
   : V1PodTemplateSpec
+- [`V1PodVolumeHealth`](https://ian-flores.github.io/rk8s/reference/V1PodVolumeHealth.md)
+  : V1PodVolumeHealth
 - [`V1PolicyRule`](https://ian-flores.github.io/rk8s/reference/V1PolicyRule.md)
   : V1PolicyRule
 - [`V1PolicyRulesWithSubjects`](https://ian-flores.github.io/rk8s/reference/V1PolicyRulesWithSubjects.md)
@@ -960,12 +1129,28 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1ResourceAttributes
 - [`V1ResourceClaim`](https://ian-flores.github.io/rk8s/reference/V1ResourceClaim.md)
   : V1ResourceClaim
+- [`V1ResourceClaimConsumerReference`](https://ian-flores.github.io/rk8s/reference/V1ResourceClaimConsumerReference.md)
+  : V1ResourceClaimConsumerReference
+- [`V1ResourceClaimList`](https://ian-flores.github.io/rk8s/reference/V1ResourceClaimList.md)
+  : V1ResourceClaimList
+- [`V1ResourceClaimSpec`](https://ian-flores.github.io/rk8s/reference/V1ResourceClaimSpec.md)
+  : V1ResourceClaimSpec
+- [`V1ResourceClaimStatus`](https://ian-flores.github.io/rk8s/reference/V1ResourceClaimStatus.md)
+  : V1ResourceClaimStatus
+- [`V1ResourceClaimTemplate`](https://ian-flores.github.io/rk8s/reference/V1ResourceClaimTemplate.md)
+  : V1ResourceClaimTemplate
+- [`V1ResourceClaimTemplateList`](https://ian-flores.github.io/rk8s/reference/V1ResourceClaimTemplateList.md)
+  : V1ResourceClaimTemplateList
+- [`V1ResourceClaimTemplateSpec`](https://ian-flores.github.io/rk8s/reference/V1ResourceClaimTemplateSpec.md)
+  : V1ResourceClaimTemplateSpec
 - [`V1ResourceFieldSelector`](https://ian-flores.github.io/rk8s/reference/V1ResourceFieldSelector.md)
   : V1ResourceFieldSelector
 - [`V1ResourceHealth`](https://ian-flores.github.io/rk8s/reference/V1ResourceHealth.md)
   : V1ResourceHealth
 - [`V1ResourcePolicyRule`](https://ian-flores.github.io/rk8s/reference/V1ResourcePolicyRule.md)
   : V1ResourcePolicyRule
+- [`V1ResourcePool`](https://ian-flores.github.io/rk8s/reference/V1ResourcePool.md)
+  : V1ResourcePool
 - [`V1ResourceQuota`](https://ian-flores.github.io/rk8s/reference/V1ResourceQuota.md)
   : V1ResourceQuota
 - [`V1ResourceQuotaList`](https://ian-flores.github.io/rk8s/reference/V1ResourceQuotaList.md)
@@ -978,6 +1163,12 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1ResourceRequirements
 - [`V1ResourceRule`](https://ian-flores.github.io/rk8s/reference/V1ResourceRule.md)
   : V1ResourceRule
+- [`V1ResourceSlice`](https://ian-flores.github.io/rk8s/reference/V1ResourceSlice.md)
+  : V1ResourceSlice
+- [`V1ResourceSliceList`](https://ian-flores.github.io/rk8s/reference/V1ResourceSliceList.md)
+  : V1ResourceSliceList
+- [`V1ResourceSliceSpec`](https://ian-flores.github.io/rk8s/reference/V1ResourceSliceSpec.md)
+  : V1ResourceSliceSpec
 - [`V1ResourceStatus`](https://ian-flores.github.io/rk8s/reference/V1ResourceStatus.md)
   : V1ResourceStatus
 - [`V1Role`](https://ian-flores.github.io/rk8s/reference/V1Role.md) :
@@ -1066,6 +1257,14 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1ServiceAccountTokenProjection
 - [`V1ServiceBackendPort`](https://ian-flores.github.io/rk8s/reference/V1ServiceBackendPort.md)
   : V1ServiceBackendPort
+- [`V1ServiceCIDR`](https://ian-flores.github.io/rk8s/reference/V1ServiceCIDR.md)
+  : V1ServiceCIDR
+- [`V1ServiceCIDRList`](https://ian-flores.github.io/rk8s/reference/V1ServiceCIDRList.md)
+  : V1ServiceCIDRList
+- [`V1ServiceCIDRSpec`](https://ian-flores.github.io/rk8s/reference/V1ServiceCIDRSpec.md)
+  : V1ServiceCIDRSpec
+- [`V1ServiceCIDRStatus`](https://ian-flores.github.io/rk8s/reference/V1ServiceCIDRStatus.md)
+  : V1ServiceCIDRStatus
 - [`V1ServiceList`](https://ian-flores.github.io/rk8s/reference/V1ServiceList.md)
   : V1ServiceList
 - [`V1ServicePort`](https://ian-flores.github.io/rk8s/reference/V1ServicePort.md)
@@ -1076,6 +1275,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1ServiceStatus
 - [`V1SessionAffinityConfig`](https://ian-flores.github.io/rk8s/reference/V1SessionAffinityConfig.md)
   : V1SessionAffinityConfig
+- [`V1ShardInfo`](https://ian-flores.github.io/rk8s/reference/V1ShardInfo.md)
+  : V1ShardInfo
 - [`V1SleepAction`](https://ian-flores.github.io/rk8s/reference/V1SleepAction.md)
   : V1SleepAction
 - [`V1StatefulSet`](https://ian-flores.github.io/rk8s/reference/V1StatefulSet.md)
@@ -1104,10 +1305,22 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1StorageClass
 - [`V1StorageClassList`](https://ian-flores.github.io/rk8s/reference/V1StorageClassList.md)
   : V1StorageClassList
+- [`V1StorageHealth`](https://ian-flores.github.io/rk8s/reference/V1StorageHealth.md)
+  : V1StorageHealth
+- [`V1StorageHealthCondition`](https://ian-flores.github.io/rk8s/reference/V1StorageHealthCondition.md)
+  : V1StorageHealthCondition
 - [`V1StorageOSPersistentVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1StorageOSPersistentVolumeSource.md)
   : V1StorageOSPersistentVolumeSource
 - [`V1StorageOSVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1StorageOSVolumeSource.md)
   : V1StorageOSVolumeSource
+- [`V1StorageVersionMigration`](https://ian-flores.github.io/rk8s/reference/V1StorageVersionMigration.md)
+  : V1StorageVersionMigration
+- [`V1StorageVersionMigrationList`](https://ian-flores.github.io/rk8s/reference/V1StorageVersionMigrationList.md)
+  : V1StorageVersionMigrationList
+- [`V1StorageVersionMigrationSpec`](https://ian-flores.github.io/rk8s/reference/V1StorageVersionMigrationSpec.md)
+  : V1StorageVersionMigrationSpec
+- [`V1StorageVersionMigrationStatus`](https://ian-flores.github.io/rk8s/reference/V1StorageVersionMigrationStatus.md)
+  : V1StorageVersionMigrationStatus
 - [`V1SubjectAccessReview`](https://ian-flores.github.io/rk8s/reference/V1SubjectAccessReview.md)
   : V1SubjectAccessReview
 - [`V1SubjectAccessReviewSpec`](https://ian-flores.github.io/rk8s/reference/V1SubjectAccessReviewSpec.md)
@@ -1196,10 +1409,18 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1VolumeAttachmentSpec
 - [`V1VolumeAttachmentStatus`](https://ian-flores.github.io/rk8s/reference/V1VolumeAttachmentStatus.md)
   : V1VolumeAttachmentStatus
+- [`V1VolumeAttributesClass`](https://ian-flores.github.io/rk8s/reference/V1VolumeAttributesClass.md)
+  : V1VolumeAttributesClass
+- [`V1VolumeAttributesClassList`](https://ian-flores.github.io/rk8s/reference/V1VolumeAttributesClassList.md)
+  : V1VolumeAttributesClassList
 - [`V1VolumeDevice`](https://ian-flores.github.io/rk8s/reference/V1VolumeDevice.md)
   : V1VolumeDevice
 - [`V1VolumeError`](https://ian-flores.github.io/rk8s/reference/V1VolumeError.md)
   : V1VolumeError
+- [`V1VolumeHealthCondition`](https://ian-flores.github.io/rk8s/reference/V1VolumeHealthCondition.md)
+  : V1VolumeHealthCondition
+- [`V1VolumeHealthStatus`](https://ian-flores.github.io/rk8s/reference/V1VolumeHealthStatus.md)
+  : V1VolumeHealthStatus
 - [`V1VolumeMount`](https://ian-flores.github.io/rk8s/reference/V1VolumeMount.md)
   : V1VolumeMount
 - [`V1VolumeMountStatus`](https://ian-flores.github.io/rk8s/reference/V1VolumeMountStatus.md)
@@ -1212,6 +1433,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1VolumeProjection
 - [`V1VolumeResourceRequirements`](https://ian-flores.github.io/rk8s/reference/V1VolumeResourceRequirements.md)
   : V1VolumeResourceRequirements
+- [`V1VolumeStatus`](https://ian-flores.github.io/rk8s/reference/V1VolumeStatus.md)
+  : V1VolumeStatus
 - [`V1VsphereVirtualDiskVolumeSource`](https://ian-flores.github.io/rk8s/reference/V1VsphereVirtualDiskVolumeSource.md)
   : V1VsphereVirtualDiskVolumeSource
 - [`V1WatchEvent`](https://ian-flores.github.io/rk8s/reference/V1WatchEvent.md)
@@ -1222,40 +1445,62 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1WeightedPodAffinityTerm
 - [`V1WindowsSecurityContextOptions`](https://ian-flores.github.io/rk8s/reference/V1WindowsSecurityContextOptions.md)
   : V1WindowsSecurityContextOptions
-- [`V1alpha1AuditAnnotation`](https://ian-flores.github.io/rk8s/reference/V1alpha1AuditAnnotation.md)
-  : V1alpha1AuditAnnotation
-- [`V1alpha1ClusterTrustBundle`](https://ian-flores.github.io/rk8s/reference/V1alpha1ClusterTrustBundle.md)
-  : V1alpha1ClusterTrustBundle
-- [`V1alpha1ClusterTrustBundleList`](https://ian-flores.github.io/rk8s/reference/V1alpha1ClusterTrustBundleList.md)
-  : V1alpha1ClusterTrustBundleList
-- [`V1alpha1ClusterTrustBundleSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha1ClusterTrustBundleSpec.md)
-  : V1alpha1ClusterTrustBundleSpec
-- [`V1alpha1ExpressionWarning`](https://ian-flores.github.io/rk8s/reference/V1alpha1ExpressionWarning.md)
-  : V1alpha1ExpressionWarning
-- [`V1alpha1GroupVersionResource`](https://ian-flores.github.io/rk8s/reference/V1alpha1GroupVersionResource.md)
-  : V1alpha1GroupVersionResource
-- [`V1alpha1LeaseCandidate`](https://ian-flores.github.io/rk8s/reference/V1alpha1LeaseCandidate.md)
-  : V1alpha1LeaseCandidate
-- [`V1alpha1LeaseCandidateList`](https://ian-flores.github.io/rk8s/reference/V1alpha1LeaseCandidateList.md)
-  : V1alpha1LeaseCandidateList
-- [`V1alpha1LeaseCandidateSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha1LeaseCandidateSpec.md)
-  : V1alpha1LeaseCandidateSpec
+- [`V1alpha1ApplyConfiguration`](https://ian-flores.github.io/rk8s/reference/V1alpha1ApplyConfiguration.md)
+  : V1alpha1ApplyConfiguration
+- [`V1alpha1Eviction`](https://ian-flores.github.io/rk8s/reference/V1alpha1Eviction.md)
+  : V1alpha1Eviction
+- [`V1alpha1EvictionList`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionList.md)
+  : V1alpha1EvictionList
+- [`V1alpha1EvictionPodReference`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionPodReference.md)
+  : V1alpha1EvictionPodReference
+- [`V1alpha1EvictionRequest`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionRequest.md)
+  : V1alpha1EvictionRequest
+- [`V1alpha1EvictionRequestList`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionRequestList.md)
+  : V1alpha1EvictionRequestList
+- [`V1alpha1EvictionRequestPodReference`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionRequestPodReference.md)
+  : V1alpha1EvictionRequestPodReference
+- [`V1alpha1EvictionRequestSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionRequestSpec.md)
+  : V1alpha1EvictionRequestSpec
+- [`V1alpha1EvictionRequestStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionRequestStatus.md)
+  : V1alpha1EvictionRequestStatus
+- [`V1alpha1EvictionRequestTarget`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionRequestTarget.md)
+  : V1alpha1EvictionRequestTarget
+- [`V1alpha1EvictionSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionSpec.md)
+  : V1alpha1EvictionSpec
+- [`V1alpha1EvictionStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionStatus.md)
+  : V1alpha1EvictionStatus
+- [`V1alpha1EvictionTarget`](https://ian-flores.github.io/rk8s/reference/V1alpha1EvictionTarget.md)
+  : V1alpha1EvictionTarget
+- [`V1alpha1JSONPatch`](https://ian-flores.github.io/rk8s/reference/V1alpha1JSONPatch.md)
+  : V1alpha1JSONPatch
 - [`V1alpha1MatchCondition`](https://ian-flores.github.io/rk8s/reference/V1alpha1MatchCondition.md)
   : V1alpha1MatchCondition
 - [`V1alpha1MatchResources`](https://ian-flores.github.io/rk8s/reference/V1alpha1MatchResources.md)
   : V1alpha1MatchResources
-- [`V1alpha1MigrationCondition`](https://ian-flores.github.io/rk8s/reference/V1alpha1MigrationCondition.md)
-  : V1alpha1MigrationCondition
+- [`V1alpha1MutatingAdmissionPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha1MutatingAdmissionPolicy.md)
+  : V1alpha1MutatingAdmissionPolicy
+- [`V1alpha1MutatingAdmissionPolicyBinding`](https://ian-flores.github.io/rk8s/reference/V1alpha1MutatingAdmissionPolicyBinding.md)
+  : V1alpha1MutatingAdmissionPolicyBinding
+- [`V1alpha1MutatingAdmissionPolicyBindingList`](https://ian-flores.github.io/rk8s/reference/V1alpha1MutatingAdmissionPolicyBindingList.md)
+  : V1alpha1MutatingAdmissionPolicyBindingList
+- [`V1alpha1MutatingAdmissionPolicyBindingSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha1MutatingAdmissionPolicyBindingSpec.md)
+  : V1alpha1MutatingAdmissionPolicyBindingSpec
+- [`V1alpha1MutatingAdmissionPolicyList`](https://ian-flores.github.io/rk8s/reference/V1alpha1MutatingAdmissionPolicyList.md)
+  : V1alpha1MutatingAdmissionPolicyList
+- [`V1alpha1MutatingAdmissionPolicySpec`](https://ian-flores.github.io/rk8s/reference/V1alpha1MutatingAdmissionPolicySpec.md)
+  : V1alpha1MutatingAdmissionPolicySpec
+- [`V1alpha1Mutation`](https://ian-flores.github.io/rk8s/reference/V1alpha1Mutation.md)
+  : V1alpha1Mutation
 - [`V1alpha1NamedRuleWithOperations`](https://ian-flores.github.io/rk8s/reference/V1alpha1NamedRuleWithOperations.md)
   : V1alpha1NamedRuleWithOperations
 - [`V1alpha1ParamKind`](https://ian-flores.github.io/rk8s/reference/V1alpha1ParamKind.md)
   : V1alpha1ParamKind
 - [`V1alpha1ParamRef`](https://ian-flores.github.io/rk8s/reference/V1alpha1ParamRef.md)
   : V1alpha1ParamRef
-- [`V1alpha1SelfSubjectReview`](https://ian-flores.github.io/rk8s/reference/V1alpha1SelfSubjectReview.md)
-  : V1alpha1SelfSubjectReview
-- [`V1alpha1SelfSubjectReviewStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha1SelfSubjectReviewStatus.md)
-  : V1alpha1SelfSubjectReviewStatus
+- [`V1alpha1Requester`](https://ian-flores.github.io/rk8s/reference/V1alpha1Requester.md)
+  : V1alpha1Requester
+- [`V1alpha1ResponderStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha1ResponderStatus.md)
+  : V1alpha1ResponderStatus
 - [`V1alpha1ServerStorageVersion`](https://ian-flores.github.io/rk8s/reference/V1alpha1ServerStorageVersion.md)
   : V1alpha1ServerStorageVersion
 - [`V1alpha1StorageVersion`](https://ian-flores.github.io/rk8s/reference/V1alpha1StorageVersion.md)
@@ -1264,216 +1509,436 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : V1alpha1StorageVersionCondition
 - [`V1alpha1StorageVersionList`](https://ian-flores.github.io/rk8s/reference/V1alpha1StorageVersionList.md)
   : V1alpha1StorageVersionList
-- [`V1alpha1StorageVersionMigration`](https://ian-flores.github.io/rk8s/reference/V1alpha1StorageVersionMigration.md)
-  : V1alpha1StorageVersionMigration
-- [`V1alpha1StorageVersionMigrationList`](https://ian-flores.github.io/rk8s/reference/V1alpha1StorageVersionMigrationList.md)
-  : V1alpha1StorageVersionMigrationList
-- [`V1alpha1StorageVersionMigrationSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha1StorageVersionMigrationSpec.md)
-  : V1alpha1StorageVersionMigrationSpec
-- [`V1alpha1StorageVersionMigrationStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha1StorageVersionMigrationStatus.md)
-  : V1alpha1StorageVersionMigrationStatus
 - [`V1alpha1StorageVersionSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha1StorageVersionSpec.md)
   : V1alpha1StorageVersionSpec
 - [`V1alpha1StorageVersionStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha1StorageVersionStatus.md)
   : V1alpha1StorageVersionStatus
-- [`V1alpha1TypeChecking`](https://ian-flores.github.io/rk8s/reference/V1alpha1TypeChecking.md)
-  : V1alpha1TypeChecking
-- [`V1alpha1ValidatingAdmissionPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha1ValidatingAdmissionPolicy.md)
-  : V1alpha1ValidatingAdmissionPolicy
-- [`V1alpha1ValidatingAdmissionPolicyBinding`](https://ian-flores.github.io/rk8s/reference/V1alpha1ValidatingAdmissionPolicyBinding.md)
-  : V1alpha1ValidatingAdmissionPolicyBinding
-- [`V1alpha1ValidatingAdmissionPolicyBindingList`](https://ian-flores.github.io/rk8s/reference/V1alpha1ValidatingAdmissionPolicyBindingList.md)
-  : V1alpha1ValidatingAdmissionPolicyBindingList
-- [`V1alpha1ValidatingAdmissionPolicyBindingSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha1ValidatingAdmissionPolicyBindingSpec.md)
-  : V1alpha1ValidatingAdmissionPolicyBindingSpec
-- [`V1alpha1ValidatingAdmissionPolicyList`](https://ian-flores.github.io/rk8s/reference/V1alpha1ValidatingAdmissionPolicyList.md)
-  : V1alpha1ValidatingAdmissionPolicyList
-- [`V1alpha1ValidatingAdmissionPolicySpec`](https://ian-flores.github.io/rk8s/reference/V1alpha1ValidatingAdmissionPolicySpec.md)
-  : V1alpha1ValidatingAdmissionPolicySpec
-- [`V1alpha1ValidatingAdmissionPolicyStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha1ValidatingAdmissionPolicyStatus.md)
-  : V1alpha1ValidatingAdmissionPolicyStatus
-- [`V1alpha1Validation`](https://ian-flores.github.io/rk8s/reference/V1alpha1Validation.md)
-  : V1alpha1Validation
+- [`V1alpha1TargetResponder`](https://ian-flores.github.io/rk8s/reference/V1alpha1TargetResponder.md)
+  : V1alpha1TargetResponder
 - [`V1alpha1Variable`](https://ian-flores.github.io/rk8s/reference/V1alpha1Variable.md)
   : V1alpha1Variable
-- [`V1alpha1VolumeAttributesClass`](https://ian-flores.github.io/rk8s/reference/V1alpha1VolumeAttributesClass.md)
-  : V1alpha1VolumeAttributesClass
-- [`V1alpha1VolumeAttributesClassList`](https://ian-flores.github.io/rk8s/reference/V1alpha1VolumeAttributesClassList.md)
-  : V1alpha1VolumeAttributesClassList
-- [`V1alpha3AllocationResult`](https://ian-flores.github.io/rk8s/reference/V1alpha3AllocationResult.md)
-  : V1alpha3AllocationResult
-- [`V1alpha3BasicDevice`](https://ian-flores.github.io/rk8s/reference/V1alpha3BasicDevice.md)
-  : V1alpha3BasicDevice
-- [`V1alpha3CELDeviceSelector`](https://ian-flores.github.io/rk8s/reference/V1alpha3CELDeviceSelector.md)
-  : V1alpha3CELDeviceSelector
-- [`V1alpha3Device`](https://ian-flores.github.io/rk8s/reference/V1alpha3Device.md)
-  : V1alpha3Device
-- [`V1alpha3DeviceAllocationConfiguration`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceAllocationConfiguration.md)
-  : V1alpha3DeviceAllocationConfiguration
-- [`V1alpha3DeviceAllocationResult`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceAllocationResult.md)
-  : V1alpha3DeviceAllocationResult
-- [`V1alpha3DeviceAttribute`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceAttribute.md)
-  : V1alpha3DeviceAttribute
-- [`V1alpha3DeviceClaim`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceClaim.md)
-  : V1alpha3DeviceClaim
-- [`V1alpha3DeviceClaimConfiguration`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceClaimConfiguration.md)
-  : V1alpha3DeviceClaimConfiguration
-- [`V1alpha3DeviceClass`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceClass.md)
-  : V1alpha3DeviceClass
-- [`V1alpha3DeviceClassConfiguration`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceClassConfiguration.md)
-  : V1alpha3DeviceClassConfiguration
-- [`V1alpha3DeviceClassList`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceClassList.md)
-  : V1alpha3DeviceClassList
-- [`V1alpha3DeviceClassSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceClassSpec.md)
-  : V1alpha3DeviceClassSpec
-- [`V1alpha3DeviceConstraint`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceConstraint.md)
-  : V1alpha3DeviceConstraint
-- [`V1alpha3DeviceRequest`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceRequest.md)
-  : V1alpha3DeviceRequest
-- [`V1alpha3DeviceRequestAllocationResult`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceRequestAllocationResult.md)
-  : V1alpha3DeviceRequestAllocationResult
-- [`V1alpha3DeviceSelector`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceSelector.md)
-  : V1alpha3DeviceSelector
-- [`V1alpha3OpaqueDeviceConfiguration`](https://ian-flores.github.io/rk8s/reference/V1alpha3OpaqueDeviceConfiguration.md)
-  : V1alpha3OpaqueDeviceConfiguration
-- [`V1alpha3PodSchedulingContext`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodSchedulingContext.md)
-  : V1alpha3PodSchedulingContext
-- [`V1alpha3PodSchedulingContextList`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodSchedulingContextList.md)
-  : V1alpha3PodSchedulingContextList
-- [`V1alpha3PodSchedulingContextSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodSchedulingContextSpec.md)
-  : V1alpha3PodSchedulingContextSpec
-- [`V1alpha3PodSchedulingContextStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodSchedulingContextStatus.md)
-  : V1alpha3PodSchedulingContextStatus
-- [`V1alpha3ResourceClaim`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceClaim.md)
-  : V1alpha3ResourceClaim
-- [`V1alpha3ResourceClaimConsumerReference`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceClaimConsumerReference.md)
-  : V1alpha3ResourceClaimConsumerReference
-- [`V1alpha3ResourceClaimList`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceClaimList.md)
-  : V1alpha3ResourceClaimList
-- [`V1alpha3ResourceClaimSchedulingStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceClaimSchedulingStatus.md)
-  : V1alpha3ResourceClaimSchedulingStatus
-- [`V1alpha3ResourceClaimSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceClaimSpec.md)
-  : V1alpha3ResourceClaimSpec
-- [`V1alpha3ResourceClaimStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceClaimStatus.md)
-  : V1alpha3ResourceClaimStatus
-- [`V1alpha3ResourceClaimTemplate`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceClaimTemplate.md)
-  : V1alpha3ResourceClaimTemplate
-- [`V1alpha3ResourceClaimTemplateList`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceClaimTemplateList.md)
-  : V1alpha3ResourceClaimTemplateList
-- [`V1alpha3ResourceClaimTemplateSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceClaimTemplateSpec.md)
-  : V1alpha3ResourceClaimTemplateSpec
-- [`V1alpha3ResourcePool`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourcePool.md)
-  : V1alpha3ResourcePool
-- [`V1alpha3ResourceSlice`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceSlice.md)
-  : V1alpha3ResourceSlice
-- [`V1alpha3ResourceSliceList`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceSliceList.md)
-  : V1alpha3ResourceSliceList
-- [`V1alpha3ResourceSliceSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourceSliceSpec.md)
-  : V1alpha3ResourceSliceSpec
-- [`V1beta1AuditAnnotation`](https://ian-flores.github.io/rk8s/reference/V1beta1AuditAnnotation.md)
-  : V1beta1AuditAnnotation
-- [`V1beta1ExpressionWarning`](https://ian-flores.github.io/rk8s/reference/V1beta1ExpressionWarning.md)
-  : V1beta1ExpressionWarning
-- [`V1beta1IPAddress`](https://ian-flores.github.io/rk8s/reference/V1beta1IPAddress.md)
-  : V1beta1IPAddress
-- [`V1beta1IPAddressList`](https://ian-flores.github.io/rk8s/reference/V1beta1IPAddressList.md)
-  : V1beta1IPAddressList
-- [`V1beta1IPAddressSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1IPAddressSpec.md)
-  : V1beta1IPAddressSpec
+- [`V1alpha2LeaseCandidate`](https://ian-flores.github.io/rk8s/reference/V1alpha2LeaseCandidate.md)
+  : V1alpha2LeaseCandidate
+- [`V1alpha2LeaseCandidateList`](https://ian-flores.github.io/rk8s/reference/V1alpha2LeaseCandidateList.md)
+  : V1alpha2LeaseCandidateList
+- [`V1alpha2LeaseCandidateSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha2LeaseCandidateSpec.md)
+  : V1alpha2LeaseCandidateSpec
+- [`V1alpha3AllCompositeDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1alpha3AllCompositeDisruptionMode.md)
+  : V1alpha3AllCompositeDisruptionMode
+- [`V1alpha3AllDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1alpha3AllDisruptionMode.md)
+  : V1alpha3AllDisruptionMode
+- [`V1alpha3BasicSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha3BasicSchedulingPolicy.md)
+  : V1alpha3BasicSchedulingPolicy
+- [`V1alpha3CompositeBasicSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha3CompositeBasicSchedulingPolicy.md)
+  : V1alpha3CompositeBasicSchedulingPolicy
+- [`V1alpha3CompositeDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1alpha3CompositeDisruptionMode.md)
+  : V1alpha3CompositeDisruptionMode
+- [`V1alpha3CompositeGangSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha3CompositeGangSchedulingPolicy.md)
+  : V1alpha3CompositeGangSchedulingPolicy
+- [`V1alpha3CompositePodGroup`](https://ian-flores.github.io/rk8s/reference/V1alpha3CompositePodGroup.md)
+  : V1alpha3CompositePodGroup
+- [`V1alpha3CompositePodGroupList`](https://ian-flores.github.io/rk8s/reference/V1alpha3CompositePodGroupList.md)
+  : V1alpha3CompositePodGroupList
+- [`V1alpha3CompositePodGroupSchedulingConstraints`](https://ian-flores.github.io/rk8s/reference/V1alpha3CompositePodGroupSchedulingConstraints.md)
+  : V1alpha3CompositePodGroupSchedulingConstraints
+- [`V1alpha3CompositePodGroupSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha3CompositePodGroupSchedulingPolicy.md)
+  : V1alpha3CompositePodGroupSchedulingPolicy
+- [`V1alpha3CompositePodGroupSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha3CompositePodGroupSpec.md)
+  : V1alpha3CompositePodGroupSpec
+- [`V1alpha3CompositePodGroupStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3CompositePodGroupStatus.md)
+  : V1alpha3CompositePodGroupStatus
+- [`V1alpha3CompositePodGroupTemplate`](https://ian-flores.github.io/rk8s/reference/V1alpha3CompositePodGroupTemplate.md)
+  : V1alpha3CompositePodGroupTemplate
+- [`V1alpha3DeviceTaint`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceTaint.md)
+  : V1alpha3DeviceTaint
+- [`V1alpha3DeviceTaintRule`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceTaintRule.md)
+  : V1alpha3DeviceTaintRule
+- [`V1alpha3DeviceTaintRuleList`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceTaintRuleList.md)
+  : V1alpha3DeviceTaintRuleList
+- [`V1alpha3DeviceTaintRuleSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceTaintRuleSpec.md)
+  : V1alpha3DeviceTaintRuleSpec
+- [`V1alpha3DeviceTaintRuleStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceTaintRuleStatus.md)
+  : V1alpha3DeviceTaintRuleStatus
+- [`V1alpha3DeviceTaintSelector`](https://ian-flores.github.io/rk8s/reference/V1alpha3DeviceTaintSelector.md)
+  : V1alpha3DeviceTaintSelector
+- [`V1alpha3DisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1alpha3DisruptionMode.md)
+  : V1alpha3DisruptionMode
+- [`V1alpha3GangSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha3GangSchedulingPolicy.md)
+  : V1alpha3GangSchedulingPolicy
+- [`V1alpha3PartitionTypeStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3PartitionTypeStatus.md)
+  : V1alpha3PartitionTypeStatus
+- [`V1alpha3PodGroup`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodGroup.md)
+  : V1alpha3PodGroup
+- [`V1alpha3PodGroupList`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodGroupList.md)
+  : V1alpha3PodGroupList
+- [`V1alpha3PodGroupResourceClaim`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodGroupResourceClaim.md)
+  : V1alpha3PodGroupResourceClaim
+- [`V1alpha3PodGroupResourceClaimStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodGroupResourceClaimStatus.md)
+  : V1alpha3PodGroupResourceClaimStatus
+- [`V1alpha3PodGroupSchedulingConstraints`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodGroupSchedulingConstraints.md)
+  : V1alpha3PodGroupSchedulingConstraints
+- [`V1alpha3PodGroupSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodGroupSchedulingPolicy.md)
+  : V1alpha3PodGroupSchedulingPolicy
+- [`V1alpha3PodGroupSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodGroupSpec.md)
+  : V1alpha3PodGroupSpec
+- [`V1alpha3PodGroupStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodGroupStatus.md)
+  : V1alpha3PodGroupStatus
+- [`V1alpha3PodGroupTemplate`](https://ian-flores.github.io/rk8s/reference/V1alpha3PodGroupTemplate.md)
+  : V1alpha3PodGroupTemplate
+- [`V1alpha3PoolStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3PoolStatus.md)
+  : V1alpha3PoolStatus
+- [`V1alpha3ResourcePoolStatusRequest`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourcePoolStatusRequest.md)
+  : V1alpha3ResourcePoolStatusRequest
+- [`V1alpha3ResourcePoolStatusRequestList`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourcePoolStatusRequestList.md)
+  : V1alpha3ResourcePoolStatusRequestList
+- [`V1alpha3ResourcePoolStatusRequestSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourcePoolStatusRequestSpec.md)
+  : V1alpha3ResourcePoolStatusRequestSpec
+- [`V1alpha3ResourcePoolStatusRequestStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3ResourcePoolStatusRequestStatus.md)
+  : V1alpha3ResourcePoolStatusRequestStatus
+- [`V1alpha3ShareableCapacityStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3ShareableCapacityStatus.md)
+  : V1alpha3ShareableCapacityStatus
+- [`V1alpha3ShareableSummaryStatus`](https://ian-flores.github.io/rk8s/reference/V1alpha3ShareableSummaryStatus.md)
+  : V1alpha3ShareableSummaryStatus
+- [`V1alpha3SingleCompositeDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1alpha3SingleCompositeDisruptionMode.md)
+  : V1alpha3SingleCompositeDisruptionMode
+- [`V1alpha3SingleDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1alpha3SingleDisruptionMode.md)
+  : V1alpha3SingleDisruptionMode
+- [`V1alpha3TopologyConstraint`](https://ian-flores.github.io/rk8s/reference/V1alpha3TopologyConstraint.md)
+  : V1alpha3TopologyConstraint
+- [`V1alpha3TypedLocalObjectReference`](https://ian-flores.github.io/rk8s/reference/V1alpha3TypedLocalObjectReference.md)
+  : V1alpha3TypedLocalObjectReference
+- [`V1alpha3Workload`](https://ian-flores.github.io/rk8s/reference/V1alpha3Workload.md)
+  : V1alpha3Workload
+- [`V1alpha3WorkloadList`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadList.md)
+  : V1alpha3WorkloadList
+- [`V1alpha3WorkloadPodGroupAllDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadPodGroupAllDisruptionMode.md)
+  : V1alpha3WorkloadPodGroupAllDisruptionMode
+- [`V1alpha3WorkloadPodGroupBasicSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadPodGroupBasicSchedulingPolicy.md)
+  : V1alpha3WorkloadPodGroupBasicSchedulingPolicy
+- [`V1alpha3WorkloadPodGroupDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadPodGroupDisruptionMode.md)
+  : V1alpha3WorkloadPodGroupDisruptionMode
+- [`V1alpha3WorkloadPodGroupGangSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadPodGroupGangSchedulingPolicy.md)
+  : V1alpha3WorkloadPodGroupGangSchedulingPolicy
+- [`V1alpha3WorkloadPodGroupResourceClaim`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadPodGroupResourceClaim.md)
+  : V1alpha3WorkloadPodGroupResourceClaim
+- [`V1alpha3WorkloadPodGroupSchedulingConstraints`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadPodGroupSchedulingConstraints.md)
+  : V1alpha3WorkloadPodGroupSchedulingConstraints
+- [`V1alpha3WorkloadPodGroupSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadPodGroupSchedulingPolicy.md)
+  : V1alpha3WorkloadPodGroupSchedulingPolicy
+- [`V1alpha3WorkloadPodGroupSingleDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadPodGroupSingleDisruptionMode.md)
+  : V1alpha3WorkloadPodGroupSingleDisruptionMode
+- [`V1alpha3WorkloadReference`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadReference.md)
+  : V1alpha3WorkloadReference
+- [`V1alpha3WorkloadSpec`](https://ian-flores.github.io/rk8s/reference/V1alpha3WorkloadSpec.md)
+  : V1alpha3WorkloadSpec
+- [`V1beta1AllCompositeDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1beta1AllCompositeDisruptionMode.md)
+  : V1beta1AllCompositeDisruptionMode
+- [`V1beta1AllDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1beta1AllDisruptionMode.md)
+  : V1beta1AllDisruptionMode
+- [`V1beta1AllocatedDeviceStatus`](https://ian-flores.github.io/rk8s/reference/V1beta1AllocatedDeviceStatus.md)
+  : V1beta1AllocatedDeviceStatus
+- [`V1beta1AllocationResult`](https://ian-flores.github.io/rk8s/reference/V1beta1AllocationResult.md)
+  : V1beta1AllocationResult
+- [`V1beta1ApplyConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta1ApplyConfiguration.md)
+  : V1beta1ApplyConfiguration
+- [`V1beta1BasicDevice`](https://ian-flores.github.io/rk8s/reference/V1beta1BasicDevice.md)
+  : V1beta1BasicDevice
+- [`V1beta1BasicSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1beta1BasicSchedulingPolicy.md)
+  : V1beta1BasicSchedulingPolicy
+- [`V1beta1CELDeviceSelector`](https://ian-flores.github.io/rk8s/reference/V1beta1CELDeviceSelector.md)
+  : V1beta1CELDeviceSelector
+- [`V1beta1CapacityRequestPolicy`](https://ian-flores.github.io/rk8s/reference/V1beta1CapacityRequestPolicy.md)
+  : V1beta1CapacityRequestPolicy
+- [`V1beta1CapacityRequestPolicyRange`](https://ian-flores.github.io/rk8s/reference/V1beta1CapacityRequestPolicyRange.md)
+  : V1beta1CapacityRequestPolicyRange
+- [`V1beta1CapacityRequirements`](https://ian-flores.github.io/rk8s/reference/V1beta1CapacityRequirements.md)
+  : V1beta1CapacityRequirements
+- [`V1beta1ClusterTrustBundle`](https://ian-flores.github.io/rk8s/reference/V1beta1ClusterTrustBundle.md)
+  : V1beta1ClusterTrustBundle
+- [`V1beta1ClusterTrustBundleList`](https://ian-flores.github.io/rk8s/reference/V1beta1ClusterTrustBundleList.md)
+  : V1beta1ClusterTrustBundleList
+- [`V1beta1ClusterTrustBundleSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1ClusterTrustBundleSpec.md)
+  : V1beta1ClusterTrustBundleSpec
+- [`V1beta1CompositeBasicSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1beta1CompositeBasicSchedulingPolicy.md)
+  : V1beta1CompositeBasicSchedulingPolicy
+- [`V1beta1CompositeDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1beta1CompositeDisruptionMode.md)
+  : V1beta1CompositeDisruptionMode
+- [`V1beta1CompositeGangSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1beta1CompositeGangSchedulingPolicy.md)
+  : V1beta1CompositeGangSchedulingPolicy
+- [`V1beta1CompositePodGroupSchedulingConstraints`](https://ian-flores.github.io/rk8s/reference/V1beta1CompositePodGroupSchedulingConstraints.md)
+  : V1beta1CompositePodGroupSchedulingConstraints
+- [`V1beta1CompositePodGroupSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1beta1CompositePodGroupSchedulingPolicy.md)
+  : V1beta1CompositePodGroupSchedulingPolicy
+- [`V1beta1CompositePodGroupTemplate`](https://ian-flores.github.io/rk8s/reference/V1beta1CompositePodGroupTemplate.md)
+  : V1beta1CompositePodGroupTemplate
+- [`V1beta1Counter`](https://ian-flores.github.io/rk8s/reference/V1beta1Counter.md)
+  : V1beta1Counter
+- [`V1beta1CounterSet`](https://ian-flores.github.io/rk8s/reference/V1beta1CounterSet.md)
+  : V1beta1CounterSet
+- [`V1beta1Device`](https://ian-flores.github.io/rk8s/reference/V1beta1Device.md)
+  : V1beta1Device
+- [`V1beta1DeviceAllocationConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceAllocationConfiguration.md)
+  : V1beta1DeviceAllocationConfiguration
+- [`V1beta1DeviceAllocationResult`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceAllocationResult.md)
+  : V1beta1DeviceAllocationResult
+- [`V1beta1DeviceAttribute`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceAttribute.md)
+  : V1beta1DeviceAttribute
+- [`V1beta1DeviceCapacity`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceCapacity.md)
+  : V1beta1DeviceCapacity
+- [`V1beta1DeviceClaim`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceClaim.md)
+  : V1beta1DeviceClaim
+- [`V1beta1DeviceClaimConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceClaimConfiguration.md)
+  : V1beta1DeviceClaimConfiguration
+- [`V1beta1DeviceClass`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceClass.md)
+  : V1beta1DeviceClass
+- [`V1beta1DeviceClassConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceClassConfiguration.md)
+  : V1beta1DeviceClassConfiguration
+- [`V1beta1DeviceClassList`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceClassList.md)
+  : V1beta1DeviceClassList
+- [`V1beta1DeviceClassSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceClassSpec.md)
+  : V1beta1DeviceClassSpec
+- [`V1beta1DeviceConstraint`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceConstraint.md)
+  : V1beta1DeviceConstraint
+- [`V1beta1DeviceCounterConsumption`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceCounterConsumption.md)
+  : V1beta1DeviceCounterConsumption
+- [`V1beta1DeviceDerivedAttribute`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceDerivedAttribute.md)
+  : V1beta1DeviceDerivedAttribute
+- [`V1beta1DeviceRequest`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceRequest.md)
+  : V1beta1DeviceRequest
+- [`V1beta1DeviceRequestAllocationResult`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceRequestAllocationResult.md)
+  : V1beta1DeviceRequestAllocationResult
+- [`V1beta1DeviceSelector`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceSelector.md)
+  : V1beta1DeviceSelector
+- [`V1beta1DeviceSubRequest`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceSubRequest.md)
+  : V1beta1DeviceSubRequest
+- [`V1beta1DeviceTaint`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceTaint.md)
+  : V1beta1DeviceTaint
+- [`V1beta1DeviceToleration`](https://ian-flores.github.io/rk8s/reference/V1beta1DeviceToleration.md)
+  : V1beta1DeviceToleration
+- [`V1beta1DisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1beta1DisruptionMode.md)
+  : V1beta1DisruptionMode
+- [`V1beta1GangSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1beta1GangSchedulingPolicy.md)
+  : V1beta1GangSchedulingPolicy
+- [`V1beta1JSONPatch`](https://ian-flores.github.io/rk8s/reference/V1beta1JSONPatch.md)
+  : V1beta1JSONPatch
+- [`V1beta1LeaseCandidate`](https://ian-flores.github.io/rk8s/reference/V1beta1LeaseCandidate.md)
+  : V1beta1LeaseCandidate
+- [`V1beta1LeaseCandidateList`](https://ian-flores.github.io/rk8s/reference/V1beta1LeaseCandidateList.md)
+  : V1beta1LeaseCandidateList
+- [`V1beta1LeaseCandidateSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1LeaseCandidateSpec.md)
+  : V1beta1LeaseCandidateSpec
 - [`V1beta1MatchCondition`](https://ian-flores.github.io/rk8s/reference/V1beta1MatchCondition.md)
   : V1beta1MatchCondition
 - [`V1beta1MatchResources`](https://ian-flores.github.io/rk8s/reference/V1beta1MatchResources.md)
   : V1beta1MatchResources
+- [`V1beta1MutatingAdmissionPolicy`](https://ian-flores.github.io/rk8s/reference/V1beta1MutatingAdmissionPolicy.md)
+  : V1beta1MutatingAdmissionPolicy
+- [`V1beta1MutatingAdmissionPolicyBinding`](https://ian-flores.github.io/rk8s/reference/V1beta1MutatingAdmissionPolicyBinding.md)
+  : V1beta1MutatingAdmissionPolicyBinding
+- [`V1beta1MutatingAdmissionPolicyBindingList`](https://ian-flores.github.io/rk8s/reference/V1beta1MutatingAdmissionPolicyBindingList.md)
+  : V1beta1MutatingAdmissionPolicyBindingList
+- [`V1beta1MutatingAdmissionPolicyBindingSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1MutatingAdmissionPolicyBindingSpec.md)
+  : V1beta1MutatingAdmissionPolicyBindingSpec
+- [`V1beta1MutatingAdmissionPolicyList`](https://ian-flores.github.io/rk8s/reference/V1beta1MutatingAdmissionPolicyList.md)
+  : V1beta1MutatingAdmissionPolicyList
+- [`V1beta1MutatingAdmissionPolicySpec`](https://ian-flores.github.io/rk8s/reference/V1beta1MutatingAdmissionPolicySpec.md)
+  : V1beta1MutatingAdmissionPolicySpec
+- [`V1beta1Mutation`](https://ian-flores.github.io/rk8s/reference/V1beta1Mutation.md)
+  : V1beta1Mutation
 - [`V1beta1NamedRuleWithOperations`](https://ian-flores.github.io/rk8s/reference/V1beta1NamedRuleWithOperations.md)
   : V1beta1NamedRuleWithOperations
+- [`V1beta1NetworkDeviceData`](https://ian-flores.github.io/rk8s/reference/V1beta1NetworkDeviceData.md)
+  : V1beta1NetworkDeviceData
+- [`V1beta1NodeAllocatableMapping`](https://ian-flores.github.io/rk8s/reference/V1beta1NodeAllocatableMapping.md)
+  : V1beta1NodeAllocatableMapping
+- [`V1beta1NodeAllocatableOverhead`](https://ian-flores.github.io/rk8s/reference/V1beta1NodeAllocatableOverhead.md)
+  : V1beta1NodeAllocatableOverhead
+- [`V1beta1NodeAllocatableResource`](https://ian-flores.github.io/rk8s/reference/V1beta1NodeAllocatableResource.md)
+  : V1beta1NodeAllocatableResource
+- [`V1beta1OpaqueDeviceConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta1OpaqueDeviceConfiguration.md)
+  : V1beta1OpaqueDeviceConfiguration
 - [`V1beta1ParamKind`](https://ian-flores.github.io/rk8s/reference/V1beta1ParamKind.md)
   : V1beta1ParamKind
 - [`V1beta1ParamRef`](https://ian-flores.github.io/rk8s/reference/V1beta1ParamRef.md)
   : V1beta1ParamRef
-- [`V1beta1ParentReference`](https://ian-flores.github.io/rk8s/reference/V1beta1ParentReference.md)
-  : V1beta1ParentReference
-- [`V1beta1SelfSubjectReview`](https://ian-flores.github.io/rk8s/reference/V1beta1SelfSubjectReview.md)
-  : V1beta1SelfSubjectReview
-- [`V1beta1SelfSubjectReviewStatus`](https://ian-flores.github.io/rk8s/reference/V1beta1SelfSubjectReviewStatus.md)
-  : V1beta1SelfSubjectReviewStatus
-- [`V1beta1ServiceCIDR`](https://ian-flores.github.io/rk8s/reference/V1beta1ServiceCIDR.md)
-  : V1beta1ServiceCIDR
-- [`V1beta1ServiceCIDRList`](https://ian-flores.github.io/rk8s/reference/V1beta1ServiceCIDRList.md)
-  : V1beta1ServiceCIDRList
-- [`V1beta1ServiceCIDRSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1ServiceCIDRSpec.md)
-  : V1beta1ServiceCIDRSpec
-- [`V1beta1ServiceCIDRStatus`](https://ian-flores.github.io/rk8s/reference/V1beta1ServiceCIDRStatus.md)
-  : V1beta1ServiceCIDRStatus
-- [`V1beta1TypeChecking`](https://ian-flores.github.io/rk8s/reference/V1beta1TypeChecking.md)
-  : V1beta1TypeChecking
-- [`V1beta1ValidatingAdmissionPolicy`](https://ian-flores.github.io/rk8s/reference/V1beta1ValidatingAdmissionPolicy.md)
-  : V1beta1ValidatingAdmissionPolicy
-- [`V1beta1ValidatingAdmissionPolicyBinding`](https://ian-flores.github.io/rk8s/reference/V1beta1ValidatingAdmissionPolicyBinding.md)
-  : V1beta1ValidatingAdmissionPolicyBinding
-- [`V1beta1ValidatingAdmissionPolicyBindingList`](https://ian-flores.github.io/rk8s/reference/V1beta1ValidatingAdmissionPolicyBindingList.md)
-  : V1beta1ValidatingAdmissionPolicyBindingList
-- [`V1beta1ValidatingAdmissionPolicyBindingSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1ValidatingAdmissionPolicyBindingSpec.md)
-  : V1beta1ValidatingAdmissionPolicyBindingSpec
-- [`V1beta1ValidatingAdmissionPolicyList`](https://ian-flores.github.io/rk8s/reference/V1beta1ValidatingAdmissionPolicyList.md)
-  : V1beta1ValidatingAdmissionPolicyList
-- [`V1beta1ValidatingAdmissionPolicySpec`](https://ian-flores.github.io/rk8s/reference/V1beta1ValidatingAdmissionPolicySpec.md)
-  : V1beta1ValidatingAdmissionPolicySpec
-- [`V1beta1ValidatingAdmissionPolicyStatus`](https://ian-flores.github.io/rk8s/reference/V1beta1ValidatingAdmissionPolicyStatus.md)
-  : V1beta1ValidatingAdmissionPolicyStatus
-- [`V1beta1Validation`](https://ian-flores.github.io/rk8s/reference/V1beta1Validation.md)
-  : V1beta1Validation
+- [`V1beta1PodCertificateRequest`](https://ian-flores.github.io/rk8s/reference/V1beta1PodCertificateRequest.md)
+  : V1beta1PodCertificateRequest
+- [`V1beta1PodCertificateRequestList`](https://ian-flores.github.io/rk8s/reference/V1beta1PodCertificateRequestList.md)
+  : V1beta1PodCertificateRequestList
+- [`V1beta1PodCertificateRequestSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1PodCertificateRequestSpec.md)
+  : V1beta1PodCertificateRequestSpec
+- [`V1beta1PodCertificateRequestStatus`](https://ian-flores.github.io/rk8s/reference/V1beta1PodCertificateRequestStatus.md)
+  : V1beta1PodCertificateRequestStatus
+- [`V1beta1PodGroup`](https://ian-flores.github.io/rk8s/reference/V1beta1PodGroup.md)
+  : V1beta1PodGroup
+- [`V1beta1PodGroupList`](https://ian-flores.github.io/rk8s/reference/V1beta1PodGroupList.md)
+  : V1beta1PodGroupList
+- [`V1beta1PodGroupResourceClaim`](https://ian-flores.github.io/rk8s/reference/V1beta1PodGroupResourceClaim.md)
+  : V1beta1PodGroupResourceClaim
+- [`V1beta1PodGroupResourceClaimStatus`](https://ian-flores.github.io/rk8s/reference/V1beta1PodGroupResourceClaimStatus.md)
+  : V1beta1PodGroupResourceClaimStatus
+- [`V1beta1PodGroupSchedulingConstraints`](https://ian-flores.github.io/rk8s/reference/V1beta1PodGroupSchedulingConstraints.md)
+  : V1beta1PodGroupSchedulingConstraints
+- [`V1beta1PodGroupSchedulingPolicy`](https://ian-flores.github.io/rk8s/reference/V1beta1PodGroupSchedulingPolicy.md)
+  : V1beta1PodGroupSchedulingPolicy
+- [`V1beta1PodGroupSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1PodGroupSpec.md)
+  : V1beta1PodGroupSpec
+- [`V1beta1PodGroupStatus`](https://ian-flores.github.io/rk8s/reference/V1beta1PodGroupStatus.md)
+  : V1beta1PodGroupStatus
+- [`V1beta1PodGroupTemplate`](https://ian-flores.github.io/rk8s/reference/V1beta1PodGroupTemplate.md)
+  : V1beta1PodGroupTemplate
+- [`V1beta1ResourceClaim`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceClaim.md)
+  : V1beta1ResourceClaim
+- [`V1beta1ResourceClaimConsumerReference`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceClaimConsumerReference.md)
+  : V1beta1ResourceClaimConsumerReference
+- [`V1beta1ResourceClaimList`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceClaimList.md)
+  : V1beta1ResourceClaimList
+- [`V1beta1ResourceClaimSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceClaimSpec.md)
+  : V1beta1ResourceClaimSpec
+- [`V1beta1ResourceClaimStatus`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceClaimStatus.md)
+  : V1beta1ResourceClaimStatus
+- [`V1beta1ResourceClaimTemplate`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceClaimTemplate.md)
+  : V1beta1ResourceClaimTemplate
+- [`V1beta1ResourceClaimTemplateList`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceClaimTemplateList.md)
+  : V1beta1ResourceClaimTemplateList
+- [`V1beta1ResourceClaimTemplateSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceClaimTemplateSpec.md)
+  : V1beta1ResourceClaimTemplateSpec
+- [`V1beta1ResourcePool`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourcePool.md)
+  : V1beta1ResourcePool
+- [`V1beta1ResourceSlice`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceSlice.md)
+  : V1beta1ResourceSlice
+- [`V1beta1ResourceSliceList`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceSliceList.md)
+  : V1beta1ResourceSliceList
+- [`V1beta1ResourceSliceSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1ResourceSliceSpec.md)
+  : V1beta1ResourceSliceSpec
+- [`V1beta1SingleCompositeDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1beta1SingleCompositeDisruptionMode.md)
+  : V1beta1SingleCompositeDisruptionMode
+- [`V1beta1SingleDisruptionMode`](https://ian-flores.github.io/rk8s/reference/V1beta1SingleDisruptionMode.md)
+  : V1beta1SingleDisruptionMode
+- [`V1beta1StorageVersionMigration`](https://ian-flores.github.io/rk8s/reference/V1beta1StorageVersionMigration.md)
+  : V1beta1StorageVersionMigration
+- [`V1beta1StorageVersionMigrationList`](https://ian-flores.github.io/rk8s/reference/V1beta1StorageVersionMigrationList.md)
+  : V1beta1StorageVersionMigrationList
+- [`V1beta1StorageVersionMigrationSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1StorageVersionMigrationSpec.md)
+  : V1beta1StorageVersionMigrationSpec
+- [`V1beta1StorageVersionMigrationStatus`](https://ian-flores.github.io/rk8s/reference/V1beta1StorageVersionMigrationStatus.md)
+  : V1beta1StorageVersionMigrationStatus
+- [`V1beta1TopologyConstraint`](https://ian-flores.github.io/rk8s/reference/V1beta1TopologyConstraint.md)
+  : V1beta1TopologyConstraint
+- [`V1beta1TypedLocalObjectReference`](https://ian-flores.github.io/rk8s/reference/V1beta1TypedLocalObjectReference.md)
+  : V1beta1TypedLocalObjectReference
 - [`V1beta1Variable`](https://ian-flores.github.io/rk8s/reference/V1beta1Variable.md)
   : V1beta1Variable
-- [`V1beta1VolumeAttributesClass`](https://ian-flores.github.io/rk8s/reference/V1beta1VolumeAttributesClass.md)
-  : V1beta1VolumeAttributesClass
-- [`V1beta1VolumeAttributesClassList`](https://ian-flores.github.io/rk8s/reference/V1beta1VolumeAttributesClassList.md)
-  : V1beta1VolumeAttributesClassList
-- [`V1beta3ExemptPriorityLevelConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta3ExemptPriorityLevelConfiguration.md)
-  : V1beta3ExemptPriorityLevelConfiguration
-- [`V1beta3FlowDistinguisherMethod`](https://ian-flores.github.io/rk8s/reference/V1beta3FlowDistinguisherMethod.md)
-  : V1beta3FlowDistinguisherMethod
-- [`V1beta3FlowSchema`](https://ian-flores.github.io/rk8s/reference/V1beta3FlowSchema.md)
-  : V1beta3FlowSchema
-- [`V1beta3FlowSchemaCondition`](https://ian-flores.github.io/rk8s/reference/V1beta3FlowSchemaCondition.md)
-  : V1beta3FlowSchemaCondition
-- [`V1beta3FlowSchemaList`](https://ian-flores.github.io/rk8s/reference/V1beta3FlowSchemaList.md)
-  : V1beta3FlowSchemaList
-- [`V1beta3FlowSchemaSpec`](https://ian-flores.github.io/rk8s/reference/V1beta3FlowSchemaSpec.md)
-  : V1beta3FlowSchemaSpec
-- [`V1beta3FlowSchemaStatus`](https://ian-flores.github.io/rk8s/reference/V1beta3FlowSchemaStatus.md)
-  : V1beta3FlowSchemaStatus
-- [`V1beta3GroupSubject`](https://ian-flores.github.io/rk8s/reference/V1beta3GroupSubject.md)
-  : V1beta3GroupSubject
-- [`V1beta3LimitResponse`](https://ian-flores.github.io/rk8s/reference/V1beta3LimitResponse.md)
-  : V1beta3LimitResponse
-- [`V1beta3LimitedPriorityLevelConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta3LimitedPriorityLevelConfiguration.md)
-  : V1beta3LimitedPriorityLevelConfiguration
-- [`V1beta3NonResourcePolicyRule`](https://ian-flores.github.io/rk8s/reference/V1beta3NonResourcePolicyRule.md)
-  : V1beta3NonResourcePolicyRule
-- [`V1beta3PolicyRulesWithSubjects`](https://ian-flores.github.io/rk8s/reference/V1beta3PolicyRulesWithSubjects.md)
-  : V1beta3PolicyRulesWithSubjects
-- [`V1beta3PriorityLevelConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta3PriorityLevelConfiguration.md)
-  : V1beta3PriorityLevelConfiguration
-- [`V1beta3PriorityLevelConfigurationCondition`](https://ian-flores.github.io/rk8s/reference/V1beta3PriorityLevelConfigurationCondition.md)
-  : V1beta3PriorityLevelConfigurationCondition
-- [`V1beta3PriorityLevelConfigurationList`](https://ian-flores.github.io/rk8s/reference/V1beta3PriorityLevelConfigurationList.md)
-  : V1beta3PriorityLevelConfigurationList
-- [`V1beta3PriorityLevelConfigurationReference`](https://ian-flores.github.io/rk8s/reference/V1beta3PriorityLevelConfigurationReference.md)
-  : V1beta3PriorityLevelConfigurationReference
-- [`V1beta3PriorityLevelConfigurationSpec`](https://ian-flores.github.io/rk8s/reference/V1beta3PriorityLevelConfigurationSpec.md)
-  : V1beta3PriorityLevelConfigurationSpec
-- [`V1beta3PriorityLevelConfigurationStatus`](https://ian-flores.github.io/rk8s/reference/V1beta3PriorityLevelConfigurationStatus.md)
-  : V1beta3PriorityLevelConfigurationStatus
-- [`V1beta3QueuingConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta3QueuingConfiguration.md)
-  : V1beta3QueuingConfiguration
-- [`V1beta3ResourcePolicyRule`](https://ian-flores.github.io/rk8s/reference/V1beta3ResourcePolicyRule.md)
-  : V1beta3ResourcePolicyRule
-- [`V1beta3ServiceAccountSubject`](https://ian-flores.github.io/rk8s/reference/V1beta3ServiceAccountSubject.md)
-  : V1beta3ServiceAccountSubject
-- [`V1beta3Subject`](https://ian-flores.github.io/rk8s/reference/V1beta3Subject.md)
-  : V1beta3Subject
-- [`V1beta3UserSubject`](https://ian-flores.github.io/rk8s/reference/V1beta3UserSubject.md)
-  : V1beta3UserSubject
+- [`V1beta1Workload`](https://ian-flores.github.io/rk8s/reference/V1beta1Workload.md)
+  : V1beta1Workload
+- [`V1beta1WorkloadList`](https://ian-flores.github.io/rk8s/reference/V1beta1WorkloadList.md)
+  : V1beta1WorkloadList
+- [`V1beta1WorkloadReference`](https://ian-flores.github.io/rk8s/reference/V1beta1WorkloadReference.md)
+  : V1beta1WorkloadReference
+- [`V1beta1WorkloadSpec`](https://ian-flores.github.io/rk8s/reference/V1beta1WorkloadSpec.md)
+  : V1beta1WorkloadSpec
+- [`V1beta2AllocatedDeviceStatus`](https://ian-flores.github.io/rk8s/reference/V1beta2AllocatedDeviceStatus.md)
+  : V1beta2AllocatedDeviceStatus
+- [`V1beta2AllocationResult`](https://ian-flores.github.io/rk8s/reference/V1beta2AllocationResult.md)
+  : V1beta2AllocationResult
+- [`V1beta2CELDeviceSelector`](https://ian-flores.github.io/rk8s/reference/V1beta2CELDeviceSelector.md)
+  : V1beta2CELDeviceSelector
+- [`V1beta2CapacityRequestPolicy`](https://ian-flores.github.io/rk8s/reference/V1beta2CapacityRequestPolicy.md)
+  : V1beta2CapacityRequestPolicy
+- [`V1beta2CapacityRequestPolicyRange`](https://ian-flores.github.io/rk8s/reference/V1beta2CapacityRequestPolicyRange.md)
+  : V1beta2CapacityRequestPolicyRange
+- [`V1beta2CapacityRequirements`](https://ian-flores.github.io/rk8s/reference/V1beta2CapacityRequirements.md)
+  : V1beta2CapacityRequirements
+- [`V1beta2Counter`](https://ian-flores.github.io/rk8s/reference/V1beta2Counter.md)
+  : V1beta2Counter
+- [`V1beta2CounterSet`](https://ian-flores.github.io/rk8s/reference/V1beta2CounterSet.md)
+  : V1beta2CounterSet
+- [`V1beta2Device`](https://ian-flores.github.io/rk8s/reference/V1beta2Device.md)
+  : V1beta2Device
+- [`V1beta2DeviceAllocationConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceAllocationConfiguration.md)
+  : V1beta2DeviceAllocationConfiguration
+- [`V1beta2DeviceAllocationResult`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceAllocationResult.md)
+  : V1beta2DeviceAllocationResult
+- [`V1beta2DeviceAttribute`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceAttribute.md)
+  : V1beta2DeviceAttribute
+- [`V1beta2DeviceCapacity`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceCapacity.md)
+  : V1beta2DeviceCapacity
+- [`V1beta2DeviceClaim`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceClaim.md)
+  : V1beta2DeviceClaim
+- [`V1beta2DeviceClaimConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceClaimConfiguration.md)
+  : V1beta2DeviceClaimConfiguration
+- [`V1beta2DeviceClass`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceClass.md)
+  : V1beta2DeviceClass
+- [`V1beta2DeviceClassConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceClassConfiguration.md)
+  : V1beta2DeviceClassConfiguration
+- [`V1beta2DeviceClassList`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceClassList.md)
+  : V1beta2DeviceClassList
+- [`V1beta2DeviceClassSpec`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceClassSpec.md)
+  : V1beta2DeviceClassSpec
+- [`V1beta2DeviceConstraint`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceConstraint.md)
+  : V1beta2DeviceConstraint
+- [`V1beta2DeviceCounterConsumption`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceCounterConsumption.md)
+  : V1beta2DeviceCounterConsumption
+- [`V1beta2DeviceDerivedAttribute`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceDerivedAttribute.md)
+  : V1beta2DeviceDerivedAttribute
+- [`V1beta2DeviceRequest`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceRequest.md)
+  : V1beta2DeviceRequest
+- [`V1beta2DeviceRequestAllocationResult`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceRequestAllocationResult.md)
+  : V1beta2DeviceRequestAllocationResult
+- [`V1beta2DeviceSelector`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceSelector.md)
+  : V1beta2DeviceSelector
+- [`V1beta2DeviceSubRequest`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceSubRequest.md)
+  : V1beta2DeviceSubRequest
+- [`V1beta2DeviceTaint`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceTaint.md)
+  : V1beta2DeviceTaint
+- [`V1beta2DeviceTaintRule`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceTaintRule.md)
+  : V1beta2DeviceTaintRule
+- [`V1beta2DeviceTaintRuleList`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceTaintRuleList.md)
+  : V1beta2DeviceTaintRuleList
+- [`V1beta2DeviceTaintRuleSpec`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceTaintRuleSpec.md)
+  : V1beta2DeviceTaintRuleSpec
+- [`V1beta2DeviceTaintRuleStatus`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceTaintRuleStatus.md)
+  : V1beta2DeviceTaintRuleStatus
+- [`V1beta2DeviceTaintSelector`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceTaintSelector.md)
+  : V1beta2DeviceTaintSelector
+- [`V1beta2DeviceToleration`](https://ian-flores.github.io/rk8s/reference/V1beta2DeviceToleration.md)
+  : V1beta2DeviceToleration
+- [`V1beta2ExactDeviceRequest`](https://ian-flores.github.io/rk8s/reference/V1beta2ExactDeviceRequest.md)
+  : V1beta2ExactDeviceRequest
+- [`V1beta2NetworkDeviceData`](https://ian-flores.github.io/rk8s/reference/V1beta2NetworkDeviceData.md)
+  : V1beta2NetworkDeviceData
+- [`V1beta2NodeAllocatableMapping`](https://ian-flores.github.io/rk8s/reference/V1beta2NodeAllocatableMapping.md)
+  : V1beta2NodeAllocatableMapping
+- [`V1beta2NodeAllocatableOverhead`](https://ian-flores.github.io/rk8s/reference/V1beta2NodeAllocatableOverhead.md)
+  : V1beta2NodeAllocatableOverhead
+- [`V1beta2NodeAllocatableResource`](https://ian-flores.github.io/rk8s/reference/V1beta2NodeAllocatableResource.md)
+  : V1beta2NodeAllocatableResource
+- [`V1beta2OpaqueDeviceConfiguration`](https://ian-flores.github.io/rk8s/reference/V1beta2OpaqueDeviceConfiguration.md)
+  : V1beta2OpaqueDeviceConfiguration
+- [`V1beta2ResourceClaim`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceClaim.md)
+  : V1beta2ResourceClaim
+- [`V1beta2ResourceClaimConsumerReference`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceClaimConsumerReference.md)
+  : V1beta2ResourceClaimConsumerReference
+- [`V1beta2ResourceClaimList`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceClaimList.md)
+  : V1beta2ResourceClaimList
+- [`V1beta2ResourceClaimSpec`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceClaimSpec.md)
+  : V1beta2ResourceClaimSpec
+- [`V1beta2ResourceClaimStatus`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceClaimStatus.md)
+  : V1beta2ResourceClaimStatus
+- [`V1beta2ResourceClaimTemplate`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceClaimTemplate.md)
+  : V1beta2ResourceClaimTemplate
+- [`V1beta2ResourceClaimTemplateList`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceClaimTemplateList.md)
+  : V1beta2ResourceClaimTemplateList
+- [`V1beta2ResourceClaimTemplateSpec`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceClaimTemplateSpec.md)
+  : V1beta2ResourceClaimTemplateSpec
+- [`V1beta2ResourcePool`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourcePool.md)
+  : V1beta2ResourcePool
+- [`V1beta2ResourceSlice`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceSlice.md)
+  : V1beta2ResourceSlice
+- [`V1beta2ResourceSliceList`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceSliceList.md)
+  : V1beta2ResourceSliceList
+- [`V1beta2ResourceSliceSpec`](https://ian-flores.github.io/rk8s/reference/V1beta2ResourceSliceSpec.md)
+  : V1beta2ResourceSliceSpec
 - [`V2ContainerResourceMetricSource`](https://ian-flores.github.io/rk8s/reference/V2ContainerResourceMetricSource.md)
   : V2ContainerResourceMetricSource
 - [`V2ContainerResourceMetricStatus`](https://ian-flores.github.io/rk8s/reference/V2ContainerResourceMetricStatus.md)
@@ -1554,6 +2019,8 @@ spec. Each has `$new()`, `$to_list()` and `$from_list()`.
   : FlowcontrolV1Subject
 - [`RbacV1Subject`](https://ian-flores.github.io/rk8s/reference/RbacV1Subject.md)
   : RbacV1Subject
+- [`ResourceV1ResourceClaim`](https://ian-flores.github.io/rk8s/reference/ResourceV1ResourceClaim.md)
+  : ResourceV1ResourceClaim
 - [`StorageV1TokenRequest`](https://ian-flores.github.io/rk8s/reference/StorageV1TokenRequest.md)
   : StorageV1TokenRequest
 - [`Info`](https://ian-flores.github.io/rk8s/reference/Info.md) : Info

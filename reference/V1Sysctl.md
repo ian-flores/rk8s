@@ -1,55 +1,24 @@
 # V1Sysctl
 
-V1Sysctl
-
-V1Sysctl
-
-## Details
-
 Sysctl defines a kernel parameter to be set
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1Sysctl$new()`](#method-V1Sysctl-new)
-
-- [`V1Sysctl$to_list()`](#method-V1Sysctl-to_list)
-
-- [`V1Sysctl$clone()`](#method-V1Sysctl-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1Sysctl$new(name = NULL, value = NULL)
+    x <- V1Sysctl$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V1Sysctl$to_list()
+- `value`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Sysctl$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

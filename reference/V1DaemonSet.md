@@ -1,61 +1,38 @@
 # V1DaemonSet
 
-V1DaemonSet
-
-V1DaemonSet
-
-## Details
-
 DaemonSet represents the configuration of a daemon set.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1DaemonSet$new()`](#method-V1DaemonSet-new)
+    V1DaemonSet$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1DaemonSet$from_list(list(...))
+    x$to_list()
 
-- [`V1DaemonSet$to_list()`](#method-V1DaemonSet-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1DaemonSet$clone()`](#method-V1DaemonSet-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1DaemonSet$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1DaemonSetSpec](https://ian-flores.github.io/rk8s/reference/V1DaemonSetSpec.md).
+  Required.
 
-#### Usage
+- `status`:
 
-    V1DaemonSet$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1DaemonSet$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1DaemonSetStatus](https://ian-flores.github.io/rk8s/reference/V1DaemonSetStatus.md).

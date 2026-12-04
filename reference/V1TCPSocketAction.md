@@ -1,55 +1,25 @@
 # V1TCPSocketAction
 
-V1TCPSocketAction
-
-V1TCPSocketAction
-
-## Details
-
 TCPSocketAction describes an action based on opening a socket
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1TCPSocketAction$new()`](#method-V1TCPSocketAction-new)
-
-- [`V1TCPSocketAction$to_list()`](#method-V1TCPSocketAction-to_list)
-
-- [`V1TCPSocketAction$clone()`](#method-V1TCPSocketAction-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1TCPSocketAction$new(host = NULL, port = NULL)
+    x <- V1TCPSocketAction$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `host`:
 
-#### Usage
+  String.
 
-    V1TCPSocketAction$to_list()
+- `port`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1TCPSocketAction$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [IntOrString](https://ian-flores.github.io/rk8s/reference/IntOrString.md).
+  Required.

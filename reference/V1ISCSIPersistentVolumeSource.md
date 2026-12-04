@@ -1,69 +1,65 @@
 # V1ISCSIPersistentVolumeSource
 
-V1ISCSIPersistentVolumeSource
-
-V1ISCSIPersistentVolumeSource
-
-## Details
-
 ISCSIPersistentVolumeSource represents an ISCSI disk. ISCSI volumes can
 only be mounted as read/write once. ISCSI volumes support ownership
 management and SELinux relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ISCSIPersistentVolumeSource$new()`](#method-V1ISCSIPersistentVolumeSource-new)
+    V1ISCSIPersistentVolumeSource$new(chap_auth_discovery = NULL,
+      chap_auth_session = NULL, fs_type = NULL, initiator_name = NULL,
+      iqn = NULL, iscsi_interface = NULL, lun = NULL, portals = NULL,
+      read_only = NULL, secret_ref = NULL, target_portal = NULL)
+    x <- V1ISCSIPersistentVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1ISCSIPersistentVolumeSource$to_list()`](#method-V1ISCSIPersistentVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ISCSIPersistentVolumeSource$clone()`](#method-V1ISCSIPersistentVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `chap_auth_discovery`:
 
-### Method `new()`
+  Logical.
 
-Construct.
+- `chap_auth_session`:
 
-#### Usage
+  Logical.
 
-    V1ISCSIPersistentVolumeSource$new(
-      chap_auth_discovery = NULL,
-      chap_auth_session = NULL,
-      fs_type = NULL,
-      initiator_name = NULL,
-      iqn = NULL,
-      iscsi_interface = NULL,
-      lun = NULL,
-      portals = NULL,
-      read_only = NULL,
-      secret_ref = NULL,
-      target_portal = NULL
-    )
+- `fs_type`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `initiator_name`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `iqn`:
 
-    V1ISCSIPersistentVolumeSource$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `iscsi_interface`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `lun`:
 
-#### Usage
+  Integer. Required.
 
-    V1ISCSIPersistentVolumeSource$clone(deep = FALSE)
+- `portals`:
 
-#### Arguments
+  List of strings.
 
-- `deep`:
+- `read_only`:
 
-  Whether to make a deep clone.
+  Logical.
+
+- `secret_ref`:
+
+  [V1SecretReference](https://ian-flores.github.io/rk8s/reference/V1SecretReference.md).
+
+- `target_portal`:
+
+  String. Required.

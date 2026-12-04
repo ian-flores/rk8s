@@ -1,65 +1,51 @@
 # V1RBDPersistentVolumeSource
 
-V1RBDPersistentVolumeSource
-
-V1RBDPersistentVolumeSource
-
-## Details
-
 Represents a Rados Block Device mount that lasts the lifetime of a pod.
 RBD volumes support ownership management and SELinux relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1RBDPersistentVolumeSource$new()`](#method-V1RBDPersistentVolumeSource-new)
+    V1RBDPersistentVolumeSource$new(fs_type = NULL, image = NULL,
+      keyring = NULL, monitors = NULL, pool = NULL, read_only = NULL,
+      secret_ref = NULL, user = NULL)
+    x <- V1RBDPersistentVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1RBDPersistentVolumeSource$to_list()`](#method-V1RBDPersistentVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1RBDPersistentVolumeSource$clone()`](#method-V1RBDPersistentVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `fs_type`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `image`:
 
-#### Usage
+  String. Required.
 
-    V1RBDPersistentVolumeSource$new(
-      fs_type = NULL,
-      image = NULL,
-      keyring = NULL,
-      monitors = NULL,
-      pool = NULL,
-      read_only = NULL,
-      secret_ref = NULL,
-      user = NULL
-    )
+- `keyring`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `monitors`:
 
-Convert to a plain named list (JSON keys).
+  List of strings. Required.
 
-#### Usage
+- `pool`:
 
-    V1RBDPersistentVolumeSource$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `read_only`:
 
-### Method `clone()`
+  Logical.
 
-The objects of this class are cloneable with this method.
+- `secret_ref`:
 
-#### Usage
+  [V1SecretReference](https://ian-flores.github.io/rk8s/reference/V1SecretReference.md).
 
-    V1RBDPersistentVolumeSource$clone(deep = FALSE)
+- `user`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

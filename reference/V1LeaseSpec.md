@@ -1,63 +1,46 @@
 # V1LeaseSpec
 
-V1LeaseSpec
-
-V1LeaseSpec
-
-## Details
-
 LeaseSpec is a specification of a Lease.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1LeaseSpec$new()`](#method-V1LeaseSpec-new)
+    V1LeaseSpec$new(acquire_time = NULL, holder_identity = NULL,
+      lease_duration_seconds = NULL, lease_transitions = NULL,
+      preferred_holder = NULL, renew_time = NULL, strategy = NULL)
+    x <- V1LeaseSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1LeaseSpec$to_list()`](#method-V1LeaseSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1LeaseSpec$clone()`](#method-V1LeaseSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `acquire_time`:
 
-### Method `new()`
+  [V1MicroTime](https://ian-flores.github.io/rk8s/reference/V1MicroTime.md).
 
-Construct.
+- `holder_identity`:
 
-#### Usage
+  String.
 
-    V1LeaseSpec$new(
-      acquire_time = NULL,
-      holder_identity = NULL,
-      lease_duration_seconds = NULL,
-      lease_transitions = NULL,
-      preferred_holder = NULL,
-      renew_time = NULL,
-      strategy = NULL
-    )
+- `lease_duration_seconds`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `lease_transitions`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `preferred_holder`:
 
-    V1LeaseSpec$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `renew_time`:
 
-### Method `clone()`
+  [V1MicroTime](https://ian-flores.github.io/rk8s/reference/V1MicroTime.md).
 
-The objects of this class are cloneable with this method.
+- `strategy`:
 
-#### Usage
-
-    V1LeaseSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

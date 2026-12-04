@@ -1,56 +1,29 @@
 # V1LimitResponse
 
-V1LimitResponse
-
-V1LimitResponse
-
-## Details
-
 LimitResponse defines how to handle requests that can not be executed
 right now.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1LimitResponse$new()`](#method-V1LimitResponse-new)
+## Constructor
 
-- [`V1LimitResponse$to_list()`](#method-V1LimitResponse-to_list)
-
-- [`V1LimitResponse$clone()`](#method-V1LimitResponse-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1LimitResponse$new(queuing = NULL, type = NULL)
+    x <- V1LimitResponse$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `queuing`:
 
-#### Usage
+  [V1QueuingConfiguration](https://ian-flores.github.io/rk8s/reference/V1QueuingConfiguration.md).
 
-    V1LimitResponse$to_list()
+- `type`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LimitResponse$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

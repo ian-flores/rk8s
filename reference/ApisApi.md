@@ -1,64 +1,21 @@
 # ApisApi
 
-ApisApi
+Typed client for the `Apis` operations of the Kubernetes API.
 
-ApisApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Apis\` surface. See generated
-methods for available operations.
+    api <- ApisApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_versions()
 
-- [`ApisApi$new()`](#method-ApisApi-new)
+Get available API versions
 
-- [`ApisApi$get_api_versions()`](#method-ApisApi-get_api_versions)
 
-- [`ApisApi$clone()`](#method-ApisApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    ApisApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getAPIVersions get available API versions
-
-------------------------------------------------------------------------
-
-### Method `get_api_versions()`
-
-#### Usage
-
-    ApisApi$get_api_versions()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    ApisApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_versions()

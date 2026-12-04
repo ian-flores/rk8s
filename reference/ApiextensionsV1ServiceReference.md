@@ -1,60 +1,33 @@
 # ApiextensionsV1ServiceReference
 
-ApiextensionsV1ServiceReference
-
-ApiextensionsV1ServiceReference
-
-## Details
-
 ServiceReference holds a reference to Service.legacy.k8s.io
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`ApiextensionsV1ServiceReference$new()`](#method-ApiextensionsV1ServiceReference-new)
+    ApiextensionsV1ServiceReference$new(name = NULL, namespace = NULL,
+      path = NULL, port = NULL)
+    x <- ApiextensionsV1ServiceReference$from_list(list(...))
+    x$to_list()
 
-- [`ApiextensionsV1ServiceReference$to_list()`](#method-ApiextensionsV1ServiceReference-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`ApiextensionsV1ServiceReference$clone()`](#method-ApiextensionsV1ServiceReference-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `name`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `namespace`:
 
-#### Usage
+  String. Required.
 
-    ApiextensionsV1ServiceReference$new(
-      name = NULL,
-      namespace = NULL,
-      path = NULL,
-      port = NULL
-    )
+- `path`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `port`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    ApiextensionsV1ServiceReference$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    ApiextensionsV1ServiceReference$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

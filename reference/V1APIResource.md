@@ -1,67 +1,60 @@
 # V1APIResource
 
-V1APIResource
-
-V1APIResource
-
-## Details
-
 APIResource specifies the name of a resource and whether it is
 namespaced.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1APIResource$new()`](#method-V1APIResource-new)
+    V1APIResource$new(categories = NULL, group = NULL, kind = NULL,
+      name = NULL, namespaced = NULL, short_names = NULL,
+      singular_name = NULL, storage_version_hash = NULL, verbs = NULL,
+      version = NULL)
+    x <- V1APIResource$from_list(list(...))
+    x$to_list()
 
-- [`V1APIResource$to_list()`](#method-V1APIResource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1APIResource$clone()`](#method-V1APIResource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `categories`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `group`:
 
-#### Usage
+  String.
 
-    V1APIResource$new(
-      categories = NULL,
-      group = NULL,
-      kind = NULL,
-      name = NULL,
-      namespaced = NULL,
-      short_names = NULL,
-      singular_name = NULL,
-      storage_version_hash = NULL,
-      verbs = NULL,
-      version = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `name`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `namespaced`:
 
-    V1APIResource$to_list()
+  Logical. Required.
 
-------------------------------------------------------------------------
+- `short_names`:
 
-### Method `clone()`
+  List of strings.
 
-The objects of this class are cloneable with this method.
+- `singular_name`:
 
-#### Usage
+  String. Required.
 
-    V1APIResource$clone(deep = FALSE)
+- `storage_version_hash`:
 
-#### Arguments
+  String.
 
-- `deep`:
+- `verbs`:
 
-  Whether to make a deep clone.
+  List of strings. Required.
+
+- `version`:
+
+  String.

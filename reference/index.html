@@ -208,6 +208,13 @@
 
         <dt>
 
+          <code><a href="kube_version.html">kube_version()</a></code>
+
+        </dt>
+        <dd>Kubernetes versions of the cluster and of rk8s</dd>
+
+        <dt>
+
           <code><a href="Configuration.html">Configuration</a></code>
 
         </dt>
@@ -426,7 +433,7 @@
       </dl></div><div class="section level2">
       <h2 id="typed-api-classes">Typed API classes<a class="anchor" aria-label="anchor" href="#typed-api-classes"></a></h2>
 
-      <div class="section-desc"><p>One R6 class per API group and version, generated from the Kubernetes OpenAPI spec. Methods mirror the operation names of the official Python client.</p></div>
+      <div class="section-desc"><p>One R6 class per API group and version, generated from the Kubernetes OpenAPI spec. Methods mirror the operation names of the official Python client; <code>rk8s_api_classes</code> describes their arguments.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -434,6 +441,13 @@
 
 
       <dl><dt>
+
+          <code><a href="rk8s_api_classes.html">rk8s_api_classes</a></code>
+
+        </dt>
+        <dd>API classes</dd>
+
+        <dt>
 
           <code><a href="AdmissionregistrationApi.html">AdmissionregistrationApi</a></code>
 
@@ -526,20 +540,6 @@
 
         <dt>
 
-          <code><a href="AuthenticationV1alpha1Api.html">AuthenticationV1alpha1Api</a></code>
-
-        </dt>
-        <dd>AuthenticationV1alpha1Api</dd>
-
-        <dt>
-
-          <code><a href="AuthenticationV1beta1Api.html">AuthenticationV1beta1Api</a></code>
-
-        </dt>
-        <dd>AuthenticationV1beta1Api</dd>
-
-        <dt>
-
           <code><a href="AuthorizationApi.html">AuthorizationApi</a></code>
 
         </dt>
@@ -603,10 +603,10 @@
 
         <dt>
 
-          <code><a href="CertificatesV1alpha1Api.html">CertificatesV1alpha1Api</a></code>
+          <code><a href="CertificatesV1beta1Api.html">CertificatesV1beta1Api</a></code>
 
         </dt>
-        <dd>CertificatesV1alpha1Api</dd>
+        <dd>CertificatesV1beta1Api</dd>
 
         <dt>
 
@@ -624,10 +624,17 @@
 
         <dt>
 
-          <code><a href="CoordinationV1alpha1Api.html">CoordinationV1alpha1Api</a></code>
+          <code><a href="CoordinationV1alpha2Api.html">CoordinationV1alpha2Api</a></code>
 
         </dt>
-        <dd>CoordinationV1alpha1Api</dd>
+        <dd>CoordinationV1alpha2Api</dd>
+
+        <dt>
+
+          <code><a href="CoordinationV1beta1Api.html">CoordinationV1beta1Api</a></code>
+
+        </dt>
+        <dd>CoordinationV1beta1Api</dd>
 
         <dt>
 
@@ -687,13 +694,6 @@
 
         <dt>
 
-          <code><a href="FlowcontrolApiserverV1beta3Api.html">FlowcontrolApiserverV1beta3Api</a></code>
-
-        </dt>
-        <dd>FlowcontrolApiserverV1beta3Api</dd>
-
-        <dt>
-
           <code><a href="InternalApiserverApi.html">InternalApiserverApi</a></code>
 
         </dt>
@@ -705,6 +705,20 @@
 
         </dt>
         <dd>InternalApiserverV1alpha1Api</dd>
+
+        <dt>
+
+          <code><a href="LifecycleApi.html">LifecycleApi</a></code>
+
+        </dt>
+        <dd>LifecycleApi</dd>
+
+        <dt>
+
+          <code><a href="LifecycleV1alpha1Api.html">LifecycleV1alpha1Api</a></code>
+
+        </dt>
+        <dd>LifecycleV1alpha1Api</dd>
 
         <dt>
 
@@ -726,13 +740,6 @@
 
         </dt>
         <dd>NetworkingV1Api</dd>
-
-        <dt>
-
-          <code><a href="NetworkingV1beta1Api.html">NetworkingV1beta1Api</a></code>
-
-        </dt>
-        <dd>NetworkingV1beta1Api</dd>
 
         <dt>
 
@@ -792,10 +799,31 @@
 
         <dt>
 
+          <code><a href="ResourceV1Api.html">ResourceV1Api</a></code>
+
+        </dt>
+        <dd>ResourceV1Api</dd>
+
+        <dt>
+
           <code><a href="ResourceV1alpha3Api.html">ResourceV1alpha3Api</a></code>
 
         </dt>
         <dd>ResourceV1alpha3Api</dd>
+
+        <dt>
+
+          <code><a href="ResourceV1beta1Api.html">ResourceV1beta1Api</a></code>
+
+        </dt>
+        <dd>ResourceV1beta1Api</dd>
+
+        <dt>
+
+          <code><a href="ResourceV1beta2Api.html">ResourceV1beta2Api</a></code>
+
+        </dt>
+        <dd>ResourceV1beta2Api</dd>
 
         <dt>
 
@@ -813,6 +841,20 @@
 
         <dt>
 
+          <code><a href="SchedulingV1alpha3Api.html">SchedulingV1alpha3Api</a></code>
+
+        </dt>
+        <dd>SchedulingV1alpha3Api</dd>
+
+        <dt>
+
+          <code><a href="SchedulingV1beta1Api.html">SchedulingV1beta1Api</a></code>
+
+        </dt>
+        <dd>SchedulingV1beta1Api</dd>
+
+        <dt>
+
           <code><a href="StorageApi.html">StorageApi</a></code>
 
         </dt>
@@ -827,20 +869,6 @@
 
         <dt>
 
-          <code><a href="StorageV1alpha1Api.html">StorageV1alpha1Api</a></code>
-
-        </dt>
-        <dd>StorageV1alpha1Api</dd>
-
-        <dt>
-
-          <code><a href="StorageV1beta1Api.html">StorageV1beta1Api</a></code>
-
-        </dt>
-        <dd>StorageV1beta1Api</dd>
-
-        <dt>
-
           <code><a href="StoragemigrationApi.html">StoragemigrationApi</a></code>
 
         </dt>
@@ -848,10 +876,17 @@
 
         <dt>
 
-          <code><a href="StoragemigrationV1alpha1Api.html">StoragemigrationV1alpha1Api</a></code>
+          <code><a href="StoragemigrationV1Api.html">StoragemigrationV1Api</a></code>
 
         </dt>
-        <dd>StoragemigrationV1alpha1Api</dd>
+        <dd>StoragemigrationV1Api</dd>
+
+        <dt>
+
+          <code><a href="StoragemigrationV1beta1Api.html">StoragemigrationV1beta1Api</a></code>
+
+        </dt>
+        <dd>StoragemigrationV1beta1Api</dd>
 
         <dt>
 
@@ -869,7 +904,7 @@
       </dl></div><div class="section level2">
       <h2 id="models">Models<a class="anchor" aria-label="anchor" href="#models"></a></h2>
 
-      <div class="section-desc"><p>R6 model classes for every Kubernetes object, generated from the OpenAPI spec. Each has <code>$new()</code>, <code>$to_list()</code> and <code>$from_list()</code>.</p></div>
+      <div class="section-desc"><p>R6 model classes for every Kubernetes object, generated from the OpenAPI spec. Each has <code>$new()</code>, <code>$to_list()</code> and <code>$from_list()</code>; <code>rk8s_models</code> explains how they work.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -877,6 +912,13 @@
 
 
       <dl><dt>
+
+          <code><a href="rk8s_models.html">rk8s_models</a></code>
+
+        </dt>
+        <dd>Model classes</dd>
+
+        <dt>
 
           <code><a href="V1APIGroup.html">V1APIGroup</a></code>
 
@@ -969,10 +1011,31 @@
 
         <dt>
 
+          <code><a href="V1AllocatedDeviceStatus.html">V1AllocatedDeviceStatus</a></code>
+
+        </dt>
+        <dd>V1AllocatedDeviceStatus</dd>
+
+        <dt>
+
+          <code><a href="V1AllocationResult.html">V1AllocationResult</a></code>
+
+        </dt>
+        <dd>V1AllocationResult</dd>
+
+        <dt>
+
           <code><a href="V1AppArmorProfile.html">V1AppArmorProfile</a></code>
 
         </dt>
         <dd>V1AppArmorProfile</dd>
+
+        <dt>
+
+          <code><a href="V1ApplyConfiguration.html">V1ApplyConfiguration</a></code>
+
+        </dt>
+        <dd>V1ApplyConfiguration</dd>
 
         <dt>
 
@@ -1025,6 +1088,13 @@
 
         <dt>
 
+          <code><a href="V1CELDeviceSelector.html">V1CELDeviceSelector</a></code>
+
+        </dt>
+        <dd>V1CELDeviceSelector</dd>
+
+        <dt>
+
           <code><a href="V1CSIDriver.html">V1CSIDriver</a></code>
 
         </dt>
@@ -1074,6 +1144,13 @@
 
         <dt>
 
+          <code><a href="V1CSINodeStatus.html">V1CSINodeStatus</a></code>
+
+        </dt>
+        <dd>V1CSINodeStatus</dd>
+
+        <dt>
+
           <code><a href="V1CSIPersistentVolumeSource.html">V1CSIPersistentVolumeSource</a></code>
 
         </dt>
@@ -1106,6 +1183,27 @@
 
         </dt>
         <dd>V1Capabilities</dd>
+
+        <dt>
+
+          <code><a href="V1CapacityRequestPolicy.html">V1CapacityRequestPolicy</a></code>
+
+        </dt>
+        <dd>V1CapacityRequestPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1CapacityRequestPolicyRange.html">V1CapacityRequestPolicyRange</a></code>
+
+        </dt>
+        <dd>V1CapacityRequestPolicyRange</dd>
+
+        <dt>
+
+          <code><a href="V1CapacityRequirements.html">V1CapacityRequirements</a></code>
+
+        </dt>
+        <dd>V1CapacityRequirements</dd>
 
         <dt>
 
@@ -1207,10 +1305,31 @@
 
         <dt>
 
+          <code><a href="V1ClusterTrustBundle.html">V1ClusterTrustBundle</a></code>
+
+        </dt>
+        <dd>V1ClusterTrustBundle</dd>
+
+        <dt>
+
+          <code><a href="V1ClusterTrustBundleList.html">V1ClusterTrustBundleList</a></code>
+
+        </dt>
+        <dd>V1ClusterTrustBundleList</dd>
+
+        <dt>
+
           <code><a href="V1ClusterTrustBundleProjection.html">V1ClusterTrustBundleProjection</a></code>
 
         </dt>
         <dd>V1ClusterTrustBundleProjection</dd>
+
+        <dt>
+
+          <code><a href="V1ClusterTrustBundleSpec.html">V1ClusterTrustBundleSpec</a></code>
+
+        </dt>
+        <dd>V1ClusterTrustBundleSpec</dd>
 
         <dt>
 
@@ -1298,6 +1417,13 @@
 
         <dt>
 
+          <code><a href="V1ContainerExtendedResourceRequest.html">V1ContainerExtendedResourceRequest</a></code>
+
+        </dt>
+        <dd>V1ContainerExtendedResourceRequest</dd>
+
+        <dt>
+
           <code><a href="V1ContainerImage.html">V1ContainerImage</a></code>
 
         </dt>
@@ -1316,6 +1442,20 @@
 
         </dt>
         <dd>V1ContainerResizePolicy</dd>
+
+        <dt>
+
+          <code><a href="V1ContainerRestartRule.html">V1ContainerRestartRule</a></code>
+
+        </dt>
+        <dd>V1ContainerRestartRule</dd>
+
+        <dt>
+
+          <code><a href="V1ContainerRestartRuleOnExitCodes.html">V1ContainerRestartRuleOnExitCodes</a></code>
+
+        </dt>
+        <dd>V1ContainerRestartRuleOnExitCodes</dd>
 
         <dt>
 
@@ -1372,6 +1512,20 @@
 
         </dt>
         <dd>V1ControllerRevisionList</dd>
+
+        <dt>
+
+          <code><a href="V1Counter.html">V1Counter</a></code>
+
+        </dt>
+        <dd>V1Counter</dd>
+
+        <dt>
+
+          <code><a href="V1CounterSet.html">V1CounterSet</a></code>
+
+        </dt>
+        <dd>V1CounterSet</dd>
 
         <dt>
 
@@ -1599,6 +1753,181 @@
 
         <dt>
 
+          <code><a href="V1Device.html">V1Device</a></code>
+
+        </dt>
+        <dd>V1Device</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceAllocationConfiguration.html">V1DeviceAllocationConfiguration</a></code>
+
+        </dt>
+        <dd>V1DeviceAllocationConfiguration</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceAllocationResult.html">V1DeviceAllocationResult</a></code>
+
+        </dt>
+        <dd>V1DeviceAllocationResult</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceAttribute.html">V1DeviceAttribute</a></code>
+
+        </dt>
+        <dd>V1DeviceAttribute</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceCapacity.html">V1DeviceCapacity</a></code>
+
+        </dt>
+        <dd>V1DeviceCapacity</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceClaim.html">V1DeviceClaim</a></code>
+
+        </dt>
+        <dd>V1DeviceClaim</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceClaimConfiguration.html">V1DeviceClaimConfiguration</a></code>
+
+        </dt>
+        <dd>V1DeviceClaimConfiguration</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceClass.html">V1DeviceClass</a></code>
+
+        </dt>
+        <dd>V1DeviceClass</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceClassConfiguration.html">V1DeviceClassConfiguration</a></code>
+
+        </dt>
+        <dd>V1DeviceClassConfiguration</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceClassList.html">V1DeviceClassList</a></code>
+
+        </dt>
+        <dd>V1DeviceClassList</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceClassSpec.html">V1DeviceClassSpec</a></code>
+
+        </dt>
+        <dd>V1DeviceClassSpec</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceConstraint.html">V1DeviceConstraint</a></code>
+
+        </dt>
+        <dd>V1DeviceConstraint</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceCounterConsumption.html">V1DeviceCounterConsumption</a></code>
+
+        </dt>
+        <dd>V1DeviceCounterConsumption</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceDerivedAttribute.html">V1DeviceDerivedAttribute</a></code>
+
+        </dt>
+        <dd>V1DeviceDerivedAttribute</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceRequest.html">V1DeviceRequest</a></code>
+
+        </dt>
+        <dd>V1DeviceRequest</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceRequestAllocationResult.html">V1DeviceRequestAllocationResult</a></code>
+
+        </dt>
+        <dd>V1DeviceRequestAllocationResult</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceSelector.html">V1DeviceSelector</a></code>
+
+        </dt>
+        <dd>V1DeviceSelector</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceSubRequest.html">V1DeviceSubRequest</a></code>
+
+        </dt>
+        <dd>V1DeviceSubRequest</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceTaint.html">V1DeviceTaint</a></code>
+
+        </dt>
+        <dd>V1DeviceTaint</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceTaintRule.html">V1DeviceTaintRule</a></code>
+
+        </dt>
+        <dd>V1DeviceTaintRule</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceTaintRuleList.html">V1DeviceTaintRuleList</a></code>
+
+        </dt>
+        <dd>V1DeviceTaintRuleList</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceTaintRuleSpec.html">V1DeviceTaintRuleSpec</a></code>
+
+        </dt>
+        <dd>V1DeviceTaintRuleSpec</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceTaintRuleStatus.html">V1DeviceTaintRuleStatus</a></code>
+
+        </dt>
+        <dd>V1DeviceTaintRuleStatus</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceTaintSelector.html">V1DeviceTaintSelector</a></code>
+
+        </dt>
+        <dd>V1DeviceTaintSelector</dd>
+
+        <dt>
+
+          <code><a href="V1DeviceToleration.html">V1DeviceToleration</a></code>
+
+        </dt>
+        <dd>V1DeviceToleration</dd>
+
+        <dt>
+
           <code><a href="V1DownwardAPIProjection.html">V1DownwardAPIProjection</a></code>
 
         </dt>
@@ -1739,6 +2068,20 @@
 
         <dt>
 
+          <code><a href="V1EvictionResponder.html">V1EvictionResponder</a></code>
+
+        </dt>
+        <dd>V1EvictionResponder</dd>
+
+        <dt>
+
+          <code><a href="V1ExactDeviceRequest.html">V1ExactDeviceRequest</a></code>
+
+        </dt>
+        <dd>V1ExactDeviceRequest</dd>
+
+        <dt>
+
           <code><a href="V1ExecAction.html">V1ExecAction</a></code>
 
         </dt>
@@ -1792,6 +2135,13 @@
 
         </dt>
         <dd>V1FieldsV1</dd>
+
+        <dt>
+
+          <code><a href="V1FileKeySelector.html">V1FileKeySelector</a></code>
+
+        </dt>
+        <dd>V1FileKeySelector</dd>
 
         <dt>
 
@@ -1858,6 +2208,13 @@
 
         <dt>
 
+          <code><a href="V1ForNode.html">V1ForNode</a></code>
+
+        </dt>
+        <dd>V1ForNode</dd>
+
+        <dt>
+
           <code><a href="V1ForZone.html">V1ForZone</a></code>
 
         </dt>
@@ -1897,6 +2254,13 @@
 
         </dt>
         <dd>V1GlusterfsVolumeSource</dd>
+
+        <dt>
+
+          <code><a href="V1GroupResource.html">V1GroupResource</a></code>
+
+        </dt>
+        <dd>V1GroupResource</dd>
 
         <dt>
 
@@ -1991,6 +2355,27 @@
 
         <dt>
 
+          <code><a href="V1IPAddress.html">V1IPAddress</a></code>
+
+        </dt>
+        <dd>V1IPAddress</dd>
+
+        <dt>
+
+          <code><a href="V1IPAddressList.html">V1IPAddressList</a></code>
+
+        </dt>
+        <dd>V1IPAddressList</dd>
+
+        <dt>
+
+          <code><a href="V1IPAddressSpec.html">V1IPAddressSpec</a></code>
+
+        </dt>
+        <dd>V1IPAddressSpec</dd>
+
+        <dt>
+
           <code><a href="V1IPBlock.html">V1IPBlock</a></code>
 
         </dt>
@@ -2016,6 +2401,13 @@
 
         </dt>
         <dd>V1ImageVolumeSource</dd>
+
+        <dt>
+
+          <code><a href="V1ImageVolumeStatus.html">V1ImageVolumeStatus</a></code>
+
+        </dt>
+        <dd>V1ImageVolumeStatus</dd>
 
         <dt>
 
@@ -2131,6 +2523,13 @@
 
         <dt>
 
+          <code><a href="V1JSONPatch.html">V1JSONPatch</a></code>
+
+        </dt>
+        <dd>V1JSONPatch</dd>
+
+        <dt>
+
           <code><a href="V1JSONSchemaProps.html">V1JSONSchemaProps</a></code>
 
         </dt>
@@ -2177,6 +2576,13 @@
 
         </dt>
         <dd>V1JobList</dd>
+
+        <dt>
+
+          <code><a href="V1JobSchedulingConfiguration.html">V1JobSchedulingConfiguration</a></code>
+
+        </dt>
+        <dd>V1JobSchedulingConfiguration</dd>
 
         <dt>
 
@@ -2390,6 +2796,48 @@
 
         <dt>
 
+          <code><a href="V1MutatingAdmissionPolicy.html">V1MutatingAdmissionPolicy</a></code>
+
+        </dt>
+        <dd>V1MutatingAdmissionPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1MutatingAdmissionPolicyBinding.html">V1MutatingAdmissionPolicyBinding</a></code>
+
+        </dt>
+        <dd>V1MutatingAdmissionPolicyBinding</dd>
+
+        <dt>
+
+          <code><a href="V1MutatingAdmissionPolicyBindingList.html">V1MutatingAdmissionPolicyBindingList</a></code>
+
+        </dt>
+        <dd>V1MutatingAdmissionPolicyBindingList</dd>
+
+        <dt>
+
+          <code><a href="V1MutatingAdmissionPolicyBindingSpec.html">V1MutatingAdmissionPolicyBindingSpec</a></code>
+
+        </dt>
+        <dd>V1MutatingAdmissionPolicyBindingSpec</dd>
+
+        <dt>
+
+          <code><a href="V1MutatingAdmissionPolicyList.html">V1MutatingAdmissionPolicyList</a></code>
+
+        </dt>
+        <dd>V1MutatingAdmissionPolicyList</dd>
+
+        <dt>
+
+          <code><a href="V1MutatingAdmissionPolicySpec.html">V1MutatingAdmissionPolicySpec</a></code>
+
+        </dt>
+        <dd>V1MutatingAdmissionPolicySpec</dd>
+
+        <dt>
+
           <code><a href="V1MutatingWebhook.html">V1MutatingWebhook</a></code>
 
         </dt>
@@ -2408,6 +2856,13 @@
 
         </dt>
         <dd>V1MutatingWebhookConfigurationList</dd>
+
+        <dt>
+
+          <code><a href="V1Mutation.html">V1Mutation</a></code>
+
+        </dt>
+        <dd>V1Mutation</dd>
 
         <dt>
 
@@ -2457,6 +2912,13 @@
 
         </dt>
         <dd>V1NamespaceStatus</dd>
+
+        <dt>
+
+          <code><a href="V1NetworkDeviceData.html">V1NetworkDeviceData</a></code>
+
+        </dt>
+        <dd>V1NetworkDeviceData</dd>
 
         <dt>
 
@@ -2530,6 +2992,48 @@
 
         <dt>
 
+          <code><a href="V1NodeAllocatableMappedResources.html">V1NodeAllocatableMappedResources</a></code>
+
+        </dt>
+        <dd>V1NodeAllocatableMappedResources</dd>
+
+        <dt>
+
+          <code><a href="V1NodeAllocatableMapping.html">V1NodeAllocatableMapping</a></code>
+
+        </dt>
+        <dd>V1NodeAllocatableMapping</dd>
+
+        <dt>
+
+          <code><a href="V1NodeAllocatableOverhead.html">V1NodeAllocatableOverhead</a></code>
+
+        </dt>
+        <dd>V1NodeAllocatableOverhead</dd>
+
+        <dt>
+
+          <code><a href="V1NodeAllocatableOverheadResources.html">V1NodeAllocatableOverheadResources</a></code>
+
+        </dt>
+        <dd>V1NodeAllocatableOverheadResources</dd>
+
+        <dt>
+
+          <code><a href="V1NodeAllocatableResource.html">V1NodeAllocatableResource</a></code>
+
+        </dt>
+        <dd>V1NodeAllocatableResource</dd>
+
+        <dt>
+
+          <code><a href="V1NodeAllocatableResourceClaimStatus.html">V1NodeAllocatableResourceClaimStatus</a></code>
+
+        </dt>
+        <dd>V1NodeAllocatableResourceClaimStatus</dd>
+
+        <dt>
+
           <code><a href="V1NodeCondition.html">V1NodeCondition</a></code>
 
         </dt>
@@ -2569,6 +3073,13 @@
 
         </dt>
         <dd>V1NodeList</dd>
+
+        <dt>
+
+          <code><a href="V1NodePodPreemptionPolicy.html">V1NodePodPreemptionPolicy</a></code>
+
+        </dt>
+        <dd>V1NodePodPreemptionPolicy</dd>
 
         <dt>
 
@@ -2621,6 +3132,13 @@
 
         <dt>
 
+          <code><a href="V1NodeSwapStatus.html">V1NodeSwapStatus</a></code>
+
+        </dt>
+        <dd>V1NodeSwapStatus</dd>
+
+        <dt>
+
           <code><a href="V1NodeSystemInfo.html">V1NodeSystemInfo</a></code>
 
         </dt>
@@ -2670,6 +3188,13 @@
 
         <dt>
 
+          <code><a href="V1OpaqueDeviceConfiguration.html">V1OpaqueDeviceConfiguration</a></code>
+
+        </dt>
+        <dd>V1OpaqueDeviceConfiguration</dd>
+
+        <dt>
+
           <code><a href="V1Overhead.html">V1Overhead</a></code>
 
         </dt>
@@ -2695,6 +3220,13 @@
 
         </dt>
         <dd>V1ParamRef</dd>
+
+        <dt>
+
+          <code><a href="V1ParentReference.html">V1ParentReference</a></code>
+
+        </dt>
+        <dd>V1ParentReference</dd>
 
         <dt>
 
@@ -2817,6 +3349,41 @@
 
         <dt>
 
+          <code><a href="V1PodCertificateProjection.html">V1PodCertificateProjection</a></code>
+
+        </dt>
+        <dd>V1PodCertificateProjection</dd>
+
+        <dt>
+
+          <code><a href="V1PodCertificateRequest.html">V1PodCertificateRequest</a></code>
+
+        </dt>
+        <dd>V1PodCertificateRequest</dd>
+
+        <dt>
+
+          <code><a href="V1PodCertificateRequestList.html">V1PodCertificateRequestList</a></code>
+
+        </dt>
+        <dd>V1PodCertificateRequestList</dd>
+
+        <dt>
+
+          <code><a href="V1PodCertificateRequestSpec.html">V1PodCertificateRequestSpec</a></code>
+
+        </dt>
+        <dd>V1PodCertificateRequestSpec</dd>
+
+        <dt>
+
+          <code><a href="V1PodCertificateRequestStatus.html">V1PodCertificateRequestStatus</a></code>
+
+        </dt>
+        <dd>V1PodCertificateRequestStatus</dd>
+
+        <dt>
+
           <code><a href="V1PodCondition.html">V1PodCondition</a></code>
 
         </dt>
@@ -2863,6 +3430,13 @@
 
         </dt>
         <dd>V1PodDisruptionBudgetStatus</dd>
+
+        <dt>
+
+          <code><a href="V1PodExtendedResourceClaimStatus.html">V1PodExtendedResourceClaimStatus</a></code>
+
+        </dt>
+        <dd>V1PodExtendedResourceClaimStatus</dd>
 
         <dt>
 
@@ -2943,6 +3517,13 @@
 
         <dt>
 
+          <code><a href="V1PodSchedulingGroup.html">V1PodSchedulingGroup</a></code>
+
+        </dt>
+        <dd>V1PodSchedulingGroup</dd>
+
+        <dt>
+
           <code><a href="V1PodSecurityContext.html">V1PodSecurityContext</a></code>
 
         </dt>
@@ -2982,6 +3563,13 @@
 
         </dt>
         <dd>V1PodTemplateSpec</dd>
+
+        <dt>
+
+          <code><a href="V1PodVolumeHealth.html">V1PodVolumeHealth</a></code>
+
+        </dt>
+        <dd>V1PodVolumeHealth</dd>
 
         <dt>
 
@@ -3209,6 +3797,55 @@
 
         <dt>
 
+          <code><a href="V1ResourceClaimConsumerReference.html">V1ResourceClaimConsumerReference</a></code>
+
+        </dt>
+        <dd>V1ResourceClaimConsumerReference</dd>
+
+        <dt>
+
+          <code><a href="V1ResourceClaimList.html">V1ResourceClaimList</a></code>
+
+        </dt>
+        <dd>V1ResourceClaimList</dd>
+
+        <dt>
+
+          <code><a href="V1ResourceClaimSpec.html">V1ResourceClaimSpec</a></code>
+
+        </dt>
+        <dd>V1ResourceClaimSpec</dd>
+
+        <dt>
+
+          <code><a href="V1ResourceClaimStatus.html">V1ResourceClaimStatus</a></code>
+
+        </dt>
+        <dd>V1ResourceClaimStatus</dd>
+
+        <dt>
+
+          <code><a href="V1ResourceClaimTemplate.html">V1ResourceClaimTemplate</a></code>
+
+        </dt>
+        <dd>V1ResourceClaimTemplate</dd>
+
+        <dt>
+
+          <code><a href="V1ResourceClaimTemplateList.html">V1ResourceClaimTemplateList</a></code>
+
+        </dt>
+        <dd>V1ResourceClaimTemplateList</dd>
+
+        <dt>
+
+          <code><a href="V1ResourceClaimTemplateSpec.html">V1ResourceClaimTemplateSpec</a></code>
+
+        </dt>
+        <dd>V1ResourceClaimTemplateSpec</dd>
+
+        <dt>
+
           <code><a href="V1ResourceFieldSelector.html">V1ResourceFieldSelector</a></code>
 
         </dt>
@@ -3227,6 +3864,13 @@
 
         </dt>
         <dd>V1ResourcePolicyRule</dd>
+
+        <dt>
+
+          <code><a href="V1ResourcePool.html">V1ResourcePool</a></code>
+
+        </dt>
+        <dd>V1ResourcePool</dd>
 
         <dt>
 
@@ -3269,6 +3913,27 @@
 
         </dt>
         <dd>V1ResourceRule</dd>
+
+        <dt>
+
+          <code><a href="V1ResourceSlice.html">V1ResourceSlice</a></code>
+
+        </dt>
+        <dd>V1ResourceSlice</dd>
+
+        <dt>
+
+          <code><a href="V1ResourceSliceList.html">V1ResourceSliceList</a></code>
+
+        </dt>
+        <dd>V1ResourceSliceList</dd>
+
+        <dt>
+
+          <code><a href="V1ResourceSliceSpec.html">V1ResourceSliceSpec</a></code>
+
+        </dt>
+        <dd>V1ResourceSliceSpec</dd>
 
         <dt>
 
@@ -3580,6 +4245,34 @@
 
         <dt>
 
+          <code><a href="V1ServiceCIDR.html">V1ServiceCIDR</a></code>
+
+        </dt>
+        <dd>V1ServiceCIDR</dd>
+
+        <dt>
+
+          <code><a href="V1ServiceCIDRList.html">V1ServiceCIDRList</a></code>
+
+        </dt>
+        <dd>V1ServiceCIDRList</dd>
+
+        <dt>
+
+          <code><a href="V1ServiceCIDRSpec.html">V1ServiceCIDRSpec</a></code>
+
+        </dt>
+        <dd>V1ServiceCIDRSpec</dd>
+
+        <dt>
+
+          <code><a href="V1ServiceCIDRStatus.html">V1ServiceCIDRStatus</a></code>
+
+        </dt>
+        <dd>V1ServiceCIDRStatus</dd>
+
+        <dt>
+
           <code><a href="V1ServiceList.html">V1ServiceList</a></code>
 
         </dt>
@@ -3612,6 +4305,13 @@
 
         </dt>
         <dd>V1SessionAffinityConfig</dd>
+
+        <dt>
+
+          <code><a href="V1ShardInfo.html">V1ShardInfo</a></code>
+
+        </dt>
+        <dd>V1ShardInfo</dd>
 
         <dt>
 
@@ -3713,6 +4413,20 @@
 
         <dt>
 
+          <code><a href="V1StorageHealth.html">V1StorageHealth</a></code>
+
+        </dt>
+        <dd>V1StorageHealth</dd>
+
+        <dt>
+
+          <code><a href="V1StorageHealthCondition.html">V1StorageHealthCondition</a></code>
+
+        </dt>
+        <dd>V1StorageHealthCondition</dd>
+
+        <dt>
+
           <code><a href="V1StorageOSPersistentVolumeSource.html">V1StorageOSPersistentVolumeSource</a></code>
 
         </dt>
@@ -3724,6 +4438,34 @@
 
         </dt>
         <dd>V1StorageOSVolumeSource</dd>
+
+        <dt>
+
+          <code><a href="V1StorageVersionMigration.html">V1StorageVersionMigration</a></code>
+
+        </dt>
+        <dd>V1StorageVersionMigration</dd>
+
+        <dt>
+
+          <code><a href="V1StorageVersionMigrationList.html">V1StorageVersionMigrationList</a></code>
+
+        </dt>
+        <dd>V1StorageVersionMigrationList</dd>
+
+        <dt>
+
+          <code><a href="V1StorageVersionMigrationSpec.html">V1StorageVersionMigrationSpec</a></code>
+
+        </dt>
+        <dd>V1StorageVersionMigrationSpec</dd>
+
+        <dt>
+
+          <code><a href="V1StorageVersionMigrationStatus.html">V1StorageVersionMigrationStatus</a></code>
+
+        </dt>
+        <dd>V1StorageVersionMigrationStatus</dd>
 
         <dt>
 
@@ -4035,6 +4777,20 @@
 
         <dt>
 
+          <code><a href="V1VolumeAttributesClass.html">V1VolumeAttributesClass</a></code>
+
+        </dt>
+        <dd>V1VolumeAttributesClass</dd>
+
+        <dt>
+
+          <code><a href="V1VolumeAttributesClassList.html">V1VolumeAttributesClassList</a></code>
+
+        </dt>
+        <dd>V1VolumeAttributesClassList</dd>
+
+        <dt>
+
           <code><a href="V1VolumeDevice.html">V1VolumeDevice</a></code>
 
         </dt>
@@ -4046,6 +4802,20 @@
 
         </dt>
         <dd>V1VolumeError</dd>
+
+        <dt>
+
+          <code><a href="V1VolumeHealthCondition.html">V1VolumeHealthCondition</a></code>
+
+        </dt>
+        <dd>V1VolumeHealthCondition</dd>
+
+        <dt>
+
+          <code><a href="V1VolumeHealthStatus.html">V1VolumeHealthStatus</a></code>
+
+        </dt>
+        <dd>V1VolumeHealthStatus</dd>
 
         <dt>
 
@@ -4091,6 +4861,13 @@
 
         <dt>
 
+          <code><a href="V1VolumeStatus.html">V1VolumeStatus</a></code>
+
+        </dt>
+        <dd>V1VolumeStatus</dd>
+
+        <dt>
+
           <code><a href="V1VsphereVirtualDiskVolumeSource.html">V1VsphereVirtualDiskVolumeSource</a></code>
 
         </dt>
@@ -4126,66 +4903,101 @@
 
         <dt>
 
-          <code><a href="V1alpha1AuditAnnotation.html">V1alpha1AuditAnnotation</a></code>
+          <code><a href="V1alpha1ApplyConfiguration.html">V1alpha1ApplyConfiguration</a></code>
 
         </dt>
-        <dd>V1alpha1AuditAnnotation</dd>
+        <dd>V1alpha1ApplyConfiguration</dd>
 
         <dt>
 
-          <code><a href="V1alpha1ClusterTrustBundle.html">V1alpha1ClusterTrustBundle</a></code>
+          <code><a href="V1alpha1Eviction.html">V1alpha1Eviction</a></code>
 
         </dt>
-        <dd>V1alpha1ClusterTrustBundle</dd>
+        <dd>V1alpha1Eviction</dd>
 
         <dt>
 
-          <code><a href="V1alpha1ClusterTrustBundleList.html">V1alpha1ClusterTrustBundleList</a></code>
+          <code><a href="V1alpha1EvictionList.html">V1alpha1EvictionList</a></code>
 
         </dt>
-        <dd>V1alpha1ClusterTrustBundleList</dd>
+        <dd>V1alpha1EvictionList</dd>
 
         <dt>
 
-          <code><a href="V1alpha1ClusterTrustBundleSpec.html">V1alpha1ClusterTrustBundleSpec</a></code>
+          <code><a href="V1alpha1EvictionPodReference.html">V1alpha1EvictionPodReference</a></code>
 
         </dt>
-        <dd>V1alpha1ClusterTrustBundleSpec</dd>
+        <dd>V1alpha1EvictionPodReference</dd>
 
         <dt>
 
-          <code><a href="V1alpha1ExpressionWarning.html">V1alpha1ExpressionWarning</a></code>
+          <code><a href="V1alpha1EvictionRequest.html">V1alpha1EvictionRequest</a></code>
 
         </dt>
-        <dd>V1alpha1ExpressionWarning</dd>
+        <dd>V1alpha1EvictionRequest</dd>
 
         <dt>
 
-          <code><a href="V1alpha1GroupVersionResource.html">V1alpha1GroupVersionResource</a></code>
+          <code><a href="V1alpha1EvictionRequestList.html">V1alpha1EvictionRequestList</a></code>
 
         </dt>
-        <dd>V1alpha1GroupVersionResource</dd>
+        <dd>V1alpha1EvictionRequestList</dd>
 
         <dt>
 
-          <code><a href="V1alpha1LeaseCandidate.html">V1alpha1LeaseCandidate</a></code>
+          <code><a href="V1alpha1EvictionRequestPodReference.html">V1alpha1EvictionRequestPodReference</a></code>
 
         </dt>
-        <dd>V1alpha1LeaseCandidate</dd>
+        <dd>V1alpha1EvictionRequestPodReference</dd>
 
         <dt>
 
-          <code><a href="V1alpha1LeaseCandidateList.html">V1alpha1LeaseCandidateList</a></code>
+          <code><a href="V1alpha1EvictionRequestSpec.html">V1alpha1EvictionRequestSpec</a></code>
 
         </dt>
-        <dd>V1alpha1LeaseCandidateList</dd>
+        <dd>V1alpha1EvictionRequestSpec</dd>
 
         <dt>
 
-          <code><a href="V1alpha1LeaseCandidateSpec.html">V1alpha1LeaseCandidateSpec</a></code>
+          <code><a href="V1alpha1EvictionRequestStatus.html">V1alpha1EvictionRequestStatus</a></code>
 
         </dt>
-        <dd>V1alpha1LeaseCandidateSpec</dd>
+        <dd>V1alpha1EvictionRequestStatus</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1EvictionRequestTarget.html">V1alpha1EvictionRequestTarget</a></code>
+
+        </dt>
+        <dd>V1alpha1EvictionRequestTarget</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1EvictionSpec.html">V1alpha1EvictionSpec</a></code>
+
+        </dt>
+        <dd>V1alpha1EvictionSpec</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1EvictionStatus.html">V1alpha1EvictionStatus</a></code>
+
+        </dt>
+        <dd>V1alpha1EvictionStatus</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1EvictionTarget.html">V1alpha1EvictionTarget</a></code>
+
+        </dt>
+        <dd>V1alpha1EvictionTarget</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1JSONPatch.html">V1alpha1JSONPatch</a></code>
+
+        </dt>
+        <dd>V1alpha1JSONPatch</dd>
 
         <dt>
 
@@ -4203,10 +5015,52 @@
 
         <dt>
 
-          <code><a href="V1alpha1MigrationCondition.html">V1alpha1MigrationCondition</a></code>
+          <code><a href="V1alpha1MutatingAdmissionPolicy.html">V1alpha1MutatingAdmissionPolicy</a></code>
 
         </dt>
-        <dd>V1alpha1MigrationCondition</dd>
+        <dd>V1alpha1MutatingAdmissionPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1MutatingAdmissionPolicyBinding.html">V1alpha1MutatingAdmissionPolicyBinding</a></code>
+
+        </dt>
+        <dd>V1alpha1MutatingAdmissionPolicyBinding</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1MutatingAdmissionPolicyBindingList.html">V1alpha1MutatingAdmissionPolicyBindingList</a></code>
+
+        </dt>
+        <dd>V1alpha1MutatingAdmissionPolicyBindingList</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1MutatingAdmissionPolicyBindingSpec.html">V1alpha1MutatingAdmissionPolicyBindingSpec</a></code>
+
+        </dt>
+        <dd>V1alpha1MutatingAdmissionPolicyBindingSpec</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1MutatingAdmissionPolicyList.html">V1alpha1MutatingAdmissionPolicyList</a></code>
+
+        </dt>
+        <dd>V1alpha1MutatingAdmissionPolicyList</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1MutatingAdmissionPolicySpec.html">V1alpha1MutatingAdmissionPolicySpec</a></code>
+
+        </dt>
+        <dd>V1alpha1MutatingAdmissionPolicySpec</dd>
+
+        <dt>
+
+          <code><a href="V1alpha1Mutation.html">V1alpha1Mutation</a></code>
+
+        </dt>
+        <dd>V1alpha1Mutation</dd>
 
         <dt>
 
@@ -4231,17 +5085,17 @@
 
         <dt>
 
-          <code><a href="V1alpha1SelfSubjectReview.html">V1alpha1SelfSubjectReview</a></code>
+          <code><a href="V1alpha1Requester.html">V1alpha1Requester</a></code>
 
         </dt>
-        <dd>V1alpha1SelfSubjectReview</dd>
+        <dd>V1alpha1Requester</dd>
 
         <dt>
 
-          <code><a href="V1alpha1SelfSubjectReviewStatus.html">V1alpha1SelfSubjectReviewStatus</a></code>
+          <code><a href="V1alpha1ResponderStatus.html">V1alpha1ResponderStatus</a></code>
 
         </dt>
-        <dd>V1alpha1SelfSubjectReviewStatus</dd>
+        <dd>V1alpha1ResponderStatus</dd>
 
         <dt>
 
@@ -4273,34 +5127,6 @@
 
         <dt>
 
-          <code><a href="V1alpha1StorageVersionMigration.html">V1alpha1StorageVersionMigration</a></code>
-
-        </dt>
-        <dd>V1alpha1StorageVersionMigration</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1StorageVersionMigrationList.html">V1alpha1StorageVersionMigrationList</a></code>
-
-        </dt>
-        <dd>V1alpha1StorageVersionMigrationList</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1StorageVersionMigrationSpec.html">V1alpha1StorageVersionMigrationSpec</a></code>
-
-        </dt>
-        <dd>V1alpha1StorageVersionMigrationSpec</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1StorageVersionMigrationStatus.html">V1alpha1StorageVersionMigrationStatus</a></code>
-
-        </dt>
-        <dd>V1alpha1StorageVersionMigrationStatus</dd>
-
-        <dt>
-
           <code><a href="V1alpha1StorageVersionSpec.html">V1alpha1StorageVersionSpec</a></code>
 
         </dt>
@@ -4315,66 +5141,10 @@
 
         <dt>
 
-          <code><a href="V1alpha1TypeChecking.html">V1alpha1TypeChecking</a></code>
+          <code><a href="V1alpha1TargetResponder.html">V1alpha1TargetResponder</a></code>
 
         </dt>
-        <dd>V1alpha1TypeChecking</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1ValidatingAdmissionPolicy.html">V1alpha1ValidatingAdmissionPolicy</a></code>
-
-        </dt>
-        <dd>V1alpha1ValidatingAdmissionPolicy</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1ValidatingAdmissionPolicyBinding.html">V1alpha1ValidatingAdmissionPolicyBinding</a></code>
-
-        </dt>
-        <dd>V1alpha1ValidatingAdmissionPolicyBinding</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1ValidatingAdmissionPolicyBindingList.html">V1alpha1ValidatingAdmissionPolicyBindingList</a></code>
-
-        </dt>
-        <dd>V1alpha1ValidatingAdmissionPolicyBindingList</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1ValidatingAdmissionPolicyBindingSpec.html">V1alpha1ValidatingAdmissionPolicyBindingSpec</a></code>
-
-        </dt>
-        <dd>V1alpha1ValidatingAdmissionPolicyBindingSpec</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1ValidatingAdmissionPolicyList.html">V1alpha1ValidatingAdmissionPolicyList</a></code>
-
-        </dt>
-        <dd>V1alpha1ValidatingAdmissionPolicyList</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1ValidatingAdmissionPolicySpec.html">V1alpha1ValidatingAdmissionPolicySpec</a></code>
-
-        </dt>
-        <dd>V1alpha1ValidatingAdmissionPolicySpec</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1ValidatingAdmissionPolicyStatus.html">V1alpha1ValidatingAdmissionPolicyStatus</a></code>
-
-        </dt>
-        <dd>V1alpha1ValidatingAdmissionPolicyStatus</dd>
-
-        <dt>
-
-          <code><a href="V1alpha1Validation.html">V1alpha1Validation</a></code>
-
-        </dt>
-        <dd>V1alpha1Validation</dd>
+        <dd>V1alpha1TargetResponder</dd>
 
         <dt>
 
@@ -4385,297 +5155,738 @@
 
         <dt>
 
-          <code><a href="V1alpha1VolumeAttributesClass.html">V1alpha1VolumeAttributesClass</a></code>
+          <code><a href="V1alpha2LeaseCandidate.html">V1alpha2LeaseCandidate</a></code>
 
         </dt>
-        <dd>V1alpha1VolumeAttributesClass</dd>
+        <dd>V1alpha2LeaseCandidate</dd>
 
         <dt>
 
-          <code><a href="V1alpha1VolumeAttributesClassList.html">V1alpha1VolumeAttributesClassList</a></code>
+          <code><a href="V1alpha2LeaseCandidateList.html">V1alpha2LeaseCandidateList</a></code>
 
         </dt>
-        <dd>V1alpha1VolumeAttributesClassList</dd>
+        <dd>V1alpha2LeaseCandidateList</dd>
 
         <dt>
 
-          <code><a href="V1alpha3AllocationResult.html">V1alpha3AllocationResult</a></code>
+          <code><a href="V1alpha2LeaseCandidateSpec.html">V1alpha2LeaseCandidateSpec</a></code>
 
         </dt>
-        <dd>V1alpha3AllocationResult</dd>
+        <dd>V1alpha2LeaseCandidateSpec</dd>
 
         <dt>
 
-          <code><a href="V1alpha3BasicDevice.html">V1alpha3BasicDevice</a></code>
+          <code><a href="V1alpha3AllCompositeDisruptionMode.html">V1alpha3AllCompositeDisruptionMode</a></code>
 
         </dt>
-        <dd>V1alpha3BasicDevice</dd>
+        <dd>V1alpha3AllCompositeDisruptionMode</dd>
 
         <dt>
 
-          <code><a href="V1alpha3CELDeviceSelector.html">V1alpha3CELDeviceSelector</a></code>
+          <code><a href="V1alpha3AllDisruptionMode.html">V1alpha3AllDisruptionMode</a></code>
 
         </dt>
-        <dd>V1alpha3CELDeviceSelector</dd>
+        <dd>V1alpha3AllDisruptionMode</dd>
 
         <dt>
 
-          <code><a href="V1alpha3Device.html">V1alpha3Device</a></code>
+          <code><a href="V1alpha3BasicSchedulingPolicy.html">V1alpha3BasicSchedulingPolicy</a></code>
 
         </dt>
-        <dd>V1alpha3Device</dd>
+        <dd>V1alpha3BasicSchedulingPolicy</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceAllocationConfiguration.html">V1alpha3DeviceAllocationConfiguration</a></code>
+          <code><a href="V1alpha3CompositeBasicSchedulingPolicy.html">V1alpha3CompositeBasicSchedulingPolicy</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceAllocationConfiguration</dd>
+        <dd>V1alpha3CompositeBasicSchedulingPolicy</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceAllocationResult.html">V1alpha3DeviceAllocationResult</a></code>
+          <code><a href="V1alpha3CompositeDisruptionMode.html">V1alpha3CompositeDisruptionMode</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceAllocationResult</dd>
+        <dd>V1alpha3CompositeDisruptionMode</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceAttribute.html">V1alpha3DeviceAttribute</a></code>
+          <code><a href="V1alpha3CompositeGangSchedulingPolicy.html">V1alpha3CompositeGangSchedulingPolicy</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceAttribute</dd>
+        <dd>V1alpha3CompositeGangSchedulingPolicy</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceClaim.html">V1alpha3DeviceClaim</a></code>
+          <code><a href="V1alpha3CompositePodGroup.html">V1alpha3CompositePodGroup</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceClaim</dd>
+        <dd>V1alpha3CompositePodGroup</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceClaimConfiguration.html">V1alpha3DeviceClaimConfiguration</a></code>
+          <code><a href="V1alpha3CompositePodGroupList.html">V1alpha3CompositePodGroupList</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceClaimConfiguration</dd>
+        <dd>V1alpha3CompositePodGroupList</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceClass.html">V1alpha3DeviceClass</a></code>
+          <code><a href="V1alpha3CompositePodGroupSchedulingConstraints.html">V1alpha3CompositePodGroupSchedulingConstraints</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceClass</dd>
+        <dd>V1alpha3CompositePodGroupSchedulingConstraints</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceClassConfiguration.html">V1alpha3DeviceClassConfiguration</a></code>
+          <code><a href="V1alpha3CompositePodGroupSchedulingPolicy.html">V1alpha3CompositePodGroupSchedulingPolicy</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceClassConfiguration</dd>
+        <dd>V1alpha3CompositePodGroupSchedulingPolicy</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceClassList.html">V1alpha3DeviceClassList</a></code>
+          <code><a href="V1alpha3CompositePodGroupSpec.html">V1alpha3CompositePodGroupSpec</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceClassList</dd>
+        <dd>V1alpha3CompositePodGroupSpec</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceClassSpec.html">V1alpha3DeviceClassSpec</a></code>
+          <code><a href="V1alpha3CompositePodGroupStatus.html">V1alpha3CompositePodGroupStatus</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceClassSpec</dd>
+        <dd>V1alpha3CompositePodGroupStatus</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceConstraint.html">V1alpha3DeviceConstraint</a></code>
+          <code><a href="V1alpha3CompositePodGroupTemplate.html">V1alpha3CompositePodGroupTemplate</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceConstraint</dd>
+        <dd>V1alpha3CompositePodGroupTemplate</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceRequest.html">V1alpha3DeviceRequest</a></code>
+          <code><a href="V1alpha3DeviceTaint.html">V1alpha3DeviceTaint</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceRequest</dd>
+        <dd>V1alpha3DeviceTaint</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceRequestAllocationResult.html">V1alpha3DeviceRequestAllocationResult</a></code>
+          <code><a href="V1alpha3DeviceTaintRule.html">V1alpha3DeviceTaintRule</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceRequestAllocationResult</dd>
+        <dd>V1alpha3DeviceTaintRule</dd>
 
         <dt>
 
-          <code><a href="V1alpha3DeviceSelector.html">V1alpha3DeviceSelector</a></code>
+          <code><a href="V1alpha3DeviceTaintRuleList.html">V1alpha3DeviceTaintRuleList</a></code>
 
         </dt>
-        <dd>V1alpha3DeviceSelector</dd>
+        <dd>V1alpha3DeviceTaintRuleList</dd>
 
         <dt>
 
-          <code><a href="V1alpha3OpaqueDeviceConfiguration.html">V1alpha3OpaqueDeviceConfiguration</a></code>
+          <code><a href="V1alpha3DeviceTaintRuleSpec.html">V1alpha3DeviceTaintRuleSpec</a></code>
 
         </dt>
-        <dd>V1alpha3OpaqueDeviceConfiguration</dd>
+        <dd>V1alpha3DeviceTaintRuleSpec</dd>
 
         <dt>
 
-          <code><a href="V1alpha3PodSchedulingContext.html">V1alpha3PodSchedulingContext</a></code>
+          <code><a href="V1alpha3DeviceTaintRuleStatus.html">V1alpha3DeviceTaintRuleStatus</a></code>
 
         </dt>
-        <dd>V1alpha3PodSchedulingContext</dd>
+        <dd>V1alpha3DeviceTaintRuleStatus</dd>
 
         <dt>
 
-          <code><a href="V1alpha3PodSchedulingContextList.html">V1alpha3PodSchedulingContextList</a></code>
+          <code><a href="V1alpha3DeviceTaintSelector.html">V1alpha3DeviceTaintSelector</a></code>
 
         </dt>
-        <dd>V1alpha3PodSchedulingContextList</dd>
+        <dd>V1alpha3DeviceTaintSelector</dd>
 
         <dt>
 
-          <code><a href="V1alpha3PodSchedulingContextSpec.html">V1alpha3PodSchedulingContextSpec</a></code>
+          <code><a href="V1alpha3DisruptionMode.html">V1alpha3DisruptionMode</a></code>
 
         </dt>
-        <dd>V1alpha3PodSchedulingContextSpec</dd>
+        <dd>V1alpha3DisruptionMode</dd>
 
         <dt>
 
-          <code><a href="V1alpha3PodSchedulingContextStatus.html">V1alpha3PodSchedulingContextStatus</a></code>
+          <code><a href="V1alpha3GangSchedulingPolicy.html">V1alpha3GangSchedulingPolicy</a></code>
 
         </dt>
-        <dd>V1alpha3PodSchedulingContextStatus</dd>
+        <dd>V1alpha3GangSchedulingPolicy</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceClaim.html">V1alpha3ResourceClaim</a></code>
+          <code><a href="V1alpha3PartitionTypeStatus.html">V1alpha3PartitionTypeStatus</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceClaim</dd>
+        <dd>V1alpha3PartitionTypeStatus</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceClaimConsumerReference.html">V1alpha3ResourceClaimConsumerReference</a></code>
+          <code><a href="V1alpha3PodGroup.html">V1alpha3PodGroup</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceClaimConsumerReference</dd>
+        <dd>V1alpha3PodGroup</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceClaimList.html">V1alpha3ResourceClaimList</a></code>
+          <code><a href="V1alpha3PodGroupList.html">V1alpha3PodGroupList</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceClaimList</dd>
+        <dd>V1alpha3PodGroupList</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceClaimSchedulingStatus.html">V1alpha3ResourceClaimSchedulingStatus</a></code>
+          <code><a href="V1alpha3PodGroupResourceClaim.html">V1alpha3PodGroupResourceClaim</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceClaimSchedulingStatus</dd>
+        <dd>V1alpha3PodGroupResourceClaim</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceClaimSpec.html">V1alpha3ResourceClaimSpec</a></code>
+          <code><a href="V1alpha3PodGroupResourceClaimStatus.html">V1alpha3PodGroupResourceClaimStatus</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceClaimSpec</dd>
+        <dd>V1alpha3PodGroupResourceClaimStatus</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceClaimStatus.html">V1alpha3ResourceClaimStatus</a></code>
+          <code><a href="V1alpha3PodGroupSchedulingConstraints.html">V1alpha3PodGroupSchedulingConstraints</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceClaimStatus</dd>
+        <dd>V1alpha3PodGroupSchedulingConstraints</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceClaimTemplate.html">V1alpha3ResourceClaimTemplate</a></code>
+          <code><a href="V1alpha3PodGroupSchedulingPolicy.html">V1alpha3PodGroupSchedulingPolicy</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceClaimTemplate</dd>
+        <dd>V1alpha3PodGroupSchedulingPolicy</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceClaimTemplateList.html">V1alpha3ResourceClaimTemplateList</a></code>
+          <code><a href="V1alpha3PodGroupSpec.html">V1alpha3PodGroupSpec</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceClaimTemplateList</dd>
+        <dd>V1alpha3PodGroupSpec</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceClaimTemplateSpec.html">V1alpha3ResourceClaimTemplateSpec</a></code>
+          <code><a href="V1alpha3PodGroupStatus.html">V1alpha3PodGroupStatus</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceClaimTemplateSpec</dd>
+        <dd>V1alpha3PodGroupStatus</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourcePool.html">V1alpha3ResourcePool</a></code>
+          <code><a href="V1alpha3PodGroupTemplate.html">V1alpha3PodGroupTemplate</a></code>
 
         </dt>
-        <dd>V1alpha3ResourcePool</dd>
+        <dd>V1alpha3PodGroupTemplate</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceSlice.html">V1alpha3ResourceSlice</a></code>
+          <code><a href="V1alpha3PoolStatus.html">V1alpha3PoolStatus</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceSlice</dd>
+        <dd>V1alpha3PoolStatus</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceSliceList.html">V1alpha3ResourceSliceList</a></code>
+          <code><a href="V1alpha3ResourcePoolStatusRequest.html">V1alpha3ResourcePoolStatusRequest</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceSliceList</dd>
+        <dd>V1alpha3ResourcePoolStatusRequest</dd>
 
         <dt>
 
-          <code><a href="V1alpha3ResourceSliceSpec.html">V1alpha3ResourceSliceSpec</a></code>
+          <code><a href="V1alpha3ResourcePoolStatusRequestList.html">V1alpha3ResourcePoolStatusRequestList</a></code>
 
         </dt>
-        <dd>V1alpha3ResourceSliceSpec</dd>
+        <dd>V1alpha3ResourcePoolStatusRequestList</dd>
 
         <dt>
 
-          <code><a href="V1beta1AuditAnnotation.html">V1beta1AuditAnnotation</a></code>
+          <code><a href="V1alpha3ResourcePoolStatusRequestSpec.html">V1alpha3ResourcePoolStatusRequestSpec</a></code>
 
         </dt>
-        <dd>V1beta1AuditAnnotation</dd>
+        <dd>V1alpha3ResourcePoolStatusRequestSpec</dd>
 
         <dt>
 
-          <code><a href="V1beta1ExpressionWarning.html">V1beta1ExpressionWarning</a></code>
+          <code><a href="V1alpha3ResourcePoolStatusRequestStatus.html">V1alpha3ResourcePoolStatusRequestStatus</a></code>
 
         </dt>
-        <dd>V1beta1ExpressionWarning</dd>
+        <dd>V1alpha3ResourcePoolStatusRequestStatus</dd>
 
         <dt>
 
-          <code><a href="V1beta1IPAddress.html">V1beta1IPAddress</a></code>
+          <code><a href="V1alpha3ShareableCapacityStatus.html">V1alpha3ShareableCapacityStatus</a></code>
 
         </dt>
-        <dd>V1beta1IPAddress</dd>
+        <dd>V1alpha3ShareableCapacityStatus</dd>
 
         <dt>
 
-          <code><a href="V1beta1IPAddressList.html">V1beta1IPAddressList</a></code>
+          <code><a href="V1alpha3ShareableSummaryStatus.html">V1alpha3ShareableSummaryStatus</a></code>
 
         </dt>
-        <dd>V1beta1IPAddressList</dd>
+        <dd>V1alpha3ShareableSummaryStatus</dd>
 
         <dt>
 
-          <code><a href="V1beta1IPAddressSpec.html">V1beta1IPAddressSpec</a></code>
+          <code><a href="V1alpha3SingleCompositeDisruptionMode.html">V1alpha3SingleCompositeDisruptionMode</a></code>
 
         </dt>
-        <dd>V1beta1IPAddressSpec</dd>
+        <dd>V1alpha3SingleCompositeDisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3SingleDisruptionMode.html">V1alpha3SingleDisruptionMode</a></code>
+
+        </dt>
+        <dd>V1alpha3SingleDisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3TopologyConstraint.html">V1alpha3TopologyConstraint</a></code>
+
+        </dt>
+        <dd>V1alpha3TopologyConstraint</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3TypedLocalObjectReference.html">V1alpha3TypedLocalObjectReference</a></code>
+
+        </dt>
+        <dd>V1alpha3TypedLocalObjectReference</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3Workload.html">V1alpha3Workload</a></code>
+
+        </dt>
+        <dd>V1alpha3Workload</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadList.html">V1alpha3WorkloadList</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadList</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadPodGroupAllDisruptionMode.html">V1alpha3WorkloadPodGroupAllDisruptionMode</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadPodGroupAllDisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadPodGroupBasicSchedulingPolicy.html">V1alpha3WorkloadPodGroupBasicSchedulingPolicy</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadPodGroupBasicSchedulingPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadPodGroupDisruptionMode.html">V1alpha3WorkloadPodGroupDisruptionMode</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadPodGroupDisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadPodGroupGangSchedulingPolicy.html">V1alpha3WorkloadPodGroupGangSchedulingPolicy</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadPodGroupGangSchedulingPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadPodGroupResourceClaim.html">V1alpha3WorkloadPodGroupResourceClaim</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadPodGroupResourceClaim</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadPodGroupSchedulingConstraints.html">V1alpha3WorkloadPodGroupSchedulingConstraints</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadPodGroupSchedulingConstraints</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadPodGroupSchedulingPolicy.html">V1alpha3WorkloadPodGroupSchedulingPolicy</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadPodGroupSchedulingPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadPodGroupSingleDisruptionMode.html">V1alpha3WorkloadPodGroupSingleDisruptionMode</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadPodGroupSingleDisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadReference.html">V1alpha3WorkloadReference</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadReference</dd>
+
+        <dt>
+
+          <code><a href="V1alpha3WorkloadSpec.html">V1alpha3WorkloadSpec</a></code>
+
+        </dt>
+        <dd>V1alpha3WorkloadSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta1AllCompositeDisruptionMode.html">V1beta1AllCompositeDisruptionMode</a></code>
+
+        </dt>
+        <dd>V1beta1AllCompositeDisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1beta1AllDisruptionMode.html">V1beta1AllDisruptionMode</a></code>
+
+        </dt>
+        <dd>V1beta1AllDisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1beta1AllocatedDeviceStatus.html">V1beta1AllocatedDeviceStatus</a></code>
+
+        </dt>
+        <dd>V1beta1AllocatedDeviceStatus</dd>
+
+        <dt>
+
+          <code><a href="V1beta1AllocationResult.html">V1beta1AllocationResult</a></code>
+
+        </dt>
+        <dd>V1beta1AllocationResult</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ApplyConfiguration.html">V1beta1ApplyConfiguration</a></code>
+
+        </dt>
+        <dd>V1beta1ApplyConfiguration</dd>
+
+        <dt>
+
+          <code><a href="V1beta1BasicDevice.html">V1beta1BasicDevice</a></code>
+
+        </dt>
+        <dd>V1beta1BasicDevice</dd>
+
+        <dt>
+
+          <code><a href="V1beta1BasicSchedulingPolicy.html">V1beta1BasicSchedulingPolicy</a></code>
+
+        </dt>
+        <dd>V1beta1BasicSchedulingPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CELDeviceSelector.html">V1beta1CELDeviceSelector</a></code>
+
+        </dt>
+        <dd>V1beta1CELDeviceSelector</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CapacityRequestPolicy.html">V1beta1CapacityRequestPolicy</a></code>
+
+        </dt>
+        <dd>V1beta1CapacityRequestPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CapacityRequestPolicyRange.html">V1beta1CapacityRequestPolicyRange</a></code>
+
+        </dt>
+        <dd>V1beta1CapacityRequestPolicyRange</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CapacityRequirements.html">V1beta1CapacityRequirements</a></code>
+
+        </dt>
+        <dd>V1beta1CapacityRequirements</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ClusterTrustBundle.html">V1beta1ClusterTrustBundle</a></code>
+
+        </dt>
+        <dd>V1beta1ClusterTrustBundle</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ClusterTrustBundleList.html">V1beta1ClusterTrustBundleList</a></code>
+
+        </dt>
+        <dd>V1beta1ClusterTrustBundleList</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ClusterTrustBundleSpec.html">V1beta1ClusterTrustBundleSpec</a></code>
+
+        </dt>
+        <dd>V1beta1ClusterTrustBundleSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CompositeBasicSchedulingPolicy.html">V1beta1CompositeBasicSchedulingPolicy</a></code>
+
+        </dt>
+        <dd>V1beta1CompositeBasicSchedulingPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CompositeDisruptionMode.html">V1beta1CompositeDisruptionMode</a></code>
+
+        </dt>
+        <dd>V1beta1CompositeDisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CompositeGangSchedulingPolicy.html">V1beta1CompositeGangSchedulingPolicy</a></code>
+
+        </dt>
+        <dd>V1beta1CompositeGangSchedulingPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CompositePodGroupSchedulingConstraints.html">V1beta1CompositePodGroupSchedulingConstraints</a></code>
+
+        </dt>
+        <dd>V1beta1CompositePodGroupSchedulingConstraints</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CompositePodGroupSchedulingPolicy.html">V1beta1CompositePodGroupSchedulingPolicy</a></code>
+
+        </dt>
+        <dd>V1beta1CompositePodGroupSchedulingPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CompositePodGroupTemplate.html">V1beta1CompositePodGroupTemplate</a></code>
+
+        </dt>
+        <dd>V1beta1CompositePodGroupTemplate</dd>
+
+        <dt>
+
+          <code><a href="V1beta1Counter.html">V1beta1Counter</a></code>
+
+        </dt>
+        <dd>V1beta1Counter</dd>
+
+        <dt>
+
+          <code><a href="V1beta1CounterSet.html">V1beta1CounterSet</a></code>
+
+        </dt>
+        <dd>V1beta1CounterSet</dd>
+
+        <dt>
+
+          <code><a href="V1beta1Device.html">V1beta1Device</a></code>
+
+        </dt>
+        <dd>V1beta1Device</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceAllocationConfiguration.html">V1beta1DeviceAllocationConfiguration</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceAllocationConfiguration</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceAllocationResult.html">V1beta1DeviceAllocationResult</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceAllocationResult</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceAttribute.html">V1beta1DeviceAttribute</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceAttribute</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceCapacity.html">V1beta1DeviceCapacity</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceCapacity</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceClaim.html">V1beta1DeviceClaim</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceClaim</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceClaimConfiguration.html">V1beta1DeviceClaimConfiguration</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceClaimConfiguration</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceClass.html">V1beta1DeviceClass</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceClass</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceClassConfiguration.html">V1beta1DeviceClassConfiguration</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceClassConfiguration</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceClassList.html">V1beta1DeviceClassList</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceClassList</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceClassSpec.html">V1beta1DeviceClassSpec</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceClassSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceConstraint.html">V1beta1DeviceConstraint</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceConstraint</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceCounterConsumption.html">V1beta1DeviceCounterConsumption</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceCounterConsumption</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceDerivedAttribute.html">V1beta1DeviceDerivedAttribute</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceDerivedAttribute</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceRequest.html">V1beta1DeviceRequest</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceRequest</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceRequestAllocationResult.html">V1beta1DeviceRequestAllocationResult</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceRequestAllocationResult</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceSelector.html">V1beta1DeviceSelector</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceSelector</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceSubRequest.html">V1beta1DeviceSubRequest</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceSubRequest</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceTaint.html">V1beta1DeviceTaint</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceTaint</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DeviceToleration.html">V1beta1DeviceToleration</a></code>
+
+        </dt>
+        <dd>V1beta1DeviceToleration</dd>
+
+        <dt>
+
+          <code><a href="V1beta1DisruptionMode.html">V1beta1DisruptionMode</a></code>
+
+        </dt>
+        <dd>V1beta1DisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1beta1GangSchedulingPolicy.html">V1beta1GangSchedulingPolicy</a></code>
+
+        </dt>
+        <dd>V1beta1GangSchedulingPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1beta1JSONPatch.html">V1beta1JSONPatch</a></code>
+
+        </dt>
+        <dd>V1beta1JSONPatch</dd>
+
+        <dt>
+
+          <code><a href="V1beta1LeaseCandidate.html">V1beta1LeaseCandidate</a></code>
+
+        </dt>
+        <dd>V1beta1LeaseCandidate</dd>
+
+        <dt>
+
+          <code><a href="V1beta1LeaseCandidateList.html">V1beta1LeaseCandidateList</a></code>
+
+        </dt>
+        <dd>V1beta1LeaseCandidateList</dd>
+
+        <dt>
+
+          <code><a href="V1beta1LeaseCandidateSpec.html">V1beta1LeaseCandidateSpec</a></code>
+
+        </dt>
+        <dd>V1beta1LeaseCandidateSpec</dd>
 
         <dt>
 
@@ -4693,10 +5904,94 @@
 
         <dt>
 
+          <code><a href="V1beta1MutatingAdmissionPolicy.html">V1beta1MutatingAdmissionPolicy</a></code>
+
+        </dt>
+        <dd>V1beta1MutatingAdmissionPolicy</dd>
+
+        <dt>
+
+          <code><a href="V1beta1MutatingAdmissionPolicyBinding.html">V1beta1MutatingAdmissionPolicyBinding</a></code>
+
+        </dt>
+        <dd>V1beta1MutatingAdmissionPolicyBinding</dd>
+
+        <dt>
+
+          <code><a href="V1beta1MutatingAdmissionPolicyBindingList.html">V1beta1MutatingAdmissionPolicyBindingList</a></code>
+
+        </dt>
+        <dd>V1beta1MutatingAdmissionPolicyBindingList</dd>
+
+        <dt>
+
+          <code><a href="V1beta1MutatingAdmissionPolicyBindingSpec.html">V1beta1MutatingAdmissionPolicyBindingSpec</a></code>
+
+        </dt>
+        <dd>V1beta1MutatingAdmissionPolicyBindingSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta1MutatingAdmissionPolicyList.html">V1beta1MutatingAdmissionPolicyList</a></code>
+
+        </dt>
+        <dd>V1beta1MutatingAdmissionPolicyList</dd>
+
+        <dt>
+
+          <code><a href="V1beta1MutatingAdmissionPolicySpec.html">V1beta1MutatingAdmissionPolicySpec</a></code>
+
+        </dt>
+        <dd>V1beta1MutatingAdmissionPolicySpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta1Mutation.html">V1beta1Mutation</a></code>
+
+        </dt>
+        <dd>V1beta1Mutation</dd>
+
+        <dt>
+
           <code><a href="V1beta1NamedRuleWithOperations.html">V1beta1NamedRuleWithOperations</a></code>
 
         </dt>
         <dd>V1beta1NamedRuleWithOperations</dd>
+
+        <dt>
+
+          <code><a href="V1beta1NetworkDeviceData.html">V1beta1NetworkDeviceData</a></code>
+
+        </dt>
+        <dd>V1beta1NetworkDeviceData</dd>
+
+        <dt>
+
+          <code><a href="V1beta1NodeAllocatableMapping.html">V1beta1NodeAllocatableMapping</a></code>
+
+        </dt>
+        <dd>V1beta1NodeAllocatableMapping</dd>
+
+        <dt>
+
+          <code><a href="V1beta1NodeAllocatableOverhead.html">V1beta1NodeAllocatableOverhead</a></code>
+
+        </dt>
+        <dd>V1beta1NodeAllocatableOverhead</dd>
+
+        <dt>
+
+          <code><a href="V1beta1NodeAllocatableResource.html">V1beta1NodeAllocatableResource</a></code>
+
+        </dt>
+        <dd>V1beta1NodeAllocatableResource</dd>
+
+        <dt>
+
+          <code><a href="V1beta1OpaqueDeviceConfiguration.html">V1beta1OpaqueDeviceConfiguration</a></code>
+
+        </dt>
+        <dd>V1beta1OpaqueDeviceConfiguration</dd>
 
         <dt>
 
@@ -4714,115 +6009,234 @@
 
         <dt>
 
-          <code><a href="V1beta1ParentReference.html">V1beta1ParentReference</a></code>
+          <code><a href="V1beta1PodCertificateRequest.html">V1beta1PodCertificateRequest</a></code>
 
         </dt>
-        <dd>V1beta1ParentReference</dd>
+        <dd>V1beta1PodCertificateRequest</dd>
 
         <dt>
 
-          <code><a href="V1beta1SelfSubjectReview.html">V1beta1SelfSubjectReview</a></code>
+          <code><a href="V1beta1PodCertificateRequestList.html">V1beta1PodCertificateRequestList</a></code>
 
         </dt>
-        <dd>V1beta1SelfSubjectReview</dd>
+        <dd>V1beta1PodCertificateRequestList</dd>
 
         <dt>
 
-          <code><a href="V1beta1SelfSubjectReviewStatus.html">V1beta1SelfSubjectReviewStatus</a></code>
+          <code><a href="V1beta1PodCertificateRequestSpec.html">V1beta1PodCertificateRequestSpec</a></code>
 
         </dt>
-        <dd>V1beta1SelfSubjectReviewStatus</dd>
+        <dd>V1beta1PodCertificateRequestSpec</dd>
 
         <dt>
 
-          <code><a href="V1beta1ServiceCIDR.html">V1beta1ServiceCIDR</a></code>
+          <code><a href="V1beta1PodCertificateRequestStatus.html">V1beta1PodCertificateRequestStatus</a></code>
 
         </dt>
-        <dd>V1beta1ServiceCIDR</dd>
+        <dd>V1beta1PodCertificateRequestStatus</dd>
 
         <dt>
 
-          <code><a href="V1beta1ServiceCIDRList.html">V1beta1ServiceCIDRList</a></code>
+          <code><a href="V1beta1PodGroup.html">V1beta1PodGroup</a></code>
 
         </dt>
-        <dd>V1beta1ServiceCIDRList</dd>
+        <dd>V1beta1PodGroup</dd>
 
         <dt>
 
-          <code><a href="V1beta1ServiceCIDRSpec.html">V1beta1ServiceCIDRSpec</a></code>
+          <code><a href="V1beta1PodGroupList.html">V1beta1PodGroupList</a></code>
 
         </dt>
-        <dd>V1beta1ServiceCIDRSpec</dd>
+        <dd>V1beta1PodGroupList</dd>
 
         <dt>
 
-          <code><a href="V1beta1ServiceCIDRStatus.html">V1beta1ServiceCIDRStatus</a></code>
+          <code><a href="V1beta1PodGroupResourceClaim.html">V1beta1PodGroupResourceClaim</a></code>
 
         </dt>
-        <dd>V1beta1ServiceCIDRStatus</dd>
+        <dd>V1beta1PodGroupResourceClaim</dd>
 
         <dt>
 
-          <code><a href="V1beta1TypeChecking.html">V1beta1TypeChecking</a></code>
+          <code><a href="V1beta1PodGroupResourceClaimStatus.html">V1beta1PodGroupResourceClaimStatus</a></code>
 
         </dt>
-        <dd>V1beta1TypeChecking</dd>
+        <dd>V1beta1PodGroupResourceClaimStatus</dd>
 
         <dt>
 
-          <code><a href="V1beta1ValidatingAdmissionPolicy.html">V1beta1ValidatingAdmissionPolicy</a></code>
+          <code><a href="V1beta1PodGroupSchedulingConstraints.html">V1beta1PodGroupSchedulingConstraints</a></code>
 
         </dt>
-        <dd>V1beta1ValidatingAdmissionPolicy</dd>
+        <dd>V1beta1PodGroupSchedulingConstraints</dd>
 
         <dt>
 
-          <code><a href="V1beta1ValidatingAdmissionPolicyBinding.html">V1beta1ValidatingAdmissionPolicyBinding</a></code>
+          <code><a href="V1beta1PodGroupSchedulingPolicy.html">V1beta1PodGroupSchedulingPolicy</a></code>
 
         </dt>
-        <dd>V1beta1ValidatingAdmissionPolicyBinding</dd>
+        <dd>V1beta1PodGroupSchedulingPolicy</dd>
 
         <dt>
 
-          <code><a href="V1beta1ValidatingAdmissionPolicyBindingList.html">V1beta1ValidatingAdmissionPolicyBindingList</a></code>
+          <code><a href="V1beta1PodGroupSpec.html">V1beta1PodGroupSpec</a></code>
 
         </dt>
-        <dd>V1beta1ValidatingAdmissionPolicyBindingList</dd>
+        <dd>V1beta1PodGroupSpec</dd>
 
         <dt>
 
-          <code><a href="V1beta1ValidatingAdmissionPolicyBindingSpec.html">V1beta1ValidatingAdmissionPolicyBindingSpec</a></code>
+          <code><a href="V1beta1PodGroupStatus.html">V1beta1PodGroupStatus</a></code>
 
         </dt>
-        <dd>V1beta1ValidatingAdmissionPolicyBindingSpec</dd>
+        <dd>V1beta1PodGroupStatus</dd>
 
         <dt>
 
-          <code><a href="V1beta1ValidatingAdmissionPolicyList.html">V1beta1ValidatingAdmissionPolicyList</a></code>
+          <code><a href="V1beta1PodGroupTemplate.html">V1beta1PodGroupTemplate</a></code>
 
         </dt>
-        <dd>V1beta1ValidatingAdmissionPolicyList</dd>
+        <dd>V1beta1PodGroupTemplate</dd>
 
         <dt>
 
-          <code><a href="V1beta1ValidatingAdmissionPolicySpec.html">V1beta1ValidatingAdmissionPolicySpec</a></code>
+          <code><a href="V1beta1ResourceClaim.html">V1beta1ResourceClaim</a></code>
 
         </dt>
-        <dd>V1beta1ValidatingAdmissionPolicySpec</dd>
+        <dd>V1beta1ResourceClaim</dd>
 
         <dt>
 
-          <code><a href="V1beta1ValidatingAdmissionPolicyStatus.html">V1beta1ValidatingAdmissionPolicyStatus</a></code>
+          <code><a href="V1beta1ResourceClaimConsumerReference.html">V1beta1ResourceClaimConsumerReference</a></code>
 
         </dt>
-        <dd>V1beta1ValidatingAdmissionPolicyStatus</dd>
+        <dd>V1beta1ResourceClaimConsumerReference</dd>
 
         <dt>
 
-          <code><a href="V1beta1Validation.html">V1beta1Validation</a></code>
+          <code><a href="V1beta1ResourceClaimList.html">V1beta1ResourceClaimList</a></code>
 
         </dt>
-        <dd>V1beta1Validation</dd>
+        <dd>V1beta1ResourceClaimList</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ResourceClaimSpec.html">V1beta1ResourceClaimSpec</a></code>
+
+        </dt>
+        <dd>V1beta1ResourceClaimSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ResourceClaimStatus.html">V1beta1ResourceClaimStatus</a></code>
+
+        </dt>
+        <dd>V1beta1ResourceClaimStatus</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ResourceClaimTemplate.html">V1beta1ResourceClaimTemplate</a></code>
+
+        </dt>
+        <dd>V1beta1ResourceClaimTemplate</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ResourceClaimTemplateList.html">V1beta1ResourceClaimTemplateList</a></code>
+
+        </dt>
+        <dd>V1beta1ResourceClaimTemplateList</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ResourceClaimTemplateSpec.html">V1beta1ResourceClaimTemplateSpec</a></code>
+
+        </dt>
+        <dd>V1beta1ResourceClaimTemplateSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ResourcePool.html">V1beta1ResourcePool</a></code>
+
+        </dt>
+        <dd>V1beta1ResourcePool</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ResourceSlice.html">V1beta1ResourceSlice</a></code>
+
+        </dt>
+        <dd>V1beta1ResourceSlice</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ResourceSliceList.html">V1beta1ResourceSliceList</a></code>
+
+        </dt>
+        <dd>V1beta1ResourceSliceList</dd>
+
+        <dt>
+
+          <code><a href="V1beta1ResourceSliceSpec.html">V1beta1ResourceSliceSpec</a></code>
+
+        </dt>
+        <dd>V1beta1ResourceSliceSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta1SingleCompositeDisruptionMode.html">V1beta1SingleCompositeDisruptionMode</a></code>
+
+        </dt>
+        <dd>V1beta1SingleCompositeDisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1beta1SingleDisruptionMode.html">V1beta1SingleDisruptionMode</a></code>
+
+        </dt>
+        <dd>V1beta1SingleDisruptionMode</dd>
+
+        <dt>
+
+          <code><a href="V1beta1StorageVersionMigration.html">V1beta1StorageVersionMigration</a></code>
+
+        </dt>
+        <dd>V1beta1StorageVersionMigration</dd>
+
+        <dt>
+
+          <code><a href="V1beta1StorageVersionMigrationList.html">V1beta1StorageVersionMigrationList</a></code>
+
+        </dt>
+        <dd>V1beta1StorageVersionMigrationList</dd>
+
+        <dt>
+
+          <code><a href="V1beta1StorageVersionMigrationSpec.html">V1beta1StorageVersionMigrationSpec</a></code>
+
+        </dt>
+        <dd>V1beta1StorageVersionMigrationSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta1StorageVersionMigrationStatus.html">V1beta1StorageVersionMigrationStatus</a></code>
+
+        </dt>
+        <dd>V1beta1StorageVersionMigrationStatus</dd>
+
+        <dt>
+
+          <code><a href="V1beta1TopologyConstraint.html">V1beta1TopologyConstraint</a></code>
+
+        </dt>
+        <dd>V1beta1TopologyConstraint</dd>
+
+        <dt>
+
+          <code><a href="V1beta1TypedLocalObjectReference.html">V1beta1TypedLocalObjectReference</a></code>
+
+        </dt>
+        <dd>V1beta1TypedLocalObjectReference</dd>
 
         <dt>
 
@@ -4833,178 +6247,388 @@
 
         <dt>
 
-          <code><a href="V1beta1VolumeAttributesClass.html">V1beta1VolumeAttributesClass</a></code>
+          <code><a href="V1beta1Workload.html">V1beta1Workload</a></code>
 
         </dt>
-        <dd>V1beta1VolumeAttributesClass</dd>
+        <dd>V1beta1Workload</dd>
 
         <dt>
 
-          <code><a href="V1beta1VolumeAttributesClassList.html">V1beta1VolumeAttributesClassList</a></code>
+          <code><a href="V1beta1WorkloadList.html">V1beta1WorkloadList</a></code>
 
         </dt>
-        <dd>V1beta1VolumeAttributesClassList</dd>
+        <dd>V1beta1WorkloadList</dd>
 
         <dt>
 
-          <code><a href="V1beta3ExemptPriorityLevelConfiguration.html">V1beta3ExemptPriorityLevelConfiguration</a></code>
+          <code><a href="V1beta1WorkloadReference.html">V1beta1WorkloadReference</a></code>
 
         </dt>
-        <dd>V1beta3ExemptPriorityLevelConfiguration</dd>
+        <dd>V1beta1WorkloadReference</dd>
 
         <dt>
 
-          <code><a href="V1beta3FlowDistinguisherMethod.html">V1beta3FlowDistinguisherMethod</a></code>
+          <code><a href="V1beta1WorkloadSpec.html">V1beta1WorkloadSpec</a></code>
 
         </dt>
-        <dd>V1beta3FlowDistinguisherMethod</dd>
+        <dd>V1beta1WorkloadSpec</dd>
 
         <dt>
 
-          <code><a href="V1beta3FlowSchema.html">V1beta3FlowSchema</a></code>
+          <code><a href="V1beta2AllocatedDeviceStatus.html">V1beta2AllocatedDeviceStatus</a></code>
 
         </dt>
-        <dd>V1beta3FlowSchema</dd>
+        <dd>V1beta2AllocatedDeviceStatus</dd>
 
         <dt>
 
-          <code><a href="V1beta3FlowSchemaCondition.html">V1beta3FlowSchemaCondition</a></code>
+          <code><a href="V1beta2AllocationResult.html">V1beta2AllocationResult</a></code>
 
         </dt>
-        <dd>V1beta3FlowSchemaCondition</dd>
+        <dd>V1beta2AllocationResult</dd>
 
         <dt>
 
-          <code><a href="V1beta3FlowSchemaList.html">V1beta3FlowSchemaList</a></code>
+          <code><a href="V1beta2CELDeviceSelector.html">V1beta2CELDeviceSelector</a></code>
 
         </dt>
-        <dd>V1beta3FlowSchemaList</dd>
+        <dd>V1beta2CELDeviceSelector</dd>
 
         <dt>
 
-          <code><a href="V1beta3FlowSchemaSpec.html">V1beta3FlowSchemaSpec</a></code>
+          <code><a href="V1beta2CapacityRequestPolicy.html">V1beta2CapacityRequestPolicy</a></code>
 
         </dt>
-        <dd>V1beta3FlowSchemaSpec</dd>
+        <dd>V1beta2CapacityRequestPolicy</dd>
 
         <dt>
 
-          <code><a href="V1beta3FlowSchemaStatus.html">V1beta3FlowSchemaStatus</a></code>
+          <code><a href="V1beta2CapacityRequestPolicyRange.html">V1beta2CapacityRequestPolicyRange</a></code>
 
         </dt>
-        <dd>V1beta3FlowSchemaStatus</dd>
+        <dd>V1beta2CapacityRequestPolicyRange</dd>
 
         <dt>
 
-          <code><a href="V1beta3GroupSubject.html">V1beta3GroupSubject</a></code>
+          <code><a href="V1beta2CapacityRequirements.html">V1beta2CapacityRequirements</a></code>
 
         </dt>
-        <dd>V1beta3GroupSubject</dd>
+        <dd>V1beta2CapacityRequirements</dd>
 
         <dt>
 
-          <code><a href="V1beta3LimitResponse.html">V1beta3LimitResponse</a></code>
+          <code><a href="V1beta2Counter.html">V1beta2Counter</a></code>
 
         </dt>
-        <dd>V1beta3LimitResponse</dd>
+        <dd>V1beta2Counter</dd>
 
         <dt>
 
-          <code><a href="V1beta3LimitedPriorityLevelConfiguration.html">V1beta3LimitedPriorityLevelConfiguration</a></code>
+          <code><a href="V1beta2CounterSet.html">V1beta2CounterSet</a></code>
 
         </dt>
-        <dd>V1beta3LimitedPriorityLevelConfiguration</dd>
+        <dd>V1beta2CounterSet</dd>
 
         <dt>
 
-          <code><a href="V1beta3NonResourcePolicyRule.html">V1beta3NonResourcePolicyRule</a></code>
+          <code><a href="V1beta2Device.html">V1beta2Device</a></code>
 
         </dt>
-        <dd>V1beta3NonResourcePolicyRule</dd>
+        <dd>V1beta2Device</dd>
 
         <dt>
 
-          <code><a href="V1beta3PolicyRulesWithSubjects.html">V1beta3PolicyRulesWithSubjects</a></code>
+          <code><a href="V1beta2DeviceAllocationConfiguration.html">V1beta2DeviceAllocationConfiguration</a></code>
 
         </dt>
-        <dd>V1beta3PolicyRulesWithSubjects</dd>
+        <dd>V1beta2DeviceAllocationConfiguration</dd>
 
         <dt>
 
-          <code><a href="V1beta3PriorityLevelConfiguration.html">V1beta3PriorityLevelConfiguration</a></code>
+          <code><a href="V1beta2DeviceAllocationResult.html">V1beta2DeviceAllocationResult</a></code>
 
         </dt>
-        <dd>V1beta3PriorityLevelConfiguration</dd>
+        <dd>V1beta2DeviceAllocationResult</dd>
 
         <dt>
 
-          <code><a href="V1beta3PriorityLevelConfigurationCondition.html">V1beta3PriorityLevelConfigurationCondition</a></code>
+          <code><a href="V1beta2DeviceAttribute.html">V1beta2DeviceAttribute</a></code>
 
         </dt>
-        <dd>V1beta3PriorityLevelConfigurationCondition</dd>
+        <dd>V1beta2DeviceAttribute</dd>
 
         <dt>
 
-          <code><a href="V1beta3PriorityLevelConfigurationList.html">V1beta3PriorityLevelConfigurationList</a></code>
+          <code><a href="V1beta2DeviceCapacity.html">V1beta2DeviceCapacity</a></code>
 
         </dt>
-        <dd>V1beta3PriorityLevelConfigurationList</dd>
+        <dd>V1beta2DeviceCapacity</dd>
 
         <dt>
 
-          <code><a href="V1beta3PriorityLevelConfigurationReference.html">V1beta3PriorityLevelConfigurationReference</a></code>
+          <code><a href="V1beta2DeviceClaim.html">V1beta2DeviceClaim</a></code>
 
         </dt>
-        <dd>V1beta3PriorityLevelConfigurationReference</dd>
+        <dd>V1beta2DeviceClaim</dd>
 
         <dt>
 
-          <code><a href="V1beta3PriorityLevelConfigurationSpec.html">V1beta3PriorityLevelConfigurationSpec</a></code>
+          <code><a href="V1beta2DeviceClaimConfiguration.html">V1beta2DeviceClaimConfiguration</a></code>
 
         </dt>
-        <dd>V1beta3PriorityLevelConfigurationSpec</dd>
+        <dd>V1beta2DeviceClaimConfiguration</dd>
 
         <dt>
 
-          <code><a href="V1beta3PriorityLevelConfigurationStatus.html">V1beta3PriorityLevelConfigurationStatus</a></code>
+          <code><a href="V1beta2DeviceClass.html">V1beta2DeviceClass</a></code>
 
         </dt>
-        <dd>V1beta3PriorityLevelConfigurationStatus</dd>
+        <dd>V1beta2DeviceClass</dd>
 
         <dt>
 
-          <code><a href="V1beta3QueuingConfiguration.html">V1beta3QueuingConfiguration</a></code>
+          <code><a href="V1beta2DeviceClassConfiguration.html">V1beta2DeviceClassConfiguration</a></code>
 
         </dt>
-        <dd>V1beta3QueuingConfiguration</dd>
+        <dd>V1beta2DeviceClassConfiguration</dd>
 
         <dt>
 
-          <code><a href="V1beta3ResourcePolicyRule.html">V1beta3ResourcePolicyRule</a></code>
+          <code><a href="V1beta2DeviceClassList.html">V1beta2DeviceClassList</a></code>
 
         </dt>
-        <dd>V1beta3ResourcePolicyRule</dd>
+        <dd>V1beta2DeviceClassList</dd>
 
         <dt>
 
-          <code><a href="V1beta3ServiceAccountSubject.html">V1beta3ServiceAccountSubject</a></code>
+          <code><a href="V1beta2DeviceClassSpec.html">V1beta2DeviceClassSpec</a></code>
 
         </dt>
-        <dd>V1beta3ServiceAccountSubject</dd>
+        <dd>V1beta2DeviceClassSpec</dd>
 
         <dt>
 
-          <code><a href="V1beta3Subject.html">V1beta3Subject</a></code>
+          <code><a href="V1beta2DeviceConstraint.html">V1beta2DeviceConstraint</a></code>
 
         </dt>
-        <dd>V1beta3Subject</dd>
+        <dd>V1beta2DeviceConstraint</dd>
 
         <dt>
 
-          <code><a href="V1beta3UserSubject.html">V1beta3UserSubject</a></code>
+          <code><a href="V1beta2DeviceCounterConsumption.html">V1beta2DeviceCounterConsumption</a></code>
 
         </dt>
-        <dd>V1beta3UserSubject</dd>
+        <dd>V1beta2DeviceCounterConsumption</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceDerivedAttribute.html">V1beta2DeviceDerivedAttribute</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceDerivedAttribute</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceRequest.html">V1beta2DeviceRequest</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceRequest</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceRequestAllocationResult.html">V1beta2DeviceRequestAllocationResult</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceRequestAllocationResult</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceSelector.html">V1beta2DeviceSelector</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceSelector</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceSubRequest.html">V1beta2DeviceSubRequest</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceSubRequest</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceTaint.html">V1beta2DeviceTaint</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceTaint</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceTaintRule.html">V1beta2DeviceTaintRule</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceTaintRule</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceTaintRuleList.html">V1beta2DeviceTaintRuleList</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceTaintRuleList</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceTaintRuleSpec.html">V1beta2DeviceTaintRuleSpec</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceTaintRuleSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceTaintRuleStatus.html">V1beta2DeviceTaintRuleStatus</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceTaintRuleStatus</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceTaintSelector.html">V1beta2DeviceTaintSelector</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceTaintSelector</dd>
+
+        <dt>
+
+          <code><a href="V1beta2DeviceToleration.html">V1beta2DeviceToleration</a></code>
+
+        </dt>
+        <dd>V1beta2DeviceToleration</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ExactDeviceRequest.html">V1beta2ExactDeviceRequest</a></code>
+
+        </dt>
+        <dd>V1beta2ExactDeviceRequest</dd>
+
+        <dt>
+
+          <code><a href="V1beta2NetworkDeviceData.html">V1beta2NetworkDeviceData</a></code>
+
+        </dt>
+        <dd>V1beta2NetworkDeviceData</dd>
+
+        <dt>
+
+          <code><a href="V1beta2NodeAllocatableMapping.html">V1beta2NodeAllocatableMapping</a></code>
+
+        </dt>
+        <dd>V1beta2NodeAllocatableMapping</dd>
+
+        <dt>
+
+          <code><a href="V1beta2NodeAllocatableOverhead.html">V1beta2NodeAllocatableOverhead</a></code>
+
+        </dt>
+        <dd>V1beta2NodeAllocatableOverhead</dd>
+
+        <dt>
+
+          <code><a href="V1beta2NodeAllocatableResource.html">V1beta2NodeAllocatableResource</a></code>
+
+        </dt>
+        <dd>V1beta2NodeAllocatableResource</dd>
+
+        <dt>
+
+          <code><a href="V1beta2OpaqueDeviceConfiguration.html">V1beta2OpaqueDeviceConfiguration</a></code>
+
+        </dt>
+        <dd>V1beta2OpaqueDeviceConfiguration</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceClaim.html">V1beta2ResourceClaim</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceClaim</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceClaimConsumerReference.html">V1beta2ResourceClaimConsumerReference</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceClaimConsumerReference</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceClaimList.html">V1beta2ResourceClaimList</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceClaimList</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceClaimSpec.html">V1beta2ResourceClaimSpec</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceClaimSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceClaimStatus.html">V1beta2ResourceClaimStatus</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceClaimStatus</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceClaimTemplate.html">V1beta2ResourceClaimTemplate</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceClaimTemplate</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceClaimTemplateList.html">V1beta2ResourceClaimTemplateList</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceClaimTemplateList</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceClaimTemplateSpec.html">V1beta2ResourceClaimTemplateSpec</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceClaimTemplateSpec</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourcePool.html">V1beta2ResourcePool</a></code>
+
+        </dt>
+        <dd>V1beta2ResourcePool</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceSlice.html">V1beta2ResourceSlice</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceSlice</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceSliceList.html">V1beta2ResourceSliceList</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceSliceList</dd>
+
+        <dt>
+
+          <code><a href="V1beta2ResourceSliceSpec.html">V1beta2ResourceSliceSpec</a></code>
+
+        </dt>
+        <dd>V1beta2ResourceSliceSpec</dd>
 
         <dt>
 
@@ -5285,6 +6909,13 @@
 
         </dt>
         <dd>RbacV1Subject</dd>
+
+        <dt>
+
+          <code><a href="ResourceV1ResourceClaim.html">ResourceV1ResourceClaim</a></code>
+
+        </dt>
+        <dd>ResourceV1ResourceClaim</dd>
 
         <dt>
 

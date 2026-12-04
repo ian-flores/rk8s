@@ -1,15 +1,11 @@
 # V1CSIStorageCapacity
 
-V1CSIStorageCapacity
-
-V1CSIStorageCapacity
-
-## Details
-
 CSIStorageCapacity stores the result of one CSI GetCapacity call. For a
 given StorageClass, this describes the available capacity in a
 particular topology segment. This can be used when considering where to
 instantiate new PersistentVolumes.
+
+## Details
 
 For example this can express things like: - StorageClass "standard" has
 "1234 GiB" available in "topology.kubernetes.io/zone=us-east1" -
@@ -32,56 +28,45 @@ unset, it falls back to a comparison against the less precise Capacity.
 If that is also unset, the scheduler assumes that capacity is
 insufficient and tries some other node.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CSIStorageCapacity$new()`](#method-V1CSIStorageCapacity-new)
+    V1CSIStorageCapacity$new(api_version = NULL, capacity = NULL,
+      kind = NULL, maximum_volume_size = NULL, metadata = NULL,
+      node_topology = NULL, storage_class_name = NULL)
+    x <- V1CSIStorageCapacity$from_list(list(...))
+    x$to_list()
 
-- [`V1CSIStorageCapacity$to_list()`](#method-V1CSIStorageCapacity-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CSIStorageCapacity$clone()`](#method-V1CSIStorageCapacity-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `capacity`:
 
-#### Usage
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-    V1CSIStorageCapacity$new(
-      api_version = NULL,
-      capacity = NULL,
-      kind = NULL,
-      maximum_volume_size = NULL,
-      metadata = NULL,
-      node_topology = NULL,
-      storage_class_name = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `maximum_volume_size`:
 
-Convert to a plain named list (JSON keys).
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-#### Usage
+- `metadata`:
 
-    V1CSIStorageCapacity$to_list()
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-------------------------------------------------------------------------
+- `node_topology`:
 
-### Method `clone()`
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-The objects of this class are cloneable with this method.
+- `storage_class_name`:
 
-#### Usage
-
-    V1CSIStorageCapacity$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

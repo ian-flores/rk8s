@@ -1,65 +1,21 @@
 # ApiregistrationApi
 
-ApiregistrationApi
+Typed client for the `Apiregistration` operations of the Kubernetes API.
 
-ApiregistrationApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Apiregistration\` surface. See
-generated methods for available operations.
+    api <- ApiregistrationApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`ApiregistrationApi$new()`](#method-ApiregistrationApi-new)
+Get information of a group
 
-- [`ApiregistrationApi$get_api_group()`](#method-ApiregistrationApi-get_api_group)
 
-- [`ApiregistrationApi$clone()`](#method-ApiregistrationApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    ApiregistrationApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getApiregistrationAPIGroup get information of a
-  group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    ApiregistrationApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    ApiregistrationApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

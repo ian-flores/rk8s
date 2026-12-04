@@ -1,56 +1,26 @@
 # V1TypeChecking
 
-V1TypeChecking
-
-V1TypeChecking
-
-## Details
-
 TypeChecking contains results of type checking the expressions in the
 ValidatingAdmissionPolicy
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1TypeChecking$new()`](#method-V1TypeChecking-new)
+## Constructor
 
-- [`V1TypeChecking$to_list()`](#method-V1TypeChecking-to_list)
-
-- [`V1TypeChecking$clone()`](#method-V1TypeChecking-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1TypeChecking$new(expression_warnings = NULL)
+    x <- V1TypeChecking$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `expression_warnings`:
 
-#### Usage
-
-    V1TypeChecking$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1TypeChecking$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1ExpressionWarning](https://ian-flores.github.io/rk8s/reference/V1ExpressionWarning.md).

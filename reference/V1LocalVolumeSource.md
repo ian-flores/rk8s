@@ -1,56 +1,24 @@
 # V1LocalVolumeSource
 
-V1LocalVolumeSource
+Local represents directly-attached storage with node affinity
 
-V1LocalVolumeSource
+## Constructor
 
-## Details
-
-Local represents directly-attached storage with node affinity (Beta
-feature)
-
-## Methods
-
-### Public methods
-
-- [`V1LocalVolumeSource$new()`](#method-V1LocalVolumeSource-new)
-
-- [`V1LocalVolumeSource$to_list()`](#method-V1LocalVolumeSource-to_list)
-
-- [`V1LocalVolumeSource$clone()`](#method-V1LocalVolumeSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1LocalVolumeSource$new(fs_type = NULL, path = NULL)
+    x <- V1LocalVolumeSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `fs_type`:
 
-#### Usage
+  String.
 
-    V1LocalVolumeSource$to_list()
+- `path`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LocalVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

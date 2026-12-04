@@ -1,60 +1,35 @@
 # V1ValidatingAdmissionPolicyStatus
 
-V1ValidatingAdmissionPolicyStatus
-
-V1ValidatingAdmissionPolicyStatus
-
-## Details
-
 ValidatingAdmissionPolicyStatus represents the status of an admission
 validation policy.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1ValidatingAdmissionPolicyStatus$new()`](#method-V1ValidatingAdmissionPolicyStatus-new)
+## Constructor
 
-- [`V1ValidatingAdmissionPolicyStatus$to_list()`](#method-V1ValidatingAdmissionPolicyStatus-to_list)
 
-- [`V1ValidatingAdmissionPolicyStatus$clone()`](#method-V1ValidatingAdmissionPolicyStatus-clone)
+    V1ValidatingAdmissionPolicyStatus$new(conditions = NULL,
+      observed_generation = NULL, type_checking = NULL)
+    x <- V1ValidatingAdmissionPolicyStatus$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `conditions`:
 
-#### Usage
+  List of
+  [V1Condition](https://ian-flores.github.io/rk8s/reference/V1Condition.md).
 
-    V1ValidatingAdmissionPolicyStatus$new(
-      conditions = NULL,
-      observed_generation = NULL,
-      type_checking = NULL
-    )
+- `observed_generation`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `type_checking`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ValidatingAdmissionPolicyStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ValidatingAdmissionPolicyStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1TypeChecking](https://ian-flores.github.io/rk8s/reference/V1TypeChecking.md).

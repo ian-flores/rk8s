@@ -1,206 +1,54 @@
 # AuthorizationV1Api
 
-AuthorizationV1Api
+Typed client for the `AuthorizationV1` operations of the Kubernetes API.
 
-AuthorizationV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`AuthorizationV1\` surface. See
-generated methods for available operations.
+    api <- AuthorizationV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`AuthorizationV1Api$new()`](#method-AuthorizationV1Api-new)
+Get available resources
 
-- [`AuthorizationV1Api$get_api_resources()`](#method-AuthorizationV1Api-get_api_resources)
 
-- [`AuthorizationV1Api$create_namespaced_local_subject_access_review()`](#method-AuthorizationV1Api-create_namespaced_local_subject_access_review)
+    api$get_api_resources()
 
-- [`AuthorizationV1Api$create_self_subject_access_review()`](#method-AuthorizationV1Api-create_self_subject_access_review)
+### create_namespaced_local_subject_access_review()
 
-- [`AuthorizationV1Api$create_self_subject_rules_review()`](#method-AuthorizationV1Api-create_self_subject_rules_review)
+Create a LocalSubjectAccessReview
 
-- [`AuthorizationV1Api$create_subject_access_review()`](#method-AuthorizationV1Api-create_subject_access_review)
 
-- [`AuthorizationV1Api$clone()`](#method-AuthorizationV1Api-clone)
+    api$create_namespaced_local_subject_access_review(namespace, body,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      pretty = NULL)
 
-------------------------------------------------------------------------
+### create_self_subject_access_review()
 
-### Method `new()`
+Create a SelfSubjectAccessReview
 
-#### Usage
 
-    AuthorizationV1Api$new(api_client = ApiClient$new())
+    api$create_self_subject_access_review(body, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, pretty = NULL)
 
-#### Arguments
+### create_self_subject_rules_review()
 
-- `api_client`:
+Create a SelfSubjectRulesReview
 
-  An \[ApiClient\]. getAuthorizationV1APIResources get available
-  resources createAuthorizationV1NamespacedLocalSubjectAccessReview
-  create a LocalSubjectAccessReview
 
-------------------------------------------------------------------------
+    api$create_self_subject_rules_review(body, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, pretty = NULL)
 
-### Method `get_api_resources()`
+### create_subject_access_review()
 
-#### Usage
+Create a SubjectAccessReview
 
-    AuthorizationV1Api$get_api_resources()
 
-------------------------------------------------------------------------
-
-### Method `create_namespaced_local_subject_access_review()`
-
-#### Usage
-
-    AuthorizationV1Api$create_namespaced_local_subject_access_review(
-      namespace,
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL createAuthorizationV1SelfSubjectAccessReview create a
-  SelfSubjectAccessReview
-
-------------------------------------------------------------------------
-
-### Method `create_self_subject_access_review()`
-
-#### Usage
-
-    AuthorizationV1Api$create_self_subject_access_review(
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL createAuthorizationV1SelfSubjectRulesReview create a
-  SelfSubjectRulesReview
-
-------------------------------------------------------------------------
-
-### Method `create_self_subject_rules_review()`
-
-#### Usage
-
-    AuthorizationV1Api$create_self_subject_rules_review(
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL createAuthorizationV1SubjectAccessReview create a
-  SubjectAccessReview
-
-------------------------------------------------------------------------
-
-### Method `create_subject_access_review()`
-
-#### Usage
-
-    AuthorizationV1Api$create_subject_access_review(
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    AuthorizationV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$create_subject_access_review(body, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, pretty = NULL)

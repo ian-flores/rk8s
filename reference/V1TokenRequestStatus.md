@@ -1,55 +1,24 @@
 # V1TokenRequestStatus
 
-V1TokenRequestStatus
-
-V1TokenRequestStatus
-
-## Details
-
 TokenRequestStatus is the result of a token request.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1TokenRequestStatus$new()`](#method-V1TokenRequestStatus-new)
-
-- [`V1TokenRequestStatus$to_list()`](#method-V1TokenRequestStatus-to_list)
-
-- [`V1TokenRequestStatus$clone()`](#method-V1TokenRequestStatus-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1TokenRequestStatus$new(expiration_timestamp = NULL, token = NULL)
+    x <- V1TokenRequestStatus$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `expiration_timestamp`:
 
-#### Usage
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-    V1TokenRequestStatus$to_list()
+- `token`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1TokenRequestStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

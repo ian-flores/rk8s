@@ -1,64 +1,21 @@
 # CoreApi
 
-CoreApi
+Typed client for the `Core` operations of the Kubernetes API.
 
-CoreApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Core\` surface. See generated
-methods for available operations.
+    api <- CoreApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_versions()
 
-- [`CoreApi$new()`](#method-CoreApi-new)
+Get available API versions
 
-- [`CoreApi$get_api_versions()`](#method-CoreApi-get_api_versions)
 
-- [`CoreApi$clone()`](#method-CoreApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    CoreApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getCoreAPIVersions get available API versions
-
-------------------------------------------------------------------------
-
-### Method `get_api_versions()`
-
-#### Usage
-
-    CoreApi$get_api_versions()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    CoreApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_versions()

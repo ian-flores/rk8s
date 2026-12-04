@@ -1,60 +1,35 @@
 # V1ServiceList
 
-V1ServiceList
-
-V1ServiceList
-
-## Details
-
 ServiceList holds a list of services.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ServiceList$new()`](#method-V1ServiceList-new)
+    V1ServiceList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1ServiceList$from_list(list(...))
+    x$to_list()
 
-- [`V1ServiceList$to_list()`](#method-V1ServiceList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ServiceList$clone()`](#method-V1ServiceList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1Service](https://ian-flores.github.io/rk8s/reference/V1Service.md).
+  Required.
 
-    V1ServiceList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ServiceList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ServiceList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

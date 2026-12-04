@@ -1,60 +1,33 @@
 # V1PersistentVolumeStatus
 
-V1PersistentVolumeStatus
-
-V1PersistentVolumeStatus
-
-## Details
-
 PersistentVolumeStatus is the current status of a persistent volume.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PersistentVolumeStatus$new()`](#method-V1PersistentVolumeStatus-new)
+    V1PersistentVolumeStatus$new(last_phase_transition_time = NULL,
+      message = NULL, phase = NULL, reason = NULL)
+    x <- V1PersistentVolumeStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1PersistentVolumeStatus$to_list()`](#method-V1PersistentVolumeStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PersistentVolumeStatus$clone()`](#method-V1PersistentVolumeStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_phase_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V1PersistentVolumeStatus$new(
-      last_phase_transition_time = NULL,
-      message = NULL,
-      phase = NULL,
-      reason = NULL
-    )
+- `phase`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `reason`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1PersistentVolumeStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PersistentVolumeStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

@@ -1,55 +1,35 @@
 # V1LeaseList
 
-V1LeaseList
-
-V1LeaseList
-
-## Details
-
 LeaseList is a list of Lease objects.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1LeaseList$new()`](#method-V1LeaseList-new)
+    V1LeaseList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1LeaseList$from_list(list(...))
+    x$to_list()
 
-- [`V1LeaseList$to_list()`](#method-V1LeaseList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1LeaseList$clone()`](#method-V1LeaseList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1Lease](https://ian-flores.github.io/rk8s/reference/V1Lease.md).
+  Required.
 
-    V1LeaseList$new(api_version = NULL, items = NULL, kind = NULL, metadata = NULL)
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1LeaseList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LeaseList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

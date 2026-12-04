@@ -1,55 +1,20 @@
 # V1NamespaceSpec
 
-V1NamespaceSpec
-
-V1NamespaceSpec
-
-## Details
-
 NamespaceSpec describes the attributes on a Namespace.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1NamespaceSpec$new()`](#method-V1NamespaceSpec-new)
-
-- [`V1NamespaceSpec$to_list()`](#method-V1NamespaceSpec-to_list)
-
-- [`V1NamespaceSpec$clone()`](#method-V1NamespaceSpec-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NamespaceSpec$new(finalizers = NULL)
+    x <- V1NamespaceSpec$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `finalizers`:
 
-#### Usage
-
-    V1NamespaceSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NamespaceSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

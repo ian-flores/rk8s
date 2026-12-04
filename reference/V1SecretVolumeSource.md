@@ -1,64 +1,44 @@
 # V1SecretVolumeSource
 
-V1SecretVolumeSource
-
-V1SecretVolumeSource
+Adapts a Secret into a volume.
 
 ## Details
-
-Adapts a Secret into a volume.
 
 The contents of the target Secret's Data field will be presented in a
 volume as files using the keys in the Data field as the file names.
 Secret volumes support ownership management and SELinux relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1SecretVolumeSource$new()`](#method-V1SecretVolumeSource-new)
+    V1SecretVolumeSource$new(default_mode = NULL, default_user = NULL,
+      items = NULL, optional = NULL, secret_name = NULL)
+    x <- V1SecretVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1SecretVolumeSource$to_list()`](#method-V1SecretVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1SecretVolumeSource$clone()`](#method-V1SecretVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `default_mode`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `default_user`:
 
-#### Usage
+  Integer.
 
-    V1SecretVolumeSource$new(
-      default_mode = NULL,
-      items = NULL,
-      optional = NULL,
-      secret_name = NULL
-    )
+- `items`:
 
-------------------------------------------------------------------------
+  List of
+  [V1KeyToPath](https://ian-flores.github.io/rk8s/reference/V1KeyToPath.md).
 
-### Method `to_list()`
+- `optional`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `secret_name`:
 
-    V1SecretVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SecretVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

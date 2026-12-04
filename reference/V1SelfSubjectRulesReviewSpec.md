@@ -1,56 +1,21 @@
 # V1SelfSubjectRulesReviewSpec
 
-V1SelfSubjectRulesReviewSpec
-
-V1SelfSubjectRulesReviewSpec
-
-## Details
-
 SelfSubjectRulesReviewSpec defines the specification for
 SelfSubjectRulesReview.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1SelfSubjectRulesReviewSpec$new()`](#method-V1SelfSubjectRulesReviewSpec-new)
-
-- [`V1SelfSubjectRulesReviewSpec$to_list()`](#method-V1SelfSubjectRulesReviewSpec-to_list)
-
-- [`V1SelfSubjectRulesReviewSpec$clone()`](#method-V1SelfSubjectRulesReviewSpec-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1SelfSubjectRulesReviewSpec$new(namespace = NULL)
+    x <- V1SelfSubjectRulesReviewSpec$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `namespace`:
 
-#### Usage
-
-    V1SelfSubjectRulesReviewSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SelfSubjectRulesReviewSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

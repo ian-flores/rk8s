@@ -1,55 +1,24 @@
 # V1AttachedVolume
 
-V1AttachedVolume
-
-V1AttachedVolume
-
-## Details
-
 AttachedVolume describes a volume attached to a node
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1AttachedVolume$new()`](#method-V1AttachedVolume-new)
-
-- [`V1AttachedVolume$to_list()`](#method-V1AttachedVolume-to_list)
-
-- [`V1AttachedVolume$clone()`](#method-V1AttachedVolume-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1AttachedVolume$new(device_path = NULL, name = NULL)
+    x <- V1AttachedVolume$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `device_path`:
 
-#### Usage
+  String. Required.
 
-    V1AttachedVolume$to_list()
+- `name`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1AttachedVolume$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

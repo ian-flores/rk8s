@@ -1,62 +1,42 @@
 # V1NodeCondition
 
-V1NodeCondition
-
-V1NodeCondition
-
-## Details
-
 NodeCondition contains condition information for a node.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1NodeCondition$new()`](#method-V1NodeCondition-new)
+    V1NodeCondition$new(last_heartbeat_time = NULL,
+      last_transition_time = NULL, message = NULL, reason = NULL,
+      status = NULL, type = NULL)
+    x <- V1NodeCondition$from_list(list(...))
+    x$to_list()
 
-- [`V1NodeCondition$to_list()`](#method-V1NodeCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1NodeCondition$clone()`](#method-V1NodeCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_heartbeat_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `last_transition_time`:
 
-#### Usage
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-    V1NodeCondition$new(
-      last_heartbeat_time = NULL,
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `message`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `reason`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `status`:
 
-    V1NodeCondition$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `type`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NodeCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

@@ -1,56 +1,31 @@
 # V1IngressLoadBalancerIngress
 
-V1IngressLoadBalancerIngress
-
-V1IngressLoadBalancerIngress
-
-## Details
-
 IngressLoadBalancerIngress represents the status of a load-balancer
 ingress point.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1IngressLoadBalancerIngress$new()`](#method-V1IngressLoadBalancerIngress-new)
+    V1IngressLoadBalancerIngress$new(hostname = NULL, ip = NULL,
+      ports = NULL)
+    x <- V1IngressLoadBalancerIngress$from_list(list(...))
+    x$to_list()
 
-- [`V1IngressLoadBalancerIngress$to_list()`](#method-V1IngressLoadBalancerIngress-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1IngressLoadBalancerIngress$clone()`](#method-V1IngressLoadBalancerIngress-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `hostname`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `ip`:
 
-#### Usage
+  String.
 
-    V1IngressLoadBalancerIngress$new(hostname = NULL, ip = NULL, ports = NULL)
+- `ports`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1IngressLoadBalancerIngress$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressLoadBalancerIngress$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1IngressPortStatus](https://ian-flores.github.io/rk8s/reference/V1IngressPortStatus.md).

@@ -85,7 +85,11 @@ generated model (e.g. <code>V1Deployment</code>). Sends a PATCH with
 <dt id="arg-force">force<a class="anchor" aria-label="anchor" href="#arg-force"></a></dt>
 <dd><p>If <code>TRUE</code>, take ownership of fields another field manager
 owns (server-side apply <code>force</code>) instead of failing with a 409
-conflict. Your values win; the other manager loses those fields.</p></dd>
+conflict. Your values win; the other manager loses those fields.
+An object read with <code><a href="kube_get.html">kube_get()</a></code> can be changed and applied back: its
+<code>metadata$managedFields</code> (which server-side apply refuses) are dropped.
+Its <code>resourceVersion</code> is kept, so the apply fails with a 409 conflict if
+the object changed in the meantime; remove it to apply regardless.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -103,8 +107,10 @@ fields that Kubernetes expects as arrays with <code><a href="https://rdrr.io/r/b
 more are always sent as arrays.</p>
 <p>For a <code>v1</code> ConfigMap or Secret, every <code>data</code> and <code>stringData</code> value is
 converted to a string before sending (<code>TRUE</code> -&gt; <code>"true"</code>, <code>3</code> -&gt; <code>"3"</code>;
-YAML 1.1 <code>yes</code>/<code>no</code> read as logicals become <code>"true"</code>/<code>"false"</code>). An <code>NA</code>
-value is an error naming the key.</p>
+YAML 1.1 <code>yes</code>/<code>no</code> read as logicals become <code>"true"</code>/<code>"false"</code>). In YAML
+manifests, values that look like numbers keep their text exactly (<code>1.10</code>
+stays <code>"1.10"</code>, <code>0755</code> stays <code>"0755"</code>). An <code>NA</code> value is an error naming
+the key.</p>
     </div>
 
     <div class="section level2">

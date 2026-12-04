@@ -1,56 +1,25 @@
 # V1SeccompProfile
 
-V1SeccompProfile
-
-V1SeccompProfile
-
-## Details
-
 SeccompProfile defines a pod/container's seccomp profile settings. Only
 one profile source may be set.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1SeccompProfile$new()`](#method-V1SeccompProfile-new)
-
-- [`V1SeccompProfile$to_list()`](#method-V1SeccompProfile-to_list)
-
-- [`V1SeccompProfile$clone()`](#method-V1SeccompProfile-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1SeccompProfile$new(localhost_profile = NULL, type = NULL)
+    x <- V1SeccompProfile$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `localhost_profile`:
 
-#### Usage
+  String.
 
-    V1SeccompProfile$to_list()
+- `type`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SeccompProfile$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

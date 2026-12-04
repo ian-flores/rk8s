@@ -1,743 +1,418 @@
 # CertificatesV1Api
 
-CertificatesV1Api
+Typed client for the `CertificatesV1` operations of the Kubernetes API.
 
-CertificatesV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`CertificatesV1\` surface. See
-generated methods for available operations.
+    api <- CertificatesV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`CertificatesV1Api$new()`](#method-CertificatesV1Api-new)
+Get available resources
 
-- [`CertificatesV1Api$get_api_resources()`](#method-CertificatesV1Api-get_api_resources)
 
-- [`CertificatesV1Api$list_certificate_signing_request()`](#method-CertificatesV1Api-list_certificate_signing_request)
+    api$get_api_resources()
 
-- [`CertificatesV1Api$create_certificate_signing_request()`](#method-CertificatesV1Api-create_certificate_signing_request)
+### list_certificate_signing_request()
 
-- [`CertificatesV1Api$delete_collection_certificate_signing_request()`](#method-CertificatesV1Api-delete_collection_certificate_signing_request)
+List or watch objects of kind CertificateSigningRequest
 
-- [`CertificatesV1Api$read_certificate_signing_request()`](#method-CertificatesV1Api-read_certificate_signing_request)
 
-- [`CertificatesV1Api$replace_certificate_signing_request()`](#method-CertificatesV1Api-replace_certificate_signing_request)
+    api$list_certificate_signing_request(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`CertificatesV1Api$patch_certificate_signing_request()`](#method-CertificatesV1Api-patch_certificate_signing_request)
+### create_certificate_signing_request()
 
-- [`CertificatesV1Api$delete_certificate_signing_request()`](#method-CertificatesV1Api-delete_certificate_signing_request)
+Create a CertificateSigningRequest
 
-- [`CertificatesV1Api$read_certificate_signing_request_approval()`](#method-CertificatesV1Api-read_certificate_signing_request_approval)
 
-- [`CertificatesV1Api$replace_certificate_signing_request_approval()`](#method-CertificatesV1Api-replace_certificate_signing_request_approval)
+    api$create_certificate_signing_request(body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-- [`CertificatesV1Api$patch_certificate_signing_request_approval()`](#method-CertificatesV1Api-patch_certificate_signing_request_approval)
+### delete_collection_certificate_signing_request()
 
-- [`CertificatesV1Api$read_certificate_signing_request_status()`](#method-CertificatesV1Api-read_certificate_signing_request_status)
+Delete collection of CertificateSigningRequest
 
-- [`CertificatesV1Api$replace_certificate_signing_request_status()`](#method-CertificatesV1Api-replace_certificate_signing_request_status)
 
-- [`CertificatesV1Api$patch_certificate_signing_request_status()`](#method-CertificatesV1Api-patch_certificate_signing_request_status)
-
-- [`CertificatesV1Api$watch_certificate_signing_request_list()`](#method-CertificatesV1Api-watch_certificate_signing_request_list)
-
-- [`CertificatesV1Api$watch_certificate_signing_request()`](#method-CertificatesV1Api-watch_certificate_signing_request)
-
-- [`CertificatesV1Api$clone()`](#method-CertificatesV1Api-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    CertificatesV1Api$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getCertificatesV1APIResources get available
-  resources listCertificatesV1CertificateSigningRequest list or watch
-  objects of kind CertificateSigningRequest
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    CertificatesV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `list_certificate_signing_request()`
-
-#### Usage
-
-    CertificatesV1Api$list_certificate_signing_request(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createCertificatesV1CertificateSigningRequest create a
-  CertificateSigningRequest
-
-------------------------------------------------------------------------
-
-### Method `create_certificate_signing_request()`
-
-#### Usage
-
-    CertificatesV1Api$create_certificate_signing_request(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteCertificatesV1CollectionCertificateSigningRequest delete
-  collection of CertificateSigningRequest
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_certificate_signing_request()`
-
-#### Usage
-
-    CertificatesV1Api$delete_collection_certificate_signing_request(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_certificate_signing_request(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_certificate_signing_request()
 
-- `pretty`:
+Read the specified CertificateSigningRequest
 
-  = NULL
 
-- `continue`:
+    api$read_certificate_signing_request(name, pretty = NULL)
 
-  = NULL
+### replace_certificate_signing_request()
 
-- `dry_run`:
+Replace the specified CertificateSigningRequest
 
-  = NULL
 
-- `field_selector`:
+    api$replace_certificate_signing_request(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_certificate_signing_request()
 
-- `grace_period_seconds`:
+Partially update the specified CertificateSigningRequest
 
-  = NULL
 
-- `label_selector`:
+    api$patch_certificate_signing_request(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_certificate_signing_request()
 
-- `limit`:
+Delete a CertificateSigningRequest
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_certificate_signing_request(name, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### read_certificate_signing_request_approval()
 
-- `propagation_policy`:
+Read approval of the specified CertificateSigningRequest
 
-  = NULL
 
-- `resource_version`:
+    api$read_certificate_signing_request_approval(name, pretty = NULL)
 
-  = NULL
+### replace_certificate_signing_request_approval()
 
-- `resource_version_match`:
+Replace approval of the specified CertificateSigningRequest
 
-  = NULL
 
-- `send_initial_events`:
+    api$replace_certificate_signing_request_approval(name, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_certificate_signing_request_approval()
 
-- `timeout_seconds`:
+Partially update approval of the specified CertificateSigningRequest
 
-  = NULL
 
-- `body`:
+    api$patch_certificate_signing_request_approval(name, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL readCertificatesV1CertificateSigningRequest read the specified
-  CertificateSigningRequest
+### read_certificate_signing_request_status()
 
-------------------------------------------------------------------------
+Read status of the specified CertificateSigningRequest
 
-### Method `read_certificate_signing_request()`
 
-#### Usage
+    api$read_certificate_signing_request_status(name, pretty = NULL)
 
-    CertificatesV1Api$read_certificate_signing_request(name, pretty = NULL)
+### replace_certificate_signing_request_status()
 
-#### Arguments
+Replace status of the specified CertificateSigningRequest
 
-- `pretty`:
 
-  = NULL replaceCertificatesV1CertificateSigningRequest replace the
-  specified CertificateSigningRequest
+    api$replace_certificate_signing_request_status(name, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-------------------------------------------------------------------------
+### patch_certificate_signing_request_status()
 
-### Method `replace_certificate_signing_request()`
+Partially update status of the specified CertificateSigningRequest
 
-#### Usage
 
-    CertificatesV1Api$replace_certificate_signing_request(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$patch_certificate_signing_request_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-#### Arguments
+### list_cluster_trust_bundle()
 
-- `pretty`:
+List or watch objects of kind ClusterTrustBundle. Added in Kubernetes
+1.37.
 
-  = NULL
 
-- `dry_run`:
+    api$list_cluster_trust_bundle(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_cluster_trust_bundle()
 
-- `field_manager`:
+Create a ClusterTrustBundle. Added in Kubernetes 1.37.
 
-  = NULL
 
-- `field_validation`:
+    api$create_cluster_trust_bundle(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL patchCertificatesV1CertificateSigningRequest partially update
-  the specified CertificateSigningRequest
+### delete_collection_cluster_trust_bundle()
 
-------------------------------------------------------------------------
+Delete collection of ClusterTrustBundle. Added in Kubernetes 1.37.
 
-### Method `patch_certificate_signing_request()`
 
-#### Usage
-
-    CertificatesV1Api$patch_certificate_signing_request(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteCertificatesV1CertificateSigningRequest delete a
-  CertificateSigningRequest
-
-------------------------------------------------------------------------
-
-### Method `delete_certificate_signing_request()`
-
-#### Usage
-
-    CertificatesV1Api$delete_certificate_signing_request(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_cluster_trust_bundle(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_cluster_trust_bundle()
 
-- `pretty`:
+Read the specified ClusterTrustBundle. Added in Kubernetes 1.37.
 
-  = NULL
 
-- `dry_run`:
+    api$read_cluster_trust_bundle(name, pretty = NULL)
 
-  = NULL
+### replace_cluster_trust_bundle()
 
-- `grace_period_seconds`:
+Replace the specified ClusterTrustBundle. Added in Kubernetes 1.37.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_cluster_trust_bundle(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_cluster_trust_bundle()
 
-- `propagation_policy`:
+Partially update the specified ClusterTrustBundle. Added in Kubernetes
+1.37.
 
-  = NULL
 
-- `body`:
+    api$patch_cluster_trust_bundle(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL readCertificatesV1CertificateSigningRequestApproval read
-  approval of the specified CertificateSigningRequest
+### delete_cluster_trust_bundle()
 
-------------------------------------------------------------------------
+Delete a ClusterTrustBundle. Added in Kubernetes 1.37.
 
-### Method `read_certificate_signing_request_approval()`
 
-#### Usage
+    api$delete_cluster_trust_bundle(name, pretty = NULL, dry_run = NULL,
+      grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    CertificatesV1Api$read_certificate_signing_request_approval(
-      name,
-      pretty = NULL
-    )
+### list_namespaced_pod_certificate_request()
 
-#### Arguments
+List or watch objects of kind PodCertificateRequest. Added in Kubernetes
+1.37.
 
-- `pretty`:
 
-  = NULL replaceCertificatesV1CertificateSigningRequestApproval replace
-  approval of the specified CertificateSigningRequest
+    api$list_namespaced_pod_certificate_request(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### create_namespaced_pod_certificate_request()
 
-### Method `replace_certificate_signing_request_approval()`
+Create a PodCertificateRequest. Added in Kubernetes 1.37.
 
-#### Usage
 
-    CertificatesV1Api$replace_certificate_signing_request_approval(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$create_namespaced_pod_certificate_request(namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-#### Arguments
+### delete_collection_namespaced_pod_certificate_request()
 
-- `pretty`:
+Delete collection of PodCertificateRequest. Added in Kubernetes 1.37.
 
-  = NULL
 
-- `dry_run`:
+    api$delete_collection_namespaced_pod_certificate_request(namespace,
+      pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
+      grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-  = NULL
+### read_namespaced_pod_certificate_request()
 
-- `field_manager`:
+Read the specified PodCertificateRequest. Added in Kubernetes 1.37.
 
-  = NULL
 
-- `field_validation`:
+    api$read_namespaced_pod_certificate_request(name, namespace,
+      pretty = NULL)
 
-  = NULL patchCertificatesV1CertificateSigningRequestApproval partially
-  update approval of the specified CertificateSigningRequest
+### replace_namespaced_pod_certificate_request()
 
-------------------------------------------------------------------------
+Replace the specified PodCertificateRequest. Added in Kubernetes 1.37.
 
-### Method `patch_certificate_signing_request_approval()`
 
-#### Usage
+    api$replace_namespaced_pod_certificate_request(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-    CertificatesV1Api$patch_certificate_signing_request_approval(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+### patch_namespaced_pod_certificate_request()
 
-#### Arguments
+Partially update the specified PodCertificateRequest. Added in
+Kubernetes 1.37.
 
-- `pretty`:
 
-  = NULL
+    api$patch_namespaced_pod_certificate_request(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-- `dry_run`:
+### delete_namespaced_pod_certificate_request()
 
-  = NULL
+Delete a PodCertificateRequest. Added in Kubernetes 1.37.
 
-- `field_manager`:
 
-  = NULL
+    api$delete_namespaced_pod_certificate_request(name, namespace,
+      pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-- `field_validation`:
+### read_namespaced_pod_certificate_request_status()
 
-  = NULL
+Read status of the specified PodCertificateRequest. Added in Kubernetes
+1.37.
 
-- `force`:
 
-  = NULL
+    api$read_namespaced_pod_certificate_request_status(name, namespace,
+      pretty = NULL)
 
-- `content_type`:
+### replace_namespaced_pod_certificate_request_status()
 
-  = "application/json-patch+json"
-  readCertificatesV1CertificateSigningRequestStatus read status of the
-  specified CertificateSigningRequest
+Replace status of the specified PodCertificateRequest. Added in
+Kubernetes 1.37.
 
-------------------------------------------------------------------------
 
-### Method `read_certificate_signing_request_status()`
+    api$replace_namespaced_pod_certificate_request_status(name, namespace,
+      body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-#### Usage
+### patch_namespaced_pod_certificate_request_status()
 
-    CertificatesV1Api$read_certificate_signing_request_status(name, pretty = NULL)
+Partially update status of the specified PodCertificateRequest. Added in
+Kubernetes 1.37.
 
-#### Arguments
 
-- `pretty`:
+    api$patch_namespaced_pod_certificate_request_status(name, namespace,
+      body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL replaceCertificatesV1CertificateSigningRequestStatus replace
-  status of the specified CertificateSigningRequest
+### list_pod_certificate_request_for_all_namespaces()
 
-------------------------------------------------------------------------
+List or watch objects of kind PodCertificateRequest. Added in Kubernetes
+1.37.
 
-### Method `replace_certificate_signing_request_status()`
 
-#### Usage
+    api$list_pod_certificate_request_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    CertificatesV1Api$replace_certificate_signing_request_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+### watch_certificate_signing_request_list()
 
-#### Arguments
+Watch individual changes to a list of CertificateSigningRequest.
+deprecated: use the 'watch' parameter with a list operation instead
 
-- `pretty`:
 
-  = NULL
+    api$watch_certificate_signing_request_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `dry_run`:
+### watch_certificate_signing_request()
 
-  = NULL
+Watch changes to an object of kind CertificateSigningRequest.
+deprecated: use the 'watch' parameter with a list operation instead,
+filtered to a single item with the 'fieldSelector' parameter
 
-- `field_manager`:
 
-  = NULL
+    api$watch_certificate_signing_request(name,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `field_validation`:
+### watch_cluster_trust_bundle_list()
 
-  = NULL patchCertificatesV1CertificateSigningRequestStatus partially
-  update status of the specified CertificateSigningRequest
+Watch individual changes to a list of ClusterTrustBundle. deprecated:
+use the 'watch' parameter with a list operation instead. Added in
+Kubernetes 1.37.
 
-------------------------------------------------------------------------
 
-### Method `patch_certificate_signing_request_status()`
+    api$watch_cluster_trust_bundle_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-#### Usage
+### watch_cluster_trust_bundle()
 
-    CertificatesV1Api$patch_certificate_signing_request_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+Watch changes to an object of kind ClusterTrustBundle. deprecated: use
+the 'watch' parameter with a list operation instead, filtered to a
+single item with the 'fieldSelector' parameter. Added in Kubernetes
+1.37.
 
-#### Arguments
 
-- `pretty`:
+    api$watch_cluster_trust_bundle(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_pod_certificate_request_list()
 
-- `dry_run`:
+Watch individual changes to a list of PodCertificateRequest. deprecated:
+use the 'watch' parameter with a list operation instead. Added in
+Kubernetes 1.37.
 
-  = NULL
 
-- `field_manager`:
+    api$watch_namespaced_pod_certificate_request_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_pod_certificate_request()
 
-- `field_validation`:
+Watch changes to an object of kind PodCertificateRequest. deprecated:
+use the 'watch' parameter with a list operation instead, filtered to a
+single item with the 'fieldSelector' parameter. Added in Kubernetes
+1.37.
 
-  = NULL
 
-- `force`:
+    api$watch_namespaced_pod_certificate_request(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_pod_certificate_request_list_for_all_namespaces()
 
-- `content_type`:
+Watch individual changes to a list of PodCertificateRequest. deprecated:
+use the 'watch' parameter with a list operation instead. Added in
+Kubernetes 1.37.
 
-  = "application/json-patch+json"
-  watchCertificatesV1CertificateSigningRequestList watch individual
-  changes to a list of CertificateSigningRequest. deprecated: use the
-  'watch' parameter with a list operation instead.
 
-------------------------------------------------------------------------
-
-### Method `watch_certificate_signing_request_list()`
-
-#### Usage
-
-    CertificatesV1Api$watch_certificate_signing_request_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchCertificatesV1CertificateSigningRequest watch changes to
-  an object of kind CertificateSigningRequest. deprecated: use the
-  'watch' parameter with a list operation instead, filtered to a single
-  item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_certificate_signing_request()`
-
-#### Usage
-
-    CertificatesV1Api$watch_certificate_signing_request(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    CertificatesV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_pod_certificate_request_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)

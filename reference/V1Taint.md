@@ -1,56 +1,33 @@
 # V1Taint
 
-V1Taint
-
-V1Taint
-
-## Details
-
 The node this Taint is attached to has the "effect" on any pod that does
 not tolerate the Taint.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1Taint$new()`](#method-V1Taint-new)
-
-- [`V1Taint$to_list()`](#method-V1Taint-to_list)
-
-- [`V1Taint$clone()`](#method-V1Taint-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1Taint$new(effect = NULL, key = NULL, time_added = NULL, value = NULL)
+    x <- V1Taint$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `effect`:
 
-#### Usage
+  String. Required.
 
-    V1Taint$to_list()
+- `key`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `clone()`
+- `time_added`:
 
-The objects of this class are cloneable with this method.
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-#### Usage
+- `value`:
 
-    V1Taint$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

@@ -1,55 +1,34 @@
 # V1JobList
 
-V1JobList
-
-V1JobList
-
-## Details
-
 JobList is a collection of jobs.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1JobList$new()`](#method-V1JobList-new)
+    V1JobList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1JobList$from_list(list(...))
+    x$to_list()
 
-- [`V1JobList$to_list()`](#method-V1JobList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1JobList$clone()`](#method-V1JobList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of [V1Job](https://ian-flores.github.io/rk8s/reference/V1Job.md).
+  Required.
 
-    V1JobList$new(api_version = NULL, items = NULL, kind = NULL, metadata = NULL)
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1JobList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1JobList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

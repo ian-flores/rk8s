@@ -1,62 +1,42 @@
 # V1PriorityLevelConfigurationCondition
 
-V1PriorityLevelConfigurationCondition
-
-V1PriorityLevelConfigurationCondition
-
-## Details
-
 PriorityLevelConfigurationCondition defines the condition of priority
 level.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1PriorityLevelConfigurationCondition$new()`](#method-V1PriorityLevelConfigurationCondition-new)
+## Constructor
 
-- [`V1PriorityLevelConfigurationCondition$to_list()`](#method-V1PriorityLevelConfigurationCondition-to_list)
 
-- [`V1PriorityLevelConfigurationCondition$clone()`](#method-V1PriorityLevelConfigurationCondition-clone)
+    V1PriorityLevelConfigurationCondition$new(last_transition_time = NULL,
+      message = NULL, reason = NULL, status = NULL, type = NULL)
+    x <- V1PriorityLevelConfigurationCondition$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `last_transition_time`:
 
-#### Usage
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-    V1PriorityLevelConfigurationCondition$new(
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `message`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `reason`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `status`:
 
-    V1PriorityLevelConfigurationCondition$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `type`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PriorityLevelConfigurationCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

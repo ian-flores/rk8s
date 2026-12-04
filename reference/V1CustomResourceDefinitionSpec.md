@@ -1,63 +1,46 @@
 # V1CustomResourceDefinitionSpec
 
-V1CustomResourceDefinitionSpec
-
-V1CustomResourceDefinitionSpec
-
-## Details
-
 CustomResourceDefinitionSpec describes how a user wants their resource
 to appear
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CustomResourceDefinitionSpec$new()`](#method-V1CustomResourceDefinitionSpec-new)
+    V1CustomResourceDefinitionSpec$new(conversion = NULL, group = NULL,
+      names = NULL, preserve_unknown_fields = NULL, scope = NULL,
+      versions = NULL)
+    x <- V1CustomResourceDefinitionSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1CustomResourceDefinitionSpec$to_list()`](#method-V1CustomResourceDefinitionSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CustomResourceDefinitionSpec$clone()`](#method-V1CustomResourceDefinitionSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `conversion`:
 
-### Method `new()`
+  [V1CustomResourceConversion](https://ian-flores.github.io/rk8s/reference/V1CustomResourceConversion.md).
 
-Construct.
+- `group`:
 
-#### Usage
+  String. Required.
 
-    V1CustomResourceDefinitionSpec$new(
-      conversion = NULL,
-      group = NULL,
-      names = NULL,
-      preserve_unknown_fields = NULL,
-      scope = NULL,
-      versions = NULL
-    )
+- `names`:
 
-------------------------------------------------------------------------
+  [V1CustomResourceDefinitionNames](https://ian-flores.github.io/rk8s/reference/V1CustomResourceDefinitionNames.md).
+  Required.
 
-### Method `to_list()`
+- `preserve_unknown_fields`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `scope`:
 
-    V1CustomResourceDefinitionSpec$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `versions`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CustomResourceDefinitionSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1CustomResourceDefinitionVersion](https://ian-flores.github.io/rk8s/reference/V1CustomResourceDefinitionVersion.md).
+  Required.

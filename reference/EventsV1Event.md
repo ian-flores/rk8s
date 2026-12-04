@@ -1,11 +1,5 @@
 # EventsV1Event
 
-EventsV1Event
-
-EventsV1Event
-
-## Details
-
 Event is a report of an event somewhere in the cluster. It generally
 denotes some state change in the system. Events have a limited retention
 time and triggers and messages may evolve with time. Event consumers
@@ -14,66 +8,90 @@ a consistent underlying trigger, or the continued existence of events
 with that Reason. Events should be treated as informative, best-effort,
 supplemental data.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`EventsV1Event$new()`](#method-EventsV1Event-new)
+    EventsV1Event$new(action = NULL, api_version = NULL,
+      deprecated_count = NULL, deprecated_first_timestamp = NULL,
+      deprecated_last_timestamp = NULL, deprecated_source = NULL,
+      event_time = NULL, kind = NULL, metadata = NULL, note = NULL,
+      reason = NULL, regarding = NULL, related = NULL,
+      reporting_controller = NULL, reporting_instance = NULL, series = NULL,
+      type = NULL)
+    x <- EventsV1Event$from_list(list(...))
+    x$to_list()
 
-- [`EventsV1Event$to_list()`](#method-EventsV1Event-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`EventsV1Event$clone()`](#method-EventsV1Event-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `action`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `api_version`:
 
-#### Usage
+  String.
 
-    EventsV1Event$new(
-      action = NULL,
-      api_version = NULL,
-      deprecated_count = NULL,
-      deprecated_first_timestamp = NULL,
-      deprecated_last_timestamp = NULL,
-      deprecated_source = NULL,
-      event_time = NULL,
-      kind = NULL,
-      metadata = NULL,
-      note = NULL,
-      reason = NULL,
-      regarding = NULL,
-      related = NULL,
-      reporting_controller = NULL,
-      reporting_instance = NULL,
-      series = NULL,
-      type = NULL
-    )
+- `deprecated_count`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `deprecated_first_timestamp`:
 
-Convert to a plain named list (JSON keys).
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-#### Usage
+- `deprecated_last_timestamp`:
 
-    EventsV1Event$to_list()
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-------------------------------------------------------------------------
+- `deprecated_source`:
 
-### Method `clone()`
+  [V1EventSource](https://ian-flores.github.io/rk8s/reference/V1EventSource.md).
 
-The objects of this class are cloneable with this method.
+- `event_time`:
 
-#### Usage
+  [V1MicroTime](https://ian-flores.github.io/rk8s/reference/V1MicroTime.md).
+  Required.
 
-    EventsV1Event$clone(deep = FALSE)
+- `kind`:
 
-#### Arguments
+  String.
 
-- `deep`:
+- `metadata`:
 
-  Whether to make a deep clone.
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
+
+- `note`:
+
+  String.
+
+- `reason`:
+
+  String.
+
+- `regarding`:
+
+  [V1ObjectReference](https://ian-flores.github.io/rk8s/reference/V1ObjectReference.md).
+
+- `related`:
+
+  [V1ObjectReference](https://ian-flores.github.io/rk8s/reference/V1ObjectReference.md).
+
+- `reporting_controller`:
+
+  String.
+
+- `reporting_instance`:
+
+  String.
+
+- `series`:
+
+  [EventsV1EventSeries](https://ian-flores.github.io/rk8s/reference/EventsV1EventSeries.md).
+
+- `type`:
+
+  String.

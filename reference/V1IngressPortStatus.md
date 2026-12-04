@@ -1,55 +1,28 @@
 # V1IngressPortStatus
 
-V1IngressPortStatus
-
-V1IngressPortStatus
-
-## Details
-
 IngressPortStatus represents the error condition of a service port
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1IngressPortStatus$new()`](#method-V1IngressPortStatus-new)
-
-- [`V1IngressPortStatus$to_list()`](#method-V1IngressPortStatus-to_list)
-
-- [`V1IngressPortStatus$clone()`](#method-V1IngressPortStatus-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1IngressPortStatus$new(error = NULL, port = NULL, protocol = NULL)
+    x <- V1IngressPortStatus$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `error`:
 
-#### Usage
+  String.
 
-    V1IngressPortStatus$to_list()
+- `port`:
 
-------------------------------------------------------------------------
+  Integer. Required.
 
-### Method `clone()`
+- `protocol`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressPortStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

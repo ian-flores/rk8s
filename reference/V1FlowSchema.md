@@ -1,64 +1,45 @@
 # V1FlowSchema
 
-V1FlowSchema
-
-V1FlowSchema
-
-## Details
-
 FlowSchema defines the schema of a group of flows. Note that a flow is
 made up of a set of inbound API requests with similar attributes and is
 identified by a pair of strings: the name of the FlowSchema and a "flow
 distinguisher".
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1FlowSchema$new()`](#method-V1FlowSchema-new)
+## Constructor
 
-- [`V1FlowSchema$to_list()`](#method-V1FlowSchema-to_list)
 
-- [`V1FlowSchema$clone()`](#method-V1FlowSchema-clone)
+    V1FlowSchema$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1FlowSchema$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1FlowSchema$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-#### Usage
+- `spec`:
 
-    V1FlowSchema$to_list()
+  [V1FlowSchemaSpec](https://ian-flores.github.io/rk8s/reference/V1FlowSchemaSpec.md).
+  Required.
 
-------------------------------------------------------------------------
+- `status`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1FlowSchema$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1FlowSchemaStatus](https://ian-flores.github.io/rk8s/reference/V1FlowSchemaStatus.md).

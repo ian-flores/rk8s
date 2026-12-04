@@ -1,55 +1,21 @@
 # V1APIServiceStatus
 
-V1APIServiceStatus
-
-V1APIServiceStatus
-
-## Details
-
 APIServiceStatus contains derived information about an API server
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1APIServiceStatus$new()`](#method-V1APIServiceStatus-new)
-
-- [`V1APIServiceStatus$to_list()`](#method-V1APIServiceStatus-to_list)
-
-- [`V1APIServiceStatus$clone()`](#method-V1APIServiceStatus-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1APIServiceStatus$new(conditions = NULL)
+    x <- V1APIServiceStatus$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `conditions`:
 
-#### Usage
-
-    V1APIServiceStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1APIServiceStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1APIServiceCondition](https://ian-flores.github.io/rk8s/reference/V1APIServiceCondition.md).

@@ -1,57 +1,30 @@
 # V1ContainerState
 
-V1ContainerState
-
-V1ContainerState
-
-## Details
-
 ContainerState holds a possible state of container. Only one of its
 members may be specified. If none of them is specified, the default one
 is ContainerStateWaiting.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ContainerState$new()`](#method-V1ContainerState-new)
-
-- [`V1ContainerState$to_list()`](#method-V1ContainerState-to_list)
-
-- [`V1ContainerState$clone()`](#method-V1ContainerState-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ContainerState$new(running = NULL, terminated = NULL, waiting = NULL)
+    x <- V1ContainerState$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `running`:
 
-#### Usage
+  [V1ContainerStateRunning](https://ian-flores.github.io/rk8s/reference/V1ContainerStateRunning.md).
 
-    V1ContainerState$to_list()
+- `terminated`:
 
-------------------------------------------------------------------------
+  [V1ContainerStateTerminated](https://ian-flores.github.io/rk8s/reference/V1ContainerStateTerminated.md).
 
-### Method `clone()`
+- `waiting`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ContainerState$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ContainerStateWaiting](https://ian-flores.github.io/rk8s/reference/V1ContainerStateWaiting.md).

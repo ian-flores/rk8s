@@ -1,62 +1,35 @@
 # V1LifecycleHandler
 
-V1LifecycleHandler
-
-V1LifecycleHandler
-
-## Details
-
 LifecycleHandler defines a specific action that should be taken in a
 lifecycle hook. One and only one of the fields, except TCPSocket must be
 specified.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1LifecycleHandler$new()`](#method-V1LifecycleHandler-new)
+    V1LifecycleHandler$new(exec = NULL, http_get = NULL, sleep = NULL,
+      tcp_socket = NULL)
+    x <- V1LifecycleHandler$from_list(list(...))
+    x$to_list()
 
-- [`V1LifecycleHandler$to_list()`](#method-V1LifecycleHandler-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1LifecycleHandler$clone()`](#method-V1LifecycleHandler-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `exec`:
 
-### Method `new()`
+  [V1ExecAction](https://ian-flores.github.io/rk8s/reference/V1ExecAction.md).
 
-Construct.
+- `http_get`:
 
-#### Usage
+  [V1HTTPGetAction](https://ian-flores.github.io/rk8s/reference/V1HTTPGetAction.md).
 
-    V1LifecycleHandler$new(
-      exec = NULL,
-      http_get = NULL,
-      sleep = NULL,
-      tcp_socket = NULL
-    )
+- `sleep`:
 
-------------------------------------------------------------------------
+  [V1SleepAction](https://ian-flores.github.io/rk8s/reference/V1SleepAction.md).
 
-### Method `to_list()`
+- `tcp_socket`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1LifecycleHandler$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LifecycleHandler$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1TCPSocketAction](https://ian-flores.github.io/rk8s/reference/V1TCPSocketAction.md).

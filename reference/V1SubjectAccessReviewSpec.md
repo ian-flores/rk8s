@@ -1,64 +1,43 @@
 # V1SubjectAccessReviewSpec
 
-V1SubjectAccessReviewSpec
-
-V1SubjectAccessReviewSpec
-
-## Details
-
 SubjectAccessReviewSpec is a description of the access request. Exactly
-one of ResourceAuthorizationAttributes and
-NonResourceAuthorizationAttributes must be set
+one of resourceAttributes and nonResourceAttributes must be set
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1SubjectAccessReviewSpec$new()`](#method-V1SubjectAccessReviewSpec-new)
+    V1SubjectAccessReviewSpec$new(extra = NULL, groups = NULL,
+      non_resource_attributes = NULL, resource_attributes = NULL,
+      uid = NULL, user = NULL)
+    x <- V1SubjectAccessReviewSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1SubjectAccessReviewSpec$to_list()`](#method-V1SubjectAccessReviewSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1SubjectAccessReviewSpec$clone()`](#method-V1SubjectAccessReviewSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `extra`:
 
-### Method `new()`
+  Named list of list of stringss.
 
-Construct.
+- `groups`:
 
-#### Usage
+  List of strings.
 
-    V1SubjectAccessReviewSpec$new(
-      extra = NULL,
-      groups = NULL,
-      non_resource_attributes = NULL,
-      resource_attributes = NULL,
-      uid = NULL,
-      user = NULL
-    )
+- `non_resource_attributes`:
 
-------------------------------------------------------------------------
+  [V1NonResourceAttributes](https://ian-flores.github.io/rk8s/reference/V1NonResourceAttributes.md).
 
-### Method `to_list()`
+- `resource_attributes`:
 
-Convert to a plain named list (JSON keys).
+  [V1ResourceAttributes](https://ian-flores.github.io/rk8s/reference/V1ResourceAttributes.md).
 
-#### Usage
+- `uid`:
 
-    V1SubjectAccessReviewSpec$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `user`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SubjectAccessReviewSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

@@ -1,60 +1,30 @@
 # V1CustomResourceSubresourceScale
 
-V1CustomResourceSubresourceScale
-
-V1CustomResourceSubresourceScale
-
-## Details
-
 CustomResourceSubresourceScale defines how to serve the scale
 subresource for CustomResources.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CustomResourceSubresourceScale$new()`](#method-V1CustomResourceSubresourceScale-new)
+    V1CustomResourceSubresourceScale$new(label_selector_path = NULL,
+      spec_replicas_path = NULL, status_replicas_path = NULL)
+    x <- V1CustomResourceSubresourceScale$from_list(list(...))
+    x$to_list()
 
-- [`V1CustomResourceSubresourceScale$to_list()`](#method-V1CustomResourceSubresourceScale-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CustomResourceSubresourceScale$clone()`](#method-V1CustomResourceSubresourceScale-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `label_selector_path`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `spec_replicas_path`:
 
-#### Usage
+  String. Required.
 
-    V1CustomResourceSubresourceScale$new(
-      label_selector_path = NULL,
-      spec_replicas_path = NULL,
-      status_replicas_path = NULL
-    )
+- `status_replicas_path`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1CustomResourceSubresourceScale$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CustomResourceSubresourceScale$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

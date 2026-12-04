@@ -1,65 +1,57 @@
 # V1CustomResourceDefinitionVersion
 
-V1CustomResourceDefinitionVersion
-
-V1CustomResourceDefinitionVersion
-
-## Details
-
 CustomResourceDefinitionVersion describes a version for CRD.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CustomResourceDefinitionVersion$new()`](#method-V1CustomResourceDefinitionVersion-new)
+    V1CustomResourceDefinitionVersion$new(additional_printer_columns = NULL,
+      deprecated = NULL, deprecation_warning = NULL, name = NULL,
+      schema = NULL, selectable_fields = NULL, served = NULL,
+      storage = NULL, subresources = NULL)
+    x <- V1CustomResourceDefinitionVersion$from_list(list(...))
+    x$to_list()
 
-- [`V1CustomResourceDefinitionVersion$to_list()`](#method-V1CustomResourceDefinitionVersion-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CustomResourceDefinitionVersion$clone()`](#method-V1CustomResourceDefinitionVersion-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `additional_printer_columns`:
 
-### Method `new()`
+  List of
+  [V1CustomResourceColumnDefinition](https://ian-flores.github.io/rk8s/reference/V1CustomResourceColumnDefinition.md).
 
-Construct.
+- `deprecated`:
 
-#### Usage
+  Logical.
 
-    V1CustomResourceDefinitionVersion$new(
-      additional_printer_columns = NULL,
-      deprecated = NULL,
-      deprecation_warning = NULL,
-      name = NULL,
-      schema = NULL,
-      selectable_fields = NULL,
-      served = NULL,
-      storage = NULL,
-      subresources = NULL
-    )
+- `deprecation_warning`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `name`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `schema`:
 
-    V1CustomResourceDefinitionVersion$to_list()
+  [V1CustomResourceValidation](https://ian-flores.github.io/rk8s/reference/V1CustomResourceValidation.md).
 
-------------------------------------------------------------------------
+- `selectable_fields`:
 
-### Method `clone()`
+  List of
+  [V1SelectableField](https://ian-flores.github.io/rk8s/reference/V1SelectableField.md).
 
-The objects of this class are cloneable with this method.
+- `served`:
 
-#### Usage
+  Logical. Required.
 
-    V1CustomResourceDefinitionVersion$clone(deep = FALSE)
+- `storage`:
 
-#### Arguments
+  Logical. Required.
 
-- `deep`:
+- `subresources`:
 
-  Whether to make a deep clone.
+  [V1CustomResourceSubresources](https://ian-flores.github.io/rk8s/reference/V1CustomResourceSubresources.md).

@@ -1,56 +1,33 @@
 # V2ObjectMetricSource
 
-V2ObjectMetricSource
-
-V2ObjectMetricSource
-
-## Details
-
 ObjectMetricSource indicates how to scale on a metric describing a
 kubernetes object (for example, hits-per-second on an Ingress object).
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V2ObjectMetricSource$new()`](#method-V2ObjectMetricSource-new)
+    V2ObjectMetricSource$new(described_object = NULL, metric = NULL,
+      target = NULL)
+    x <- V2ObjectMetricSource$from_list(list(...))
+    x$to_list()
 
-- [`V2ObjectMetricSource$to_list()`](#method-V2ObjectMetricSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V2ObjectMetricSource$clone()`](#method-V2ObjectMetricSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `described_object`:
 
-### Method `new()`
+  [V2CrossVersionObjectReference](https://ian-flores.github.io/rk8s/reference/V2CrossVersionObjectReference.md).
+  Required.
 
-Construct.
+- `metric`:
 
-#### Usage
+  [V2MetricIdentifier](https://ian-flores.github.io/rk8s/reference/V2MetricIdentifier.md).
+  Required.
 
-    V2ObjectMetricSource$new(described_object = NULL, metric = NULL, target = NULL)
+- `target`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V2ObjectMetricSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2ObjectMetricSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V2MetricTarget](https://ian-flores.github.io/rk8s/reference/V2MetricTarget.md).
+  Required.

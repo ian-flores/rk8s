@@ -1,55 +1,24 @@
 # V1TokenReviewSpec
 
-V1TokenReviewSpec
-
-V1TokenReviewSpec
-
-## Details
-
 TokenReviewSpec is a description of the token authentication request.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1TokenReviewSpec$new()`](#method-V1TokenReviewSpec-new)
-
-- [`V1TokenReviewSpec$to_list()`](#method-V1TokenReviewSpec-to_list)
-
-- [`V1TokenReviewSpec$clone()`](#method-V1TokenReviewSpec-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1TokenReviewSpec$new(audiences = NULL, token = NULL)
+    x <- V1TokenReviewSpec$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `audiences`:
 
-#### Usage
+  List of strings.
 
-    V1TokenReviewSpec$to_list()
+- `token`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1TokenReviewSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

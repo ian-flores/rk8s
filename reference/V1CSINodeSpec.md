@@ -1,56 +1,23 @@
 # V1CSINodeSpec
 
-V1CSINodeSpec
-
-V1CSINodeSpec
-
-## Details
-
 CSINodeSpec holds information about the specification of all CSI drivers
 installed on a node
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1CSINodeSpec$new()`](#method-V1CSINodeSpec-new)
-
-- [`V1CSINodeSpec$to_list()`](#method-V1CSINodeSpec-to_list)
-
-- [`V1CSINodeSpec$clone()`](#method-V1CSINodeSpec-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1CSINodeSpec$new(drivers = NULL)
+    x <- V1CSINodeSpec$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `drivers`:
 
-#### Usage
-
-    V1CSINodeSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CSINodeSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1CSINodeDriver](https://ian-flores.github.io/rk8s/reference/V1CSINodeDriver.md).
+  Required.

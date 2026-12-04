@@ -168,7 +168,13 @@ the body - used by <a href="Watch.html">Watch</a> and log-streaming.</p></dd>
 
 </div><p></p><hr><a id="method-ApiClient-select_path"></a><div class="section">
 <h3 id="method-select-path-">Method <code>select_path()</code><a class="anchor" aria-label="anchor" href="#method-select-path-"></a></h3>
-<p>Substitute <code>{name}</code> placeholders in a path template.</p><div class="section">
+<p>Substitute <code>{name}</code> placeholders in a path template.
+Each value is percent-encoded as one path segment, and a value that
+is empty, <code>"."</code> or <code>".."</code>, or contains <code>"/"</code>, is an error, so it
+cannot reach a different endpoint. The exceptions are <code>path</code> (the
+path behind a <code>proxy</code> operation) and <code>logpath</code> (a node log file),
+which may contain <code>"/"</code>: each of their segments is encoded and
+checked for <code>"."</code> and <code>".."</code>, and the slashes are kept.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ApiClient</span><span class="op">$</span><span class="fu">select_path</span><span class="op">(</span><span class="va">path_template</span>, path_params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>

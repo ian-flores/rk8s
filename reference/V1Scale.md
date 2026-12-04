@@ -1,61 +1,37 @@
 # V1Scale
 
-V1Scale
-
-V1Scale
-
-## Details
-
 Scale represents a scaling request for a resource.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Scale$new()`](#method-V1Scale-new)
+    V1Scale$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1Scale$from_list(list(...))
+    x$to_list()
 
-- [`V1Scale$to_list()`](#method-V1Scale-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Scale$clone()`](#method-V1Scale-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1Scale$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1ScaleSpec](https://ian-flores.github.io/rk8s/reference/V1ScaleSpec.md).
 
-#### Usage
+- `status`:
 
-    V1Scale$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Scale$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ScaleStatus](https://ian-flores.github.io/rk8s/reference/V1ScaleStatus.md).

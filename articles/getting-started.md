@@ -65,6 +65,11 @@ turn on `options(rk8s.verbose = TRUE)` to see each retry:
 k <- kube(timeout = 120, max_retries = 5)
 ```
 
+`kube_version(k)` shows the cluster’s Kubernetes version next to the
+release rk8s’s generated classes come from. They don’t need to match:
+the verbs reach whatever the cluster serves, and the generated classes
+keep fields from newer releases when you read and write objects.
+
 ## The verbs
 
 You can refer to a resource type in several ways:
@@ -632,14 +637,15 @@ create_from_yaml(client, yaml_file = "manifest.yaml")  # create each document
 ## Regenerating for a newer Kubernetes
 
 The generated code comes from the OpenAPI spec in `tools/gen/spec/`. To
-move to another release, download its spec and run the generator:
+move to another release, run `tools/gen/bump-spec.sh`:
 
 ``` bash
-curl -L -o tools/gen/spec/swagger.json \
-  https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.31/api/openapi-spec/swagger.json
-Rscript tools/gen/generate.R tools/gen/spec/swagger.json R
+tools/gen/bump-spec.sh 1.38
+Rscript -e 'roxygen2::roxygenise()'
 R CMD build .
 ```
 
-It writes about 700 R files of R6 classes and updates the generated part
-of NAMESPACE (the lines between the sentinel comments).
+It downloads that release’s spec, writes the tables the classes are
+built from (`R/gen_tables.R`) and a help page per class, updates the
+generated part of NAMESPACE (the lines between the sentinel comments),
+and lists the classes added and removed.

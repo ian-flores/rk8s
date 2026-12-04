@@ -1,61 +1,37 @@
 # V1StorageOSVolumeSource
 
-V1StorageOSVolumeSource
-
-V1StorageOSVolumeSource
-
-## Details
-
 Represents a StorageOS persistent volume resource.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1StorageOSVolumeSource$new()`](#method-V1StorageOSVolumeSource-new)
+    V1StorageOSVolumeSource$new(fs_type = NULL, read_only = NULL,
+      secret_ref = NULL, volume_name = NULL, volume_namespace = NULL)
+    x <- V1StorageOSVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1StorageOSVolumeSource$to_list()`](#method-V1StorageOSVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1StorageOSVolumeSource$clone()`](#method-V1StorageOSVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `fs_type`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `read_only`:
 
-#### Usage
+  Logical.
 
-    V1StorageOSVolumeSource$new(
-      fs_type = NULL,
-      read_only = NULL,
-      secret_ref = NULL,
-      volume_name = NULL,
-      volume_namespace = NULL
-    )
+- `secret_ref`:
 
-------------------------------------------------------------------------
+  [V1LocalObjectReference](https://ian-flores.github.io/rk8s/reference/V1LocalObjectReference.md).
 
-### Method `to_list()`
+- `volume_name`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `volume_namespace`:
 
-    V1StorageOSVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1StorageOSVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

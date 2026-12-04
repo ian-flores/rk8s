@@ -1,64 +1,21 @@
 # AutoscalingApi
 
-AutoscalingApi
+Typed client for the `Autoscaling` operations of the Kubernetes API.
 
-AutoscalingApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Autoscaling\` surface. See
-generated methods for available operations.
+    api <- AutoscalingApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`AutoscalingApi$new()`](#method-AutoscalingApi-new)
+Get information of a group
 
-- [`AutoscalingApi$get_api_group()`](#method-AutoscalingApi-get_api_group)
 
-- [`AutoscalingApi$clone()`](#method-AutoscalingApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    AutoscalingApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getAutoscalingAPIGroup get information of a group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    AutoscalingApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    AutoscalingApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

@@ -1,55 +1,20 @@
 # V1NodeDaemonEndpoints
 
-V1NodeDaemonEndpoints
-
-V1NodeDaemonEndpoints
-
-## Details
-
 NodeDaemonEndpoints lists ports opened by daemons running on the Node.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1NodeDaemonEndpoints$new()`](#method-V1NodeDaemonEndpoints-new)
-
-- [`V1NodeDaemonEndpoints$to_list()`](#method-V1NodeDaemonEndpoints-to_list)
-
-- [`V1NodeDaemonEndpoints$clone()`](#method-V1NodeDaemonEndpoints-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NodeDaemonEndpoints$new(kubelet_endpoint = NULL)
+    x <- V1NodeDaemonEndpoints$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `kubelet_endpoint`:
 
-#### Usage
-
-    V1NodeDaemonEndpoints$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NodeDaemonEndpoints$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1DaemonEndpoint](https://ian-flores.github.io/rk8s/reference/V1DaemonEndpoint.md).

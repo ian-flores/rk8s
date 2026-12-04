@@ -1,65 +1,26 @@
 # StoragemigrationApi
 
-StoragemigrationApi
-
-StoragemigrationApi
+Typed client for the `Storagemigration` operations of the Kubernetes
+API.
 
 ## Details
 
-Typed Kubernetes API client for the \`Storagemigration\` surface. See
-generated methods for available operations.
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-## Public fields
+## Constructor
 
-- `api_client`:
 
-  The backing \[ApiClient\].
+    api <- StoragemigrationApi$new(api_client = ApiClient$new())
+
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`StoragemigrationApi$new()`](#method-StoragemigrationApi-new)
+Get information of a group. Added in Kubernetes 1.30.
 
-- [`StoragemigrationApi$get_api_group()`](#method-StoragemigrationApi-get_api_group)
 
-- [`StoragemigrationApi$clone()`](#method-StoragemigrationApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    StoragemigrationApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getStoragemigrationAPIGroup get information of a
-  group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    StoragemigrationApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    StoragemigrationApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

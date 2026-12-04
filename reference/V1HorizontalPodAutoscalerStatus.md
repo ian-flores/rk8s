@@ -1,61 +1,38 @@
 # V1HorizontalPodAutoscalerStatus
 
-V1HorizontalPodAutoscalerStatus
-
-V1HorizontalPodAutoscalerStatus
-
-## Details
-
 current status of a horizontal pod autoscaler
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1HorizontalPodAutoscalerStatus$new()`](#method-V1HorizontalPodAutoscalerStatus-new)
+    V1HorizontalPodAutoscalerStatus$new(current_cpu_utilization_percentage = NULL,
+      current_replicas = NULL, desired_replicas = NULL,
+      last_scale_time = NULL, observed_generation = NULL)
+    x <- V1HorizontalPodAutoscalerStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1HorizontalPodAutoscalerStatus$to_list()`](#method-V1HorizontalPodAutoscalerStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1HorizontalPodAutoscalerStatus$clone()`](#method-V1HorizontalPodAutoscalerStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `current_cpu_utilization_percentage`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `current_replicas`:
 
-#### Usage
+  Integer. Required.
 
-    V1HorizontalPodAutoscalerStatus$new(
-      current_cpu_utilization_percentage = NULL,
-      current_replicas = NULL,
-      desired_replicas = NULL,
-      last_scale_time = NULL,
-      observed_generation = NULL
-    )
+- `desired_replicas`:
 
-------------------------------------------------------------------------
+  Integer. Required.
 
-### Method `to_list()`
+- `last_scale_time`:
 
-Convert to a plain named list (JSON keys).
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-#### Usage
+- `observed_generation`:
 
-    V1HorizontalPodAutoscalerStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1HorizontalPodAutoscalerStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

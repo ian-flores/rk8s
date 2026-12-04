@@ -1,61 +1,38 @@
 # V1DownwardAPIVolumeFile
 
-V1DownwardAPIVolumeFile
-
-V1DownwardAPIVolumeFile
-
-## Details
-
 DownwardAPIVolumeFile represents information to create the file
 containing the pod field
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1DownwardAPIVolumeFile$new()`](#method-V1DownwardAPIVolumeFile-new)
+    V1DownwardAPIVolumeFile$new(field_ref = NULL, mode = NULL, path = NULL,
+      resource_field_ref = NULL, user = NULL)
+    x <- V1DownwardAPIVolumeFile$from_list(list(...))
+    x$to_list()
 
-- [`V1DownwardAPIVolumeFile$to_list()`](#method-V1DownwardAPIVolumeFile-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1DownwardAPIVolumeFile$clone()`](#method-V1DownwardAPIVolumeFile-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `field_ref`:
 
-### Method `new()`
+  [V1ObjectFieldSelector](https://ian-flores.github.io/rk8s/reference/V1ObjectFieldSelector.md).
 
-Construct.
+- `mode`:
 
-#### Usage
+  Integer.
 
-    V1DownwardAPIVolumeFile$new(
-      field_ref = NULL,
-      mode = NULL,
-      path = NULL,
-      resource_field_ref = NULL
-    )
+- `path`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `resource_field_ref`:
 
-Convert to a plain named list (JSON keys).
+  [V1ResourceFieldSelector](https://ian-flores.github.io/rk8s/reference/V1ResourceFieldSelector.md).
 
-#### Usage
+- `user`:
 
-    V1DownwardAPIVolumeFile$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1DownwardAPIVolumeFile$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

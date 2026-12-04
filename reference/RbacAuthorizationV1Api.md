@@ -1,2257 +1,438 @@
 # RbacAuthorizationV1Api
 
-RbacAuthorizationV1Api
+Typed client for the `RbacAuthorizationV1` operations of the Kubernetes
+API.
 
-RbacAuthorizationV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`RbacAuthorizationV1\` surface. See
-generated methods for available operations.
+    api <- RbacAuthorizationV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`RbacAuthorizationV1Api$new()`](#method-RbacAuthorizationV1Api-new)
+Get available resources
 
-- [`RbacAuthorizationV1Api$get_api_resources()`](#method-RbacAuthorizationV1Api-get_api_resources)
 
-- [`RbacAuthorizationV1Api$list_cluster_role_binding()`](#method-RbacAuthorizationV1Api-list_cluster_role_binding)
+    api$get_api_resources()
 
-- [`RbacAuthorizationV1Api$create_cluster_role_binding()`](#method-RbacAuthorizationV1Api-create_cluster_role_binding)
+### list_cluster_role_binding()
 
-- [`RbacAuthorizationV1Api$delete_collection_cluster_role_binding()`](#method-RbacAuthorizationV1Api-delete_collection_cluster_role_binding)
+List or watch objects of kind ClusterRoleBinding
 
-- [`RbacAuthorizationV1Api$read_cluster_role_binding()`](#method-RbacAuthorizationV1Api-read_cluster_role_binding)
 
-- [`RbacAuthorizationV1Api$replace_cluster_role_binding()`](#method-RbacAuthorizationV1Api-replace_cluster_role_binding)
+    api$list_cluster_role_binding(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`RbacAuthorizationV1Api$patch_cluster_role_binding()`](#method-RbacAuthorizationV1Api-patch_cluster_role_binding)
+### create_cluster_role_binding()
 
-- [`RbacAuthorizationV1Api$delete_cluster_role_binding()`](#method-RbacAuthorizationV1Api-delete_cluster_role_binding)
+Create a ClusterRoleBinding
 
-- [`RbacAuthorizationV1Api$list_cluster_role()`](#method-RbacAuthorizationV1Api-list_cluster_role)
 
-- [`RbacAuthorizationV1Api$create_cluster_role()`](#method-RbacAuthorizationV1Api-create_cluster_role)
+    api$create_cluster_role_binding(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`RbacAuthorizationV1Api$delete_collection_cluster_role()`](#method-RbacAuthorizationV1Api-delete_collection_cluster_role)
+### delete_collection_cluster_role_binding()
 
-- [`RbacAuthorizationV1Api$read_cluster_role()`](#method-RbacAuthorizationV1Api-read_cluster_role)
+Delete collection of ClusterRoleBinding
 
-- [`RbacAuthorizationV1Api$replace_cluster_role()`](#method-RbacAuthorizationV1Api-replace_cluster_role)
 
-- [`RbacAuthorizationV1Api$patch_cluster_role()`](#method-RbacAuthorizationV1Api-patch_cluster_role)
-
-- [`RbacAuthorizationV1Api$delete_cluster_role()`](#method-RbacAuthorizationV1Api-delete_cluster_role)
-
-- [`RbacAuthorizationV1Api$list_namespaced_role_binding()`](#method-RbacAuthorizationV1Api-list_namespaced_role_binding)
-
-- [`RbacAuthorizationV1Api$create_namespaced_role_binding()`](#method-RbacAuthorizationV1Api-create_namespaced_role_binding)
-
-- [`RbacAuthorizationV1Api$delete_collection_namespaced_role_binding()`](#method-RbacAuthorizationV1Api-delete_collection_namespaced_role_binding)
-
-- [`RbacAuthorizationV1Api$read_namespaced_role_binding()`](#method-RbacAuthorizationV1Api-read_namespaced_role_binding)
-
-- [`RbacAuthorizationV1Api$replace_namespaced_role_binding()`](#method-RbacAuthorizationV1Api-replace_namespaced_role_binding)
-
-- [`RbacAuthorizationV1Api$patch_namespaced_role_binding()`](#method-RbacAuthorizationV1Api-patch_namespaced_role_binding)
-
-- [`RbacAuthorizationV1Api$delete_namespaced_role_binding()`](#method-RbacAuthorizationV1Api-delete_namespaced_role_binding)
-
-- [`RbacAuthorizationV1Api$list_namespaced_role()`](#method-RbacAuthorizationV1Api-list_namespaced_role)
-
-- [`RbacAuthorizationV1Api$create_namespaced_role()`](#method-RbacAuthorizationV1Api-create_namespaced_role)
-
-- [`RbacAuthorizationV1Api$delete_collection_namespaced_role()`](#method-RbacAuthorizationV1Api-delete_collection_namespaced_role)
-
-- [`RbacAuthorizationV1Api$read_namespaced_role()`](#method-RbacAuthorizationV1Api-read_namespaced_role)
-
-- [`RbacAuthorizationV1Api$replace_namespaced_role()`](#method-RbacAuthorizationV1Api-replace_namespaced_role)
-
-- [`RbacAuthorizationV1Api$patch_namespaced_role()`](#method-RbacAuthorizationV1Api-patch_namespaced_role)
-
-- [`RbacAuthorizationV1Api$delete_namespaced_role()`](#method-RbacAuthorizationV1Api-delete_namespaced_role)
-
-- [`RbacAuthorizationV1Api$list_role_binding_for_all_namespaces()`](#method-RbacAuthorizationV1Api-list_role_binding_for_all_namespaces)
-
-- [`RbacAuthorizationV1Api$list_role_for_all_namespaces()`](#method-RbacAuthorizationV1Api-list_role_for_all_namespaces)
-
-- [`RbacAuthorizationV1Api$watch_cluster_role_binding_list()`](#method-RbacAuthorizationV1Api-watch_cluster_role_binding_list)
-
-- [`RbacAuthorizationV1Api$watch_cluster_role_binding()`](#method-RbacAuthorizationV1Api-watch_cluster_role_binding)
-
-- [`RbacAuthorizationV1Api$watch_cluster_role_list()`](#method-RbacAuthorizationV1Api-watch_cluster_role_list)
-
-- [`RbacAuthorizationV1Api$watch_cluster_role()`](#method-RbacAuthorizationV1Api-watch_cluster_role)
-
-- [`RbacAuthorizationV1Api$watch_namespaced_role_binding_list()`](#method-RbacAuthorizationV1Api-watch_namespaced_role_binding_list)
-
-- [`RbacAuthorizationV1Api$watch_namespaced_role_binding()`](#method-RbacAuthorizationV1Api-watch_namespaced_role_binding)
-
-- [`RbacAuthorizationV1Api$watch_namespaced_role_list()`](#method-RbacAuthorizationV1Api-watch_namespaced_role_list)
-
-- [`RbacAuthorizationV1Api$watch_namespaced_role()`](#method-RbacAuthorizationV1Api-watch_namespaced_role)
-
-- [`RbacAuthorizationV1Api$watch_role_binding_list_for_all_namespaces()`](#method-RbacAuthorizationV1Api-watch_role_binding_list_for_all_namespaces)
-
-- [`RbacAuthorizationV1Api$watch_role_list_for_all_namespaces()`](#method-RbacAuthorizationV1Api-watch_role_list_for_all_namespaces)
-
-- [`RbacAuthorizationV1Api$clone()`](#method-RbacAuthorizationV1Api-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getRbacAuthorizationV1APIResources get available
-  resources listRbacAuthorizationV1ClusterRoleBinding list or watch
-  objects of kind ClusterRoleBinding
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `list_cluster_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$list_cluster_role_binding(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createRbacAuthorizationV1ClusterRoleBinding create a
-  ClusterRoleBinding
-
-------------------------------------------------------------------------
-
-### Method `create_cluster_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$create_cluster_role_binding(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteRbacAuthorizationV1CollectionClusterRoleBinding delete
-  collection of ClusterRoleBinding
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_cluster_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$delete_collection_cluster_role_binding(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_cluster_role_binding(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_cluster_role_binding()
 
-- `pretty`:
+Read the specified ClusterRoleBinding
 
-  = NULL
 
-- `continue`:
+    api$read_cluster_role_binding(name, pretty = NULL)
 
-  = NULL
+### replace_cluster_role_binding()
 
-- `dry_run`:
+Replace the specified ClusterRoleBinding
 
-  = NULL
 
-- `field_selector`:
+    api$replace_cluster_role_binding(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_cluster_role_binding()
 
-- `grace_period_seconds`:
+Partially update the specified ClusterRoleBinding
 
-  = NULL
 
-- `label_selector`:
+    api$patch_cluster_role_binding(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_cluster_role_binding()
 
-- `limit`:
+Delete a ClusterRoleBinding
 
-  = NULL
 
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readRbacAuthorizationV1ClusterRoleBinding read the specified
-  ClusterRoleBinding
-
-------------------------------------------------------------------------
-
-### Method `read_cluster_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$read_cluster_role_binding(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceRbacAuthorizationV1ClusterRoleBinding replace the
-  specified ClusterRoleBinding
-
-------------------------------------------------------------------------
-
-### Method `replace_cluster_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$replace_cluster_role_binding(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchRbacAuthorizationV1ClusterRoleBinding partially update the
-  specified ClusterRoleBinding
-
-------------------------------------------------------------------------
-
-### Method `patch_cluster_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$patch_cluster_role_binding(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteRbacAuthorizationV1ClusterRoleBinding delete a
-  ClusterRoleBinding
-
-------------------------------------------------------------------------
-
-### Method `delete_cluster_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$delete_cluster_role_binding(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_cluster_role_binding(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### list_cluster_role()
 
-- `pretty`:
+List or watch objects of kind ClusterRole
 
-  = NULL
 
-- `dry_run`:
+    api$list_cluster_role(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_cluster_role()
 
-- `grace_period_seconds`:
+Create a ClusterRole
 
-  = NULL
 
-- `orphan_dependents`:
+    api$create_cluster_role(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_cluster_role()
 
-- `propagation_policy`:
+Delete collection of ClusterRole
 
-  = NULL
 
-- `body`:
+    api$delete_collection_cluster_role(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-  = NULL listRbacAuthorizationV1ClusterRole list or watch objects of
-  kind ClusterRole
+### read_cluster_role()
 
-------------------------------------------------------------------------
+Read the specified ClusterRole
 
-### Method `list_cluster_role()`
 
-#### Usage
+    api$read_cluster_role(name, pretty = NULL)
 
-    RbacAuthorizationV1Api$list_cluster_role(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### replace_cluster_role()
 
-#### Arguments
+Replace the specified ClusterRole
 
-- `pretty`:
 
-  = NULL
+    api$replace_cluster_role(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- `allow_watch_bookmarks`:
+### patch_cluster_role()
 
-  = NULL
+Partially update the specified ClusterRole
 
-- `continue`:
 
-  = NULL
+    api$patch_cluster_role(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-- `field_selector`:
+### delete_cluster_role()
 
-  = NULL
+Delete a ClusterRole
 
-- `label_selector`:
 
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createRbacAuthorizationV1ClusterRole create a ClusterRole
-
-------------------------------------------------------------------------
-
-### Method `create_cluster_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$create_cluster_role(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteRbacAuthorizationV1CollectionClusterRole delete
-  collection of ClusterRole
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_cluster_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$delete_collection_cluster_role(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_cluster_role(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### list_namespaced_role_binding()
 
-- `pretty`:
+List or watch objects of kind RoleBinding
 
-  = NULL
 
-- `continue`:
+    api$list_namespaced_role_binding(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_namespaced_role_binding()
 
-- `dry_run`:
+Create a RoleBinding
 
-  = NULL
 
-- `field_selector`:
+    api$create_namespaced_role_binding(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_namespaced_role_binding()
 
-- `grace_period_seconds`:
+Delete collection of RoleBinding
 
-  = NULL
 
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readRbacAuthorizationV1ClusterRole read the specified
-  ClusterRole
-
-------------------------------------------------------------------------
-
-### Method `read_cluster_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$read_cluster_role(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceRbacAuthorizationV1ClusterRole replace the specified
-  ClusterRole
-
-------------------------------------------------------------------------
-
-### Method `replace_cluster_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$replace_cluster_role(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchRbacAuthorizationV1ClusterRole partially update the
-  specified ClusterRole
-
-------------------------------------------------------------------------
-
-### Method `patch_cluster_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$patch_cluster_role(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteRbacAuthorizationV1ClusterRole
-  delete a ClusterRole
-
-------------------------------------------------------------------------
-
-### Method `delete_cluster_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$delete_cluster_role(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_role_binding(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_role_binding()
 
-- `pretty`:
+Read the specified RoleBinding
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_role_binding(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_role_binding()
 
-- `grace_period_seconds`:
+Replace the specified RoleBinding
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_role_binding(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_role_binding()
 
-- `propagation_policy`:
+Partially update the specified RoleBinding
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_role_binding(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL listRbacAuthorizationV1NamespacedRoleBinding list or watch
-  objects of kind RoleBinding
+### delete_namespaced_role_binding()
 
-------------------------------------------------------------------------
+Delete a RoleBinding
 
-### Method `list_namespaced_role_binding()`
 
-#### Usage
+    api$delete_namespaced_role_binding(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    RbacAuthorizationV1Api$list_namespaced_role_binding(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### list_namespaced_role()
 
-#### Arguments
+List or watch objects of kind Role
 
-- `pretty`:
 
-  = NULL
+    api$list_namespaced_role(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `allow_watch_bookmarks`:
+### create_namespaced_role()
 
-  = NULL
+Create a Role
 
-- `continue`:
 
-  = NULL
+    api$create_namespaced_role(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-- `field_selector`:
+### delete_collection_namespaced_role()
 
-  = NULL
+Delete collection of Role
 
-- `label_selector`:
 
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createRbacAuthorizationV1NamespacedRoleBinding create a
-  RoleBinding
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$create_namespaced_role_binding(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteRbacAuthorizationV1CollectionNamespacedRoleBinding delete
-  collection of RoleBinding
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$delete_collection_namespaced_role_binding(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_role(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_role()
 
-- `pretty`:
+Read the specified Role
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_role(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_role()
 
-- `dry_run`:
+Replace the specified Role
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_role(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_role()
 
-- `grace_period_seconds`:
+Partially update the specified Role
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_role(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_role()
 
-- `limit`:
+Delete a Role
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_role(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### list_role_binding_for_all_namespaces()
 
-- `propagation_policy`:
+List or watch objects of kind RoleBinding
 
-  = NULL
 
-- `resource_version`:
+    api$list_role_binding_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### list_role_for_all_namespaces()
 
-- `resource_version_match`:
+List or watch objects of kind Role
 
-  = NULL
 
-- `send_initial_events`:
+    api$list_role_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_cluster_role_binding_list()
 
-- `timeout_seconds`:
+Watch individual changes to a list of ClusterRoleBinding. deprecated:
+use the 'watch' parameter with a list operation instead
 
-  = NULL
 
-- `body`:
+    api$watch_cluster_role_binding_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL readRbacAuthorizationV1NamespacedRoleBinding read the specified
-  RoleBinding
+### watch_cluster_role_binding()
 
-------------------------------------------------------------------------
+Watch changes to an object of kind ClusterRoleBinding. deprecated: use
+the 'watch' parameter with a list operation instead, filtered to a
+single item with the 'fieldSelector' parameter
 
-### Method `read_namespaced_role_binding()`
 
-#### Usage
+    api$watch_cluster_role_binding(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    RbacAuthorizationV1Api$read_namespaced_role_binding(
-      name,
-      namespace,
-      pretty = NULL
-    )
+### watch_cluster_role_list()
 
-#### Arguments
+Watch individual changes to a list of ClusterRole. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `pretty`:
 
-  = NULL replaceRbacAuthorizationV1NamespacedRoleBinding replace the
-  specified RoleBinding
+    api$watch_cluster_role_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### watch_cluster_role()
 
-### Method `replace_namespaced_role_binding()`
+Watch changes to an object of kind ClusterRole. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-#### Usage
 
-    RbacAuthorizationV1Api$replace_namespaced_role_binding(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$watch_cluster_role(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-#### Arguments
+### watch_namespaced_role_binding_list()
 
-- `pretty`:
+Watch individual changes to a list of RoleBinding. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `dry_run`:
+    api$watch_namespaced_role_binding_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_role_binding()
 
-- `field_manager`:
+Watch changes to an object of kind RoleBinding. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `field_validation`:
+    api$watch_namespaced_role_binding(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL patchRbacAuthorizationV1NamespacedRoleBinding partially update
-  the specified RoleBinding
+### watch_namespaced_role_list()
 
-------------------------------------------------------------------------
+Watch individual changes to a list of Role. deprecated: use the 'watch'
+parameter with a list operation instead
 
-### Method `patch_namespaced_role_binding()`
 
-#### Usage
+    api$watch_namespaced_role_list(namespace, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    RbacAuthorizationV1Api$patch_namespaced_role_binding(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+### watch_namespaced_role()
 
-#### Arguments
+Watch changes to an object of kind Role. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-- `pretty`:
 
-  = NULL
+    api$watch_namespaced_role(name, namespace, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `dry_run`:
+### watch_role_binding_list_for_all_namespaces()
 
-  = NULL
+Watch individual changes to a list of RoleBinding. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `field_manager`:
 
-  = NULL
+    api$watch_role_binding_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `field_validation`:
+### watch_role_list_for_all_namespaces()
 
-  = NULL
+Watch individual changes to a list of Role. deprecated: use the 'watch'
+parameter with a list operation instead
 
-- `force`:
 
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteRbacAuthorizationV1NamespacedRoleBinding delete a RoleBinding
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$delete_namespaced_role_binding(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL listRbacAuthorizationV1NamespacedRole list or watch objects of
-  kind Role
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$list_namespaced_role(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createRbacAuthorizationV1NamespacedRole create a Role
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$create_namespaced_role(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteRbacAuthorizationV1CollectionNamespacedRole delete
-  collection of Role
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$delete_collection_namespaced_role(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readRbacAuthorizationV1NamespacedRole read the specified Role
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$read_namespaced_role(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceRbacAuthorizationV1NamespacedRole replace the specified
-  Role
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$replace_namespaced_role(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchRbacAuthorizationV1NamespacedRole partially update the
-  specified Role
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$patch_namespaced_role(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteRbacAuthorizationV1NamespacedRole delete a Role
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$delete_namespaced_role(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL listRbacAuthorizationV1RoleBindingForAllNamespaces list or
-  watch objects of kind RoleBinding
-
-------------------------------------------------------------------------
-
-### Method `list_role_binding_for_all_namespaces()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$list_role_binding_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listRbacAuthorizationV1RoleForAllNamespaces list or watch
-  objects of kind Role
-
-------------------------------------------------------------------------
-
-### Method `list_role_for_all_namespaces()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$list_role_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchRbacAuthorizationV1ClusterRoleBindingList watch individual
-  changes to a list of ClusterRoleBinding. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_cluster_role_binding_list()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$watch_cluster_role_binding_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchRbacAuthorizationV1ClusterRoleBinding watch changes to an
-  object of kind ClusterRoleBinding. deprecated: use the 'watch'
-  parameter with a list operation instead, filtered to a single item
-  with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_cluster_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$watch_cluster_role_binding(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchRbacAuthorizationV1ClusterRoleList watch individual
-  changes to a list of ClusterRole. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_cluster_role_list()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$watch_cluster_role_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchRbacAuthorizationV1ClusterRole watch changes to an object
-  of kind ClusterRole. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_cluster_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$watch_cluster_role(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchRbacAuthorizationV1NamespacedRoleBindingList watch
-  individual changes to a list of RoleBinding. deprecated: use the
-  'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_role_binding_list()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$watch_namespaced_role_binding_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchRbacAuthorizationV1NamespacedRoleBinding watch changes to
-  an object of kind RoleBinding. deprecated: use the 'watch' parameter
-  with a list operation instead, filtered to a single item with the
-  'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_role_binding()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$watch_namespaced_role_binding(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchRbacAuthorizationV1NamespacedRoleList watch individual
-  changes to a list of Role. deprecated: use the 'watch' parameter with
-  a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_role_list()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$watch_namespaced_role_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchRbacAuthorizationV1NamespacedRole watch changes to an
-  object of kind Role. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_role()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$watch_namespaced_role(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchRbacAuthorizationV1RoleBindingListForAllNamespaces watch
-  individual changes to a list of RoleBinding. deprecated: use the
-  'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_role_binding_list_for_all_namespaces()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$watch_role_binding_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchRbacAuthorizationV1RoleListForAllNamespaces watch
-  individual changes to a list of Role. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_role_list_for_all_namespaces()`
-
-#### Usage
-
-    RbacAuthorizationV1Api$watch_role_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    RbacAuthorizationV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_role_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)

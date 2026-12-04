@@ -1,11 +1,5 @@
 # V1RuntimeClass
 
-V1RuntimeClass
-
-V1RuntimeClass
-
-## Details
-
 RuntimeClass defines a class of container runtime supported in the
 cluster. The RuntimeClass is used to determine which container runtime
 is used to run all containers in a pod. RuntimeClasses are manually
@@ -14,55 +8,40 @@ The Kubelet is responsible for resolving the RuntimeClassName reference
 before running the pod. For more details, see
 https://kubernetes.io/docs/concepts/containers/runtime-class/
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1RuntimeClass$new()`](#method-V1RuntimeClass-new)
+    V1RuntimeClass$new(api_version = NULL, handler = NULL, kind = NULL,
+      metadata = NULL, overhead = NULL, scheduling = NULL)
+    x <- V1RuntimeClass$from_list(list(...))
+    x$to_list()
 
-- [`V1RuntimeClass$to_list()`](#method-V1RuntimeClass-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1RuntimeClass$clone()`](#method-V1RuntimeClass-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `handler`:
 
-#### Usage
+  String. Required.
 
-    V1RuntimeClass$new(
-      api_version = NULL,
-      handler = NULL,
-      kind = NULL,
-      metadata = NULL,
-      overhead = NULL,
-      scheduling = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-#### Usage
+- `overhead`:
 
-    V1RuntimeClass$to_list()
+  [V1Overhead](https://ian-flores.github.io/rk8s/reference/V1Overhead.md).
 
-------------------------------------------------------------------------
+- `scheduling`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1RuntimeClass$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1Scheduling](https://ian-flores.github.io/rk8s/reference/V1Scheduling.md).

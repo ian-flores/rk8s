@@ -1,59 +1,32 @@
 # V1NonResourcePolicyRule
 
-V1NonResourcePolicyRule
-
-V1NonResourcePolicyRule
-
-## Details
-
 NonResourcePolicyRule is a predicate that matches non-resource requests
 according to their verb and the target non-resource URL. A
 NonResourcePolicyRule matches a request if and only if both (a) at least
 one member of verbs matches the request and (b) at least one member of
 nonResourceURLs matches the request.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1NonResourcePolicyRule$new()`](#method-V1NonResourcePolicyRule-new)
+## Constructor
 
-- [`V1NonResourcePolicyRule$to_list()`](#method-V1NonResourcePolicyRule-to_list)
-
-- [`V1NonResourcePolicyRule$clone()`](#method-V1NonResourcePolicyRule-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NonResourcePolicyRule$new(non_resource_ur_ls = NULL, verbs = NULL)
+    x <- V1NonResourcePolicyRule$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `non_resource_ur_ls`:
 
-#### Usage
+  List of strings. Required.
 
-    V1NonResourcePolicyRule$to_list()
+- `verbs`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NonResourcePolicyRule$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings. Required.

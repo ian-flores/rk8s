@@ -1,12 +1,8 @@
 # RawExtension
 
-RawExtension
-
-RawExtension
+RawExtension is used to hold extensions in external versions.
 
 ## Details
-
-RawExtension is used to hold extensions in external versions.
 
 To use this, make a field which has RawExtension as its type in your
 external, versioned struct, and Object in your internal struct. You also
@@ -14,14 +10,14 @@ need to register your various plugin types.
 
 // Internal package:
 
-type MyAPIObject struct { runtime.TypeMeta \`json:",inline"\` MyPlugin
+type MyAPIObject struct { runtime.TypeMeta \`json:""\` MyPlugin
 runtime.Object \`json:"myPlugin"\` }
 
 type PluginA struct { AOption string \`json:"aOption"\` }
 
 // External package:
 
-type MyAPIObject struct { runtime.TypeMeta \`json:",inline"\` MyPlugin
+type MyAPIObject struct { runtime.TypeMeta \`json:""\` MyPlugin
 runtime.RawExtension \`json:"myPlugin"\` }
 
 type PluginA struct { AOption string \`json:"aOption"\` }
@@ -40,60 +36,19 @@ JSON stored in RawExtension, turning it into the correct object type,
 and storing it in the Object. (TODO: In the case where the object is of
 an unknown type, a runtime.Unknown object will be created and stored.)
 
-## Public fields
+## Constructor
 
-- `value`:
-
-  Underlying scalar / unstructured value.
-
-## Methods
-
-### Public methods
-
-- [`RawExtension$new()`](#method-RawExtension-new)
-
-- [`RawExtension$to_list()`](#method-RawExtension-to_list)
-
-- [`RawExtension$clone()`](#method-RawExtension-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     RawExtension$new(value = NULL)
+    x <- RawExtension$from_list(list(...))
+    x$to_list()
 
-#### Arguments
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
+
+## Fields
 
 - `value`:
 
-  The underlying value.
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Return the underlying value (no key wrapping).
-
-#### Usage
-
-    RawExtension$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    RawExtension$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  The value as sent on the wire (a string, number or list).

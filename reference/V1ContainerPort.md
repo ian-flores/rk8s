@@ -1,61 +1,37 @@
 # V1ContainerPort
 
-V1ContainerPort
-
-V1ContainerPort
-
-## Details
-
 ContainerPort represents a network port in a single container.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ContainerPort$new()`](#method-V1ContainerPort-new)
+    V1ContainerPort$new(container_port = NULL, host_ip = NULL,
+      host_port = NULL, name = NULL, protocol = NULL)
+    x <- V1ContainerPort$from_list(list(...))
+    x$to_list()
 
-- [`V1ContainerPort$to_list()`](#method-V1ContainerPort-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ContainerPort$clone()`](#method-V1ContainerPort-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `container_port`:
 
-### Method `new()`
+  Integer. Required.
 
-Construct.
+- `host_ip`:
 
-#### Usage
+  String.
 
-    V1ContainerPort$new(
-      container_port = NULL,
-      host_ip = NULL,
-      host_port = NULL,
-      name = NULL,
-      protocol = NULL
-    )
+- `host_port`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `name`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `protocol`:
 
-    V1ContainerPort$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ContainerPort$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

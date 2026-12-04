@@ -1,55 +1,33 @@
 # V1SELinuxOptions
 
-V1SELinuxOptions
-
-V1SELinuxOptions
-
-## Details
-
 SELinuxOptions are the labels to be applied to the container
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1SELinuxOptions$new()`](#method-V1SELinuxOptions-new)
+    V1SELinuxOptions$new(level = NULL, role = NULL, type = NULL,
+      user = NULL)
+    x <- V1SELinuxOptions$from_list(list(...))
+    x$to_list()
 
-- [`V1SELinuxOptions$to_list()`](#method-V1SELinuxOptions-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1SELinuxOptions$clone()`](#method-V1SELinuxOptions-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `level`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `role`:
 
-#### Usage
+  String.
 
-    V1SELinuxOptions$new(level = NULL, role = NULL, type = NULL, user = NULL)
+- `type`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `user`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1SELinuxOptions$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SELinuxOptions$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

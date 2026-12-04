@@ -1,64 +1,21 @@
 # PolicyApi
 
-PolicyApi
+Typed client for the `Policy` operations of the Kubernetes API.
 
-PolicyApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Policy\` surface. See generated
-methods for available operations.
+    api <- PolicyApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`PolicyApi$new()`](#method-PolicyApi-new)
+Get information of a group
 
-- [`PolicyApi$get_api_group()`](#method-PolicyApi-get_api_group)
 
-- [`PolicyApi$clone()`](#method-PolicyApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    PolicyApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getPolicyAPIGroup get information of a group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    PolicyApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    PolicyApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

@@ -1,11 +1,5 @@
 # V1ResourcePolicyRule
 
-V1ResourcePolicyRule
-
-V1ResourcePolicyRule
-
-## Details
-
 ResourcePolicyRule is a predicate that matches some resource requests,
 testing the request's verb and the target resource. A ResourcePolicyRule
 matches a resource request if and only if: (a) at least one member of
@@ -16,54 +10,40 @@ and (d) either (d1) the request does not specify a namespace (i.e.,
 specifies a namespace and least one member of namespaces matches the
 request's namespace.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1ResourcePolicyRule$new()`](#method-V1ResourcePolicyRule-new)
+## Constructor
 
-- [`V1ResourcePolicyRule$to_list()`](#method-V1ResourcePolicyRule-to_list)
 
-- [`V1ResourcePolicyRule$clone()`](#method-V1ResourcePolicyRule-clone)
+    V1ResourcePolicyRule$new(api_groups = NULL, cluster_scope = NULL,
+      namespaces = NULL, resources = NULL, verbs = NULL)
+    x <- V1ResourcePolicyRule$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `api_groups`:
 
-#### Usage
+  List of strings. Required.
 
-    V1ResourcePolicyRule$new(
-      api_groups = NULL,
-      cluster_scope = NULL,
-      namespaces = NULL,
-      resources = NULL,
-      verbs = NULL
-    )
+- `cluster_scope`:
 
-------------------------------------------------------------------------
+  Logical.
 
-### Method `to_list()`
+- `namespaces`:
 
-Convert to a plain named list (JSON keys).
+  List of strings.
 
-#### Usage
+- `resources`:
 
-    V1ResourcePolicyRule$to_list()
+  List of strings. Required.
 
-------------------------------------------------------------------------
+- `verbs`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ResourcePolicyRule$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings. Required.

@@ -1,60 +1,35 @@
 # V1ClusterRoleList
 
-V1ClusterRoleList
-
-V1ClusterRoleList
-
-## Details
-
 ClusterRoleList is a collection of ClusterRoles
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ClusterRoleList$new()`](#method-V1ClusterRoleList-new)
+    V1ClusterRoleList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1ClusterRoleList$from_list(list(...))
+    x$to_list()
 
-- [`V1ClusterRoleList$to_list()`](#method-V1ClusterRoleList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ClusterRoleList$clone()`](#method-V1ClusterRoleList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1ClusterRole](https://ian-flores.github.io/rk8s/reference/V1ClusterRole.md).
+  Required.
 
-    V1ClusterRoleList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ClusterRoleList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ClusterRoleList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

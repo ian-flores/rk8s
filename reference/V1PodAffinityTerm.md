@@ -1,66 +1,46 @@
 # V1PodAffinityTerm
 
-V1PodAffinityTerm
-
-V1PodAffinityTerm
-
-## Details
-
 Defines a set of pods (namely those matching the labelSelector relative
 to the given namespace(s)) that this pod should be co-located (affinity)
 or not co-located (anti-affinity) with, where co-located is defined as
 running on a node whose value of the label with key \<topologyKey\>
 matches that of any node on which a pod of the set of pods is running
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PodAffinityTerm$new()`](#method-V1PodAffinityTerm-new)
+    V1PodAffinityTerm$new(label_selector = NULL, match_label_keys = NULL,
+      mismatch_label_keys = NULL, namespace_selector = NULL,
+      namespaces = NULL, topology_key = NULL)
+    x <- V1PodAffinityTerm$from_list(list(...))
+    x$to_list()
 
-- [`V1PodAffinityTerm$to_list()`](#method-V1PodAffinityTerm-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PodAffinityTerm$clone()`](#method-V1PodAffinityTerm-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `label_selector`:
 
-### Method `new()`
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-Construct.
+- `match_label_keys`:
 
-#### Usage
+  List of strings.
 
-    V1PodAffinityTerm$new(
-      label_selector = NULL,
-      match_label_keys = NULL,
-      mismatch_label_keys = NULL,
-      namespace_selector = NULL,
-      namespaces = NULL,
-      topology_key = NULL
-    )
+- `mismatch_label_keys`:
 
-------------------------------------------------------------------------
+  List of strings.
 
-### Method `to_list()`
+- `namespace_selector`:
 
-Convert to a plain named list (JSON keys).
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-#### Usage
+- `namespaces`:
 
-    V1PodAffinityTerm$to_list()
+  List of strings.
 
-------------------------------------------------------------------------
+- `topology_key`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodAffinityTerm$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

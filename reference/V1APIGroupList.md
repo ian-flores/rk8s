@@ -1,56 +1,31 @@
 # V1APIGroupList
 
-V1APIGroupList
-
-V1APIGroupList
-
-## Details
-
 APIGroupList is a list of APIGroup, to allow clients to discover the API
 at /apis.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1APIGroupList$new()`](#method-V1APIGroupList-new)
-
-- [`V1APIGroupList$to_list()`](#method-V1APIGroupList-to_list)
-
-- [`V1APIGroupList$clone()`](#method-V1APIGroupList-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1APIGroupList$new(api_version = NULL, groups = NULL, kind = NULL)
+    x <- V1APIGroupList$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1APIGroupList$to_list()
+- `groups`:
 
-------------------------------------------------------------------------
+  List of
+  [V1APIGroup](https://ian-flores.github.io/rk8s/reference/V1APIGroup.md).
+  Required.
 
-### Method `clone()`
+- `kind`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1APIGroupList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

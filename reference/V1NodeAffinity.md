@@ -1,58 +1,26 @@
 # V1NodeAffinity
 
-V1NodeAffinity
-
-V1NodeAffinity
-
-## Details
-
 Node affinity is a group of node affinity scheduling rules.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1NodeAffinity$new()`](#method-V1NodeAffinity-new)
+    V1NodeAffinity$new(preferred_during_scheduling_ignored_during_execution = NULL,
+      required_during_scheduling_ignored_during_execution = NULL)
+    x <- V1NodeAffinity$from_list(list(...))
+    x$to_list()
 
-- [`V1NodeAffinity$to_list()`](#method-V1NodeAffinity-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1NodeAffinity$clone()`](#method-V1NodeAffinity-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `preferred_during_scheduling_ignored_during_execution`:
 
-### Method `new()`
+  List of
+  [V1PreferredSchedulingTerm](https://ian-flores.github.io/rk8s/reference/V1PreferredSchedulingTerm.md).
 
-Construct.
+- `required_during_scheduling_ignored_during_execution`:
 
-#### Usage
-
-    V1NodeAffinity$new(
-      preferred_during_scheduling_ignored_during_execution = NULL,
-      required_during_scheduling_ignored_during_execution = NULL
-    )
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1NodeAffinity$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NodeAffinity$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1NodeSelector](https://ian-flores.github.io/rk8s/reference/V1NodeSelector.md).

@@ -1,62 +1,47 @@
 # V1ReplicaSetStatus
 
-V1ReplicaSetStatus
-
-V1ReplicaSetStatus
-
-## Details
-
 ReplicaSetStatus represents the current status of a ReplicaSet.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ReplicaSetStatus$new()`](#method-V1ReplicaSetStatus-new)
+    V1ReplicaSetStatus$new(available_replicas = NULL, conditions = NULL,
+      fully_labeled_replicas = NULL, observed_generation = NULL,
+      ready_replicas = NULL, replicas = NULL, terminating_replicas = NULL)
+    x <- V1ReplicaSetStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1ReplicaSetStatus$to_list()`](#method-V1ReplicaSetStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ReplicaSetStatus$clone()`](#method-V1ReplicaSetStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `available_replicas`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `conditions`:
 
-#### Usage
+  List of
+  [V1ReplicaSetCondition](https://ian-flores.github.io/rk8s/reference/V1ReplicaSetCondition.md).
 
-    V1ReplicaSetStatus$new(
-      available_replicas = NULL,
-      conditions = NULL,
-      fully_labeled_replicas = NULL,
-      observed_generation = NULL,
-      ready_replicas = NULL,
-      replicas = NULL
-    )
+- `fully_labeled_replicas`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `observed_generation`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `ready_replicas`:
 
-    V1ReplicaSetStatus$to_list()
+  Integer.
 
-------------------------------------------------------------------------
+- `replicas`:
 
-### Method `clone()`
+  Integer. Required.
 
-The objects of this class are cloneable with this method.
+- `terminating_replicas`:
 
-#### Usage
-
-    V1ReplicaSetStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

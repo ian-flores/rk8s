@@ -1,64 +1,46 @@
 # V1Secret
 
-V1Secret
-
-V1Secret
-
-## Details
-
 Secret holds secret data of a certain type. The total bytes of the
 values in the Data field must be less than MaxSecretSize bytes.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Secret$new()`](#method-V1Secret-new)
+    V1Secret$new(api_version = NULL, data = NULL, immutable = NULL,
+      kind = NULL, metadata = NULL, string_data = NULL, type = NULL)
+    x <- V1Secret$from_list(list(...))
+    x$to_list()
 
-- [`V1Secret$to_list()`](#method-V1Secret-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Secret$clone()`](#method-V1Secret-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `data`:
 
-#### Usage
+  Named list of strings.
 
-    V1Secret$new(
-      api_version = NULL,
-      data = NULL,
-      immutable = NULL,
-      kind = NULL,
-      metadata = NULL,
-      string_data = NULL,
-      type = NULL
-    )
+- `immutable`:
 
-------------------------------------------------------------------------
+  Logical.
 
-### Method `to_list()`
+- `kind`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `metadata`:
 
-    V1Secret$to_list()
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-------------------------------------------------------------------------
+- `string_data`:
 
-### Method `clone()`
+  Named list of strings.
 
-The objects of this class are cloneable with this method.
+- `type`:
 
-#### Usage
-
-    V1Secret$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

@@ -1,65 +1,43 @@
 # V1RoleBinding
 
-V1RoleBinding
-
-V1RoleBinding
-
-## Details
-
 RoleBinding references a role, but does not contain it. It can reference
 a Role in the same namespace or a ClusterRole in the global namespace.
 It adds who information via Subjects and namespace information by which
 namespace it exists in. RoleBindings in a given namespace only have
 effect in that namespace.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1RoleBinding$new()`](#method-V1RoleBinding-new)
+    V1RoleBinding$new(api_version = NULL, kind = NULL, metadata = NULL,
+      role_ref = NULL, subjects = NULL)
+    x <- V1RoleBinding$from_list(list(...))
+    x$to_list()
 
-- [`V1RoleBinding$to_list()`](#method-V1RoleBinding-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1RoleBinding$clone()`](#method-V1RoleBinding-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1RoleBinding$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      role_ref = NULL,
-      subjects = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `role_ref`:
 
-Convert to a plain named list (JSON keys).
+  [V1RoleRef](https://ian-flores.github.io/rk8s/reference/V1RoleRef.md).
+  Required.
 
-#### Usage
+- `subjects`:
 
-    V1RoleBinding$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1RoleBinding$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [RbacV1Subject](https://ian-flores.github.io/rk8s/reference/RbacV1Subject.md).

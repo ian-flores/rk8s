@@ -1,56 +1,34 @@
 # V1LimitRange
 
-V1LimitRange
-
-V1LimitRange
-
-## Details
-
 LimitRange sets resource usage limits for each kind of resource in a
 Namespace.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1LimitRange$new()`](#method-V1LimitRange-new)
+    V1LimitRange$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL)
+    x <- V1LimitRange$from_list(list(...))
+    x$to_list()
 
-- [`V1LimitRange$to_list()`](#method-V1LimitRange-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1LimitRange$clone()`](#method-V1LimitRange-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1LimitRange$new(api_version = NULL, kind = NULL, metadata = NULL, spec = NULL)
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1LimitRange$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LimitRange$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1LimitRangeSpec](https://ian-flores.github.io/rk8s/reference/V1LimitRangeSpec.md).

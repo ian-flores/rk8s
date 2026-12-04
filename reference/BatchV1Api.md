@@ -1,1500 +1,303 @@
 # BatchV1Api
 
-BatchV1Api
+Typed client for the `BatchV1` operations of the Kubernetes API.
 
-BatchV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`BatchV1\` surface. See generated
-methods for available operations.
+    api <- BatchV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`BatchV1Api$new()`](#method-BatchV1Api-new)
+Get available resources
 
-- [`BatchV1Api$get_api_resources()`](#method-BatchV1Api-get_api_resources)
 
-- [`BatchV1Api$list_cron_job_for_all_namespaces()`](#method-BatchV1Api-list_cron_job_for_all_namespaces)
+    api$get_api_resources()
 
-- [`BatchV1Api$list_job_for_all_namespaces()`](#method-BatchV1Api-list_job_for_all_namespaces)
+### list_cron_job_for_all_namespaces()
 
-- [`BatchV1Api$list_namespaced_cron_job()`](#method-BatchV1Api-list_namespaced_cron_job)
+List or watch objects of kind CronJob
 
-- [`BatchV1Api$create_namespaced_cron_job()`](#method-BatchV1Api-create_namespaced_cron_job)
 
-- [`BatchV1Api$delete_collection_namespaced_cron_job()`](#method-BatchV1Api-delete_collection_namespaced_cron_job)
+    api$list_cron_job_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`BatchV1Api$read_namespaced_cron_job()`](#method-BatchV1Api-read_namespaced_cron_job)
+### list_job_for_all_namespaces()
 
-- [`BatchV1Api$replace_namespaced_cron_job()`](#method-BatchV1Api-replace_namespaced_cron_job)
+List or watch objects of kind Job
 
-- [`BatchV1Api$patch_namespaced_cron_job()`](#method-BatchV1Api-patch_namespaced_cron_job)
 
-- [`BatchV1Api$delete_namespaced_cron_job()`](#method-BatchV1Api-delete_namespaced_cron_job)
+    api$list_job_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`BatchV1Api$read_namespaced_cron_job_status()`](#method-BatchV1Api-read_namespaced_cron_job_status)
+### list_namespaced_cron_job()
 
-- [`BatchV1Api$replace_namespaced_cron_job_status()`](#method-BatchV1Api-replace_namespaced_cron_job_status)
+List or watch objects of kind CronJob
 
-- [`BatchV1Api$patch_namespaced_cron_job_status()`](#method-BatchV1Api-patch_namespaced_cron_job_status)
 
-- [`BatchV1Api$list_namespaced_job()`](#method-BatchV1Api-list_namespaced_job)
+    api$list_namespaced_cron_job(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`BatchV1Api$create_namespaced_job()`](#method-BatchV1Api-create_namespaced_job)
+### create_namespaced_cron_job()
 
-- [`BatchV1Api$delete_collection_namespaced_job()`](#method-BatchV1Api-delete_collection_namespaced_job)
+Create a CronJob
 
-- [`BatchV1Api$read_namespaced_job()`](#method-BatchV1Api-read_namespaced_job)
 
-- [`BatchV1Api$replace_namespaced_job()`](#method-BatchV1Api-replace_namespaced_job)
+    api$create_namespaced_cron_job(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-- [`BatchV1Api$patch_namespaced_job()`](#method-BatchV1Api-patch_namespaced_job)
+### delete_collection_namespaced_cron_job()
 
-- [`BatchV1Api$delete_namespaced_job()`](#method-BatchV1Api-delete_namespaced_job)
+Delete collection of CronJob
 
-- [`BatchV1Api$read_namespaced_job_status()`](#method-BatchV1Api-read_namespaced_job_status)
 
-- [`BatchV1Api$replace_namespaced_job_status()`](#method-BatchV1Api-replace_namespaced_job_status)
-
-- [`BatchV1Api$patch_namespaced_job_status()`](#method-BatchV1Api-patch_namespaced_job_status)
-
-- [`BatchV1Api$watch_cron_job_list_for_all_namespaces()`](#method-BatchV1Api-watch_cron_job_list_for_all_namespaces)
-
-- [`BatchV1Api$watch_job_list_for_all_namespaces()`](#method-BatchV1Api-watch_job_list_for_all_namespaces)
-
-- [`BatchV1Api$watch_namespaced_cron_job_list()`](#method-BatchV1Api-watch_namespaced_cron_job_list)
-
-- [`BatchV1Api$watch_namespaced_cron_job()`](#method-BatchV1Api-watch_namespaced_cron_job)
-
-- [`BatchV1Api$watch_namespaced_job_list()`](#method-BatchV1Api-watch_namespaced_job_list)
-
-- [`BatchV1Api$watch_namespaced_job()`](#method-BatchV1Api-watch_namespaced_job)
-
-- [`BatchV1Api$clone()`](#method-BatchV1Api-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    BatchV1Api$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getBatchV1APIResources get available resources
-  listBatchV1CronJobForAllNamespaces list or watch objects of kind
-  CronJob
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    BatchV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `list_cron_job_for_all_namespaces()`
-
-#### Usage
-
-    BatchV1Api$list_cron_job_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listBatchV1JobForAllNamespaces list or watch objects of kind
-  Job
-
-------------------------------------------------------------------------
-
-### Method `list_job_for_all_namespaces()`
-
-#### Usage
-
-    BatchV1Api$list_job_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listBatchV1NamespacedCronJob list or watch objects of kind
-  CronJob
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_cron_job()`
-
-#### Usage
-
-    BatchV1Api$list_namespaced_cron_job(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createBatchV1NamespacedCronJob create a CronJob
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_cron_job()`
-
-#### Usage
-
-    BatchV1Api$create_namespaced_cron_job(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteBatchV1CollectionNamespacedCronJob delete collection of
-  CronJob
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_cron_job()`
-
-#### Usage
-
-    BatchV1Api$delete_collection_namespaced_cron_job(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_cron_job(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_cron_job()
 
-- `pretty`:
+Read the specified CronJob
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_cron_job(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_cron_job()
 
-- `dry_run`:
+Replace the specified CronJob
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_cron_job(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_cron_job()
 
-- `grace_period_seconds`:
+Partially update the specified CronJob
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_cron_job(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_cron_job()
 
-- `limit`:
+Delete a CronJob
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_cron_job(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### read_namespaced_cron_job_status()
 
-- `propagation_policy`:
+Read status of the specified CronJob
 
-  = NULL
 
-- `resource_version`:
+    api$read_namespaced_cron_job_status(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_cron_job_status()
 
-- `resource_version_match`:
+Replace status of the specified CronJob
 
-  = NULL
 
-- `send_initial_events`:
+    api$replace_namespaced_cron_job_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_cron_job_status()
 
-- `timeout_seconds`:
+Partially update status of the specified CronJob
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_cron_job_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL readBatchV1NamespacedCronJob read the specified CronJob
+### list_namespaced_job()
 
-------------------------------------------------------------------------
+List or watch objects of kind Job
 
-### Method `read_namespaced_cron_job()`
 
-#### Usage
+    api$list_namespaced_job(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    BatchV1Api$read_namespaced_cron_job(name, namespace, pretty = NULL)
+### create_namespaced_job()
 
-#### Arguments
+Create a Job
 
-- `pretty`:
 
-  = NULL replaceBatchV1NamespacedCronJob replace the specified CronJob
+    api$create_namespaced_job(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-------------------------------------------------------------------------
+### delete_collection_namespaced_job()
 
-### Method `replace_namespaced_cron_job()`
+Delete collection of Job
 
-#### Usage
 
-    BatchV1Api$replace_namespaced_cron_job(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchBatchV1NamespacedCronJob partially update the specified
-  CronJob
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_cron_job()`
-
-#### Usage
-
-    BatchV1Api$patch_namespaced_cron_job(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteBatchV1NamespacedCronJob delete
-  a CronJob
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_cron_job()`
-
-#### Usage
-
-    BatchV1Api$delete_namespaced_cron_job(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_job(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_job()
 
-- `pretty`:
+Read the specified Job
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_job(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_job()
 
-- `grace_period_seconds`:
+Replace the specified Job
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_job(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_job()
 
-- `propagation_policy`:
+Partially update the specified Job
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_job(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL readBatchV1NamespacedCronJobStatus read status of the specified
-  CronJob
+### delete_namespaced_job()
 
-------------------------------------------------------------------------
+Delete a Job
 
-### Method `read_namespaced_cron_job_status()`
 
-#### Usage
+    api$delete_namespaced_job(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    BatchV1Api$read_namespaced_cron_job_status(name, namespace, pretty = NULL)
+### read_namespaced_job_status()
 
-#### Arguments
+Read status of the specified Job
 
-- `pretty`:
 
-  = NULL replaceBatchV1NamespacedCronJobStatus replace status of the
-  specified CronJob
+    api$read_namespaced_job_status(name, namespace, pretty = NULL)
 
-------------------------------------------------------------------------
+### replace_namespaced_job_status()
 
-### Method `replace_namespaced_cron_job_status()`
+Replace status of the specified Job
 
-#### Usage
 
-    BatchV1Api$replace_namespaced_cron_job_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$replace_namespaced_job_status(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-#### Arguments
+### patch_namespaced_job_status()
 
-- `pretty`:
+Partially update status of the specified Job
 
-  = NULL
 
-- `dry_run`:
+    api$patch_namespaced_job_status(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### watch_cron_job_list_for_all_namespaces()
 
-- `field_manager`:
+Watch individual changes to a list of CronJob. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `field_validation`:
+    api$watch_cron_job_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL patchBatchV1NamespacedCronJobStatus partially update status of
-  the specified CronJob
+### watch_job_list_for_all_namespaces()
 
-------------------------------------------------------------------------
+Watch individual changes to a list of Job. deprecated: use the 'watch'
+parameter with a list operation instead
 
-### Method `patch_namespaced_cron_job_status()`
 
-#### Usage
+    api$watch_job_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    BatchV1Api$patch_namespaced_cron_job_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+### watch_namespaced_cron_job_list()
 
-#### Arguments
+Watch individual changes to a list of CronJob. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `pretty`:
 
-  = NULL
+    api$watch_namespaced_cron_job_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `dry_run`:
+### watch_namespaced_cron_job()
 
-  = NULL
+Watch changes to an object of kind CronJob. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-- `field_manager`:
 
-  = NULL
+    api$watch_namespaced_cron_job(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- `field_validation`:
+### watch_namespaced_job_list()
 
-  = NULL
+Watch individual changes to a list of Job. deprecated: use the 'watch'
+parameter with a list operation instead
 
-- `force`:
 
-  = NULL
+    api$watch_namespaced_job_list(namespace, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `content_type`:
+### watch_namespaced_job()
 
-  = "application/json-patch+json" listBatchV1NamespacedJob list or watch
-  objects of kind Job
+Watch changes to an object of kind Job. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-------------------------------------------------------------------------
 
-### Method `list_namespaced_job()`
-
-#### Usage
-
-    BatchV1Api$list_namespaced_job(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createBatchV1NamespacedJob create a Job
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_job()`
-
-#### Usage
-
-    BatchV1Api$create_namespaced_job(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteBatchV1CollectionNamespacedJob delete collection of Job
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_job()`
-
-#### Usage
-
-    BatchV1Api$delete_collection_namespaced_job(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readBatchV1NamespacedJob read the specified Job
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_job()`
-
-#### Usage
-
-    BatchV1Api$read_namespaced_job(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceBatchV1NamespacedJob replace the specified Job
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_job()`
-
-#### Usage
-
-    BatchV1Api$replace_namespaced_job(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchBatchV1NamespacedJob partially update the specified Job
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_job()`
-
-#### Usage
-
-    BatchV1Api$patch_namespaced_job(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteBatchV1NamespacedJob delete a
-  Job
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_job()`
-
-#### Usage
-
-    BatchV1Api$delete_namespaced_job(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readBatchV1NamespacedJobStatus read status of the specified Job
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_job_status()`
-
-#### Usage
-
-    BatchV1Api$read_namespaced_job_status(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceBatchV1NamespacedJobStatus replace status of the
-  specified Job
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_job_status()`
-
-#### Usage
-
-    BatchV1Api$replace_namespaced_job_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchBatchV1NamespacedJobStatus partially update status of the
-  specified Job
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_job_status()`
-
-#### Usage
-
-    BatchV1Api$patch_namespaced_job_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  watchBatchV1CronJobListForAllNamespaces watch individual changes to a
-  list of CronJob. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_cron_job_list_for_all_namespaces()`
-
-#### Usage
-
-    BatchV1Api$watch_cron_job_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchBatchV1JobListForAllNamespaces watch individual changes to
-  a list of Job. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_job_list_for_all_namespaces()`
-
-#### Usage
-
-    BatchV1Api$watch_job_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchBatchV1NamespacedCronJobList watch individual changes to a
-  list of CronJob. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_cron_job_list()`
-
-#### Usage
-
-    BatchV1Api$watch_namespaced_cron_job_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchBatchV1NamespacedCronJob watch changes to an object of
-  kind CronJob. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_cron_job()`
-
-#### Usage
-
-    BatchV1Api$watch_namespaced_cron_job(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchBatchV1NamespacedJobList watch individual changes to a
-  list of Job. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_job_list()`
-
-#### Usage
-
-    BatchV1Api$watch_namespaced_job_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchBatchV1NamespacedJob watch changes to an object of kind
-  Job. deprecated: use the 'watch' parameter with a list operation
-  instead, filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_job()`
-
-#### Usage
-
-    BatchV1Api$watch_namespaced_job(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    BatchV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_namespaced_job(name, namespace, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)

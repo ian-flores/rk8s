@@ -1,64 +1,47 @@
 # V1PriorityClass
 
-V1PriorityClass
-
-V1PriorityClass
-
-## Details
-
 PriorityClass defines mapping from a priority class name to the priority
 integer value. The value can be any valid integer.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PriorityClass$new()`](#method-V1PriorityClass-new)
+    V1PriorityClass$new(api_version = NULL, description = NULL,
+      global_default = NULL, kind = NULL, metadata = NULL,
+      preemption_policy = NULL, value = NULL)
+    x <- V1PriorityClass$from_list(list(...))
+    x$to_list()
 
-- [`V1PriorityClass$to_list()`](#method-V1PriorityClass-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PriorityClass$clone()`](#method-V1PriorityClass-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `description`:
 
-#### Usage
+  String.
 
-    V1PriorityClass$new(
-      api_version = NULL,
-      description = NULL,
-      global_default = NULL,
-      kind = NULL,
-      metadata = NULL,
-      preemption_policy = NULL,
-      value = NULL
-    )
+- `global_default`:
 
-------------------------------------------------------------------------
+  Logical.
 
-### Method `to_list()`
+- `kind`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `metadata`:
 
-    V1PriorityClass$to_list()
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-------------------------------------------------------------------------
+- `preemption_policy`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `value`:
 
-#### Usage
-
-    V1PriorityClass$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

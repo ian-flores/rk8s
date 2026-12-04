@@ -1,65 +1,60 @@
 # V1PersistentVolumeClaimStatus
 
-V1PersistentVolumeClaimStatus
-
-V1PersistentVolumeClaimStatus
-
-## Details
-
 PersistentVolumeClaimStatus is the current status of a persistent volume
 claim.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PersistentVolumeClaimStatus$new()`](#method-V1PersistentVolumeClaimStatus-new)
+    V1PersistentVolumeClaimStatus$new(access_modes = NULL,
+      allocated_resource_statuses = NULL, allocated_resources = NULL,
+      capacity = NULL, conditions = NULL,
+      current_volume_attributes_class_name = NULL, health_status = NULL,
+      modify_volume_status = NULL, phase = NULL)
+    x <- V1PersistentVolumeClaimStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1PersistentVolumeClaimStatus$to_list()`](#method-V1PersistentVolumeClaimStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PersistentVolumeClaimStatus$clone()`](#method-V1PersistentVolumeClaimStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `access_modes`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `allocated_resource_statuses`:
 
-#### Usage
+  Named list of strings.
 
-    V1PersistentVolumeClaimStatus$new(
-      access_modes = NULL,
-      allocated_resource_statuses = NULL,
-      allocated_resources = NULL,
-      capacity = NULL,
-      conditions = NULL,
-      current_volume_attributes_class_name = NULL,
-      modify_volume_status = NULL,
-      phase = NULL
-    )
+- `allocated_resources`:
 
-------------------------------------------------------------------------
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-### Method `to_list()`
+- `capacity`:
 
-Convert to a plain named list (JSON keys).
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-#### Usage
+- `conditions`:
 
-    V1PersistentVolumeClaimStatus$to_list()
+  List of
+  [V1PersistentVolumeClaimCondition](https://ian-flores.github.io/rk8s/reference/V1PersistentVolumeClaimCondition.md).
 
-------------------------------------------------------------------------
+- `current_volume_attributes_class_name`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `health_status`:
 
-#### Usage
+  [V1VolumeHealthStatus](https://ian-flores.github.io/rk8s/reference/V1VolumeHealthStatus.md).
 
-    V1PersistentVolumeClaimStatus$clone(deep = FALSE)
+- `modify_volume_status`:
 
-#### Arguments
+  [V1ModifyVolumeStatus](https://ian-flores.github.io/rk8s/reference/V1ModifyVolumeStatus.md).
 
-- `deep`:
+- `phase`:
 
-  Whether to make a deep clone.
+  String.

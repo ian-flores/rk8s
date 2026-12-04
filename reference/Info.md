@@ -1,66 +1,73 @@
 # Info
 
-Info
-
-Info
-
-## Details
-
 Info contains versioning information. how we'll want to distribute that
 information.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`Info$new()`](#method-Info-new)
+    Info$new(build_date = NULL, compiler = NULL, emulation_major = NULL,
+      emulation_minor = NULL, git_commit = NULL, git_tree_state = NULL,
+      git_version = NULL, go_version = NULL, major = NULL,
+      min_compatibility_major = NULL, min_compatibility_minor = NULL,
+      minor = NULL, platform = NULL)
+    x <- Info$from_list(list(...))
+    x$to_list()
 
-- [`Info$to_list()`](#method-Info-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`Info$clone()`](#method-Info-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `build_date`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `compiler`:
 
-#### Usage
+  String. Required.
 
-    Info$new(
-      build_date = NULL,
-      compiler = NULL,
-      git_commit = NULL,
-      git_tree_state = NULL,
-      git_version = NULL,
-      go_version = NULL,
-      major = NULL,
-      minor = NULL,
-      platform = NULL
-    )
+- `emulation_major`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `emulation_minor`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `git_commit`:
 
-    Info$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `git_tree_state`:
 
-### Method `clone()`
+  String. Required.
 
-The objects of this class are cloneable with this method.
+- `git_version`:
 
-#### Usage
+  String. Required.
 
-    Info$clone(deep = FALSE)
+- `go_version`:
 
-#### Arguments
+  String. Required.
 
-- `deep`:
+- `major`:
 
-  Whether to make a deep clone.
+  String. Required.
+
+- `min_compatibility_major`:
+
+  String.
+
+- `min_compatibility_minor`:
+
+  String.
+
+- `minor`:
+
+  String. Required.
+
+- `platform`:
+
+  String. Required.

@@ -1,64 +1,40 @@
 # V1Service
 
-V1Service
-
-V1Service
-
-## Details
-
 Service is a named abstraction of software service (for example, mysql)
 consisting of local port (for example 3306) that the proxy listens on,
 and the selector that determines which pods will answer requests sent
 through the proxy.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Service$new()`](#method-V1Service-new)
+    V1Service$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1Service$from_list(list(...))
+    x$to_list()
 
-- [`V1Service$to_list()`](#method-V1Service-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Service$clone()`](#method-V1Service-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1Service$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1ServiceSpec](https://ian-flores.github.io/rk8s/reference/V1ServiceSpec.md).
 
-#### Usage
+- `status`:
 
-    V1Service$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Service$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ServiceStatus](https://ian-flores.github.io/rk8s/reference/V1ServiceStatus.md).

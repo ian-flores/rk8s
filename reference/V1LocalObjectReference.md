@@ -1,56 +1,21 @@
 # V1LocalObjectReference
 
-V1LocalObjectReference
-
-V1LocalObjectReference
-
-## Details
-
 LocalObjectReference contains enough information to let you locate the
 referenced object inside the same namespace.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1LocalObjectReference$new()`](#method-V1LocalObjectReference-new)
-
-- [`V1LocalObjectReference$to_list()`](#method-V1LocalObjectReference-to_list)
-
-- [`V1LocalObjectReference$clone()`](#method-V1LocalObjectReference-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1LocalObjectReference$new(name = NULL)
+    x <- V1LocalObjectReference$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
-
-    V1LocalObjectReference$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LocalObjectReference$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

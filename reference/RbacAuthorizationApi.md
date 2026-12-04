@@ -1,65 +1,22 @@
 # RbacAuthorizationApi
 
-RbacAuthorizationApi
+Typed client for the `RbacAuthorization` operations of the Kubernetes
+API.
 
-RbacAuthorizationApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`RbacAuthorization\` surface. See
-generated methods for available operations.
+    api <- RbacAuthorizationApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`RbacAuthorizationApi$new()`](#method-RbacAuthorizationApi-new)
+Get information of a group
 
-- [`RbacAuthorizationApi$get_api_group()`](#method-RbacAuthorizationApi-get_api_group)
 
-- [`RbacAuthorizationApi$clone()`](#method-RbacAuthorizationApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    RbacAuthorizationApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getRbacAuthorizationAPIGroup get information of a
-  group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    RbacAuthorizationApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    RbacAuthorizationApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

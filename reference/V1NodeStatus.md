@@ -1,69 +1,83 @@
 # V1NodeStatus
 
-V1NodeStatus
-
-V1NodeStatus
-
-## Details
-
 NodeStatus is information about the current status of a node.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1NodeStatus$new()`](#method-V1NodeStatus-new)
+    V1NodeStatus$new(addresses = NULL, allocatable = NULL, capacity = NULL,
+      conditions = NULL, config = NULL, daemon_endpoints = NULL,
+      declared_features = NULL, features = NULL, images = NULL,
+      node_info = NULL, phase = NULL, runtime_handlers = NULL,
+      volumes_attached = NULL, volumes_in_use = NULL)
+    x <- V1NodeStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1NodeStatus$to_list()`](#method-V1NodeStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1NodeStatus$clone()`](#method-V1NodeStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `addresses`:
 
-### Method `new()`
+  List of
+  [V1NodeAddress](https://ian-flores.github.io/rk8s/reference/V1NodeAddress.md).
 
-Construct.
+- `allocatable`:
 
-#### Usage
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-    V1NodeStatus$new(
-      addresses = NULL,
-      allocatable = NULL,
-      capacity = NULL,
-      conditions = NULL,
-      config = NULL,
-      daemon_endpoints = NULL,
-      features = NULL,
-      images = NULL,
-      node_info = NULL,
-      phase = NULL,
-      runtime_handlers = NULL,
-      volumes_attached = NULL,
-      volumes_in_use = NULL
-    )
+- `capacity`:
 
-------------------------------------------------------------------------
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-### Method `to_list()`
+- `conditions`:
 
-Convert to a plain named list (JSON keys).
+  List of
+  [V1NodeCondition](https://ian-flores.github.io/rk8s/reference/V1NodeCondition.md).
 
-#### Usage
+- `config`:
 
-    V1NodeStatus$to_list()
+  [V1NodeConfigStatus](https://ian-flores.github.io/rk8s/reference/V1NodeConfigStatus.md).
 
-------------------------------------------------------------------------
+- `daemon_endpoints`:
 
-### Method `clone()`
+  [V1NodeDaemonEndpoints](https://ian-flores.github.io/rk8s/reference/V1NodeDaemonEndpoints.md).
 
-The objects of this class are cloneable with this method.
+- `declared_features`:
 
-#### Usage
+  List of strings.
 
-    V1NodeStatus$clone(deep = FALSE)
+- `features`:
 
-#### Arguments
+  [V1NodeFeatures](https://ian-flores.github.io/rk8s/reference/V1NodeFeatures.md).
 
-- `deep`:
+- `images`:
 
-  Whether to make a deep clone.
+  List of
+  [V1ContainerImage](https://ian-flores.github.io/rk8s/reference/V1ContainerImage.md).
+
+- `node_info`:
+
+  [V1NodeSystemInfo](https://ian-flores.github.io/rk8s/reference/V1NodeSystemInfo.md).
+
+- `phase`:
+
+  String.
+
+- `runtime_handlers`:
+
+  List of
+  [V1NodeRuntimeHandler](https://ian-flores.github.io/rk8s/reference/V1NodeRuntimeHandler.md).
+
+- `volumes_attached`:
+
+  List of
+  [V1AttachedVolume](https://ian-flores.github.io/rk8s/reference/V1AttachedVolume.md).
+
+- `volumes_in_use`:
+
+  List of strings.

@@ -1,60 +1,34 @@
 # V1ReplicaSetSpec
 
-V1ReplicaSetSpec
-
-V1ReplicaSetSpec
-
-## Details
-
 ReplicaSetSpec is the specification of a ReplicaSet.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ReplicaSetSpec$new()`](#method-V1ReplicaSetSpec-new)
+    V1ReplicaSetSpec$new(min_ready_seconds = NULL, replicas = NULL,
+      selector = NULL, template = NULL)
+    x <- V1ReplicaSetSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1ReplicaSetSpec$to_list()`](#method-V1ReplicaSetSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ReplicaSetSpec$clone()`](#method-V1ReplicaSetSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `min_ready_seconds`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `replicas`:
 
-#### Usage
+  Integer.
 
-    V1ReplicaSetSpec$new(
-      min_ready_seconds = NULL,
-      replicas = NULL,
-      selector = NULL,
-      template = NULL
-    )
+- `selector`:
 
-------------------------------------------------------------------------
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
+  Required.
 
-### Method `to_list()`
+- `template`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ReplicaSetSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ReplicaSetSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1PodTemplateSpec](https://ian-flores.github.io/rk8s/reference/V1PodTemplateSpec.md).

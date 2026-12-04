@@ -1,60 +1,36 @@
 # V1EndpointsList
 
-V1EndpointsList
+EndpointsList is a list of endpoints. Deprecated: This API is deprecated
+in v1.33+.
 
-V1EndpointsList
+## Constructor
 
-## Details
 
-EndpointsList is a list of endpoints.
+    V1EndpointsList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1EndpointsList$from_list(list(...))
+    x$to_list()
 
-## Methods
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Public methods
+## Fields
 
-- [`V1EndpointsList$new()`](#method-V1EndpointsList-new)
+- `api_version`:
 
-- [`V1EndpointsList$to_list()`](#method-V1EndpointsList-to_list)
+  String.
 
-- [`V1EndpointsList$clone()`](#method-V1EndpointsList-clone)
+- `items`:
 
-------------------------------------------------------------------------
+  List of
+  [V1Endpoints](https://ian-flores.github.io/rk8s/reference/V1Endpoints.md).
+  Required.
 
-### Method `new()`
+- `kind`:
 
-Construct.
+  String.
 
-#### Usage
+- `metadata`:
 
-    V1EndpointsList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1EndpointsList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EndpointsList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

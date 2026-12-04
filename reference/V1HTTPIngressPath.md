@@ -1,56 +1,30 @@
 # V1HTTPIngressPath
 
-V1HTTPIngressPath
-
-V1HTTPIngressPath
-
-## Details
-
 HTTPIngressPath associates a path with a backend. Incoming urls matching
 the path are forwarded to the backend.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1HTTPIngressPath$new()`](#method-V1HTTPIngressPath-new)
-
-- [`V1HTTPIngressPath$to_list()`](#method-V1HTTPIngressPath-to_list)
-
-- [`V1HTTPIngressPath$clone()`](#method-V1HTTPIngressPath-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1HTTPIngressPath$new(backend = NULL, path = NULL, path_type = NULL)
+    x <- V1HTTPIngressPath$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `backend`:
 
-#### Usage
+  [V1IngressBackend](https://ian-flores.github.io/rk8s/reference/V1IngressBackend.md).
+  Required.
 
-    V1HTTPIngressPath$to_list()
+- `path`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `clone()`
+- `path_type`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1HTTPIngressPath$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

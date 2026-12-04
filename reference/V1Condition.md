@@ -1,63 +1,43 @@
 # V1Condition
 
-V1Condition
-
-V1Condition
-
-## Details
-
 Condition contains details for one aspect of the current state of this
 API Resource.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Condition$new()`](#method-V1Condition-new)
+    V1Condition$new(last_transition_time = NULL, message = NULL,
+      observed_generation = NULL, reason = NULL, status = NULL, type = NULL)
+    x <- V1Condition$from_list(list(...))
+    x$to_list()
 
-- [`V1Condition$to_list()`](#method-V1Condition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Condition$clone()`](#method-V1Condition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
+  Required.
 
-Construct.
+- `message`:
 
-#### Usage
+  String. Required.
 
-    V1Condition$new(
-      last_transition_time = NULL,
-      message = NULL,
-      observed_generation = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `observed_generation`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `reason`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `status`:
 
-    V1Condition$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `type`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Condition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

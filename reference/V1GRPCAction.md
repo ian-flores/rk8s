@@ -1,55 +1,28 @@
 # V1GRPCAction
 
-V1GRPCAction
+GRPCAction specifies an action involving a GRPC service.
 
-V1GRPCAction
+## Constructor
 
-## Details
 
-(no description)
+    V1GRPCAction$new(mode = NULL, port = NULL, service = NULL)
+    x <- V1GRPCAction$from_list(list(...))
+    x$to_list()
 
-## Methods
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Public methods
+## Fields
 
-- [`V1GRPCAction$new()`](#method-V1GRPCAction-new)
+- `mode`:
 
-- [`V1GRPCAction$to_list()`](#method-V1GRPCAction-to_list)
+  String.
 
-- [`V1GRPCAction$clone()`](#method-V1GRPCAction-clone)
+- `port`:
 
-------------------------------------------------------------------------
+  Integer. Required.
 
-### Method `new()`
+- `service`:
 
-Construct.
-
-#### Usage
-
-    V1GRPCAction$new(port = NULL, service = NULL)
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1GRPCAction$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1GRPCAction$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

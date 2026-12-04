@@ -1,680 +1,137 @@
 # EventsV1Api
 
-EventsV1Api
+Typed client for the `EventsV1` operations of the Kubernetes API.
 
-EventsV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`EventsV1\` surface. See generated
-methods for available operations.
+    api <- EventsV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`EventsV1Api$new()`](#method-EventsV1Api-new)
+Get available resources
 
-- [`EventsV1Api$get_api_resources()`](#method-EventsV1Api-get_api_resources)
 
-- [`EventsV1Api$list_event_for_all_namespaces()`](#method-EventsV1Api-list_event_for_all_namespaces)
+    api$get_api_resources()
 
-- [`EventsV1Api$list_namespaced_event()`](#method-EventsV1Api-list_namespaced_event)
+### list_event_for_all_namespaces()
 
-- [`EventsV1Api$create_namespaced_event()`](#method-EventsV1Api-create_namespaced_event)
+List or watch objects of kind Event
 
-- [`EventsV1Api$delete_collection_namespaced_event()`](#method-EventsV1Api-delete_collection_namespaced_event)
 
-- [`EventsV1Api$read_namespaced_event()`](#method-EventsV1Api-read_namespaced_event)
+    api$list_event_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`EventsV1Api$replace_namespaced_event()`](#method-EventsV1Api-replace_namespaced_event)
+### list_namespaced_event()
 
-- [`EventsV1Api$patch_namespaced_event()`](#method-EventsV1Api-patch_namespaced_event)
+List or watch objects of kind Event
 
-- [`EventsV1Api$delete_namespaced_event()`](#method-EventsV1Api-delete_namespaced_event)
 
-- [`EventsV1Api$watch_event_list_for_all_namespaces()`](#method-EventsV1Api-watch_event_list_for_all_namespaces)
+    api$list_namespaced_event(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- [`EventsV1Api$watch_namespaced_event_list()`](#method-EventsV1Api-watch_namespaced_event_list)
+### create_namespaced_event()
 
-- [`EventsV1Api$watch_namespaced_event()`](#method-EventsV1Api-watch_namespaced_event)
+Create an Event
 
-- [`EventsV1Api$clone()`](#method-EventsV1Api-clone)
 
-------------------------------------------------------------------------
+    api$create_namespaced_event(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-### Method `new()`
+### delete_collection_namespaced_event()
 
-#### Usage
+Delete collection of Event
 
-    EventsV1Api$new(api_client = ApiClient$new())
 
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getEventsV1APIResources get available resources
-  listEventsV1EventForAllNamespaces list or watch objects of kind Event
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    EventsV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `list_event_for_all_namespaces()`
-
-#### Usage
-
-    EventsV1Api$list_event_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listEventsV1NamespacedEvent list or watch objects of kind Event
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_event()`
-
-#### Usage
-
-    EventsV1Api$list_namespaced_event(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createEventsV1NamespacedEvent create an Event
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_event()`
-
-#### Usage
-
-    EventsV1Api$create_namespaced_event(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteEventsV1CollectionNamespacedEvent delete collection of
-  Event
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_event()`
-
-#### Usage
-
-    EventsV1Api$delete_collection_namespaced_event(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_event(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_event()
 
-- `pretty`:
+Read the specified Event
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_event(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_event()
 
-- `dry_run`:
+Replace the specified Event
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_event(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_event()
 
-- `grace_period_seconds`:
+Partially update the specified Event
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_event(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_event()
 
-- `limit`:
+Delete an Event
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_event(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### watch_event_list_for_all_namespaces()
 
-- `propagation_policy`:
+Watch individual changes to a list of Event. deprecated: use the 'watch'
+parameter with a list operation instead
 
-  = NULL
 
-- `resource_version`:
+    api$watch_event_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_event_list()
 
-- `resource_version_match`:
+Watch individual changes to a list of Event. deprecated: use the 'watch'
+parameter with a list operation instead
 
-  = NULL
 
-- `send_initial_events`:
+    api$watch_namespaced_event_list(namespace, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_event()
 
-- `timeout_seconds`:
+Watch changes to an object of kind Event. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-  = NULL
 
-- `body`:
-
-  = NULL readEventsV1NamespacedEvent read the specified Event
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_event()`
-
-#### Usage
-
-    EventsV1Api$read_namespaced_event(name, namespace, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceEventsV1NamespacedEvent replace the specified Event
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_event()`
-
-#### Usage
-
-    EventsV1Api$replace_namespaced_event(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchEventsV1NamespacedEvent partially update the specified
-  Event
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_event()`
-
-#### Usage
-
-    EventsV1Api$patch_namespaced_event(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteEventsV1NamespacedEvent delete
-  an Event
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_event()`
-
-#### Usage
-
-    EventsV1Api$delete_namespaced_event(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL watchEventsV1EventListForAllNamespaces watch individual changes
-  to a list of Event. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_event_list_for_all_namespaces()`
-
-#### Usage
-
-    EventsV1Api$watch_event_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchEventsV1NamespacedEventList watch individual changes to a
-  list of Event. deprecated: use the 'watch' parameter with a list
-  operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_event_list()`
-
-#### Usage
-
-    EventsV1Api$watch_namespaced_event_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchEventsV1NamespacedEvent watch changes to an object of kind
-  Event. deprecated: use the 'watch' parameter with a list operation
-  instead, filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_event()`
-
-#### Usage
-
-    EventsV1Api$watch_namespaced_event(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    EventsV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_namespaced_event(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)

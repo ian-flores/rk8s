@@ -106,7 +106,8 @@
 <span><span class="va">mgr</span><span class="op">$</span><span class="fu">controller</span><span class="op">(</span><span class="st">"example.com/v1:Site"</span>, owns <span class="op">=</span> <span class="st">"configmaps"</span>,</span>
 <span>               reconcile <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">req</span>, <span class="va">k</span><span class="op">)</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span><span class="va">mgr</span><span class="op">$</span><span class="fu">run</span><span class="op">(</span>leader_election <span class="op">=</span> <span class="st">"site-operator"</span>, health_port <span class="op">=</span> <span class="fl">8081L</span><span class="op">)</span></span></code></pre></div>
-<p>Behind the verbs is a client generated from the Kubernetes 1.31 OpenAPI spec (<code>CoreV1Api</code>, <code>V1Pod</code> and the rest) for anything they don’t cover.</p>
+<p>Behind the verbs is a client generated from the Kubernetes 1.37 OpenAPI spec (<code>CoreV1Api</code>, <code>V1Pod</code> and the rest) for anything they don’t cover.</p>
+<p>rk8s supports the Kubernetes releases upstream still maintains (1.35 to 1.37 today).</p>
 </div>
 <div class="section level2">
 <h2 id="learn-more">Learn more<a class="anchor" aria-label="anchor" href="#learn-more"></a>

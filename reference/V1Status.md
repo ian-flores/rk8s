@@ -1,64 +1,50 @@
 # V1Status
 
-V1Status
-
-V1Status
-
-## Details
-
 Status is a return value for calls that don't return other objects.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Status$new()`](#method-V1Status-new)
+    V1Status$new(api_version = NULL, code = NULL, details = NULL,
+      kind = NULL, message = NULL, metadata = NULL, reason = NULL,
+      status = NULL)
+    x <- V1Status$from_list(list(...))
+    x$to_list()
 
-- [`V1Status$to_list()`](#method-V1Status-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Status$clone()`](#method-V1Status-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `code`:
 
-#### Usage
+  Integer.
 
-    V1Status$new(
-      api_version = NULL,
-      code = NULL,
-      details = NULL,
-      kind = NULL,
-      message = NULL,
-      metadata = NULL,
-      reason = NULL,
-      status = NULL
-    )
+- `details`:
 
-------------------------------------------------------------------------
+  [V1StatusDetails](https://ian-flores.github.io/rk8s/reference/V1StatusDetails.md).
 
-### Method `to_list()`
+- `kind`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `message`:
 
-    V1Status$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `metadata`:
 
-### Method `clone()`
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).
 
-The objects of this class are cloneable with this method.
+- `reason`:
 
-#### Usage
+  String.
 
-    V1Status$clone(deep = FALSE)
+- `status`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

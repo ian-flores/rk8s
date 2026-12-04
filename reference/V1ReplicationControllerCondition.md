@@ -1,62 +1,38 @@
 # V1ReplicationControllerCondition
 
-V1ReplicationControllerCondition
-
-V1ReplicationControllerCondition
-
-## Details
-
 ReplicationControllerCondition describes the state of a replication
 controller at a certain point.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ReplicationControllerCondition$new()`](#method-V1ReplicationControllerCondition-new)
+    V1ReplicationControllerCondition$new(last_transition_time = NULL,
+      message = NULL, reason = NULL, status = NULL, type = NULL)
+    x <- V1ReplicationControllerCondition$from_list(list(...))
+    x$to_list()
 
-- [`V1ReplicationControllerCondition$to_list()`](#method-V1ReplicationControllerCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ReplicationControllerCondition$clone()`](#method-V1ReplicationControllerCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V1ReplicationControllerCondition$new(
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `reason`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `status`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `type`:
 
-    V1ReplicationControllerCondition$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ReplicationControllerCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

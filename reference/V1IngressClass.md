@@ -1,11 +1,5 @@
 # V1IngressClass
 
-V1IngressClass
-
-V1IngressClass
-
-## Details
-
 IngressClass represents the class of the Ingress, referenced by the
 Ingress Spec. The \`ingressclass.kubernetes.io/is-default-class\`
 annotation can be used to indicate that an IngressClass should be
@@ -13,53 +7,32 @@ considered default. When a single IngressClass resource has this
 annotation set to true, new Ingress resources without a class specified
 will be assigned this default class.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1IngressClass$new()`](#method-V1IngressClass-new)
+    V1IngressClass$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL)
+    x <- V1IngressClass$from_list(list(...))
+    x$to_list()
 
-- [`V1IngressClass$to_list()`](#method-V1IngressClass-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1IngressClass$clone()`](#method-V1IngressClass-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1IngressClass$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1IngressClass$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressClass$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1IngressClassSpec](https://ian-flores.github.io/rk8s/reference/V1IngressClassSpec.md).

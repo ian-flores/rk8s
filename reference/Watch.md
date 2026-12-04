@@ -143,7 +143,8 @@ Open the watch for polling with `$poll()`.
       resource_version = NULL,
       timeout_seconds = NULL,
       server_timeout = NULL,
-      return_on_gone = FALSE
+      return_on_gone = FALSE,
+      max_retries = 10L
     )
 
 #### Arguments
@@ -160,8 +161,18 @@ Open the watch for polling with `$poll()`.
 - `server_timeout`:
 
   Optional `timeoutSeconds` for each connection. The server ends the
-  connection after this long and `poll()` reconnects. `NULL` leaves it
-  to the server (usually 30-60 minutes).
+  connection after this long and `poll()` reconnects; a client-side
+  limit a few seconds later catches a connection that went silently
+  dead. `NULL` leaves it to the server (usually 30-60 minutes).
+
+- `max_retries`:
+
+  How many consecutive transient failures (connection errors, and HTTP
+  429, 500, 502, 503 or 504 when (re)connecting) to retry, with jittered
+  exponential backoff capped at 30 seconds, before raising the error
+  (`rk8s_connection_error`, or the HTTP error such as
+  `rk8s_server_error`). Any event resets the count. Other HTTP errors
+  (401, 403, 404, ...) are raised at once.
 
 ------------------------------------------------------------------------
 

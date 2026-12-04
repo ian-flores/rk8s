@@ -1,61 +1,34 @@
 # V1CSINodeDriver
 
-V1CSINodeDriver
-
-V1CSINodeDriver
-
-## Details
-
 CSINodeDriver holds information about the specification of one CSI
 driver installed on a node
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CSINodeDriver$new()`](#method-V1CSINodeDriver-new)
+    V1CSINodeDriver$new(allocatable = NULL, name = NULL, node_id = NULL,
+      topology_keys = NULL)
+    x <- V1CSINodeDriver$from_list(list(...))
+    x$to_list()
 
-- [`V1CSINodeDriver$to_list()`](#method-V1CSINodeDriver-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CSINodeDriver$clone()`](#method-V1CSINodeDriver-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `allocatable`:
 
-### Method `new()`
+  [V1VolumeNodeResources](https://ian-flores.github.io/rk8s/reference/V1VolumeNodeResources.md).
 
-Construct.
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V1CSINodeDriver$new(
-      allocatable = NULL,
-      name = NULL,
-      node_id = NULL,
-      topology_keys = NULL
-    )
+- `node_id`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `topology_keys`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1CSINodeDriver$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CSINodeDriver$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

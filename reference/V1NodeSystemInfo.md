@@ -1,66 +1,68 @@
 # V1NodeSystemInfo
 
-V1NodeSystemInfo
-
-V1NodeSystemInfo
-
-## Details
-
 NodeSystemInfo is a set of ids/uuids to uniquely identify the node.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1NodeSystemInfo$new()`](#method-V1NodeSystemInfo-new)
+    V1NodeSystemInfo$new(architecture = NULL, boot_id = NULL,
+      container_runtime_version = NULL, kernel_version = NULL,
+      kube_proxy_version = NULL, kubelet_version = NULL, machine_id = NULL,
+      operating_system = NULL, os_image = NULL,
+      running_in_user_namespace = NULL, swap = NULL, system_uuid = NULL)
+    x <- V1NodeSystemInfo$from_list(list(...))
+    x$to_list()
 
-- [`V1NodeSystemInfo$to_list()`](#method-V1NodeSystemInfo-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1NodeSystemInfo$clone()`](#method-V1NodeSystemInfo-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `architecture`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `boot_id`:
 
-#### Usage
+  String. Required.
 
-    V1NodeSystemInfo$new(
-      architecture = NULL,
-      boot_id = NULL,
-      container_runtime_version = NULL,
-      kernel_version = NULL,
-      kube_proxy_version = NULL,
-      kubelet_version = NULL,
-      machine_id = NULL,
-      operating_system = NULL,
-      os_image = NULL,
-      system_uuid = NULL
-    )
+- `container_runtime_version`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `kernel_version`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `kube_proxy_version`:
 
-    V1NodeSystemInfo$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `kubelet_version`:
 
-### Method `clone()`
+  String. Required.
 
-The objects of this class are cloneable with this method.
+- `machine_id`:
 
-#### Usage
+  String. Required.
 
-    V1NodeSystemInfo$clone(deep = FALSE)
+- `operating_system`:
 
-#### Arguments
+  String. Required.
 
-- `deep`:
+- `os_image`:
 
-  Whether to make a deep clone.
+  String. Required.
+
+- `running_in_user_namespace`:
+
+  Logical.
+
+- `swap`:
+
+  [V1NodeSwapStatus](https://ian-flores.github.io/rk8s/reference/V1NodeSwapStatus.md).
+
+- `system_uuid`:
+
+  String. Required.

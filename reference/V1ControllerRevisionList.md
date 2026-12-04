@@ -1,61 +1,36 @@
 # V1ControllerRevisionList
 
-V1ControllerRevisionList
-
-V1ControllerRevisionList
-
-## Details
-
 ControllerRevisionList is a resource containing a list of
 ControllerRevision objects.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ControllerRevisionList$new()`](#method-V1ControllerRevisionList-new)
+    V1ControllerRevisionList$new(api_version = NULL, items = NULL,
+      kind = NULL, metadata = NULL)
+    x <- V1ControllerRevisionList$from_list(list(...))
+    x$to_list()
 
-- [`V1ControllerRevisionList$to_list()`](#method-V1ControllerRevisionList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ControllerRevisionList$clone()`](#method-V1ControllerRevisionList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1ControllerRevision](https://ian-flores.github.io/rk8s/reference/V1ControllerRevision.md).
+  Required.
 
-    V1ControllerRevisionList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ControllerRevisionList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ControllerRevisionList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

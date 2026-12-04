@@ -171,7 +171,8 @@ Add a controller.
 
 - `label_selector`:
 
-  Optional label selector for the primary resource.
+  Optional label selector for the primary resource: a string
+  (`"app=web"`), a named character vector or a named list.
 
 - `resync_seconds`:
 

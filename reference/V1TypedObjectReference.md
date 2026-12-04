@@ -1,60 +1,34 @@
 # V1TypedObjectReference
 
-V1TypedObjectReference
+TypedObjectReference contains enough information to let you locate the
+typed referenced object
 
-V1TypedObjectReference
+## Constructor
 
-## Details
 
-(no description)
+    V1TypedObjectReference$new(api_group = NULL, kind = NULL, name = NULL,
+      namespace = NULL)
+    x <- V1TypedObjectReference$from_list(list(...))
+    x$to_list()
 
-## Methods
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Public methods
+## Fields
 
-- [`V1TypedObjectReference$new()`](#method-V1TypedObjectReference-new)
+- `api_group`:
 
-- [`V1TypedObjectReference$to_list()`](#method-V1TypedObjectReference-to_list)
+  String.
 
-- [`V1TypedObjectReference$clone()`](#method-V1TypedObjectReference-clone)
+- `kind`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `new()`
+- `name`:
 
-Construct.
+  String. Required.
 
-#### Usage
+- `namespace`:
 
-    V1TypedObjectReference$new(
-      api_group = NULL,
-      kind = NULL,
-      name = NULL,
-      namespace = NULL
-    )
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1TypedObjectReference$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1TypedObjectReference$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

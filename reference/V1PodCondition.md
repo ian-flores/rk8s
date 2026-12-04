@@ -1,62 +1,46 @@
 # V1PodCondition
 
-V1PodCondition
-
-V1PodCondition
-
-## Details
-
 PodCondition contains details for the current condition of this pod.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PodCondition$new()`](#method-V1PodCondition-new)
+    V1PodCondition$new(last_probe_time = NULL, last_transition_time = NULL,
+      message = NULL, observed_generation = NULL, reason = NULL,
+      status = NULL, type = NULL)
+    x <- V1PodCondition$from_list(list(...))
+    x$to_list()
 
-- [`V1PodCondition$to_list()`](#method-V1PodCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PodCondition$clone()`](#method-V1PodCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_probe_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `last_transition_time`:
 
-#### Usage
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-    V1PodCondition$new(
-      last_probe_time = NULL,
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `message`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `observed_generation`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `reason`:
 
-    V1PodCondition$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `status`:
 
-### Method `clone()`
+  String. Required.
 
-The objects of this class are cloneable with this method.
+- `type`:
 
-#### Usage
-
-    V1PodCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

@@ -1,67 +1,60 @@
 # V1CSIPersistentVolumeSource
 
-V1CSIPersistentVolumeSource
-
-V1CSIPersistentVolumeSource
-
-## Details
-
 Represents storage that is managed by an external CSI volume driver
-(Beta feature)
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CSIPersistentVolumeSource$new()`](#method-V1CSIPersistentVolumeSource-new)
+    V1CSIPersistentVolumeSource$new(controller_expand_secret_ref = NULL,
+      controller_publish_secret_ref = NULL, driver = NULL, fs_type = NULL,
+      node_expand_secret_ref = NULL, node_publish_secret_ref = NULL,
+      node_stage_secret_ref = NULL, read_only = NULL,
+      volume_attributes = NULL, volume_handle = NULL)
+    x <- V1CSIPersistentVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1CSIPersistentVolumeSource$to_list()`](#method-V1CSIPersistentVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CSIPersistentVolumeSource$clone()`](#method-V1CSIPersistentVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `controller_expand_secret_ref`:
 
-### Method `new()`
+  [V1SecretReference](https://ian-flores.github.io/rk8s/reference/V1SecretReference.md).
 
-Construct.
+- `controller_publish_secret_ref`:
 
-#### Usage
+  [V1SecretReference](https://ian-flores.github.io/rk8s/reference/V1SecretReference.md).
 
-    V1CSIPersistentVolumeSource$new(
-      controller_expand_secret_ref = NULL,
-      controller_publish_secret_ref = NULL,
-      driver = NULL,
-      fs_type = NULL,
-      node_expand_secret_ref = NULL,
-      node_publish_secret_ref = NULL,
-      node_stage_secret_ref = NULL,
-      read_only = NULL,
-      volume_attributes = NULL,
-      volume_handle = NULL
-    )
+- `driver`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `fs_type`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `node_expand_secret_ref`:
 
-    V1CSIPersistentVolumeSource$to_list()
+  [V1SecretReference](https://ian-flores.github.io/rk8s/reference/V1SecretReference.md).
 
-------------------------------------------------------------------------
+- `node_publish_secret_ref`:
 
-### Method `clone()`
+  [V1SecretReference](https://ian-flores.github.io/rk8s/reference/V1SecretReference.md).
 
-The objects of this class are cloneable with this method.
+- `node_stage_secret_ref`:
 
-#### Usage
+  [V1SecretReference](https://ian-flores.github.io/rk8s/reference/V1SecretReference.md).
 
-    V1CSIPersistentVolumeSource$clone(deep = FALSE)
+- `read_only`:
 
-#### Arguments
+  Logical.
 
-- `deep`:
+- `volume_attributes`:
 
-  Whether to make a deep clone.
+  Named list of strings.
+
+- `volume_handle`:
+
+  String. Required.

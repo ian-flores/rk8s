@@ -1,64 +1,47 @@
 # V1MatchResources
 
-V1MatchResources
-
-V1MatchResources
-
-## Details
-
 MatchResources decides whether to run the admission control policy on an
 object based on whether it meets the match criteria. The exclude rules
 take precedence over include rules (if a resource matches both, it is
 excluded)
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1MatchResources$new()`](#method-V1MatchResources-new)
+## Constructor
 
-- [`V1MatchResources$to_list()`](#method-V1MatchResources-to_list)
 
-- [`V1MatchResources$clone()`](#method-V1MatchResources-clone)
+    V1MatchResources$new(exclude_resource_rules = NULL, match_policy = NULL,
+      namespace_selector = NULL, object_selector = NULL,
+      resource_rules = NULL)
+    x <- V1MatchResources$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `exclude_resource_rules`:
 
-#### Usage
+  List of
+  [V1NamedRuleWithOperations](https://ian-flores.github.io/rk8s/reference/V1NamedRuleWithOperations.md).
 
-    V1MatchResources$new(
-      exclude_resource_rules = NULL,
-      match_policy = NULL,
-      namespace_selector = NULL,
-      object_selector = NULL,
-      resource_rules = NULL
-    )
+- `match_policy`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `namespace_selector`:
 
-Convert to a plain named list (JSON keys).
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-#### Usage
+- `object_selector`:
 
-    V1MatchResources$to_list()
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-------------------------------------------------------------------------
+- `resource_rules`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1MatchResources$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1NamedRuleWithOperations](https://ian-flores.github.io/rk8s/reference/V1NamedRuleWithOperations.md).

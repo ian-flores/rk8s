@@ -1,56 +1,25 @@
 # V1CustomResourceConversion
 
-V1CustomResourceConversion
-
-V1CustomResourceConversion
-
-## Details
-
 CustomResourceConversion describes how to convert different versions of
 a CR.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1CustomResourceConversion$new()`](#method-V1CustomResourceConversion-new)
-
-- [`V1CustomResourceConversion$to_list()`](#method-V1CustomResourceConversion-to_list)
-
-- [`V1CustomResourceConversion$clone()`](#method-V1CustomResourceConversion-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1CustomResourceConversion$new(strategy = NULL, webhook = NULL)
+    x <- V1CustomResourceConversion$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `strategy`:
 
-#### Usage
+  String. Required.
 
-    V1CustomResourceConversion$to_list()
+- `webhook`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CustomResourceConversion$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1WebhookConversion](https://ian-flores.github.io/rk8s/reference/V1WebhookConversion.md).

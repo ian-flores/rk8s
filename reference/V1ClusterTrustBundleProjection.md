@@ -1,63 +1,47 @@
 # V1ClusterTrustBundleProjection
 
-V1ClusterTrustBundleProjection
-
-V1ClusterTrustBundleProjection
-
-## Details
-
 ClusterTrustBundleProjection describes how to select a set of
 ClusterTrustBundle objects and project their contents into the pod
 filesystem.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1ClusterTrustBundleProjection$new()`](#method-V1ClusterTrustBundleProjection-new)
+## Constructor
 
-- [`V1ClusterTrustBundleProjection$to_list()`](#method-V1ClusterTrustBundleProjection-to_list)
 
-- [`V1ClusterTrustBundleProjection$clone()`](#method-V1ClusterTrustBundleProjection-clone)
+    V1ClusterTrustBundleProjection$new(label_selector = NULL, name = NULL,
+      optional = NULL, path = NULL, signer_name = NULL, user = NULL)
+    x <- V1ClusterTrustBundleProjection$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `label_selector`:
 
-#### Usage
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-    V1ClusterTrustBundleProjection$new(
-      label_selector = NULL,
-      name = NULL,
-      optional = NULL,
-      path = NULL,
-      signer_name = NULL
-    )
+- `name`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `optional`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `path`:
 
-    V1ClusterTrustBundleProjection$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `signer_name`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `user`:
 
-#### Usage
-
-    V1ClusterTrustBundleProjection$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

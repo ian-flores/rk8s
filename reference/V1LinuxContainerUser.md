@@ -1,56 +1,34 @@
 # V1LinuxContainerUser
 
-V1LinuxContainerUser
-
-V1LinuxContainerUser
-
-## Details
-
 LinuxContainerUser represents user identity information in Linux
 containers
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.31; clusters on older releases don't serve it.
 
-- [`V1LinuxContainerUser$new()`](#method-V1LinuxContainerUser-new)
+## Constructor
 
-- [`V1LinuxContainerUser$to_list()`](#method-V1LinuxContainerUser-to_list)
 
-- [`V1LinuxContainerUser$clone()`](#method-V1LinuxContainerUser-clone)
+    V1LinuxContainerUser$new(gid = NULL, supplemental_groups = NULL,
+      uid = NULL)
+    x <- V1LinuxContainerUser$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `gid`:
 
-#### Usage
+  Integer. Required.
 
-    V1LinuxContainerUser$new(gid = NULL, supplemental_groups = NULL, uid = NULL)
+- `supplemental_groups`:
 
-------------------------------------------------------------------------
+  List of integers.
 
-### Method `to_list()`
+- `uid`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1LinuxContainerUser$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LinuxContainerUser$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer. Required.

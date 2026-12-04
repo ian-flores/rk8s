@@ -1,61 +1,38 @@
 # V1ParamRef
 
-V1ParamRef
-
-V1ParamRef
-
-## Details
-
 ParamRef describes how to locate the params to be used as input to
 expressions of rules applied by a policy binding.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1ParamRef$new()`](#method-V1ParamRef-new)
+## Constructor
 
-- [`V1ParamRef$to_list()`](#method-V1ParamRef-to_list)
 
-- [`V1ParamRef$clone()`](#method-V1ParamRef-clone)
+    V1ParamRef$new(name = NULL, namespace = NULL,
+      parameter_not_found_action = NULL, selector = NULL)
+    x <- V1ParamRef$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `name`:
 
-#### Usage
+  String.
 
-    V1ParamRef$new(
-      name = NULL,
-      namespace = NULL,
-      parameter_not_found_action = NULL,
-      selector = NULL
-    )
+- `namespace`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `parameter_not_found_action`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `selector`:
 
-    V1ParamRef$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ParamRef$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).

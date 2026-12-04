@@ -1,60 +1,39 @@
 # V1FlowSchemaList
 
-V1FlowSchemaList
-
-V1FlowSchemaList
+FlowSchemaList is a list of FlowSchema objects.
 
 ## Details
 
-FlowSchemaList is a list of FlowSchema objects.
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1FlowSchemaList$new()`](#method-V1FlowSchemaList-new)
+    V1FlowSchemaList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1FlowSchemaList$from_list(list(...))
+    x$to_list()
 
-- [`V1FlowSchemaList$to_list()`](#method-V1FlowSchemaList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1FlowSchemaList$clone()`](#method-V1FlowSchemaList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1FlowSchema](https://ian-flores.github.io/rk8s/reference/V1FlowSchema.md).
+  Required.
 
-    V1FlowSchemaList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1FlowSchemaList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1FlowSchemaList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

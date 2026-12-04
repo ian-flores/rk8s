@@ -1,61 +1,38 @@
 # V1CronJob
 
-V1CronJob
-
-V1CronJob
-
-## Details
-
 CronJob represents the configuration of a single cron job.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CronJob$new()`](#method-V1CronJob-new)
+    V1CronJob$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1CronJob$from_list(list(...))
+    x$to_list()
 
-- [`V1CronJob$to_list()`](#method-V1CronJob-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CronJob$clone()`](#method-V1CronJob-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1CronJob$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1CronJobSpec](https://ian-flores.github.io/rk8s/reference/V1CronJobSpec.md).
+  Required.
 
-#### Usage
+- `status`:
 
-    V1CronJob$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CronJob$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1CronJobStatus](https://ian-flores.github.io/rk8s/reference/V1CronJobStatus.md).

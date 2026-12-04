@@ -1,55 +1,24 @@
 # V1HostIP
 
-V1HostIP
-
-V1HostIP
+HostIP represents a single IP address allocated to the host.
 
 ## Details
 
-HostIP represents a single IP address allocated to the host.
+Added in Kubernetes 1.28; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1HostIP$new()`](#method-V1HostIP-new)
-
-- [`V1HostIP$to_list()`](#method-V1HostIP-to_list)
-
-- [`V1HostIP$clone()`](#method-V1HostIP-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1HostIP$new(ip = NULL)
+    x <- V1HostIP$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `ip`:
 
-#### Usage
-
-    V1HostIP$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1HostIP$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

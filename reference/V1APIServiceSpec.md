@@ -1,65 +1,48 @@
 # V1APIServiceSpec
 
-V1APIServiceSpec
-
-V1APIServiceSpec
-
-## Details
-
 APIServiceSpec contains information for locating and communicating with
 a server. Only https is supported, though you are able to disable
 certificate verification.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1APIServiceSpec$new()`](#method-V1APIServiceSpec-new)
+    V1APIServiceSpec$new(ca_bundle = NULL, group = NULL,
+      group_priority_minimum = NULL, insecure_skip_tls_verify = NULL,
+      service = NULL, version = NULL, version_priority = NULL)
+    x <- V1APIServiceSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1APIServiceSpec$to_list()`](#method-V1APIServiceSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1APIServiceSpec$clone()`](#method-V1APIServiceSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `ca_bundle`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `group`:
 
-#### Usage
+  String.
 
-    V1APIServiceSpec$new(
-      ca_bundle = NULL,
-      group = NULL,
-      group_priority_minimum = NULL,
-      insecure_skip_tls_verify = NULL,
-      service = NULL,
-      version = NULL,
-      version_priority = NULL
-    )
+- `group_priority_minimum`:
 
-------------------------------------------------------------------------
+  Integer. Required.
 
-### Method `to_list()`
+- `insecure_skip_tls_verify`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `service`:
 
-    V1APIServiceSpec$to_list()
+  [ApiregistrationV1ServiceReference](https://ian-flores.github.io/rk8s/reference/ApiregistrationV1ServiceReference.md).
 
-------------------------------------------------------------------------
+- `version`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `version_priority`:
 
-#### Usage
-
-    V1APIServiceSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer. Required.

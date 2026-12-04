@@ -1,15 +1,11 @@
 # V1ValidatingAdmissionPolicyBinding
 
-V1ValidatingAdmissionPolicyBinding
-
-V1ValidatingAdmissionPolicyBinding
-
-## Details
-
 ValidatingAdmissionPolicyBinding binds the ValidatingAdmissionPolicy
 with paramerized resources. ValidatingAdmissionPolicyBinding and
 parameter CRDs together define how cluster administrators configure
 policies for clusters.
+
+## Details
 
 For a given admission request, each binding will cause its policy to be
 evaluated N times, where N is 1 for policies/bindings that don't use
@@ -21,53 +17,35 @@ independent CEL cost budget. Adding/removing policies, bindings, or
 params can not affect whether a given (policy, binding, param)
 combination is within its own CEL budget.
 
-## Methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-### Public methods
+## Constructor
 
-- [`V1ValidatingAdmissionPolicyBinding$new()`](#method-V1ValidatingAdmissionPolicyBinding-new)
 
-- [`V1ValidatingAdmissionPolicyBinding$to_list()`](#method-V1ValidatingAdmissionPolicyBinding-to_list)
+    V1ValidatingAdmissionPolicyBinding$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL)
+    x <- V1ValidatingAdmissionPolicyBinding$from_list(list(...))
+    x$to_list()
 
-- [`V1ValidatingAdmissionPolicyBinding$clone()`](#method-V1ValidatingAdmissionPolicyBinding-clone)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-------------------------------------------------------------------------
+## Fields
 
-### Method `new()`
+- `api_version`:
 
-Construct.
+  String.
 
-#### Usage
+- `kind`:
 
-    V1ValidatingAdmissionPolicyBinding$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL
-    )
+  String.
 
-------------------------------------------------------------------------
+- `metadata`:
 
-### Method `to_list()`
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-Convert to a plain named list (JSON keys).
+- `spec`:
 
-#### Usage
-
-    V1ValidatingAdmissionPolicyBinding$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ValidatingAdmissionPolicyBinding$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ValidatingAdmissionPolicyBindingSpec](https://ian-flores.github.io/rk8s/reference/V1ValidatingAdmissionPolicyBindingSpec.md).
+  Required.

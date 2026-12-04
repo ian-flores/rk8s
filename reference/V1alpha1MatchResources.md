@@ -1,64 +1,43 @@
 # V1alpha1MatchResources
 
-V1alpha1MatchResources
-
-V1alpha1MatchResources
-
-## Details
-
 MatchResources decides whether to run the admission control policy on an
 object based on whether it meets the match criteria. The exclude rules
 take precedence over include rules (if a resource matches both, it is
 excluded)
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1alpha1MatchResources$new()`](#method-V1alpha1MatchResources-new)
+    V1alpha1MatchResources$new(exclude_resource_rules = NULL,
+      match_policy = NULL, namespace_selector = NULL,
+      object_selector = NULL, resource_rules = NULL)
+    x <- V1alpha1MatchResources$from_list(list(...))
+    x$to_list()
 
-- [`V1alpha1MatchResources$to_list()`](#method-V1alpha1MatchResources-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1alpha1MatchResources$clone()`](#method-V1alpha1MatchResources-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `exclude_resource_rules`:
 
-### Method `new()`
+  List of
+  [V1alpha1NamedRuleWithOperations](https://ian-flores.github.io/rk8s/reference/V1alpha1NamedRuleWithOperations.md).
 
-Construct.
+- `match_policy`:
 
-#### Usage
+  String.
 
-    V1alpha1MatchResources$new(
-      exclude_resource_rules = NULL,
-      match_policy = NULL,
-      namespace_selector = NULL,
-      object_selector = NULL,
-      resource_rules = NULL
-    )
+- `namespace_selector`:
 
-------------------------------------------------------------------------
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-### Method `to_list()`
+- `object_selector`:
 
-Convert to a plain named list (JSON keys).
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-#### Usage
+- `resource_rules`:
 
-    V1alpha1MatchResources$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1alpha1MatchResources$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1alpha1NamedRuleWithOperations](https://ian-flores.github.io/rk8s/reference/V1alpha1NamedRuleWithOperations.md).

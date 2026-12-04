@@ -30,6 +30,13 @@ Lifecycle:
   informers (and other work) from a single loop. `poll()` handles events
   that have arrived, firing handlers, and returns.
 
+- Transient failures (the API server unreachable or restarting:
+  connection errors, HTTP 429 and 5xx) are retried with jittered backoff
+  capped at 30 seconds, by default forever (`max_retries`), as client-go
+  does. Each watch connection asks the server to end it after a random 5
+  to 10 minutes and has a client-side limit shortly after, so a
+  connection that went silently dead is replaced.
+
 - On 410 Gone (the watch fell too far behind), the informer re-lists and
   reconciles the cache against the fresh list: objects that disappeared
   fire `on_delete`, new ones `on_add`, and changed ones (different
@@ -113,7 +120,8 @@ Construct.
       query_params = list(),
       object_from_list = NULL,
       page_size = 500L,
-      on_error = c("stop", "warn")
+      on_error = c("stop", "warn"),
+      max_retries = Inf
     )
 
 #### Arguments
@@ -146,6 +154,12 @@ Construct.
 
   What to do when an event handler signals an error: `"stop"` (default)
   propagates it; `"warn"` turns it into a warning and carries on.
+
+- `max_retries`:
+
+  How many consecutive transient failures of the watch, or of a re-list
+  after 410 Gone, to retry before raising the error
+  (`rk8s_connection_error` or the HTTP error). Default `Inf`.
 
 ------------------------------------------------------------------------
 

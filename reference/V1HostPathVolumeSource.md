@@ -1,56 +1,25 @@
 # V1HostPathVolumeSource
 
-V1HostPathVolumeSource
-
-V1HostPathVolumeSource
-
-## Details
-
 Represents a host path mapped into a pod. Host path volumes do not
 support ownership management or SELinux relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1HostPathVolumeSource$new()`](#method-V1HostPathVolumeSource-new)
-
-- [`V1HostPathVolumeSource$to_list()`](#method-V1HostPathVolumeSource-to_list)
-
-- [`V1HostPathVolumeSource$clone()`](#method-V1HostPathVolumeSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1HostPathVolumeSource$new(path = NULL, type = NULL)
+    x <- V1HostPathVolumeSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `path`:
 
-#### Usage
+  String. Required.
 
-    V1HostPathVolumeSource$to_list()
+- `type`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1HostPathVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

@@ -1,55 +1,20 @@
 # V1ExecAction
 
-V1ExecAction
-
-V1ExecAction
-
-## Details
-
 ExecAction describes a "run in container" action.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ExecAction$new()`](#method-V1ExecAction-new)
-
-- [`V1ExecAction$to_list()`](#method-V1ExecAction-to_list)
-
-- [`V1ExecAction$clone()`](#method-V1ExecAction-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ExecAction$new(command = NULL)
+    x <- V1ExecAction$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `command`:
 
-#### Usage
-
-    V1ExecAction$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ExecAction$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

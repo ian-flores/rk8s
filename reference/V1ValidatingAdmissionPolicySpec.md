@@ -1,64 +1,56 @@
 # V1ValidatingAdmissionPolicySpec
 
-V1ValidatingAdmissionPolicySpec
-
-V1ValidatingAdmissionPolicySpec
-
-## Details
-
 ValidatingAdmissionPolicySpec is the specification of the desired
 behavior of the AdmissionPolicy.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1ValidatingAdmissionPolicySpec$new()`](#method-V1ValidatingAdmissionPolicySpec-new)
+## Constructor
 
-- [`V1ValidatingAdmissionPolicySpec$to_list()`](#method-V1ValidatingAdmissionPolicySpec-to_list)
 
-- [`V1ValidatingAdmissionPolicySpec$clone()`](#method-V1ValidatingAdmissionPolicySpec-clone)
+    V1ValidatingAdmissionPolicySpec$new(audit_annotations = NULL,
+      failure_policy = NULL, match_conditions = NULL,
+      match_constraints = NULL, param_kind = NULL, validations = NULL,
+      variables = NULL)
+    x <- V1ValidatingAdmissionPolicySpec$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `audit_annotations`:
 
-#### Usage
+  List of
+  [V1AuditAnnotation](https://ian-flores.github.io/rk8s/reference/V1AuditAnnotation.md).
 
-    V1ValidatingAdmissionPolicySpec$new(
-      audit_annotations = NULL,
-      failure_policy = NULL,
-      match_conditions = NULL,
-      match_constraints = NULL,
-      param_kind = NULL,
-      validations = NULL,
-      variables = NULL
-    )
+- `failure_policy`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `match_conditions`:
 
-Convert to a plain named list (JSON keys).
+  List of
+  [V1MatchCondition](https://ian-flores.github.io/rk8s/reference/V1MatchCondition.md).
 
-#### Usage
+- `match_constraints`:
 
-    V1ValidatingAdmissionPolicySpec$to_list()
+  [V1MatchResources](https://ian-flores.github.io/rk8s/reference/V1MatchResources.md).
 
-------------------------------------------------------------------------
+- `param_kind`:
 
-### Method `clone()`
+  [V1ParamKind](https://ian-flores.github.io/rk8s/reference/V1ParamKind.md).
 
-The objects of this class are cloneable with this method.
+- `validations`:
 
-#### Usage
+  List of
+  [V1Validation](https://ian-flores.github.io/rk8s/reference/V1Validation.md).
 
-    V1ValidatingAdmissionPolicySpec$clone(deep = FALSE)
+- `variables`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1Variable](https://ian-flores.github.io/rk8s/reference/V1Variable.md).

@@ -1,74 +1,28 @@
 # LogsApi
 
-LogsApi
+Typed client for the `Logs` operations of the Kubernetes API.
 
-LogsApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Logs\` surface. See generated
-methods for available operations.
+    api <- LogsApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### log_file_list_handler()
 
-- [`LogsApi$new()`](#method-LogsApi-new)
+LogFileListHandler
 
-- [`LogsApi$log_file_list_handler()`](#method-LogsApi-log_file_list_handler)
 
-- [`LogsApi$log_file_handler()`](#method-LogsApi-log_file_handler)
+    api$log_file_list_handler()
 
-- [`LogsApi$clone()`](#method-LogsApi-clone)
+### log_file_handler()
 
-------------------------------------------------------------------------
+LogFileHandler
 
-### Method `new()`
 
-#### Usage
-
-    LogsApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. logFileListHandler logFileHandler
-
-------------------------------------------------------------------------
-
-### Method `log_file_list_handler()`
-
-#### Usage
-
-    LogsApi$log_file_list_handler()
-
-------------------------------------------------------------------------
-
-### Method `log_file_handler()`
-
-#### Usage
-
-    LogsApi$log_file_handler(logpath)
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    LogsApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$log_file_handler(logpath)

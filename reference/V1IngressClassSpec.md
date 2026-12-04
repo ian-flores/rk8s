@@ -1,55 +1,24 @@
 # V1IngressClassSpec
 
-V1IngressClassSpec
-
-V1IngressClassSpec
-
-## Details
-
 IngressClassSpec provides information about the class of an Ingress.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1IngressClassSpec$new()`](#method-V1IngressClassSpec-new)
-
-- [`V1IngressClassSpec$to_list()`](#method-V1IngressClassSpec-to_list)
-
-- [`V1IngressClassSpec$clone()`](#method-V1IngressClassSpec-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1IngressClassSpec$new(controller = NULL, parameters = NULL)
+    x <- V1IngressClassSpec$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `controller`:
 
-#### Usage
+  String.
 
-    V1IngressClassSpec$to_list()
+- `parameters`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressClassSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1IngressClassParametersReference](https://ian-flores.github.io/rk8s/reference/V1IngressClassParametersReference.md).

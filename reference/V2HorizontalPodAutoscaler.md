@@ -1,64 +1,41 @@
 # V2HorizontalPodAutoscaler
 
-V2HorizontalPodAutoscaler
-
-V2HorizontalPodAutoscaler
-
-## Details
-
 HorizontalPodAutoscaler is the configuration for a horizontal pod
 autoscaler, which automatically manages the replica count of any
 resource implementing the scale subresource based on the metrics
 specified.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V2HorizontalPodAutoscaler$new()`](#method-V2HorizontalPodAutoscaler-new)
+    V2HorizontalPodAutoscaler$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V2HorizontalPodAutoscaler$from_list(list(...))
+    x$to_list()
 
-- [`V2HorizontalPodAutoscaler$to_list()`](#method-V2HorizontalPodAutoscaler-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V2HorizontalPodAutoscaler$clone()`](#method-V2HorizontalPodAutoscaler-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V2HorizontalPodAutoscaler$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V2HorizontalPodAutoscalerSpec](https://ian-flores.github.io/rk8s/reference/V2HorizontalPodAutoscalerSpec.md).
+  Required.
 
-#### Usage
+- `status`:
 
-    V2HorizontalPodAutoscaler$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2HorizontalPodAutoscaler$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V2HorizontalPodAutoscalerStatus](https://ian-flores.github.io/rk8s/reference/V2HorizontalPodAutoscalerStatus.md).

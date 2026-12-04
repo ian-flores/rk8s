@@ -1,80 +1,131 @@
 # V1Container
 
-V1Container
-
-V1Container
-
-## Details
-
 A single application container that you want to run within a pod.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Container$new()`](#method-V1Container-new)
+    V1Container$new(args = NULL, command = NULL, env = NULL,
+      env_from = NULL, image = NULL, image_pull_policy = NULL,
+      lifecycle = NULL, liveness_probe = NULL, name = NULL, ports = NULL,
+      readiness_probe = NULL, resize_policy = NULL, resources = NULL,
+      restart_policy = NULL, restart_policy_rules = NULL,
+      security_context = NULL, startup_probe = NULL, stdin = NULL,
+      stdin_once = NULL, termination_message_path = NULL,
+      termination_message_policy = NULL, tty = NULL, volume_devices = NULL,
+      volume_mounts = NULL, working_dir = NULL)
+    x <- V1Container$from_list(list(...))
+    x$to_list()
 
-- [`V1Container$to_list()`](#method-V1Container-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Container$clone()`](#method-V1Container-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `args`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `command`:
 
-#### Usage
+  List of strings.
 
-    V1Container$new(
-      args = NULL,
-      command = NULL,
-      env = NULL,
-      env_from = NULL,
-      image = NULL,
-      image_pull_policy = NULL,
-      lifecycle = NULL,
-      liveness_probe = NULL,
-      name = NULL,
-      ports = NULL,
-      readiness_probe = NULL,
-      resize_policy = NULL,
-      resources = NULL,
-      restart_policy = NULL,
-      security_context = NULL,
-      startup_probe = NULL,
-      stdin = NULL,
-      stdin_once = NULL,
-      termination_message_path = NULL,
-      termination_message_policy = NULL,
-      tty = NULL,
-      volume_devices = NULL,
-      volume_mounts = NULL,
-      working_dir = NULL
-    )
+- `env`:
 
-------------------------------------------------------------------------
+  List of
+  [V1EnvVar](https://ian-flores.github.io/rk8s/reference/V1EnvVar.md).
 
-### Method `to_list()`
+- `env_from`:
 
-Convert to a plain named list (JSON keys).
+  List of
+  [V1EnvFromSource](https://ian-flores.github.io/rk8s/reference/V1EnvFromSource.md).
 
-#### Usage
+- `image`:
 
-    V1Container$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `image_pull_policy`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `lifecycle`:
 
-#### Usage
+  [V1Lifecycle](https://ian-flores.github.io/rk8s/reference/V1Lifecycle.md).
 
-    V1Container$clone(deep = FALSE)
+- `liveness_probe`:
 
-#### Arguments
+  [V1Probe](https://ian-flores.github.io/rk8s/reference/V1Probe.md).
 
-- `deep`:
+- `name`:
 
-  Whether to make a deep clone.
+  String. Required.
+
+- `ports`:
+
+  List of
+  [V1ContainerPort](https://ian-flores.github.io/rk8s/reference/V1ContainerPort.md).
+
+- `readiness_probe`:
+
+  [V1Probe](https://ian-flores.github.io/rk8s/reference/V1Probe.md).
+
+- `resize_policy`:
+
+  List of
+  [V1ContainerResizePolicy](https://ian-flores.github.io/rk8s/reference/V1ContainerResizePolicy.md).
+
+- `resources`:
+
+  [V1ResourceRequirements](https://ian-flores.github.io/rk8s/reference/V1ResourceRequirements.md).
+
+- `restart_policy`:
+
+  String.
+
+- `restart_policy_rules`:
+
+  List of
+  [V1ContainerRestartRule](https://ian-flores.github.io/rk8s/reference/V1ContainerRestartRule.md).
+
+- `security_context`:
+
+  [V1SecurityContext](https://ian-flores.github.io/rk8s/reference/V1SecurityContext.md).
+
+- `startup_probe`:
+
+  [V1Probe](https://ian-flores.github.io/rk8s/reference/V1Probe.md).
+
+- `stdin`:
+
+  Logical.
+
+- `stdin_once`:
+
+  Logical.
+
+- `termination_message_path`:
+
+  String.
+
+- `termination_message_policy`:
+
+  String.
+
+- `tty`:
+
+  Logical.
+
+- `volume_devices`:
+
+  List of
+  [V1VolumeDevice](https://ian-flores.github.io/rk8s/reference/V1VolumeDevice.md).
+
+- `volume_mounts`:
+
+  List of
+  [V1VolumeMount](https://ian-flores.github.io/rk8s/reference/V1VolumeMount.md).
+
+- `working_dir`:
+
+  String.

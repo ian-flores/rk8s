@@ -1,55 +1,34 @@
 # V1PodList
 
-V1PodList
-
-V1PodList
-
-## Details
-
 PodList is a list of Pods.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PodList$new()`](#method-V1PodList-new)
+    V1PodList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1PodList$from_list(list(...))
+    x$to_list()
 
-- [`V1PodList$to_list()`](#method-V1PodList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PodList$clone()`](#method-V1PodList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of [V1Pod](https://ian-flores.github.io/rk8s/reference/V1Pod.md).
+  Required.
 
-    V1PodList$new(api_version = NULL, items = NULL, kind = NULL, metadata = NULL)
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1PodList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

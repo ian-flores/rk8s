@@ -1,63 +1,51 @@
 # V1NodeSpec
 
-V1NodeSpec
-
-V1NodeSpec
-
-## Details
-
 NodeSpec describes the attributes that a node is created with.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1NodeSpec$new()`](#method-V1NodeSpec-new)
+    V1NodeSpec$new(config_source = NULL, external_id = NULL,
+      pod_cidr = NULL, pod_cid_rs = NULL, pod_preemption_policy = NULL,
+      provider_id = NULL, taints = NULL, unschedulable = NULL)
+    x <- V1NodeSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1NodeSpec$to_list()`](#method-V1NodeSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1NodeSpec$clone()`](#method-V1NodeSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `config_source`:
 
-### Method `new()`
+  [V1NodeConfigSource](https://ian-flores.github.io/rk8s/reference/V1NodeConfigSource.md).
 
-Construct.
+- `external_id`:
 
-#### Usage
+  String.
 
-    V1NodeSpec$new(
-      config_source = NULL,
-      external_id = NULL,
-      pod_cidr = NULL,
-      pod_cid_rs = NULL,
-      provider_id = NULL,
-      taints = NULL,
-      unschedulable = NULL
-    )
+- `pod_cidr`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `pod_cid_rs`:
 
-Convert to a plain named list (JSON keys).
+  List of strings.
 
-#### Usage
+- `pod_preemption_policy`:
 
-    V1NodeSpec$to_list()
+  [V1NodePodPreemptionPolicy](https://ian-flores.github.io/rk8s/reference/V1NodePodPreemptionPolicy.md).
 
-------------------------------------------------------------------------
+- `provider_id`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `taints`:
 
-#### Usage
+  List of
+  [V1Taint](https://ian-flores.github.io/rk8s/reference/V1Taint.md).
 
-    V1NodeSpec$clone(deep = FALSE)
+- `unschedulable`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

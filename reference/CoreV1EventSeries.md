@@ -1,56 +1,25 @@
 # CoreV1EventSeries
 
-CoreV1EventSeries
-
-CoreV1EventSeries
-
-## Details
-
 EventSeries contain information on series of events, i.e. thing that
 was/is happening continuously for some time.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`CoreV1EventSeries$new()`](#method-CoreV1EventSeries-new)
-
-- [`CoreV1EventSeries$to_list()`](#method-CoreV1EventSeries-to_list)
-
-- [`CoreV1EventSeries$clone()`](#method-CoreV1EventSeries-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     CoreV1EventSeries$new(count = NULL, last_observed_time = NULL)
+    x <- CoreV1EventSeries$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `count`:
 
-#### Usage
+  Integer.
 
-    CoreV1EventSeries$to_list()
+- `last_observed_time`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    CoreV1EventSeries$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1MicroTime](https://ian-flores.github.io/rk8s/reference/V1MicroTime.md).

@@ -30,7 +30,8 @@ kube_informer(k, ref, namespace = NULL, label_selector = NULL, ...)
 
 - label_selector:
 
-  Optional label selector, e.g. `"app=web"`.
+  Optional label selector: a string (`"app=web"`), a named character
+  vector or a named list (`list(app = "web")`).
 
 - ...:
 

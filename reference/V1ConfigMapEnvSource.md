@@ -1,59 +1,31 @@
 # V1ConfigMapEnvSource
 
-V1ConfigMapEnvSource
-
-V1ConfigMapEnvSource
-
-## Details
-
 ConfigMapEnvSource selects a ConfigMap to populate the environment
 variables with.
 
+## Details
+
 The contents of the target ConfigMap's Data field will represent the
-key-value pairs as environment variables.
+key-value pairs as environment variables. Keys in the BinaryData field
+are not currently propagated to container env vars.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ConfigMapEnvSource$new()`](#method-V1ConfigMapEnvSource-new)
-
-- [`V1ConfigMapEnvSource$to_list()`](#method-V1ConfigMapEnvSource-to_list)
-
-- [`V1ConfigMapEnvSource$clone()`](#method-V1ConfigMapEnvSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ConfigMapEnvSource$new(name = NULL, optional = NULL)
+    x <- V1ConfigMapEnvSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String.
 
-    V1ConfigMapEnvSource$to_list()
+- `optional`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ConfigMapEnvSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

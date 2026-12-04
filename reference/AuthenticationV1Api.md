@@ -1,134 +1,38 @@
 # AuthenticationV1Api
 
-AuthenticationV1Api
+Typed client for the `AuthenticationV1` operations of the Kubernetes
+API.
 
-AuthenticationV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`AuthenticationV1\` surface. See
-generated methods for available operations.
+    api <- AuthenticationV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`AuthenticationV1Api$new()`](#method-AuthenticationV1Api-new)
+Get available resources
 
-- [`AuthenticationV1Api$get_api_resources()`](#method-AuthenticationV1Api-get_api_resources)
 
-- [`AuthenticationV1Api$create_self_subject_review()`](#method-AuthenticationV1Api-create_self_subject_review)
+    api$get_api_resources()
 
-- [`AuthenticationV1Api$create_token_review()`](#method-AuthenticationV1Api-create_token_review)
+### create_self_subject_review()
 
-- [`AuthenticationV1Api$clone()`](#method-AuthenticationV1Api-clone)
+Create a SelfSubjectReview. Added in Kubernetes 1.28.
 
-------------------------------------------------------------------------
 
-### Method `new()`
+    api$create_self_subject_review(body, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, pretty = NULL)
 
-#### Usage
+### create_token_review()
 
-    AuthenticationV1Api$new(api_client = ApiClient$new())
+Create a TokenReview
 
-#### Arguments
 
-- `api_client`:
-
-  An \[ApiClient\]. getAuthenticationV1APIResources get available
-  resources createAuthenticationV1SelfSubjectReview create a
-  SelfSubjectReview
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    AuthenticationV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `create_self_subject_review()`
-
-#### Usage
-
-    AuthenticationV1Api$create_self_subject_review(
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL createAuthenticationV1TokenReview create a TokenReview
-
-------------------------------------------------------------------------
-
-### Method `create_token_review()`
-
-#### Usage
-
-    AuthenticationV1Api$create_token_review(
-      body,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    AuthenticationV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$create_token_review(body, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, pretty = NULL)

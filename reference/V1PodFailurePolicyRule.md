@@ -1,61 +1,32 @@
 # V1PodFailurePolicyRule
 
-V1PodFailurePolicyRule
-
-V1PodFailurePolicyRule
-
-## Details
-
 PodFailurePolicyRule describes how a pod failure is handled when the
 requirements are met. One of onExitCodes and onPodConditions, but not
 both, can be used in each rule.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PodFailurePolicyRule$new()`](#method-V1PodFailurePolicyRule-new)
+    V1PodFailurePolicyRule$new(action = NULL, on_exit_codes = NULL,
+      on_pod_conditions = NULL)
+    x <- V1PodFailurePolicyRule$from_list(list(...))
+    x$to_list()
 
-- [`V1PodFailurePolicyRule$to_list()`](#method-V1PodFailurePolicyRule-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PodFailurePolicyRule$clone()`](#method-V1PodFailurePolicyRule-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `action`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `on_exit_codes`:
 
-#### Usage
+  [V1PodFailurePolicyOnExitCodesRequirement](https://ian-flores.github.io/rk8s/reference/V1PodFailurePolicyOnExitCodesRequirement.md).
 
-    V1PodFailurePolicyRule$new(
-      action = NULL,
-      on_exit_codes = NULL,
-      on_pod_conditions = NULL
-    )
+- `on_pod_conditions`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1PodFailurePolicyRule$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodFailurePolicyRule$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1PodFailurePolicyOnPodConditionsPattern](https://ian-flores.github.io/rk8s/reference/V1PodFailurePolicyOnPodConditionsPattern.md).

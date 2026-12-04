@@ -1,64 +1,50 @@
 # V1CertificateSigningRequestSpec
 
-V1CertificateSigningRequestSpec
-
-V1CertificateSigningRequestSpec
-
-## Details
-
 CertificateSigningRequestSpec contains the certificate request.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CertificateSigningRequestSpec$new()`](#method-V1CertificateSigningRequestSpec-new)
+    V1CertificateSigningRequestSpec$new(expiration_seconds = NULL,
+      extra = NULL, groups = NULL, request = NULL, signer_name = NULL,
+      uid = NULL, usages = NULL, username = NULL)
+    x <- V1CertificateSigningRequestSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1CertificateSigningRequestSpec$to_list()`](#method-V1CertificateSigningRequestSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CertificateSigningRequestSpec$clone()`](#method-V1CertificateSigningRequestSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `expiration_seconds`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `extra`:
 
-#### Usage
+  Named list of list of stringss.
 
-    V1CertificateSigningRequestSpec$new(
-      expiration_seconds = NULL,
-      extra = NULL,
-      groups = NULL,
-      request = NULL,
-      signer_name = NULL,
-      uid = NULL,
-      usages = NULL,
-      username = NULL
-    )
+- `groups`:
 
-------------------------------------------------------------------------
+  List of strings.
 
-### Method `to_list()`
+- `request`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `signer_name`:
 
-    V1CertificateSigningRequestSpec$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `uid`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `usages`:
 
-#### Usage
+  List of strings.
 
-    V1CertificateSigningRequestSpec$clone(deep = FALSE)
+- `username`:
 
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

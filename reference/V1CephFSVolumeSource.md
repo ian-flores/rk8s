@@ -1,64 +1,43 @@
 # V1CephFSVolumeSource
 
-V1CephFSVolumeSource
-
-V1CephFSVolumeSource
-
-## Details
-
 Represents a Ceph Filesystem mount that lasts the lifetime of a pod
 Cephfs volumes do not support ownership management or SELinux
 relabeling.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CephFSVolumeSource$new()`](#method-V1CephFSVolumeSource-new)
+    V1CephFSVolumeSource$new(monitors = NULL, path = NULL, read_only = NULL,
+      secret_file = NULL, secret_ref = NULL, user = NULL)
+    x <- V1CephFSVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1CephFSVolumeSource$to_list()`](#method-V1CephFSVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CephFSVolumeSource$clone()`](#method-V1CephFSVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `monitors`:
 
-### Method `new()`
+  List of strings. Required.
 
-Construct.
+- `path`:
 
-#### Usage
+  String.
 
-    V1CephFSVolumeSource$new(
-      monitors = NULL,
-      path = NULL,
-      read_only = NULL,
-      secret_file = NULL,
-      secret_ref = NULL,
-      user = NULL
-    )
+- `read_only`:
 
-------------------------------------------------------------------------
+  Logical.
 
-### Method `to_list()`
+- `secret_file`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `secret_ref`:
 
-    V1CephFSVolumeSource$to_list()
+  [V1LocalObjectReference](https://ian-flores.github.io/rk8s/reference/V1LocalObjectReference.md).
 
-------------------------------------------------------------------------
+- `user`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CephFSVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

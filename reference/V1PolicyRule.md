@@ -1,63 +1,39 @@
 # V1PolicyRule
 
-V1PolicyRule
-
-V1PolicyRule
-
-## Details
-
 PolicyRule holds information that describes a policy rule, but does not
 contain information about who the rule applies to or which namespace the
 rule applies to.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PolicyRule$new()`](#method-V1PolicyRule-new)
+    V1PolicyRule$new(api_groups = NULL, non_resource_ur_ls = NULL,
+      resource_names = NULL, resources = NULL, verbs = NULL)
+    x <- V1PolicyRule$from_list(list(...))
+    x$to_list()
 
-- [`V1PolicyRule$to_list()`](#method-V1PolicyRule-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PolicyRule$clone()`](#method-V1PolicyRule-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_groups`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `non_resource_ur_ls`:
 
-#### Usage
+  List of strings.
 
-    V1PolicyRule$new(
-      api_groups = NULL,
-      non_resource_ur_ls = NULL,
-      resource_names = NULL,
-      resources = NULL,
-      verbs = NULL
-    )
+- `resource_names`:
 
-------------------------------------------------------------------------
+  List of strings.
 
-### Method `to_list()`
+- `resources`:
 
-Convert to a plain named list (JSON keys).
+  List of strings.
 
-#### Usage
+- `verbs`:
 
-    V1PolicyRule$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PolicyRule$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings. Required.

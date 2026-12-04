@@ -1,57 +1,28 @@
 # V2ExternalMetricSource
 
-V2ExternalMetricSource
-
-V2ExternalMetricSource
-
-## Details
-
 ExternalMetricSource indicates how to scale on a metric not associated
 with any Kubernetes object (for example length of queue in cloud
 messaging service, or QPS from loadbalancer running outside of cluster).
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V2ExternalMetricSource$new()`](#method-V2ExternalMetricSource-new)
-
-- [`V2ExternalMetricSource$to_list()`](#method-V2ExternalMetricSource-to_list)
-
-- [`V2ExternalMetricSource$clone()`](#method-V2ExternalMetricSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V2ExternalMetricSource$new(metric = NULL, target = NULL)
+    x <- V2ExternalMetricSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `metric`:
 
-#### Usage
+  [V2MetricIdentifier](https://ian-flores.github.io/rk8s/reference/V2MetricIdentifier.md).
+  Required.
 
-    V2ExternalMetricSource$to_list()
+- `target`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2ExternalMetricSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V2MetricTarget](https://ian-flores.github.io/rk8s/reference/V2MetricTarget.md).
+  Required.

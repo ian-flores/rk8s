@@ -1,62 +1,41 @@
 # V1ServicePort
 
-V1ServicePort
-
-V1ServicePort
-
-## Details
-
 ServicePort contains information on service's port.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ServicePort$new()`](#method-V1ServicePort-new)
+    V1ServicePort$new(app_protocol = NULL, name = NULL, node_port = NULL,
+      port = NULL, protocol = NULL, target_port = NULL)
+    x <- V1ServicePort$from_list(list(...))
+    x$to_list()
 
-- [`V1ServicePort$to_list()`](#method-V1ServicePort-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ServicePort$clone()`](#method-V1ServicePort-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `app_protocol`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `name`:
 
-#### Usage
+  String.
 
-    V1ServicePort$new(
-      app_protocol = NULL,
-      name = NULL,
-      node_port = NULL,
-      port = NULL,
-      protocol = NULL,
-      target_port = NULL
-    )
+- `node_port`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `port`:
 
-Convert to a plain named list (JSON keys).
+  Integer. Required.
 
-#### Usage
+- `protocol`:
 
-    V1ServicePort$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `target_port`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ServicePort$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [IntOrString](https://ian-flores.github.io/rk8s/reference/IntOrString.md).

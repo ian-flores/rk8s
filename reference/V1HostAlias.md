@@ -1,56 +1,25 @@
 # V1HostAlias
 
-V1HostAlias
-
-V1HostAlias
-
-## Details
-
 HostAlias holds the mapping between IP and hostnames that will be
 injected as an entry in the pod's hosts file.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1HostAlias$new()`](#method-V1HostAlias-new)
-
-- [`V1HostAlias$to_list()`](#method-V1HostAlias-to_list)
-
-- [`V1HostAlias$clone()`](#method-V1HostAlias-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1HostAlias$new(hostnames = NULL, ip = NULL)
+    x <- V1HostAlias$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `hostnames`:
 
-#### Usage
+  List of strings.
 
-    V1HostAlias$to_list()
+- `ip`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1HostAlias$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

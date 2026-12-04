@@ -1,64 +1,21 @@
 # EventsApi
 
-EventsApi
+Typed client for the `Events` operations of the Kubernetes API.
 
-EventsApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Events\` surface. See generated
-methods for available operations.
+    api <- EventsApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`EventsApi$new()`](#method-EventsApi-new)
+Get information of a group
 
-- [`EventsApi$get_api_group()`](#method-EventsApi-get_api_group)
 
-- [`EventsApi$clone()`](#method-EventsApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    EventsApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getEventsAPIGroup get information of a group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    EventsApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    EventsApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

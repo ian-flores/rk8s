@@ -1,64 +1,21 @@
 # AuthenticationApi
 
-AuthenticationApi
+Typed client for the `Authentication` operations of the Kubernetes API.
 
-AuthenticationApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Authentication\` surface. See
-generated methods for available operations.
+    api <- AuthenticationApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`AuthenticationApi$new()`](#method-AuthenticationApi-new)
+Get information of a group
 
-- [`AuthenticationApi$get_api_group()`](#method-AuthenticationApi-get_api_group)
 
-- [`AuthenticationApi$clone()`](#method-AuthenticationApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    AuthenticationApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getAuthenticationAPIGroup get information of a group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    AuthenticationApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    AuthenticationApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

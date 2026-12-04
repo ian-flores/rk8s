@@ -1,65 +1,22 @@
 # InternalApiserverApi
 
-InternalApiserverApi
+Typed client for the `InternalApiserver` operations of the Kubernetes
+API.
 
-InternalApiserverApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`InternalApiserver\` surface. See
-generated methods for available operations.
+    api <- InternalApiserverApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`InternalApiserverApi$new()`](#method-InternalApiserverApi-new)
+Get information of a group
 
-- [`InternalApiserverApi$get_api_group()`](#method-InternalApiserverApi-get_api_group)
 
-- [`InternalApiserverApi$clone()`](#method-InternalApiserverApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    InternalApiserverApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getInternalApiserverAPIGroup get information of a
-  group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    InternalApiserverApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    InternalApiserverApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

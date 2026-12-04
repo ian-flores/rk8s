@@ -1,62 +1,39 @@
 # V1CSIVolumeSource
 
-V1CSIVolumeSource
-
-V1CSIVolumeSource
-
-## Details
-
 Represents a source location of a volume to mount, managed by an
 external CSI driver
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CSIVolumeSource$new()`](#method-V1CSIVolumeSource-new)
+    V1CSIVolumeSource$new(driver = NULL, fs_type = NULL,
+      node_publish_secret_ref = NULL, read_only = NULL,
+      volume_attributes = NULL)
+    x <- V1CSIVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1CSIVolumeSource$to_list()`](#method-V1CSIVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CSIVolumeSource$clone()`](#method-V1CSIVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `driver`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `fs_type`:
 
-#### Usage
+  String.
 
-    V1CSIVolumeSource$new(
-      driver = NULL,
-      fs_type = NULL,
-      node_publish_secret_ref = NULL,
-      read_only = NULL,
-      volume_attributes = NULL
-    )
+- `node_publish_secret_ref`:
 
-------------------------------------------------------------------------
+  [V1LocalObjectReference](https://ian-flores.github.io/rk8s/reference/V1LocalObjectReference.md).
 
-### Method `to_list()`
+- `read_only`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `volume_attributes`:
 
-    V1CSIVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CSIVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Named list of strings.

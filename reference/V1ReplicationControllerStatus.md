@@ -1,63 +1,44 @@
 # V1ReplicationControllerStatus
 
-V1ReplicationControllerStatus
-
-V1ReplicationControllerStatus
-
-## Details
-
 ReplicationControllerStatus represents the current status of a
 replication controller.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ReplicationControllerStatus$new()`](#method-V1ReplicationControllerStatus-new)
+    V1ReplicationControllerStatus$new(available_replicas = NULL,
+      conditions = NULL, fully_labeled_replicas = NULL,
+      observed_generation = NULL, ready_replicas = NULL, replicas = NULL)
+    x <- V1ReplicationControllerStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1ReplicationControllerStatus$to_list()`](#method-V1ReplicationControllerStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ReplicationControllerStatus$clone()`](#method-V1ReplicationControllerStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `available_replicas`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `conditions`:
 
-#### Usage
+  List of
+  [V1ReplicationControllerCondition](https://ian-flores.github.io/rk8s/reference/V1ReplicationControllerCondition.md).
 
-    V1ReplicationControllerStatus$new(
-      available_replicas = NULL,
-      conditions = NULL,
-      fully_labeled_replicas = NULL,
-      observed_generation = NULL,
-      ready_replicas = NULL,
-      replicas = NULL
-    )
+- `fully_labeled_replicas`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `observed_generation`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `ready_replicas`:
 
-    V1ReplicationControllerStatus$to_list()
+  Integer.
 
-------------------------------------------------------------------------
+- `replicas`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ReplicationControllerStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer. Required.

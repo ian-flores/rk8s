@@ -1,1220 +1,270 @@
 # FlowcontrolApiserverV1Api
 
-FlowcontrolApiserverV1Api
-
-FlowcontrolApiserverV1Api
+Typed client for the `FlowcontrolApiserverV1` operations of the
+Kubernetes API.
 
 ## Details
 
-Typed Kubernetes API client for the \`FlowcontrolApiserverV1\` surface.
-See generated methods for available operations.
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-## Public fields
+## Constructor
 
-- `api_client`:
 
-  The backing \[ApiClient\].
+    api <- FlowcontrolApiserverV1Api$new(api_client = ApiClient$new())
+
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`FlowcontrolApiserverV1Api$new()`](#method-FlowcontrolApiserverV1Api-new)
+Get available resources. Added in Kubernetes 1.29.
 
-- [`FlowcontrolApiserverV1Api$get_api_resources()`](#method-FlowcontrolApiserverV1Api-get_api_resources)
 
-- [`FlowcontrolApiserverV1Api$list_flow_schema()`](#method-FlowcontrolApiserverV1Api-list_flow_schema)
+    api$get_api_resources()
 
-- [`FlowcontrolApiserverV1Api$create_flow_schema()`](#method-FlowcontrolApiserverV1Api-create_flow_schema)
+### list_flow_schema()
 
-- [`FlowcontrolApiserverV1Api$delete_collection_flow_schema()`](#method-FlowcontrolApiserverV1Api-delete_collection_flow_schema)
+List or watch objects of kind FlowSchema. Added in Kubernetes 1.29.
 
-- [`FlowcontrolApiserverV1Api$read_flow_schema()`](#method-FlowcontrolApiserverV1Api-read_flow_schema)
 
-- [`FlowcontrolApiserverV1Api$replace_flow_schema()`](#method-FlowcontrolApiserverV1Api-replace_flow_schema)
+    api$list_flow_schema(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- [`FlowcontrolApiserverV1Api$patch_flow_schema()`](#method-FlowcontrolApiserverV1Api-patch_flow_schema)
+### create_flow_schema()
 
-- [`FlowcontrolApiserverV1Api$delete_flow_schema()`](#method-FlowcontrolApiserverV1Api-delete_flow_schema)
+Create a FlowSchema. Added in Kubernetes 1.29.
 
-- [`FlowcontrolApiserverV1Api$read_flow_schema_status()`](#method-FlowcontrolApiserverV1Api-read_flow_schema_status)
 
-- [`FlowcontrolApiserverV1Api$replace_flow_schema_status()`](#method-FlowcontrolApiserverV1Api-replace_flow_schema_status)
+    api$create_flow_schema(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`FlowcontrolApiserverV1Api$patch_flow_schema_status()`](#method-FlowcontrolApiserverV1Api-patch_flow_schema_status)
+### delete_collection_flow_schema()
 
-- [`FlowcontrolApiserverV1Api$list_priority_level_configuration()`](#method-FlowcontrolApiserverV1Api-list_priority_level_configuration)
+Delete collection of FlowSchema. Added in Kubernetes 1.29.
 
-- [`FlowcontrolApiserverV1Api$create_priority_level_configuration()`](#method-FlowcontrolApiserverV1Api-create_priority_level_configuration)
 
-- [`FlowcontrolApiserverV1Api$delete_collection_priority_level_configuration()`](#method-FlowcontrolApiserverV1Api-delete_collection_priority_level_configuration)
+    api$delete_collection_flow_schema(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-- [`FlowcontrolApiserverV1Api$read_priority_level_configuration()`](#method-FlowcontrolApiserverV1Api-read_priority_level_configuration)
+### read_flow_schema()
 
-- [`FlowcontrolApiserverV1Api$replace_priority_level_configuration()`](#method-FlowcontrolApiserverV1Api-replace_priority_level_configuration)
+Read the specified FlowSchema. Added in Kubernetes 1.29.
 
-- [`FlowcontrolApiserverV1Api$patch_priority_level_configuration()`](#method-FlowcontrolApiserverV1Api-patch_priority_level_configuration)
 
-- [`FlowcontrolApiserverV1Api$delete_priority_level_configuration()`](#method-FlowcontrolApiserverV1Api-delete_priority_level_configuration)
+    api$read_flow_schema(name, pretty = NULL)
 
-- [`FlowcontrolApiserverV1Api$read_priority_level_configuration_status()`](#method-FlowcontrolApiserverV1Api-read_priority_level_configuration_status)
+### replace_flow_schema()
 
-- [`FlowcontrolApiserverV1Api$replace_priority_level_configuration_status()`](#method-FlowcontrolApiserverV1Api-replace_priority_level_configuration_status)
+Replace the specified FlowSchema. Added in Kubernetes 1.29.
 
-- [`FlowcontrolApiserverV1Api$patch_priority_level_configuration_status()`](#method-FlowcontrolApiserverV1Api-patch_priority_level_configuration_status)
 
-- [`FlowcontrolApiserverV1Api$watch_flow_schema_list()`](#method-FlowcontrolApiserverV1Api-watch_flow_schema_list)
+    api$replace_flow_schema(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`FlowcontrolApiserverV1Api$watch_flow_schema()`](#method-FlowcontrolApiserverV1Api-watch_flow_schema)
+### patch_flow_schema()
 
-- [`FlowcontrolApiserverV1Api$watch_priority_level_configuration_list()`](#method-FlowcontrolApiserverV1Api-watch_priority_level_configuration_list)
+Partially update the specified FlowSchema. Added in Kubernetes 1.29.
 
-- [`FlowcontrolApiserverV1Api$watch_priority_level_configuration()`](#method-FlowcontrolApiserverV1Api-watch_priority_level_configuration)
 
-- [`FlowcontrolApiserverV1Api$clone()`](#method-FlowcontrolApiserverV1Api-clone)
+    api$patch_flow_schema(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-------------------------------------------------------------------------
+### delete_flow_schema()
 
-### Method `new()`
+Delete a FlowSchema. Added in Kubernetes 1.29.
 
-#### Usage
 
-    FlowcontrolApiserverV1Api$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getFlowcontrolApiserverV1APIResources get available
-  resources listFlowcontrolApiserverV1FlowSchema list or watch objects
-  of kind FlowSchema
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `list_flow_schema()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$list_flow_schema(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createFlowcontrolApiserverV1FlowSchema create a FlowSchema
-
-------------------------------------------------------------------------
-
-### Method `create_flow_schema()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$create_flow_schema(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteFlowcontrolApiserverV1CollectionFlowSchema delete
-  collection of FlowSchema
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_flow_schema()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$delete_collection_flow_schema(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_flow_schema(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### read_flow_schema_status()
 
-- `pretty`:
+Read status of the specified FlowSchema. Added in Kubernetes 1.29.
 
-  = NULL
 
-- `continue`:
+    api$read_flow_schema_status(name, pretty = NULL)
 
-  = NULL
+### replace_flow_schema_status()
 
-- `dry_run`:
+Replace status of the specified FlowSchema. Added in Kubernetes 1.29.
 
-  = NULL
 
-- `field_selector`:
+    api$replace_flow_schema_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_flow_schema_status()
 
-- `grace_period_seconds`:
+Partially update status of the specified FlowSchema. Added in Kubernetes
+1.29.
 
-  = NULL
 
-- `label_selector`:
+    api$patch_flow_schema_status(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### list_priority_level_configuration()
 
-- `limit`:
+List or watch objects of kind PriorityLevelConfiguration. Added in
+Kubernetes 1.29.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$list_priority_level_configuration(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_priority_level_configuration()
 
-- `propagation_policy`:
+Create a PriorityLevelConfiguration. Added in Kubernetes 1.29.
 
-  = NULL
 
-- `resource_version`:
+    api$create_priority_level_configuration(body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_priority_level_configuration()
 
-- `resource_version_match`:
+Delete collection of PriorityLevelConfiguration. Added in Kubernetes
+1.29.
 
-  = NULL
 
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readFlowcontrolApiserverV1FlowSchema read the specified
-  FlowSchema
-
-------------------------------------------------------------------------
-
-### Method `read_flow_schema()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$read_flow_schema(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceFlowcontrolApiserverV1FlowSchema replace the specified
-  FlowSchema
-
-------------------------------------------------------------------------
-
-### Method `replace_flow_schema()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$replace_flow_schema(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchFlowcontrolApiserverV1FlowSchema partially update the
-  specified FlowSchema
-
-------------------------------------------------------------------------
-
-### Method `patch_flow_schema()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$patch_flow_schema(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteFlowcontrolApiserverV1FlowSchema
-  delete a FlowSchema
-
-------------------------------------------------------------------------
-
-### Method `delete_flow_schema()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$delete_flow_schema(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_priority_level_configuration(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_priority_level_configuration()
 
-- `pretty`:
+Read the specified PriorityLevelConfiguration. Added in Kubernetes 1.29.
 
-  = NULL
 
-- `dry_run`:
+    api$read_priority_level_configuration(name, pretty = NULL)
 
-  = NULL
+### replace_priority_level_configuration()
 
-- `grace_period_seconds`:
+Replace the specified PriorityLevelConfiguration. Added in Kubernetes
+1.29.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_priority_level_configuration(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_priority_level_configuration()
 
-- `propagation_policy`:
+Partially update the specified PriorityLevelConfiguration. Added in
+Kubernetes 1.29.
 
-  = NULL
 
-- `body`:
+    api$patch_priority_level_configuration(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL readFlowcontrolApiserverV1FlowSchemaStatus read status of the
-  specified FlowSchema
+### delete_priority_level_configuration()
 
-------------------------------------------------------------------------
+Delete a PriorityLevelConfiguration. Added in Kubernetes 1.29.
 
-### Method `read_flow_schema_status()`
 
-#### Usage
+    api$delete_priority_level_configuration(name, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    FlowcontrolApiserverV1Api$read_flow_schema_status(name, pretty = NULL)
+### read_priority_level_configuration_status()
 
-#### Arguments
+Read status of the specified PriorityLevelConfiguration. Added in
+Kubernetes 1.29.
 
-- `pretty`:
 
-  = NULL replaceFlowcontrolApiserverV1FlowSchemaStatus replace status of
-  the specified FlowSchema
+    api$read_priority_level_configuration_status(name, pretty = NULL)
 
-------------------------------------------------------------------------
+### replace_priority_level_configuration_status()
 
-### Method `replace_flow_schema_status()`
+Replace status of the specified PriorityLevelConfiguration. Added in
+Kubernetes 1.29.
 
-#### Usage
 
-    FlowcontrolApiserverV1Api$replace_flow_schema_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$replace_priority_level_configuration_status(name, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-#### Arguments
+### patch_priority_level_configuration_status()
 
-- `pretty`:
+Partially update status of the specified PriorityLevelConfiguration.
+Added in Kubernetes 1.29.
 
-  = NULL
 
-- `dry_run`:
+    api$patch_priority_level_configuration_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### watch_flow_schema_list()
 
-- `field_manager`:
+Watch individual changes to a list of FlowSchema. deprecated: use the
+'watch' parameter with a list operation instead. Added in Kubernetes
+1.29.
 
-  = NULL
 
-- `field_validation`:
+    api$watch_flow_schema_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL patchFlowcontrolApiserverV1FlowSchemaStatus partially update
-  status of the specified FlowSchema
+### watch_flow_schema()
 
-------------------------------------------------------------------------
+Watch changes to an object of kind FlowSchema. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter. Added in Kubernetes 1.29.
 
-### Method `patch_flow_schema_status()`
 
-#### Usage
+    api$watch_flow_schema(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    FlowcontrolApiserverV1Api$patch_flow_schema_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+### watch_priority_level_configuration_list()
 
-#### Arguments
+Watch individual changes to a list of PriorityLevelConfiguration.
+deprecated: use the 'watch' parameter with a list operation instead.
+Added in Kubernetes 1.29.
 
-- `pretty`:
 
-  = NULL
+    api$watch_priority_level_configuration_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `dry_run`:
+### watch_priority_level_configuration()
 
-  = NULL
+Watch changes to an object of kind PriorityLevelConfiguration.
+deprecated: use the 'watch' parameter with a list operation instead,
+filtered to a single item with the 'fieldSelector' parameter. Added in
+Kubernetes 1.29.
 
-- `field_manager`:
 
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  listFlowcontrolApiserverV1PriorityLevelConfiguration list or watch
-  objects of kind PriorityLevelConfiguration
-
-------------------------------------------------------------------------
-
-### Method `list_priority_level_configuration()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$list_priority_level_configuration(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createFlowcontrolApiserverV1PriorityLevelConfiguration create a
-  PriorityLevelConfiguration
-
-------------------------------------------------------------------------
-
-### Method `create_priority_level_configuration()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$create_priority_level_configuration(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-  deleteFlowcontrolApiserverV1CollectionPriorityLevelConfiguration
-  delete collection of PriorityLevelConfiguration
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_priority_level_configuration()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$delete_collection_priority_level_configuration(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readFlowcontrolApiserverV1PriorityLevelConfiguration read the
-  specified PriorityLevelConfiguration
-
-------------------------------------------------------------------------
-
-### Method `read_priority_level_configuration()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$read_priority_level_configuration(
-      name,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceFlowcontrolApiserverV1PriorityLevelConfiguration replace
-  the specified PriorityLevelConfiguration
-
-------------------------------------------------------------------------
-
-### Method `replace_priority_level_configuration()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$replace_priority_level_configuration(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchFlowcontrolApiserverV1PriorityLevelConfiguration partially
-  update the specified PriorityLevelConfiguration
-
-------------------------------------------------------------------------
-
-### Method `patch_priority_level_configuration()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$patch_priority_level_configuration(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteFlowcontrolApiserverV1PriorityLevelConfiguration delete a
-  PriorityLevelConfiguration
-
-------------------------------------------------------------------------
-
-### Method `delete_priority_level_configuration()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$delete_priority_level_configuration(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readFlowcontrolApiserverV1PriorityLevelConfigurationStatus read
-  status of the specified PriorityLevelConfiguration
-
-------------------------------------------------------------------------
-
-### Method `read_priority_level_configuration_status()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$read_priority_level_configuration_status(
-      name,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceFlowcontrolApiserverV1PriorityLevelConfigurationStatus
-  replace status of the specified PriorityLevelConfiguration
-
-------------------------------------------------------------------------
-
-### Method `replace_priority_level_configuration_status()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$replace_priority_level_configuration_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchFlowcontrolApiserverV1PriorityLevelConfigurationStatus
-  partially update status of the specified PriorityLevelConfiguration
-
-------------------------------------------------------------------------
-
-### Method `patch_priority_level_configuration_status()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$patch_priority_level_configuration_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  watchFlowcontrolApiserverV1FlowSchemaList watch individual changes to
-  a list of FlowSchema. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_flow_schema_list()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$watch_flow_schema_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchFlowcontrolApiserverV1FlowSchema watch changes to an
-  object of kind FlowSchema. deprecated: use the 'watch' parameter with
-  a list operation instead, filtered to a single item with the
-  'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_flow_schema()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$watch_flow_schema(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchFlowcontrolApiserverV1PriorityLevelConfigurationList watch
-  individual changes to a list of PriorityLevelConfiguration.
-  deprecated: use the 'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_priority_level_configuration_list()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$watch_priority_level_configuration_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchFlowcontrolApiserverV1PriorityLevelConfiguration watch
-  changes to an object of kind PriorityLevelConfiguration. deprecated:
-  use the 'watch' parameter with a list operation instead, filtered to a
-  single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_priority_level_configuration()`
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$watch_priority_level_configuration(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    FlowcontrolApiserverV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_priority_level_configuration(name,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)

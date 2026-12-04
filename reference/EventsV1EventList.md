@@ -1,60 +1,35 @@
 # EventsV1EventList
 
-EventsV1EventList
-
-EventsV1EventList
-
-## Details
-
 EventList is a list of Event objects.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`EventsV1EventList$new()`](#method-EventsV1EventList-new)
+    EventsV1EventList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- EventsV1EventList$from_list(list(...))
+    x$to_list()
 
-- [`EventsV1EventList$to_list()`](#method-EventsV1EventList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`EventsV1EventList$clone()`](#method-EventsV1EventList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [EventsV1Event](https://ian-flores.github.io/rk8s/reference/EventsV1Event.md).
+  Required.
 
-    EventsV1EventList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    EventsV1EventList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    EventsV1EventList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

@@ -1,60 +1,35 @@
 # V1NetworkPolicySpec
 
-V1NetworkPolicySpec
-
-V1NetworkPolicySpec
-
-## Details
-
 NetworkPolicySpec provides the specification of a NetworkPolicy
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1NetworkPolicySpec$new()`](#method-V1NetworkPolicySpec-new)
+    V1NetworkPolicySpec$new(egress = NULL, ingress = NULL,
+      pod_selector = NULL, policy_types = NULL)
+    x <- V1NetworkPolicySpec$from_list(list(...))
+    x$to_list()
 
-- [`V1NetworkPolicySpec$to_list()`](#method-V1NetworkPolicySpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1NetworkPolicySpec$clone()`](#method-V1NetworkPolicySpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `egress`:
 
-### Method `new()`
+  List of
+  [V1NetworkPolicyEgressRule](https://ian-flores.github.io/rk8s/reference/V1NetworkPolicyEgressRule.md).
 
-Construct.
+- `ingress`:
 
-#### Usage
+  List of
+  [V1NetworkPolicyIngressRule](https://ian-flores.github.io/rk8s/reference/V1NetworkPolicyIngressRule.md).
 
-    V1NetworkPolicySpec$new(
-      egress = NULL,
-      ingress = NULL,
-      pod_selector = NULL,
-      policy_types = NULL
-    )
+- `pod_selector`:
 
-------------------------------------------------------------------------
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-### Method `to_list()`
+- `policy_types`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1NetworkPolicySpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NetworkPolicySpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

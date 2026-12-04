@@ -1,0 +1,25 @@
+# V1Counter
+
+Counter describes a quantity associated with a device.
+
+## Details
+
+Added in Kubernetes 1.34; clusters on older releases don't serve it.
+
+## Constructor
+
+
+    V1Counter$new(value = NULL)
+    x <- V1Counter$from_list(list(...))
+    x$to_list()
+
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
+
+## Fields
+
+- `value`:
+
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
+  Required.

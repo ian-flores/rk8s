@@ -1,639 +1,137 @@
 # InternalApiserverV1alpha1Api
 
-InternalApiserverV1alpha1Api
+Typed client for the `InternalApiserverV1alpha1` operations of the
+Kubernetes API.
 
-InternalApiserverV1alpha1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`InternalApiserverV1alpha1\`
-surface. See generated methods for available operations.
+    api <- InternalApiserverV1alpha1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`InternalApiserverV1alpha1Api$new()`](#method-InternalApiserverV1alpha1Api-new)
+Get available resources
 
-- [`InternalApiserverV1alpha1Api$get_api_resources()`](#method-InternalApiserverV1alpha1Api-get_api_resources)
 
-- [`InternalApiserverV1alpha1Api$list_storage_version()`](#method-InternalApiserverV1alpha1Api-list_storage_version)
+    api$get_api_resources()
 
-- [`InternalApiserverV1alpha1Api$create_storage_version()`](#method-InternalApiserverV1alpha1Api-create_storage_version)
+### list_storage_version()
 
-- [`InternalApiserverV1alpha1Api$delete_collection_storage_version()`](#method-InternalApiserverV1alpha1Api-delete_collection_storage_version)
+List or watch objects of kind StorageVersion
 
-- [`InternalApiserverV1alpha1Api$read_storage_version()`](#method-InternalApiserverV1alpha1Api-read_storage_version)
 
-- [`InternalApiserverV1alpha1Api$replace_storage_version()`](#method-InternalApiserverV1alpha1Api-replace_storage_version)
+    api$list_storage_version(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- [`InternalApiserverV1alpha1Api$patch_storage_version()`](#method-InternalApiserverV1alpha1Api-patch_storage_version)
+### create_storage_version()
 
-- [`InternalApiserverV1alpha1Api$delete_storage_version()`](#method-InternalApiserverV1alpha1Api-delete_storage_version)
+Create a StorageVersion
 
-- [`InternalApiserverV1alpha1Api$read_storage_version_status()`](#method-InternalApiserverV1alpha1Api-read_storage_version_status)
 
-- [`InternalApiserverV1alpha1Api$replace_storage_version_status()`](#method-InternalApiserverV1alpha1Api-replace_storage_version_status)
+    api$create_storage_version(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`InternalApiserverV1alpha1Api$patch_storage_version_status()`](#method-InternalApiserverV1alpha1Api-patch_storage_version_status)
+### delete_collection_storage_version()
 
-- [`InternalApiserverV1alpha1Api$watch_storage_version_list()`](#method-InternalApiserverV1alpha1Api-watch_storage_version_list)
+Delete collection of StorageVersion
 
-- [`InternalApiserverV1alpha1Api$watch_storage_version()`](#method-InternalApiserverV1alpha1Api-watch_storage_version)
 
-- [`InternalApiserverV1alpha1Api$clone()`](#method-InternalApiserverV1alpha1Api-clone)
+    api$delete_collection_storage_version(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-------------------------------------------------------------------------
+### read_storage_version()
 
-### Method `new()`
+Read the specified StorageVersion
 
-#### Usage
 
-    InternalApiserverV1alpha1Api$new(api_client = ApiClient$new())
+    api$read_storage_version(name, pretty = NULL)
 
-#### Arguments
+### replace_storage_version()
 
-- `api_client`:
+Replace the specified StorageVersion
 
-  An \[ApiClient\]. getInternalApiserverV1alpha1APIResources get
-  available resources listInternalApiserverV1alpha1StorageVersion list
-  or watch objects of kind StorageVersion
 
-------------------------------------------------------------------------
+    api$replace_storage_version(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-### Method `get_api_resources()`
+### patch_storage_version()
 
-#### Usage
+Partially update the specified StorageVersion
 
-    InternalApiserverV1alpha1Api$get_api_resources()
 
-------------------------------------------------------------------------
+    api$patch_storage_version(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-### Method `list_storage_version()`
+### delete_storage_version()
 
-#### Usage
+Delete a StorageVersion
 
-    InternalApiserverV1alpha1Api$list_storage_version(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
 
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createInternalApiserverV1alpha1StorageVersion create a
-  StorageVersion
-
-------------------------------------------------------------------------
-
-### Method `create_storage_version()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$create_storage_version(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteInternalApiserverV1alpha1CollectionStorageVersion delete
-  collection of StorageVersion
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_storage_version()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$delete_collection_storage_version(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_storage_version(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### read_storage_version_status()
 
-- `pretty`:
+Read status of the specified StorageVersion
 
-  = NULL
 
-- `continue`:
+    api$read_storage_version_status(name, pretty = NULL)
 
-  = NULL
+### replace_storage_version_status()
 
-- `dry_run`:
+Replace status of the specified StorageVersion
 
-  = NULL
 
-- `field_selector`:
+    api$replace_storage_version_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_storage_version_status()
 
-- `grace_period_seconds`:
+Partially update status of the specified StorageVersion
 
-  = NULL
 
-- `label_selector`:
+    api$patch_storage_version_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### watch_storage_version_list()
 
-- `limit`:
+Watch individual changes to a list of StorageVersion. deprecated: use
+the 'watch' parameter with a list operation instead
 
-  = NULL
 
-- `orphan_dependents`:
+    api$watch_storage_version_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_storage_version()
 
-- `propagation_policy`:
+Watch changes to an object of kind StorageVersion. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readInternalApiserverV1alpha1StorageVersion read the specified
-  StorageVersion
-
-------------------------------------------------------------------------
-
-### Method `read_storage_version()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$read_storage_version(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceInternalApiserverV1alpha1StorageVersion replace the
-  specified StorageVersion
-
-------------------------------------------------------------------------
-
-### Method `replace_storage_version()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$replace_storage_version(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchInternalApiserverV1alpha1StorageVersion partially update
-  the specified StorageVersion
-
-------------------------------------------------------------------------
-
-### Method `patch_storage_version()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$patch_storage_version(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteInternalApiserverV1alpha1StorageVersion delete a StorageVersion
-
-------------------------------------------------------------------------
-
-### Method `delete_storage_version()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$delete_storage_version(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readInternalApiserverV1alpha1StorageVersionStatus read status
-  of the specified StorageVersion
-
-------------------------------------------------------------------------
-
-### Method `read_storage_version_status()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$read_storage_version_status(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceInternalApiserverV1alpha1StorageVersionStatus replace
-  status of the specified StorageVersion
-
-------------------------------------------------------------------------
-
-### Method `replace_storage_version_status()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$replace_storage_version_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchInternalApiserverV1alpha1StorageVersionStatus partially
-  update status of the specified StorageVersion
-
-------------------------------------------------------------------------
-
-### Method `patch_storage_version_status()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$patch_storage_version_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  watchInternalApiserverV1alpha1StorageVersionList watch individual
-  changes to a list of StorageVersion. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_storage_version_list()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$watch_storage_version_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchInternalApiserverV1alpha1StorageVersion watch changes to
-  an object of kind StorageVersion. deprecated: use the 'watch'
-  parameter with a list operation instead, filtered to a single item
-  with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_storage_version()`
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$watch_storage_version(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    InternalApiserverV1alpha1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_storage_version(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)

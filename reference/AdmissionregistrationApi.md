@@ -1,65 +1,22 @@
 # AdmissionregistrationApi
 
-AdmissionregistrationApi
+Typed client for the `Admissionregistration` operations of the
+Kubernetes API.
 
-AdmissionregistrationApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Admissionregistration\` surface.
-See generated methods for available operations.
+    api <- AdmissionregistrationApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`AdmissionregistrationApi$new()`](#method-AdmissionregistrationApi-new)
+Get information of a group
 
-- [`AdmissionregistrationApi$get_api_group()`](#method-AdmissionregistrationApi-get_api_group)
 
-- [`AdmissionregistrationApi$clone()`](#method-AdmissionregistrationApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    AdmissionregistrationApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getAdmissionregistrationAPIGroup get information of
-  a group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    AdmissionregistrationApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    AdmissionregistrationApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

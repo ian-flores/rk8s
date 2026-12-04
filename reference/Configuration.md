@@ -127,6 +127,10 @@ Mirrors `kubernetes.client.Configuration` from the Python client and the
 
 - [`Configuration$refresh_credentials()`](#method-Configuration-refresh_credentials)
 
+- [`Configuration$format()`](#method-Configuration-format)
+
+- [`Configuration$print()`](#method-Configuration-print)
+
 - [`Configuration$clone()`](#method-Configuration-clone)
 
 ------------------------------------------------------------------------
@@ -222,6 +226,39 @@ again (called automatically on HTTP 401).
 #### Usage
 
     Configuration$refresh_credentials()
+
+------------------------------------------------------------------------
+
+### Method [`format()`](https://rdrr.io/r/base/format.html)
+
+One line per setting. Secrets (tokens, passwords, OIDC tokens and client
+secrets, exec plugin environment values) are never shown.
+
+#### Usage
+
+    Configuration$format(...)
+
+#### Arguments
+
+- `...`:
+
+  Ignored.
+
+------------------------------------------------------------------------
+
+### Method [`print()`](https://rdrr.io/r/base/print.html)
+
+Print the summary from `$format()`.
+
+#### Usage
+
+    Configuration$print(...)
+
+#### Arguments
+
+- `...`:
+
+  Ignored.
 
 ------------------------------------------------------------------------
 

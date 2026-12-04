@@ -1,61 +1,37 @@
 # V1GitRepoVolumeSource
 
-V1GitRepoVolumeSource
-
-V1GitRepoVolumeSource
-
-## Details
-
 Represents a volume that is populated with the contents of a git
 repository. Git repo volumes do not support ownership management. Git
 repo volumes support SELinux relabeling.
+
+## Details
 
 DEPRECATED: GitRepo is deprecated. To provision a container with a git
 repo, mount an EmptyDir into an InitContainer that clones the repo using
 git, then mount the EmptyDir into the Pod's container.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1GitRepoVolumeSource$new()`](#method-V1GitRepoVolumeSource-new)
+    V1GitRepoVolumeSource$new(directory = NULL, repository = NULL,
+      revision = NULL)
+    x <- V1GitRepoVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1GitRepoVolumeSource$to_list()`](#method-V1GitRepoVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1GitRepoVolumeSource$clone()`](#method-V1GitRepoVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `directory`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `repository`:
 
-#### Usage
+  String. Required.
 
-    V1GitRepoVolumeSource$new(directory = NULL, repository = NULL, revision = NULL)
+- `revision`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1GitRepoVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1GitRepoVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

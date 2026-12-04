@@ -1,61 +1,37 @@
 # V1NamespaceCondition
 
-V1NamespaceCondition
-
-V1NamespaceCondition
-
-## Details
-
 NamespaceCondition contains details about state of namespace.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1NamespaceCondition$new()`](#method-V1NamespaceCondition-new)
+    V1NamespaceCondition$new(last_transition_time = NULL, message = NULL,
+      reason = NULL, status = NULL, type = NULL)
+    x <- V1NamespaceCondition$from_list(list(...))
+    x$to_list()
 
-- [`V1NamespaceCondition$to_list()`](#method-V1NamespaceCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1NamespaceCondition$clone()`](#method-V1NamespaceCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V1NamespaceCondition$new(
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `reason`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `status`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `type`:
 
-    V1NamespaceCondition$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NamespaceCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

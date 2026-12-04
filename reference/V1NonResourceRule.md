@@ -1,56 +1,25 @@
 # V1NonResourceRule
 
-V1NonResourceRule
-
-V1NonResourceRule
-
-## Details
-
 NonResourceRule holds information that describes a rule for the
 non-resource
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1NonResourceRule$new()`](#method-V1NonResourceRule-new)
-
-- [`V1NonResourceRule$to_list()`](#method-V1NonResourceRule-to_list)
-
-- [`V1NonResourceRule$clone()`](#method-V1NonResourceRule-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NonResourceRule$new(non_resource_ur_ls = NULL, verbs = NULL)
+    x <- V1NonResourceRule$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `non_resource_ur_ls`:
 
-#### Usage
+  List of strings.
 
-    V1NonResourceRule$to_list()
+- `verbs`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NonResourceRule$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings. Required.

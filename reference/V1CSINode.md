@@ -1,11 +1,5 @@
 # V1CSINode
 
-V1CSINode
-
-V1CSINode
-
-## Details
-
 CSINode holds information about all CSI drivers installed on a node. CSI
 drivers do not need to create the CSINode object directly. As long as
 they use the node-driver-registrar sidecar container, the kubelet will
@@ -16,48 +10,37 @@ the node, or the Kubelet version is low enough that it doesn't create
 this object. CSINode has an OwnerReference that points to the
 corresponding node object.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CSINode$new()`](#method-V1CSINode-new)
+    V1CSINode$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1CSINode$from_list(list(...))
+    x$to_list()
 
-- [`V1CSINode$to_list()`](#method-V1CSINode-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CSINode$clone()`](#method-V1CSINode-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1CSINode$new(api_version = NULL, kind = NULL, metadata = NULL, spec = NULL)
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1CSINodeSpec](https://ian-flores.github.io/rk8s/reference/V1CSINodeSpec.md).
+  Required.
 
-#### Usage
+- `status`:
 
-    V1CSINode$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CSINode$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1CSINodeStatus](https://ian-flores.github.io/rk8s/reference/V1CSINodeStatus.md).

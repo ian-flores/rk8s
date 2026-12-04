@@ -1,55 +1,25 @@
 # V1NamespaceStatus
 
-V1NamespaceStatus
-
-V1NamespaceStatus
-
-## Details
-
 NamespaceStatus is information about the current status of a Namespace.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1NamespaceStatus$new()`](#method-V1NamespaceStatus-new)
-
-- [`V1NamespaceStatus$to_list()`](#method-V1NamespaceStatus-to_list)
-
-- [`V1NamespaceStatus$clone()`](#method-V1NamespaceStatus-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NamespaceStatus$new(conditions = NULL, phase = NULL)
+    x <- V1NamespaceStatus$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `conditions`:
 
-#### Usage
+  List of
+  [V1NamespaceCondition](https://ian-flores.github.io/rk8s/reference/V1NamespaceCondition.md).
 
-    V1NamespaceStatus$to_list()
+- `phase`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NamespaceStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

@@ -1,60 +1,35 @@
 # V1HorizontalPodAutoscalerSpec
 
-V1HorizontalPodAutoscalerSpec
-
-V1HorizontalPodAutoscalerSpec
-
-## Details
-
 specification of a horizontal pod autoscaler.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1HorizontalPodAutoscalerSpec$new()`](#method-V1HorizontalPodAutoscalerSpec-new)
+    V1HorizontalPodAutoscalerSpec$new(max_replicas = NULL,
+      min_replicas = NULL, scale_target_ref = NULL,
+      target_cpu_utilization_percentage = NULL)
+    x <- V1HorizontalPodAutoscalerSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1HorizontalPodAutoscalerSpec$to_list()`](#method-V1HorizontalPodAutoscalerSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1HorizontalPodAutoscalerSpec$clone()`](#method-V1HorizontalPodAutoscalerSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `max_replicas`:
 
-### Method `new()`
+  Integer. Required.
 
-Construct.
+- `min_replicas`:
 
-#### Usage
+  Integer.
 
-    V1HorizontalPodAutoscalerSpec$new(
-      max_replicas = NULL,
-      min_replicas = NULL,
-      scale_target_ref = NULL,
-      target_cpu_utilization_percentage = NULL
-    )
+- `scale_target_ref`:
 
-------------------------------------------------------------------------
+  [V1CrossVersionObjectReference](https://ian-flores.github.io/rk8s/reference/V1CrossVersionObjectReference.md).
+  Required.
 
-### Method `to_list()`
+- `target_cpu_utilization_percentage`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1HorizontalPodAutoscalerSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1HorizontalPodAutoscalerSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

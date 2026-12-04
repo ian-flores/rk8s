@@ -1,60 +1,34 @@
 # CoreV1EndpointPort
 
-CoreV1EndpointPort
+EndpointPort is a tuple that describes a single port. Deprecated: This
+API is deprecated in v1.33+.
 
-CoreV1EndpointPort
+## Constructor
 
-## Details
 
-EndpointPort is a tuple that describes a single port.
+    CoreV1EndpointPort$new(app_protocol = NULL, name = NULL, port = NULL,
+      protocol = NULL)
+    x <- CoreV1EndpointPort$from_list(list(...))
+    x$to_list()
 
-## Methods
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Public methods
+## Fields
 
-- [`CoreV1EndpointPort$new()`](#method-CoreV1EndpointPort-new)
+- `app_protocol`:
 
-- [`CoreV1EndpointPort$to_list()`](#method-CoreV1EndpointPort-to_list)
+  String.
 
-- [`CoreV1EndpointPort$clone()`](#method-CoreV1EndpointPort-clone)
+- `name`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `new()`
+- `port`:
 
-Construct.
+  Integer. Required.
 
-#### Usage
+- `protocol`:
 
-    CoreV1EndpointPort$new(
-      app_protocol = NULL,
-      name = NULL,
-      port = NULL,
-      protocol = NULL
-    )
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    CoreV1EndpointPort$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    CoreV1EndpointPort$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

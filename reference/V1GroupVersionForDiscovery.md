@@ -1,56 +1,25 @@
 # V1GroupVersionForDiscovery
 
-V1GroupVersionForDiscovery
-
-V1GroupVersionForDiscovery
-
-## Details
-
 GroupVersion contains the "group/version" and "version" string of a
 version. It is made a struct to keep extensibility.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1GroupVersionForDiscovery$new()`](#method-V1GroupVersionForDiscovery-new)
-
-- [`V1GroupVersionForDiscovery$to_list()`](#method-V1GroupVersionForDiscovery-to_list)
-
-- [`V1GroupVersionForDiscovery$clone()`](#method-V1GroupVersionForDiscovery-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1GroupVersionForDiscovery$new(group_version = NULL, version = NULL)
+    x <- V1GroupVersionForDiscovery$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `group_version`:
 
-#### Usage
+  String. Required.
 
-    V1GroupVersionForDiscovery$to_list()
+- `version`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1GroupVersionForDiscovery$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

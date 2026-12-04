@@ -1,63 +1,47 @@
 # V1NamedRuleWithOperations
 
-V1NamedRuleWithOperations
-
-V1NamedRuleWithOperations
-
-## Details
-
 NamedRuleWithOperations is a tuple of Operations and Resources with
 ResourceNames.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1NamedRuleWithOperations$new()`](#method-V1NamedRuleWithOperations-new)
+## Constructor
 
-- [`V1NamedRuleWithOperations$to_list()`](#method-V1NamedRuleWithOperations-to_list)
 
-- [`V1NamedRuleWithOperations$clone()`](#method-V1NamedRuleWithOperations-clone)
+    V1NamedRuleWithOperations$new(api_groups = NULL, api_versions = NULL,
+      operations = NULL, resource_names = NULL, resources = NULL,
+      scope = NULL)
+    x <- V1NamedRuleWithOperations$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `api_groups`:
 
-#### Usage
+  List of strings.
 
-    V1NamedRuleWithOperations$new(
-      api_groups = NULL,
-      api_versions = NULL,
-      operations = NULL,
-      resource_names = NULL,
-      resources = NULL,
-      scope = NULL
-    )
+- `api_versions`:
 
-------------------------------------------------------------------------
+  List of strings.
 
-### Method `to_list()`
+- `operations`:
 
-Convert to a plain named list (JSON keys).
+  List of strings.
 
-#### Usage
+- `resource_names`:
 
-    V1NamedRuleWithOperations$to_list()
+  List of strings.
 
-------------------------------------------------------------------------
+- `resources`:
 
-### Method `clone()`
+  List of strings.
 
-The objects of this class are cloneable with this method.
+- `scope`:
 
-#### Usage
-
-    V1NamedRuleWithOperations$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

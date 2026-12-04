@@ -1,62 +1,38 @@
 # V1FlexPersistentVolumeSource
 
-V1FlexPersistentVolumeSource
-
-V1FlexPersistentVolumeSource
-
-## Details
-
 FlexPersistentVolumeSource represents a generic persistent volume
 resource that is provisioned/attached using an exec based plugin.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1FlexPersistentVolumeSource$new()`](#method-V1FlexPersistentVolumeSource-new)
+    V1FlexPersistentVolumeSource$new(driver = NULL, fs_type = NULL,
+      options = NULL, read_only = NULL, secret_ref = NULL)
+    x <- V1FlexPersistentVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1FlexPersistentVolumeSource$to_list()`](#method-V1FlexPersistentVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1FlexPersistentVolumeSource$clone()`](#method-V1FlexPersistentVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `driver`:
 
-### Method `new()`
+  String. Required.
 
-Construct.
+- `fs_type`:
 
-#### Usage
+  String.
 
-    V1FlexPersistentVolumeSource$new(
-      driver = NULL,
-      fs_type = NULL,
-      options = NULL,
-      read_only = NULL,
-      secret_ref = NULL
-    )
+- `options`:
 
-------------------------------------------------------------------------
+  Named list of strings.
 
-### Method `to_list()`
+- `read_only`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `secret_ref`:
 
-    V1FlexPersistentVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1FlexPersistentVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1SecretReference](https://ian-flores.github.io/rk8s/reference/V1SecretReference.md).

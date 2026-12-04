@@ -1,61 +1,35 @@
 # V1ComponentStatus
 
-V1ComponentStatus
-
-V1ComponentStatus
-
-## Details
-
 ComponentStatus (and ComponentStatusList) holds the cluster validation
 info. Deprecated: This API is deprecated in v1.19+
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ComponentStatus$new()`](#method-V1ComponentStatus-new)
+    V1ComponentStatus$new(api_version = NULL, conditions = NULL,
+      kind = NULL, metadata = NULL)
+    x <- V1ComponentStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1ComponentStatus$to_list()`](#method-V1ComponentStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ComponentStatus$clone()`](#method-V1ComponentStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `conditions`:
 
-#### Usage
+  List of
+  [V1ComponentCondition](https://ian-flores.github.io/rk8s/reference/V1ComponentCondition.md).
 
-    V1ComponentStatus$new(
-      api_version = NULL,
-      conditions = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ComponentStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ComponentStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).

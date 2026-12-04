@@ -1,636 +1,137 @@
 # ApiregistrationV1Api
 
-ApiregistrationV1Api
+Typed client for the `ApiregistrationV1` operations of the Kubernetes
+API.
 
-ApiregistrationV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`ApiregistrationV1\` surface. See
-generated methods for available operations.
+    api <- ApiregistrationV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`ApiregistrationV1Api$new()`](#method-ApiregistrationV1Api-new)
+Get available resources
 
-- [`ApiregistrationV1Api$get_api_resources()`](#method-ApiregistrationV1Api-get_api_resources)
 
-- [`ApiregistrationV1Api$list_api_service()`](#method-ApiregistrationV1Api-list_api_service)
+    api$get_api_resources()
 
-- [`ApiregistrationV1Api$create_api_service()`](#method-ApiregistrationV1Api-create_api_service)
+### list_api_service()
 
-- [`ApiregistrationV1Api$delete_collection_api_service()`](#method-ApiregistrationV1Api-delete_collection_api_service)
+List or watch objects of kind APIService
 
-- [`ApiregistrationV1Api$read_api_service()`](#method-ApiregistrationV1Api-read_api_service)
 
-- [`ApiregistrationV1Api$replace_api_service()`](#method-ApiregistrationV1Api-replace_api_service)
+    api$list_api_service(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- [`ApiregistrationV1Api$patch_api_service()`](#method-ApiregistrationV1Api-patch_api_service)
+### create_api_service()
 
-- [`ApiregistrationV1Api$delete_api_service()`](#method-ApiregistrationV1Api-delete_api_service)
+Create an APIService
 
-- [`ApiregistrationV1Api$read_api_service_status()`](#method-ApiregistrationV1Api-read_api_service_status)
 
-- [`ApiregistrationV1Api$replace_api_service_status()`](#method-ApiregistrationV1Api-replace_api_service_status)
+    api$create_api_service(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`ApiregistrationV1Api$patch_api_service_status()`](#method-ApiregistrationV1Api-patch_api_service_status)
+### delete_collection_api_service()
 
-- [`ApiregistrationV1Api$watch_api_service_list()`](#method-ApiregistrationV1Api-watch_api_service_list)
+Delete collection of APIService
 
-- [`ApiregistrationV1Api$watch_api_service()`](#method-ApiregistrationV1Api-watch_api_service)
 
-- [`ApiregistrationV1Api$clone()`](#method-ApiregistrationV1Api-clone)
+    api$delete_collection_api_service(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-------------------------------------------------------------------------
+### read_api_service()
 
-### Method `new()`
+Read the specified APIService
 
-#### Usage
 
-    ApiregistrationV1Api$new(api_client = ApiClient$new())
+    api$read_api_service(name, pretty = NULL)
 
-#### Arguments
+### replace_api_service()
 
-- `api_client`:
+Replace the specified APIService
 
-  An \[ApiClient\]. getApiregistrationV1APIResources get available
-  resources listApiregistrationV1APIService list or watch objects of
-  kind APIService
 
-------------------------------------------------------------------------
+    api$replace_api_service(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-### Method `get_api_resources()`
+### patch_api_service()
 
-#### Usage
+Partially update the specified APIService
 
-    ApiregistrationV1Api$get_api_resources()
 
-------------------------------------------------------------------------
+    api$patch_api_service(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-### Method `list_api_service()`
+### delete_api_service()
 
-#### Usage
+Delete an APIService
 
-    ApiregistrationV1Api$list_api_service(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
 
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createApiregistrationV1APIService create an APIService
-
-------------------------------------------------------------------------
-
-### Method `create_api_service()`
-
-#### Usage
-
-    ApiregistrationV1Api$create_api_service(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteApiregistrationV1CollectionAPIService delete collection
-  of APIService
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_api_service()`
-
-#### Usage
-
-    ApiregistrationV1Api$delete_collection_api_service(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_api_service(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### read_api_service_status()
 
-- `pretty`:
+Read status of the specified APIService
 
-  = NULL
 
-- `continue`:
+    api$read_api_service_status(name, pretty = NULL)
 
-  = NULL
+### replace_api_service_status()
 
-- `dry_run`:
+Replace status of the specified APIService
 
-  = NULL
 
-- `field_selector`:
+    api$replace_api_service_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_api_service_status()
 
-- `grace_period_seconds`:
+Partially update status of the specified APIService
 
-  = NULL
 
-- `label_selector`:
+    api$patch_api_service_status(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### watch_api_service_list()
 
-- `limit`:
+Watch individual changes to a list of APIService. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `orphan_dependents`:
+    api$watch_api_service_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_api_service()
 
-- `propagation_policy`:
+Watch changes to an object of kind APIService. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readApiregistrationV1APIService read the specified APIService
-
-------------------------------------------------------------------------
-
-### Method `read_api_service()`
-
-#### Usage
-
-    ApiregistrationV1Api$read_api_service(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceApiregistrationV1APIService replace the specified
-  APIService
-
-------------------------------------------------------------------------
-
-### Method `replace_api_service()`
-
-#### Usage
-
-    ApiregistrationV1Api$replace_api_service(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchApiregistrationV1APIService partially update the specified
-  APIService
-
-------------------------------------------------------------------------
-
-### Method `patch_api_service()`
-
-#### Usage
-
-    ApiregistrationV1Api$patch_api_service(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteApiregistrationV1APIService
-  delete an APIService
-
-------------------------------------------------------------------------
-
-### Method `delete_api_service()`
-
-#### Usage
-
-    ApiregistrationV1Api$delete_api_service(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readApiregistrationV1APIServiceStatus read status of the
-  specified APIService
-
-------------------------------------------------------------------------
-
-### Method `read_api_service_status()`
-
-#### Usage
-
-    ApiregistrationV1Api$read_api_service_status(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceApiregistrationV1APIServiceStatus replace status of the
-  specified APIService
-
-------------------------------------------------------------------------
-
-### Method `replace_api_service_status()`
-
-#### Usage
-
-    ApiregistrationV1Api$replace_api_service_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchApiregistrationV1APIServiceStatus partially update status
-  of the specified APIService
-
-------------------------------------------------------------------------
-
-### Method `patch_api_service_status()`
-
-#### Usage
-
-    ApiregistrationV1Api$patch_api_service_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" watchApiregistrationV1APIServiceList
-  watch individual changes to a list of APIService. deprecated: use the
-  'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_api_service_list()`
-
-#### Usage
-
-    ApiregistrationV1Api$watch_api_service_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchApiregistrationV1APIService watch changes to an object of
-  kind APIService. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_api_service()`
-
-#### Usage
-
-    ApiregistrationV1Api$watch_api_service(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    ApiregistrationV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_api_service(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)

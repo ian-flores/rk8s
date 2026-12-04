@@ -1,60 +1,30 @@
 # ApiextensionsV1WebhookClientConfig
 
-ApiextensionsV1WebhookClientConfig
-
-ApiextensionsV1WebhookClientConfig
-
-## Details
-
 WebhookClientConfig contains the information to make a TLS connection
 with the webhook.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`ApiextensionsV1WebhookClientConfig$new()`](#method-ApiextensionsV1WebhookClientConfig-new)
+    ApiextensionsV1WebhookClientConfig$new(ca_bundle = NULL, service = NULL,
+      url = NULL)
+    x <- ApiextensionsV1WebhookClientConfig$from_list(list(...))
+    x$to_list()
 
-- [`ApiextensionsV1WebhookClientConfig$to_list()`](#method-ApiextensionsV1WebhookClientConfig-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`ApiextensionsV1WebhookClientConfig$clone()`](#method-ApiextensionsV1WebhookClientConfig-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `ca_bundle`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `service`:
 
-#### Usage
+  [ApiextensionsV1ServiceReference](https://ian-flores.github.io/rk8s/reference/ApiextensionsV1ServiceReference.md).
 
-    ApiextensionsV1WebhookClientConfig$new(
-      ca_bundle = NULL,
-      service = NULL,
-      url = NULL
-    )
+- `url`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    ApiextensionsV1WebhookClientConfig$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    ApiextensionsV1WebhookClientConfig$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

@@ -1,55 +1,24 @@
 # V1ContainerStateWaiting
 
-V1ContainerStateWaiting
-
-V1ContainerStateWaiting
-
-## Details
-
 ContainerStateWaiting is a waiting state of a container.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ContainerStateWaiting$new()`](#method-V1ContainerStateWaiting-new)
-
-- [`V1ContainerStateWaiting$to_list()`](#method-V1ContainerStateWaiting-to_list)
-
-- [`V1ContainerStateWaiting$clone()`](#method-V1ContainerStateWaiting-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ContainerStateWaiting$new(message = NULL, reason = NULL)
+    x <- V1ContainerStateWaiting$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `message`:
 
-#### Usage
+  String.
 
-    V1ContainerStateWaiting$to_list()
+- `reason`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ContainerStateWaiting$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

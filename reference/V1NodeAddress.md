@@ -1,55 +1,24 @@
 # V1NodeAddress
 
-V1NodeAddress
-
-V1NodeAddress
-
-## Details
-
 NodeAddress contains information for the node's address.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1NodeAddress$new()`](#method-V1NodeAddress-new)
-
-- [`V1NodeAddress$to_list()`](#method-V1NodeAddress-to_list)
-
-- [`V1NodeAddress$clone()`](#method-V1NodeAddress-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NodeAddress$new(address = NULL, type = NULL)
+    x <- V1NodeAddress$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `address`:
 
-#### Usage
+  String. Required.
 
-    V1NodeAddress$to_list()
+- `type`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NodeAddress$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

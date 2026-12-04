@@ -1,63 +1,42 @@
 # V1LimitedPriorityLevelConfiguration
 
-V1LimitedPriorityLevelConfiguration
-
-V1LimitedPriorityLevelConfiguration
-
-## Details
-
 LimitedPriorityLevelConfiguration specifies how to handle requests that
 are subject to limits. It addresses two issues: - How are requests for
 this priority level limited? - What should be done with requests that
 exceed the limit?
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`V1LimitedPriorityLevelConfiguration$new()`](#method-V1LimitedPriorityLevelConfiguration-new)
+## Constructor
 
-- [`V1LimitedPriorityLevelConfiguration$to_list()`](#method-V1LimitedPriorityLevelConfiguration-to_list)
 
-- [`V1LimitedPriorityLevelConfiguration$clone()`](#method-V1LimitedPriorityLevelConfiguration-clone)
+    V1LimitedPriorityLevelConfiguration$new(borrowing_limit_percent = NULL,
+      lendable_percent = NULL, limit_response = NULL,
+      nominal_concurrency_shares = NULL)
+    x <- V1LimitedPriorityLevelConfiguration$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `borrowing_limit_percent`:
 
-#### Usage
+  Integer.
 
-    V1LimitedPriorityLevelConfiguration$new(
-      borrowing_limit_percent = NULL,
-      lendable_percent = NULL,
-      limit_response = NULL,
-      nominal_concurrency_shares = NULL
-    )
+- `lendable_percent`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `limit_response`:
 
-Convert to a plain named list (JSON keys).
+  [V1LimitResponse](https://ian-flores.github.io/rk8s/reference/V1LimitResponse.md).
+  Required.
 
-#### Usage
+- `nominal_concurrency_shares`:
 
-    V1LimitedPriorityLevelConfiguration$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LimitedPriorityLevelConfiguration$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

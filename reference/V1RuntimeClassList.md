@@ -1,60 +1,35 @@
 # V1RuntimeClassList
 
-V1RuntimeClassList
-
-V1RuntimeClassList
-
-## Details
-
 RuntimeClassList is a list of RuntimeClass objects.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1RuntimeClassList$new()`](#method-V1RuntimeClassList-new)
+    V1RuntimeClassList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1RuntimeClassList$from_list(list(...))
+    x$to_list()
 
-- [`V1RuntimeClassList$to_list()`](#method-V1RuntimeClassList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1RuntimeClassList$clone()`](#method-V1RuntimeClassList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1RuntimeClass](https://ian-flores.github.io/rk8s/reference/V1RuntimeClass.md).
+  Required.
 
-    V1RuntimeClassList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1RuntimeClassList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1RuntimeClassList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

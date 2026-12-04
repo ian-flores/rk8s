@@ -1,55 +1,28 @@
 # V1ImageVolumeSource
 
-V1ImageVolumeSource
-
-V1ImageVolumeSource
+ImageVolumeSource represents a image volume resource.
 
 ## Details
 
-ImageVolumeSource represents a image volume resource.
+Added in Kubernetes 1.31; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ImageVolumeSource$new()`](#method-V1ImageVolumeSource-new)
-
-- [`V1ImageVolumeSource$to_list()`](#method-V1ImageVolumeSource-to_list)
-
-- [`V1ImageVolumeSource$clone()`](#method-V1ImageVolumeSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ImageVolumeSource$new(pull_policy = NULL, reference = NULL)
+    x <- V1ImageVolumeSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `pull_policy`:
 
-#### Usage
+  String.
 
-    V1ImageVolumeSource$to_list()
+- `reference`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ImageVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

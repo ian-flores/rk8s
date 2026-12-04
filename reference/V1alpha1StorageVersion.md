@@ -1,61 +1,38 @@
 # V1alpha1StorageVersion
 
-V1alpha1StorageVersion
-
-V1alpha1StorageVersion
-
-## Details
-
 Storage version of a specific resource.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1alpha1StorageVersion$new()`](#method-V1alpha1StorageVersion-new)
+    V1alpha1StorageVersion$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V1alpha1StorageVersion$from_list(list(...))
+    x$to_list()
 
-- [`V1alpha1StorageVersion$to_list()`](#method-V1alpha1StorageVersion-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1alpha1StorageVersion$clone()`](#method-V1alpha1StorageVersion-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1alpha1StorageVersion$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
+  Required.
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1alpha1StorageVersionSpec](https://ian-flores.github.io/rk8s/reference/V1alpha1StorageVersionSpec.md).
 
-#### Usage
+- `status`:
 
-    V1alpha1StorageVersion$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1alpha1StorageVersion$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1alpha1StorageVersionStatus](https://ian-flores.github.io/rk8s/reference/V1alpha1StorageVersionStatus.md).

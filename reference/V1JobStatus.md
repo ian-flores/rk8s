@@ -1,67 +1,65 @@
 # V1JobStatus
 
-V1JobStatus
-
-V1JobStatus
-
-## Details
-
 JobStatus represents the current state of a Job.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1JobStatus$new()`](#method-V1JobStatus-new)
+    V1JobStatus$new(active = NULL, completed_indexes = NULL,
+      completion_time = NULL, conditions = NULL, failed = NULL,
+      failed_indexes = NULL, ready = NULL, start_time = NULL,
+      succeeded = NULL, terminating = NULL,
+      uncounted_terminated_pods = NULL)
+    x <- V1JobStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1JobStatus$to_list()`](#method-V1JobStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1JobStatus$clone()`](#method-V1JobStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `active`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `completed_indexes`:
 
-#### Usage
+  String.
 
-    V1JobStatus$new(
-      active = NULL,
-      completed_indexes = NULL,
-      completion_time = NULL,
-      conditions = NULL,
-      failed = NULL,
-      failed_indexes = NULL,
-      ready = NULL,
-      start_time = NULL,
-      succeeded = NULL,
-      terminating = NULL,
-      uncounted_terminated_pods = NULL
-    )
+- `completion_time`:
 
-------------------------------------------------------------------------
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-### Method `to_list()`
+- `conditions`:
 
-Convert to a plain named list (JSON keys).
+  List of
+  [V1JobCondition](https://ian-flores.github.io/rk8s/reference/V1JobCondition.md).
 
-#### Usage
+- `failed`:
 
-    V1JobStatus$to_list()
+  Integer.
 
-------------------------------------------------------------------------
+- `failed_indexes`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `ready`:
 
-#### Usage
+  Integer.
 
-    V1JobStatus$clone(deep = FALSE)
+- `start_time`:
 
-#### Arguments
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-- `deep`:
+- `succeeded`:
 
-  Whether to make a deep clone.
+  Integer.
+
+- `terminating`:
+
+  Integer.
+
+- `uncounted_terminated_pods`:
+
+  [V1UncountedTerminatedPods](https://ian-flores.github.io/rk8s/reference/V1UncountedTerminatedPods.md).

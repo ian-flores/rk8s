@@ -1,64 +1,40 @@
 # V1Ingress
 
-V1Ingress
-
-V1Ingress
-
-## Details
-
 Ingress is a collection of rules that allow inbound connections to reach
 the endpoints defined by a backend. An Ingress can be configured to give
 services externally-reachable urls, load balance traffic, terminate SSL,
 offer name based virtual hosting etc.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Ingress$new()`](#method-V1Ingress-new)
+    V1Ingress$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1Ingress$from_list(list(...))
+    x$to_list()
 
-- [`V1Ingress$to_list()`](#method-V1Ingress-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Ingress$clone()`](#method-V1Ingress-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1Ingress$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1IngressSpec](https://ian-flores.github.io/rk8s/reference/V1IngressSpec.md).
 
-#### Usage
+- `status`:
 
-    V1Ingress$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Ingress$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1IngressStatus](https://ian-flores.github.io/rk8s/reference/V1IngressStatus.md).

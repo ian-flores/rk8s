@@ -1,11 +1,5 @@
 # V2ResourceMetricSource
 
-V2ResourceMetricSource
-
-V2ResourceMetricSource
-
-## Details
-
 ResourceMetricSource indicates how to scale on a resource metric known
 to Kubernetes, as specified in requests and limits, describing each pod
 in the current scale target (e.g. CPU or memory). The values will be
@@ -14,48 +8,24 @@ built in to Kubernetes, and have special scaling options on top of those
 available to normal per-pod metrics using the "pods" source. Only one
 "target" type should be set.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V2ResourceMetricSource$new()`](#method-V2ResourceMetricSource-new)
-
-- [`V2ResourceMetricSource$to_list()`](#method-V2ResourceMetricSource-to_list)
-
-- [`V2ResourceMetricSource$clone()`](#method-V2ResourceMetricSource-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V2ResourceMetricSource$new(name = NULL, target = NULL)
+    x <- V2ResourceMetricSource$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V2ResourceMetricSource$to_list()
+- `target`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2ResourceMetricSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V2MetricTarget](https://ian-flores.github.io/rk8s/reference/V2MetricTarget.md).
+  Required.

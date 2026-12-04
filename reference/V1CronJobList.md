@@ -1,60 +1,35 @@
 # V1CronJobList
 
-V1CronJobList
-
-V1CronJobList
-
-## Details
-
 CronJobList is a collection of cron jobs.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CronJobList$new()`](#method-V1CronJobList-new)
+    V1CronJobList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1CronJobList$from_list(list(...))
+    x$to_list()
 
-- [`V1CronJobList$to_list()`](#method-V1CronJobList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CronJobList$clone()`](#method-V1CronJobList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1CronJob](https://ian-flores.github.io/rk8s/reference/V1CronJob.md).
+  Required.
 
-    V1CronJobList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1CronJobList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CronJobList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

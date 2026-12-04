@@ -1,61 +1,38 @@
 # V1Validation
 
-V1Validation
-
-V1Validation
-
-## Details
-
 Validation specifies the CEL expression which is used to apply the
 validation.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1Validation$new()`](#method-V1Validation-new)
+## Constructor
 
-- [`V1Validation$to_list()`](#method-V1Validation-to_list)
 
-- [`V1Validation$clone()`](#method-V1Validation-clone)
+    V1Validation$new(expression = NULL, message = NULL,
+      message_expression = NULL, reason = NULL)
+    x <- V1Validation$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `expression`:
 
-#### Usage
+  String. Required.
 
-    V1Validation$new(
-      expression = NULL,
-      message = NULL,
-      message_expression = NULL,
-      reason = NULL
-    )
+- `message`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `message_expression`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `reason`:
 
-    V1Validation$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Validation$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

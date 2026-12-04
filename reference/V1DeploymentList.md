@@ -1,60 +1,35 @@
 # V1DeploymentList
 
-V1DeploymentList
-
-V1DeploymentList
-
-## Details
-
 DeploymentList is a list of Deployments.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1DeploymentList$new()`](#method-V1DeploymentList-new)
+    V1DeploymentList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1DeploymentList$from_list(list(...))
+    x$to_list()
 
-- [`V1DeploymentList$to_list()`](#method-V1DeploymentList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1DeploymentList$clone()`](#method-V1DeploymentList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1Deployment](https://ian-flores.github.io/rk8s/reference/V1Deployment.md).
+  Required.
 
-    V1DeploymentList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1DeploymentList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1DeploymentList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

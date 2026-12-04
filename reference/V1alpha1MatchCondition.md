@@ -1,55 +1,24 @@
 # V1alpha1MatchCondition
 
-V1alpha1MatchCondition
-
-V1alpha1MatchCondition
-
-## Details
-
 (no description)
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1alpha1MatchCondition$new()`](#method-V1alpha1MatchCondition-new)
-
-- [`V1alpha1MatchCondition$to_list()`](#method-V1alpha1MatchCondition-to_list)
-
-- [`V1alpha1MatchCondition$clone()`](#method-V1alpha1MatchCondition-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1alpha1MatchCondition$new(expression = NULL, name = NULL)
+    x <- V1alpha1MatchCondition$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `expression`:
 
-#### Usage
+  String. Required.
 
-    V1alpha1MatchCondition$to_list()
+- `name`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1alpha1MatchCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

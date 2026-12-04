@@ -1,63 +1,39 @@
 # V1Toleration
 
-V1Toleration
-
-V1Toleration
-
-## Details
-
 The pod this Toleration is attached to tolerates any taint that matches
 the triple \<key,value,effect\> using the matching operator
 \<operator\>.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Toleration$new()`](#method-V1Toleration-new)
+    V1Toleration$new(effect = NULL, key = NULL, operator = NULL,
+      toleration_seconds = NULL, value = NULL)
+    x <- V1Toleration$from_list(list(...))
+    x$to_list()
 
-- [`V1Toleration$to_list()`](#method-V1Toleration-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Toleration$clone()`](#method-V1Toleration-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `effect`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `key`:
 
-#### Usage
+  String.
 
-    V1Toleration$new(
-      effect = NULL,
-      key = NULL,
-      operator = NULL,
-      toleration_seconds = NULL,
-      value = NULL
-    )
+- `operator`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `toleration_seconds`:
 
-Convert to a plain named list (JSON keys).
+  Integer.
 
-#### Usage
+- `value`:
 
-    V1Toleration$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Toleration$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

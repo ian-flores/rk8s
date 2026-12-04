@@ -1,55 +1,28 @@
 # V1EnvVar
 
-V1EnvVar
-
-V1EnvVar
-
-## Details
-
 EnvVar represents an environment variable present in a Container.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1EnvVar$new()`](#method-V1EnvVar-new)
-
-- [`V1EnvVar$to_list()`](#method-V1EnvVar-to_list)
-
-- [`V1EnvVar$clone()`](#method-V1EnvVar-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1EnvVar$new(name = NULL, value = NULL, value_from = NULL)
+    x <- V1EnvVar$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V1EnvVar$to_list()
+- `value`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `clone()`
+- `value_from`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EnvVar$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1EnvVarSource](https://ian-flores.github.io/rk8s/reference/V1EnvVarSource.md).

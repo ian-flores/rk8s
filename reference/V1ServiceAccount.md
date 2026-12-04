@@ -1,64 +1,46 @@
 # V1ServiceAccount
 
-V1ServiceAccount
-
-V1ServiceAccount
-
-## Details
-
 ServiceAccount binds together: \* a name, understood by users, and
 perhaps by peripheral systems, for an identity \* a principal that can
 be authenticated and authorized \* a set of secrets
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ServiceAccount$new()`](#method-V1ServiceAccount-new)
+    V1ServiceAccount$new(api_version = NULL,
+      automount_service_account_token = NULL, image_pull_secrets = NULL,
+      kind = NULL, metadata = NULL, secrets = NULL)
+    x <- V1ServiceAccount$from_list(list(...))
+    x$to_list()
 
-- [`V1ServiceAccount$to_list()`](#method-V1ServiceAccount-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ServiceAccount$clone()`](#method-V1ServiceAccount-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `automount_service_account_token`:
 
-#### Usage
+  Logical.
 
-    V1ServiceAccount$new(
-      api_version = NULL,
-      automount_service_account_token = NULL,
-      image_pull_secrets = NULL,
-      kind = NULL,
-      metadata = NULL,
-      secrets = NULL
-    )
+- `image_pull_secrets`:
 
-------------------------------------------------------------------------
+  List of
+  [V1LocalObjectReference](https://ian-flores.github.io/rk8s/reference/V1LocalObjectReference.md).
 
-### Method `to_list()`
+- `kind`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `metadata`:
 
-    V1ServiceAccount$to_list()
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-------------------------------------------------------------------------
+- `secrets`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ServiceAccount$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1ObjectReference](https://ian-flores.github.io/rk8s/reference/V1ObjectReference.md).

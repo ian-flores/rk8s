@@ -1,66 +1,60 @@
 # V1ScaleIOPersistentVolumeSource
 
-V1ScaleIOPersistentVolumeSource
-
-V1ScaleIOPersistentVolumeSource
-
-## Details
-
 ScaleIOPersistentVolumeSource represents a persistent ScaleIO volume
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ScaleIOPersistentVolumeSource$new()`](#method-V1ScaleIOPersistentVolumeSource-new)
+    V1ScaleIOPersistentVolumeSource$new(fs_type = NULL, gateway = NULL,
+      protection_domain = NULL, read_only = NULL, secret_ref = NULL,
+      ssl_enabled = NULL, storage_mode = NULL, storage_pool = NULL,
+      system = NULL, volume_name = NULL)
+    x <- V1ScaleIOPersistentVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1ScaleIOPersistentVolumeSource$to_list()`](#method-V1ScaleIOPersistentVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ScaleIOPersistentVolumeSource$clone()`](#method-V1ScaleIOPersistentVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `fs_type`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `gateway`:
 
-#### Usage
+  String. Required.
 
-    V1ScaleIOPersistentVolumeSource$new(
-      fs_type = NULL,
-      gateway = NULL,
-      protection_domain = NULL,
-      read_only = NULL,
-      secret_ref = NULL,
-      ssl_enabled = NULL,
-      storage_mode = NULL,
-      storage_pool = NULL,
-      system = NULL,
-      volume_name = NULL
-    )
+- `protection_domain`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `read_only`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `secret_ref`:
 
-    V1ScaleIOPersistentVolumeSource$to_list()
+  [V1SecretReference](https://ian-flores.github.io/rk8s/reference/V1SecretReference.md).
+  Required.
 
-------------------------------------------------------------------------
+- `ssl_enabled`:
 
-### Method `clone()`
+  Logical.
 
-The objects of this class are cloneable with this method.
+- `storage_mode`:
 
-#### Usage
+  String.
 
-    V1ScaleIOPersistentVolumeSource$clone(deep = FALSE)
+- `storage_pool`:
 
-#### Arguments
+  String.
 
-- `deep`:
+- `system`:
 
-  Whether to make a deep clone.
+  String. Required.
+
+- `volume_name`:
+
+  String.

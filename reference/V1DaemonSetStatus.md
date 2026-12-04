@@ -1,66 +1,61 @@
 # V1DaemonSetStatus
 
-V1DaemonSetStatus
-
-V1DaemonSetStatus
-
-## Details
-
 DaemonSetStatus represents the current status of a daemon set.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1DaemonSetStatus$new()`](#method-V1DaemonSetStatus-new)
+    V1DaemonSetStatus$new(collision_count = NULL, conditions = NULL,
+      current_number_scheduled = NULL, desired_number_scheduled = NULL,
+      number_available = NULL, number_misscheduled = NULL,
+      number_ready = NULL, number_unavailable = NULL,
+      observed_generation = NULL, updated_number_scheduled = NULL)
+    x <- V1DaemonSetStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1DaemonSetStatus$to_list()`](#method-V1DaemonSetStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1DaemonSetStatus$clone()`](#method-V1DaemonSetStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `collision_count`:
 
-### Method `new()`
+  Integer.
 
-Construct.
+- `conditions`:
 
-#### Usage
+  List of
+  [V1DaemonSetCondition](https://ian-flores.github.io/rk8s/reference/V1DaemonSetCondition.md).
 
-    V1DaemonSetStatus$new(
-      collision_count = NULL,
-      conditions = NULL,
-      current_number_scheduled = NULL,
-      desired_number_scheduled = NULL,
-      number_available = NULL,
-      number_misscheduled = NULL,
-      number_ready = NULL,
-      number_unavailable = NULL,
-      observed_generation = NULL,
-      updated_number_scheduled = NULL
-    )
+- `current_number_scheduled`:
 
-------------------------------------------------------------------------
+  Integer. Required.
 
-### Method `to_list()`
+- `desired_number_scheduled`:
 
-Convert to a plain named list (JSON keys).
+  Integer. Required.
 
-#### Usage
+- `number_available`:
 
-    V1DaemonSetStatus$to_list()
+  Integer.
 
-------------------------------------------------------------------------
+- `number_misscheduled`:
 
-### Method `clone()`
+  Integer. Required.
 
-The objects of this class are cloneable with this method.
+- `number_ready`:
 
-#### Usage
+  Integer. Required.
 
-    V1DaemonSetStatus$clone(deep = FALSE)
+- `number_unavailable`:
 
-#### Arguments
+  Integer.
 
-- `deep`:
+- `observed_generation`:
 
-  Whether to make a deep clone.
+  Integer.
+
+- `updated_number_scheduled`:
+
+  Integer.

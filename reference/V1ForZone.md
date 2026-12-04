@@ -1,56 +1,21 @@
 # V1ForZone
 
-V1ForZone
-
-V1ForZone
-
-## Details
-
 ForZone provides information about which zones should consume this
 endpoint.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1ForZone$new()`](#method-V1ForZone-new)
-
-- [`V1ForZone$to_list()`](#method-V1ForZone-to_list)
-
-- [`V1ForZone$clone()`](#method-V1ForZone-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1ForZone$new(name = NULL)
+    x <- V1ForZone$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
-
-    V1ForZone$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ForZone$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

@@ -1,55 +1,20 @@
 # V1DaemonEndpoint
 
-V1DaemonEndpoint
-
-V1DaemonEndpoint
-
-## Details
-
 DaemonEndpoint contains information about a single Daemon endpoint.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1DaemonEndpoint$new()`](#method-V1DaemonEndpoint-new)
-
-- [`V1DaemonEndpoint$to_list()`](#method-V1DaemonEndpoint-to_list)
-
-- [`V1DaemonEndpoint$clone()`](#method-V1DaemonEndpoint-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1DaemonEndpoint$new(port = NULL)
+    x <- V1DaemonEndpoint$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `port`:
 
-#### Usage
-
-    V1DaemonEndpoint$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1DaemonEndpoint$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer. Required.

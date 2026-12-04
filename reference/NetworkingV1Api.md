@@ -1,1879 +1,583 @@
 # NetworkingV1Api
 
-NetworkingV1Api
+Typed client for the `NetworkingV1` operations of the Kubernetes API.
 
-NetworkingV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`NetworkingV1\` surface. See
-generated methods for available operations.
+    api <- NetworkingV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`NetworkingV1Api$new()`](#method-NetworkingV1Api-new)
+Get available resources
 
-- [`NetworkingV1Api$get_api_resources()`](#method-NetworkingV1Api-get_api_resources)
 
-- [`NetworkingV1Api$list_ingress_class()`](#method-NetworkingV1Api-list_ingress_class)
+    api$get_api_resources()
 
-- [`NetworkingV1Api$create_ingress_class()`](#method-NetworkingV1Api-create_ingress_class)
+### list_ingress_class()
 
-- [`NetworkingV1Api$delete_collection_ingress_class()`](#method-NetworkingV1Api-delete_collection_ingress_class)
+List or watch objects of kind IngressClass
 
-- [`NetworkingV1Api$read_ingress_class()`](#method-NetworkingV1Api-read_ingress_class)
 
-- [`NetworkingV1Api$replace_ingress_class()`](#method-NetworkingV1Api-replace_ingress_class)
+    api$list_ingress_class(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- [`NetworkingV1Api$patch_ingress_class()`](#method-NetworkingV1Api-patch_ingress_class)
+### create_ingress_class()
 
-- [`NetworkingV1Api$delete_ingress_class()`](#method-NetworkingV1Api-delete_ingress_class)
+Create an IngressClass
 
-- [`NetworkingV1Api$list_ingress_for_all_namespaces()`](#method-NetworkingV1Api-list_ingress_for_all_namespaces)
 
-- [`NetworkingV1Api$list_namespaced_ingress()`](#method-NetworkingV1Api-list_namespaced_ingress)
+    api$create_ingress_class(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`NetworkingV1Api$create_namespaced_ingress()`](#method-NetworkingV1Api-create_namespaced_ingress)
+### delete_collection_ingress_class()
 
-- [`NetworkingV1Api$delete_collection_namespaced_ingress()`](#method-NetworkingV1Api-delete_collection_namespaced_ingress)
+Delete collection of IngressClass
 
-- [`NetworkingV1Api$read_namespaced_ingress()`](#method-NetworkingV1Api-read_namespaced_ingress)
 
-- [`NetworkingV1Api$replace_namespaced_ingress()`](#method-NetworkingV1Api-replace_namespaced_ingress)
+    api$delete_collection_ingress_class(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-- [`NetworkingV1Api$patch_namespaced_ingress()`](#method-NetworkingV1Api-patch_namespaced_ingress)
+### read_ingress_class()
 
-- [`NetworkingV1Api$delete_namespaced_ingress()`](#method-NetworkingV1Api-delete_namespaced_ingress)
+Read the specified IngressClass
 
-- [`NetworkingV1Api$read_namespaced_ingress_status()`](#method-NetworkingV1Api-read_namespaced_ingress_status)
 
-- [`NetworkingV1Api$replace_namespaced_ingress_status()`](#method-NetworkingV1Api-replace_namespaced_ingress_status)
+    api$read_ingress_class(name, pretty = NULL)
 
-- [`NetworkingV1Api$patch_namespaced_ingress_status()`](#method-NetworkingV1Api-patch_namespaced_ingress_status)
+### replace_ingress_class()
 
-- [`NetworkingV1Api$list_namespaced_network_policy()`](#method-NetworkingV1Api-list_namespaced_network_policy)
+Replace the specified IngressClass
 
-- [`NetworkingV1Api$create_namespaced_network_policy()`](#method-NetworkingV1Api-create_namespaced_network_policy)
 
-- [`NetworkingV1Api$delete_collection_namespaced_network_policy()`](#method-NetworkingV1Api-delete_collection_namespaced_network_policy)
+    api$replace_ingress_class(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`NetworkingV1Api$read_namespaced_network_policy()`](#method-NetworkingV1Api-read_namespaced_network_policy)
+### patch_ingress_class()
 
-- [`NetworkingV1Api$replace_namespaced_network_policy()`](#method-NetworkingV1Api-replace_namespaced_network_policy)
+Partially update the specified IngressClass
 
-- [`NetworkingV1Api$patch_namespaced_network_policy()`](#method-NetworkingV1Api-patch_namespaced_network_policy)
 
-- [`NetworkingV1Api$delete_namespaced_network_policy()`](#method-NetworkingV1Api-delete_namespaced_network_policy)
+    api$patch_ingress_class(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-- [`NetworkingV1Api$list_network_policy_for_all_namespaces()`](#method-NetworkingV1Api-list_network_policy_for_all_namespaces)
+### delete_ingress_class()
 
-- [`NetworkingV1Api$watch_ingress_class_list()`](#method-NetworkingV1Api-watch_ingress_class_list)
+Delete an IngressClass
 
-- [`NetworkingV1Api$watch_ingress_class()`](#method-NetworkingV1Api-watch_ingress_class)
 
-- [`NetworkingV1Api$watch_ingress_list_for_all_namespaces()`](#method-NetworkingV1Api-watch_ingress_list_for_all_namespaces)
-
-- [`NetworkingV1Api$watch_namespaced_ingress_list()`](#method-NetworkingV1Api-watch_namespaced_ingress_list)
-
-- [`NetworkingV1Api$watch_namespaced_ingress()`](#method-NetworkingV1Api-watch_namespaced_ingress)
-
-- [`NetworkingV1Api$watch_namespaced_network_policy_list()`](#method-NetworkingV1Api-watch_namespaced_network_policy_list)
-
-- [`NetworkingV1Api$watch_namespaced_network_policy()`](#method-NetworkingV1Api-watch_namespaced_network_policy)
-
-- [`NetworkingV1Api$watch_network_policy_list_for_all_namespaces()`](#method-NetworkingV1Api-watch_network_policy_list_for_all_namespaces)
-
-- [`NetworkingV1Api$clone()`](#method-NetworkingV1Api-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    NetworkingV1Api$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getNetworkingV1APIResources get available resources
-  listNetworkingV1IngressClass list or watch objects of kind
-  IngressClass
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    NetworkingV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `list_ingress_class()`
-
-#### Usage
-
-    NetworkingV1Api$list_ingress_class(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createNetworkingV1IngressClass create an IngressClass
-
-------------------------------------------------------------------------
-
-### Method `create_ingress_class()`
-
-#### Usage
-
-    NetworkingV1Api$create_ingress_class(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteNetworkingV1CollectionIngressClass delete collection of
-  IngressClass
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_ingress_class()`
-
-#### Usage
-
-    NetworkingV1Api$delete_collection_ingress_class(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_ingress_class(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### list_ingress_for_all_namespaces()
 
-- `pretty`:
+List or watch objects of kind Ingress
 
-  = NULL
 
-- `continue`:
+    api$list_ingress_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### list_ip_address()
 
-- `dry_run`:
+List or watch objects of kind IPAddress. Added in Kubernetes 1.33.
 
-  = NULL
 
-- `field_selector`:
+    api$list_ip_address(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_ip_address()
 
-- `grace_period_seconds`:
+Create an IPAddress. Added in Kubernetes 1.33.
 
-  = NULL
 
-- `label_selector`:
+    api$create_ip_address(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_ip_address()
 
-- `limit`:
+Delete collection of IPAddress. Added in Kubernetes 1.33.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_collection_ip_address(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-  = NULL
+### read_ip_address()
 
-- `propagation_policy`:
+Read the specified IPAddress. Added in Kubernetes 1.33.
 
-  = NULL
 
-- `resource_version`:
+    api$read_ip_address(name, pretty = NULL)
 
-  = NULL
+### replace_ip_address()
 
-- `resource_version_match`:
+Replace the specified IPAddress. Added in Kubernetes 1.33.
 
-  = NULL
 
-- `send_initial_events`:
+    api$replace_ip_address(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_ip_address()
 
-- `timeout_seconds`:
+Partially update the specified IPAddress. Added in Kubernetes 1.33.
 
-  = NULL
 
-- `body`:
+    api$patch_ip_address(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL readNetworkingV1IngressClass read the specified IngressClass
+### delete_ip_address()
 
-------------------------------------------------------------------------
+Delete an IPAddress. Added in Kubernetes 1.33.
 
-### Method `read_ingress_class()`
 
-#### Usage
-
-    NetworkingV1Api$read_ingress_class(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceNetworkingV1IngressClass replace the specified
-  IngressClass
-
-------------------------------------------------------------------------
-
-### Method `replace_ingress_class()`
-
-#### Usage
-
-    NetworkingV1Api$replace_ingress_class(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchNetworkingV1IngressClass partially update the specified
-  IngressClass
-
-------------------------------------------------------------------------
-
-### Method `patch_ingress_class()`
-
-#### Usage
-
-    NetworkingV1Api$patch_ingress_class(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteNetworkingV1IngressClass delete
-  an IngressClass
-
-------------------------------------------------------------------------
-
-### Method `delete_ingress_class()`
-
-#### Usage
-
-    NetworkingV1Api$delete_ingress_class(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_ip_address(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### list_namespaced_ingress()
 
-- `pretty`:
+List or watch objects of kind Ingress
 
-  = NULL
 
-- `dry_run`:
+    api$list_namespaced_ingress(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_namespaced_ingress()
 
-- `grace_period_seconds`:
+Create an Ingress
 
-  = NULL
 
-- `orphan_dependents`:
+    api$create_namespaced_ingress(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_namespaced_ingress()
 
-- `propagation_policy`:
+Delete collection of Ingress
 
-  = NULL
 
-- `body`:
-
-  = NULL listNetworkingV1IngressForAllNamespaces list or watch objects
-  of kind Ingress
-
-------------------------------------------------------------------------
-
-### Method `list_ingress_for_all_namespaces()`
-
-#### Usage
-
-    NetworkingV1Api$list_ingress_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listNetworkingV1NamespacedIngress list or watch objects of kind
-  Ingress
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_ingress()`
-
-#### Usage
-
-    NetworkingV1Api$list_namespaced_ingress(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createNetworkingV1NamespacedIngress create an Ingress
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_ingress()`
-
-#### Usage
-
-    NetworkingV1Api$create_namespaced_ingress(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteNetworkingV1CollectionNamespacedIngress delete collection
-  of Ingress
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_ingress()`
-
-#### Usage
-
-    NetworkingV1Api$delete_collection_namespaced_ingress(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_ingress(namespace, pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_ingress()
 
-- `pretty`:
+Read the specified Ingress
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_ingress(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_ingress()
 
-- `dry_run`:
+Replace the specified Ingress
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_ingress(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_namespaced_ingress()
 
-- `grace_period_seconds`:
+Partially update the specified Ingress
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_ingress(name, namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_ingress()
 
-- `limit`:
+Delete an Ingress
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_ingress(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### read_namespaced_ingress_status()
 
-- `propagation_policy`:
+Read status of the specified Ingress
 
-  = NULL
 
-- `resource_version`:
+    api$read_namespaced_ingress_status(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_ingress_status()
 
-- `resource_version_match`:
+Replace status of the specified Ingress
 
-  = NULL
 
-- `send_initial_events`:
+    api$replace_namespaced_ingress_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_ingress_status()
 
-- `timeout_seconds`:
+Partially update status of the specified Ingress
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_ingress_status(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL readNetworkingV1NamespacedIngress read the specified Ingress
+### list_namespaced_network_policy()
 
-------------------------------------------------------------------------
+List or watch objects of kind NetworkPolicy
 
-### Method `read_namespaced_ingress()`
 
-#### Usage
+    api$list_namespaced_network_policy(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    NetworkingV1Api$read_namespaced_ingress(name, namespace, pretty = NULL)
+### create_namespaced_network_policy()
 
-#### Arguments
+Create a NetworkPolicy
 
-- `pretty`:
 
-  = NULL replaceNetworkingV1NamespacedIngress replace the specified
-  Ingress
+    api$create_namespaced_network_policy(namespace, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-------------------------------------------------------------------------
+### delete_collection_namespaced_network_policy()
 
-### Method `replace_namespaced_ingress()`
+Delete collection of NetworkPolicy
 
-#### Usage
 
-    NetworkingV1Api$replace_namespaced_ingress(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchNetworkingV1NamespacedIngress partially update the
-  specified Ingress
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_ingress()`
-
-#### Usage
-
-    NetworkingV1Api$patch_namespaced_ingress(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteNetworkingV1NamespacedIngress
-  delete an Ingress
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_ingress()`
-
-#### Usage
-
-    NetworkingV1Api$delete_namespaced_ingress(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_namespaced_network_policy(namespace,
+      pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_network_policy()
 
-- `pretty`:
+Read the specified NetworkPolicy
 
-  = NULL
 
-- `dry_run`:
+    api$read_namespaced_network_policy(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_network_policy()
 
-- `grace_period_seconds`:
+Replace the specified NetworkPolicy
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_namespaced_network_policy(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_network_policy()
 
-- `propagation_policy`:
+Partially update the specified NetworkPolicy
 
-  = NULL
 
-- `body`:
+    api$patch_namespaced_network_policy(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL readNetworkingV1NamespacedIngressStatus read status of the
-  specified Ingress
+### delete_namespaced_network_policy()
 
-------------------------------------------------------------------------
+Delete a NetworkPolicy
 
-### Method `read_namespaced_ingress_status()`
 
-#### Usage
+    api$delete_namespaced_network_policy(name, namespace, pretty = NULL,
+      dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-    NetworkingV1Api$read_namespaced_ingress_status(name, namespace, pretty = NULL)
+### list_network_policy_for_all_namespaces()
 
-#### Arguments
+List or watch objects of kind NetworkPolicy
 
-- `pretty`:
 
-  = NULL replaceNetworkingV1NamespacedIngressStatus replace status of
-  the specified Ingress
+    api$list_network_policy_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### list_service_cidr()
 
-### Method `replace_namespaced_ingress_status()`
+List or watch objects of kind ServiceCIDR. Added in Kubernetes 1.33.
 
-#### Usage
 
-    NetworkingV1Api$replace_namespaced_ingress_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$list_service_cidr(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-#### Arguments
+### create_service_cidr()
 
-- `pretty`:
+Create a ServiceCIDR. Added in Kubernetes 1.33.
 
-  = NULL
 
-- `dry_run`:
+    api$create_service_cidr(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_service_cidr()
 
-- `field_manager`:
+Delete collection of ServiceCIDR. Added in Kubernetes 1.33.
 
-  = NULL
 
-- `field_validation`:
+    api$delete_collection_service_cidr(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-  = NULL patchNetworkingV1NamespacedIngressStatus partially update
-  status of the specified Ingress
+### read_service_cidr()
 
-------------------------------------------------------------------------
+Read the specified ServiceCIDR. Added in Kubernetes 1.33.
 
-### Method `patch_namespaced_ingress_status()`
 
-#### Usage
+    api$read_service_cidr(name, pretty = NULL)
 
-    NetworkingV1Api$patch_namespaced_ingress_status(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+### replace_service_cidr()
 
-#### Arguments
+Replace the specified ServiceCIDR. Added in Kubernetes 1.33.
 
-- `pretty`:
 
-  = NULL
+    api$replace_service_cidr(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- `dry_run`:
+### patch_service_cidr()
 
-  = NULL
+Partially update the specified ServiceCIDR. Added in Kubernetes 1.33.
 
-- `field_manager`:
 
-  = NULL
+    api$patch_service_cidr(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-- `field_validation`:
+### delete_service_cidr()
 
-  = NULL
+Delete a ServiceCIDR. Added in Kubernetes 1.33.
 
-- `force`:
 
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  listNetworkingV1NamespacedNetworkPolicy list or watch objects of kind
-  NetworkPolicy
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_network_policy()`
-
-#### Usage
-
-    NetworkingV1Api$list_namespaced_network_policy(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createNetworkingV1NamespacedNetworkPolicy create a
-  NetworkPolicy
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_network_policy()`
-
-#### Usage
-
-    NetworkingV1Api$create_namespaced_network_policy(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteNetworkingV1CollectionNamespacedNetworkPolicy delete
-  collection of NetworkPolicy
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_network_policy()`
-
-#### Usage
-
-    NetworkingV1Api$delete_collection_namespaced_network_policy(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_service_cidr(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### read_service_cidr_status()
 
-- `pretty`:
+Read status of the specified ServiceCIDR. Added in Kubernetes 1.33.
 
-  = NULL
 
-- `continue`:
+    api$read_service_cidr_status(name, pretty = NULL)
 
-  = NULL
+### replace_service_cidr_status()
 
-- `dry_run`:
+Replace status of the specified ServiceCIDR. Added in Kubernetes 1.33.
 
-  = NULL
 
-- `field_selector`:
+    api$replace_service_cidr_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_service_cidr_status()
 
-- `grace_period_seconds`:
+Partially update status of the specified ServiceCIDR. Added in
+Kubernetes 1.33.
 
-  = NULL
 
-- `label_selector`:
+    api$patch_service_cidr_status(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### watch_ingress_class_list()
 
-- `limit`:
+Watch individual changes to a list of IngressClass. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `orphan_dependents`:
+    api$watch_ingress_class_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_ingress_class()
 
-- `propagation_policy`:
+Watch changes to an object of kind IngressClass. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `resource_version`:
+    api$watch_ingress_class(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_ingress_list_for_all_namespaces()
 
-- `resource_version_match`:
+Watch individual changes to a list of Ingress. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `send_initial_events`:
+    api$watch_ingress_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_ip_address_list()
 
-- `timeout_seconds`:
+Watch individual changes to a list of IPAddress. deprecated: use the
+'watch' parameter with a list operation instead. Added in Kubernetes
+1.33.
 
-  = NULL
 
-- `body`:
+    api$watch_ip_address_list(allow_watch_bookmarks = NULL, continue = NULL,
+      field_selector = NULL, label_selector = NULL, limit = NULL,
+      pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL readNetworkingV1NamespacedNetworkPolicy read the specified
-  NetworkPolicy
+### watch_ip_address()
 
-------------------------------------------------------------------------
+Watch changes to an object of kind IPAddress. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter. Added in Kubernetes 1.33.
 
-### Method `read_namespaced_network_policy()`
 
-#### Usage
+    api$watch_ip_address(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    NetworkingV1Api$read_namespaced_network_policy(name, namespace, pretty = NULL)
+### watch_namespaced_ingress_list()
 
-#### Arguments
+Watch individual changes to a list of Ingress. deprecated: use the
+'watch' parameter with a list operation instead
 
-- `pretty`:
 
-  = NULL replaceNetworkingV1NamespacedNetworkPolicy replace the
-  specified NetworkPolicy
+    api$watch_namespaced_ingress_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### watch_namespaced_ingress()
 
-### Method `replace_namespaced_network_policy()`
+Watch changes to an object of kind Ingress. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-#### Usage
 
-    NetworkingV1Api$replace_namespaced_network_policy(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$watch_namespaced_ingress(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-#### Arguments
+### watch_namespaced_network_policy_list()
 
-- `pretty`:
+Watch individual changes to a list of NetworkPolicy. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `dry_run`:
+    api$watch_namespaced_network_policy_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_network_policy()
 
-- `field_manager`:
+Watch changes to an object of kind NetworkPolicy. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `field_validation`:
+    api$watch_namespaced_network_policy(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL patchNetworkingV1NamespacedNetworkPolicy partially update the
-  specified NetworkPolicy
+### watch_network_policy_list_for_all_namespaces()
 
-------------------------------------------------------------------------
+Watch individual changes to a list of NetworkPolicy. deprecated: use the
+'watch' parameter with a list operation instead
 
-### Method `patch_namespaced_network_policy()`
 
-#### Usage
+    api$watch_network_policy_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    NetworkingV1Api$patch_namespaced_network_policy(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
+### watch_service_cidr_list()
 
-#### Arguments
+Watch individual changes to a list of ServiceCIDR. deprecated: use the
+'watch' parameter with a list operation instead. Added in Kubernetes
+1.33.
 
-- `pretty`:
 
-  = NULL
+    api$watch_service_cidr_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `dry_run`:
+### watch_service_cidr()
 
-  = NULL
+Watch changes to an object of kind ServiceCIDR. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter. Added in Kubernetes 1.33.
 
-- `field_manager`:
 
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteNetworkingV1NamespacedNetworkPolicy delete a NetworkPolicy
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_network_policy()`
-
-#### Usage
-
-    NetworkingV1Api$delete_namespaced_network_policy(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL listNetworkingV1NetworkPolicyForAllNamespaces list or watch
-  objects of kind NetworkPolicy
-
-------------------------------------------------------------------------
-
-### Method `list_network_policy_for_all_namespaces()`
-
-#### Usage
-
-    NetworkingV1Api$list_network_policy_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchNetworkingV1IngressClassList watch individual changes to a
-  list of IngressClass. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_ingress_class_list()`
-
-#### Usage
-
-    NetworkingV1Api$watch_ingress_class_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchNetworkingV1IngressClass watch changes to an object of
-  kind IngressClass. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_ingress_class()`
-
-#### Usage
-
-    NetworkingV1Api$watch_ingress_class(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchNetworkingV1IngressListForAllNamespaces watch individual
-  changes to a list of Ingress. deprecated: use the 'watch' parameter
-  with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_ingress_list_for_all_namespaces()`
-
-#### Usage
-
-    NetworkingV1Api$watch_ingress_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchNetworkingV1NamespacedIngressList watch individual changes
-  to a list of Ingress. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_ingress_list()`
-
-#### Usage
-
-    NetworkingV1Api$watch_namespaced_ingress_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchNetworkingV1NamespacedIngress watch changes to an object
-  of kind Ingress. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_ingress()`
-
-#### Usage
-
-    NetworkingV1Api$watch_namespaced_ingress(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchNetworkingV1NamespacedNetworkPolicyList watch individual
-  changes to a list of NetworkPolicy. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_network_policy_list()`
-
-#### Usage
-
-    NetworkingV1Api$watch_namespaced_network_policy_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchNetworkingV1NamespacedNetworkPolicy watch changes to an
-  object of kind NetworkPolicy. deprecated: use the 'watch' parameter
-  with a list operation instead, filtered to a single item with the
-  'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_network_policy()`
-
-#### Usage
-
-    NetworkingV1Api$watch_namespaced_network_policy(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchNetworkingV1NetworkPolicyListForAllNamespaces watch
-  individual changes to a list of NetworkPolicy. deprecated: use the
-  'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_network_policy_list_for_all_namespaces()`
-
-#### Usage
-
-    NetworkingV1Api$watch_network_policy_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    NetworkingV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_service_cidr(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)

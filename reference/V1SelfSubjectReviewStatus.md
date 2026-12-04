@@ -1,56 +1,25 @@
 # V1SelfSubjectReviewStatus
 
-V1SelfSubjectReviewStatus
-
-V1SelfSubjectReviewStatus
-
-## Details
-
 SelfSubjectReviewStatus is filled by the kube-apiserver and sent back to
 a user.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.28; clusters on older releases don't serve it.
 
-- [`V1SelfSubjectReviewStatus$new()`](#method-V1SelfSubjectReviewStatus-new)
+## Constructor
 
-- [`V1SelfSubjectReviewStatus$to_list()`](#method-V1SelfSubjectReviewStatus-to_list)
-
-- [`V1SelfSubjectReviewStatus$clone()`](#method-V1SelfSubjectReviewStatus-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1SelfSubjectReviewStatus$new(user_info = NULL)
+    x <- V1SelfSubjectReviewStatus$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `user_info`:
 
-#### Usage
-
-    V1SelfSubjectReviewStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SelfSubjectReviewStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1UserInfo](https://ian-flores.github.io/rk8s/reference/V1UserInfo.md).

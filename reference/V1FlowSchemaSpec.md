@@ -1,60 +1,40 @@
 # V1FlowSchemaSpec
 
-V1FlowSchemaSpec
-
-V1FlowSchemaSpec
+FlowSchemaSpec describes how the FlowSchema's specification looks like.
 
 ## Details
 
-FlowSchemaSpec describes how the FlowSchema's specification looks like.
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1FlowSchemaSpec$new()`](#method-V1FlowSchemaSpec-new)
+    V1FlowSchemaSpec$new(distinguisher_method = NULL,
+      matching_precedence = NULL, priority_level_configuration = NULL,
+      rules = NULL)
+    x <- V1FlowSchemaSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1FlowSchemaSpec$to_list()`](#method-V1FlowSchemaSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1FlowSchemaSpec$clone()`](#method-V1FlowSchemaSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `distinguisher_method`:
 
-### Method `new()`
+  [V1FlowDistinguisherMethod](https://ian-flores.github.io/rk8s/reference/V1FlowDistinguisherMethod.md).
 
-Construct.
+- `matching_precedence`:
 
-#### Usage
+  Integer.
 
-    V1FlowSchemaSpec$new(
-      distinguisher_method = NULL,
-      matching_precedence = NULL,
-      priority_level_configuration = NULL,
-      rules = NULL
-    )
+- `priority_level_configuration`:
 
-------------------------------------------------------------------------
+  [V1PriorityLevelConfigurationReference](https://ian-flores.github.io/rk8s/reference/V1PriorityLevelConfigurationReference.md).
+  Required.
 
-### Method `to_list()`
+- `rules`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1FlowSchemaSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1FlowSchemaSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1PolicyRulesWithSubjects](https://ian-flores.github.io/rk8s/reference/V1PolicyRulesWithSubjects.md).

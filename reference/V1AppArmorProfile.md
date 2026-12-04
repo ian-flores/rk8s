@@ -1,55 +1,28 @@
 # V1AppArmorProfile
 
-V1AppArmorProfile
-
-V1AppArmorProfile
+AppArmorProfile defines a pod or container's AppArmor settings.
 
 ## Details
 
-AppArmorProfile defines a pod or container's AppArmor settings.
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1AppArmorProfile$new()`](#method-V1AppArmorProfile-new)
-
-- [`V1AppArmorProfile$to_list()`](#method-V1AppArmorProfile-to_list)
-
-- [`V1AppArmorProfile$clone()`](#method-V1AppArmorProfile-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1AppArmorProfile$new(localhost_profile = NULL, type = NULL)
+    x <- V1AppArmorProfile$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `localhost_profile`:
 
-#### Usage
+  String.
 
-    V1AppArmorProfile$to_list()
+- `type`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1AppArmorProfile$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

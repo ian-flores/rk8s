@@ -1,56 +1,30 @@
 # V1TypedLocalObjectReference
 
-V1TypedLocalObjectReference
-
-V1TypedLocalObjectReference
-
-## Details
-
 TypedLocalObjectReference contains enough information to let you locate
 the typed referenced object inside the same namespace.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1TypedLocalObjectReference$new()`](#method-V1TypedLocalObjectReference-new)
+    V1TypedLocalObjectReference$new(api_group = NULL, kind = NULL,
+      name = NULL)
+    x <- V1TypedLocalObjectReference$from_list(list(...))
+    x$to_list()
 
-- [`V1TypedLocalObjectReference$to_list()`](#method-V1TypedLocalObjectReference-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1TypedLocalObjectReference$clone()`](#method-V1TypedLocalObjectReference-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_group`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String. Required.
 
-    V1TypedLocalObjectReference$new(api_group = NULL, kind = NULL, name = NULL)
+- `name`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1TypedLocalObjectReference$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1TypedLocalObjectReference$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

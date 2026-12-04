@@ -1,64 +1,43 @@
 # V1VolumeAttachment
 
-V1VolumeAttachment
-
-V1VolumeAttachment
-
-## Details
-
 VolumeAttachment captures the intent to attach or detach the specified
 volume to/from the specified node.
 
+## Details
+
 VolumeAttachment objects are non-namespaced.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1VolumeAttachment$new()`](#method-V1VolumeAttachment-new)
+    V1VolumeAttachment$new(api_version = NULL, kind = NULL, metadata = NULL,
+      spec = NULL, status = NULL)
+    x <- V1VolumeAttachment$from_list(list(...))
+    x$to_list()
 
-- [`V1VolumeAttachment$to_list()`](#method-V1VolumeAttachment-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1VolumeAttachment$clone()`](#method-V1VolumeAttachment-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1VolumeAttachment$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1VolumeAttachmentSpec](https://ian-flores.github.io/rk8s/reference/V1VolumeAttachmentSpec.md).
+  Required.
 
-#### Usage
+- `status`:
 
-    V1VolumeAttachment$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1VolumeAttachment$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1VolumeAttachmentStatus](https://ian-flores.github.io/rk8s/reference/V1VolumeAttachmentStatus.md).

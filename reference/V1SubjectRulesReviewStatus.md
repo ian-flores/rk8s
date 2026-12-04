@@ -1,11 +1,5 @@
 # V1SubjectRulesReviewStatus
 
-V1SubjectRulesReviewStatus
-
-V1SubjectRulesReviewStatus
-
-## Details
-
 SubjectRulesReviewStatus contains the result of a rules check. This
 check can be incomplete depending on the set of authorizers the server
 is configured with and any errors experienced during evaluation. Because
@@ -13,53 +7,36 @@ authorization rules are additive, if a rule appears in a list it's safe
 to assume the subject has that permission, even if that list is
 incomplete.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1SubjectRulesReviewStatus$new()`](#method-V1SubjectRulesReviewStatus-new)
+    V1SubjectRulesReviewStatus$new(evaluation_error = NULL,
+      incomplete = NULL, non_resource_rules = NULL, resource_rules = NULL)
+    x <- V1SubjectRulesReviewStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1SubjectRulesReviewStatus$to_list()`](#method-V1SubjectRulesReviewStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1SubjectRulesReviewStatus$clone()`](#method-V1SubjectRulesReviewStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `evaluation_error`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `incomplete`:
 
-#### Usage
+  Logical. Required.
 
-    V1SubjectRulesReviewStatus$new(
-      evaluation_error = NULL,
-      incomplete = NULL,
-      non_resource_rules = NULL,
-      resource_rules = NULL
-    )
+- `non_resource_rules`:
 
-------------------------------------------------------------------------
+  List of
+  [V1NonResourceRule](https://ian-flores.github.io/rk8s/reference/V1NonResourceRule.md).
+  Required.
 
-### Method `to_list()`
+- `resource_rules`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1SubjectRulesReviewStatus$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SubjectRulesReviewStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1ResourceRule](https://ian-flores.github.io/rk8s/reference/V1ResourceRule.md).
+  Required.

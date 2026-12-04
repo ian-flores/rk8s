@@ -1,58 +1,27 @@
 # V1IPBlock
 
-V1IPBlock
-
-V1IPBlock
-
-## Details
-
 IPBlock describes a particular CIDR (Ex.
 "192.168.1.0/24","2001:db8::/64") that is allowed to the pods matched by
 a NetworkPolicySpec's podSelector. The except entry describes CIDRs that
 should not be included within this rule.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1IPBlock$new()`](#method-V1IPBlock-new)
-
-- [`V1IPBlock$to_list()`](#method-V1IPBlock-to_list)
-
-- [`V1IPBlock$clone()`](#method-V1IPBlock-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1IPBlock$new(cidr = NULL, except = NULL)
+    x <- V1IPBlock$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `cidr`:
 
-#### Usage
+  String. Required.
 
-    V1IPBlock$to_list()
+- `except`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IPBlock$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

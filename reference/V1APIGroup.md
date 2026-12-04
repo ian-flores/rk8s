@@ -1,63 +1,46 @@
 # V1APIGroup
 
-V1APIGroup
-
-V1APIGroup
-
-## Details
-
 APIGroup contains the name, the supported versions, and the preferred
 version of a group.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1APIGroup$new()`](#method-V1APIGroup-new)
+    V1APIGroup$new(api_version = NULL, kind = NULL, name = NULL,
+      preferred_version = NULL, server_address_by_client_cid_rs = NULL,
+      versions = NULL)
+    x <- V1APIGroup$from_list(list(...))
+    x$to_list()
 
-- [`V1APIGroup$to_list()`](#method-V1APIGroup-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1APIGroup$clone()`](#method-V1APIGroup-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1APIGroup$new(
-      api_version = NULL,
-      kind = NULL,
-      name = NULL,
-      preferred_version = NULL,
-      server_address_by_client_cid_rs = NULL,
-      versions = NULL
-    )
+- `name`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `preferred_version`:
 
-Convert to a plain named list (JSON keys).
+  [V1GroupVersionForDiscovery](https://ian-flores.github.io/rk8s/reference/V1GroupVersionForDiscovery.md).
 
-#### Usage
+- `server_address_by_client_cid_rs`:
 
-    V1APIGroup$to_list()
+  List of
+  [V1ServerAddressByClientCIDR](https://ian-flores.github.io/rk8s/reference/V1ServerAddressByClientCIDR.md).
 
-------------------------------------------------------------------------
+- `versions`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1APIGroup$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1GroupVersionForDiscovery](https://ian-flores.github.io/rk8s/reference/V1GroupVersionForDiscovery.md).
+  Required.

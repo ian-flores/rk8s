@@ -1,63 +1,43 @@
 # V1ValidationRule
 
-V1ValidationRule
-
-V1ValidationRule
-
-## Details
-
 ValidationRule describes a validation rule written in the CEL expression
 language.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ValidationRule$new()`](#method-V1ValidationRule-new)
+    V1ValidationRule$new(field_path = NULL, message = NULL,
+      message_expression = NULL, optional_old_self = NULL, reason = NULL,
+      rule = NULL)
+    x <- V1ValidationRule$from_list(list(...))
+    x$to_list()
 
-- [`V1ValidationRule$to_list()`](#method-V1ValidationRule-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ValidationRule$clone()`](#method-V1ValidationRule-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `field_path`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V1ValidationRule$new(
-      field_path = NULL,
-      message = NULL,
-      message_expression = NULL,
-      optional_old_self = NULL,
-      reason = NULL,
-      rule = NULL
-    )
+- `message_expression`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `optional_old_self`:
 
-Convert to a plain named list (JSON keys).
+  Logical.
 
-#### Usage
+- `reason`:
 
-    V1ValidationRule$to_list()
+  String.
 
-------------------------------------------------------------------------
+- `rule`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ValidationRule$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

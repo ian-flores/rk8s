@@ -1,61 +1,37 @@
 # V1Job
 
-V1Job
-
-V1Job
-
-## Details
-
 Job represents the configuration of a single job.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Job$new()`](#method-V1Job-new)
+    V1Job$new(api_version = NULL, kind = NULL, metadata = NULL, spec = NULL,
+      status = NULL)
+    x <- V1Job$from_list(list(...))
+    x$to_list()
 
-- [`V1Job$to_list()`](#method-V1Job-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Job$clone()`](#method-V1Job-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1Job$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1JobSpec](https://ian-flores.github.io/rk8s/reference/V1JobSpec.md).
 
-#### Usage
+- `status`:
 
-    V1Job$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Job$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1JobStatus](https://ian-flores.github.io/rk8s/reference/V1JobStatus.md).

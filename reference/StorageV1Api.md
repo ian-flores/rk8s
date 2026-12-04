@@ -1,2670 +1,650 @@
 # StorageV1Api
 
-StorageV1Api
+Typed client for the `StorageV1` operations of the Kubernetes API.
 
-StorageV1Api
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`StorageV1\` surface. See generated
-methods for available operations.
+    api <- StorageV1Api$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_resources()
 
-- [`StorageV1Api$new()`](#method-StorageV1Api-new)
+Get available resources
 
-- [`StorageV1Api$get_api_resources()`](#method-StorageV1Api-get_api_resources)
 
-- [`StorageV1Api$list_csi_driver()`](#method-StorageV1Api-list_csi_driver)
+    api$get_api_resources()
 
-- [`StorageV1Api$create_csi_driver()`](#method-StorageV1Api-create_csi_driver)
+### list_csi_driver()
 
-- [`StorageV1Api$delete_collection_csi_driver()`](#method-StorageV1Api-delete_collection_csi_driver)
+List or watch objects of kind CSIDriver
 
-- [`StorageV1Api$read_csi_driver()`](#method-StorageV1Api-read_csi_driver)
 
-- [`StorageV1Api$replace_csi_driver()`](#method-StorageV1Api-replace_csi_driver)
+    api$list_csi_driver(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-- [`StorageV1Api$patch_csi_driver()`](#method-StorageV1Api-patch_csi_driver)
+### create_csi_driver()
 
-- [`StorageV1Api$delete_csi_driver()`](#method-StorageV1Api-delete_csi_driver)
+Create a CSIDriver
 
-- [`StorageV1Api$list_csi_node()`](#method-StorageV1Api-list_csi_node)
 
-- [`StorageV1Api$create_csi_node()`](#method-StorageV1Api-create_csi_node)
+    api$create_csi_driver(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`StorageV1Api$delete_collection_csi_node()`](#method-StorageV1Api-delete_collection_csi_node)
+### delete_collection_csi_driver()
 
-- [`StorageV1Api$read_csi_node()`](#method-StorageV1Api-read_csi_node)
+Delete collection of CSIDriver
 
-- [`StorageV1Api$replace_csi_node()`](#method-StorageV1Api-replace_csi_node)
 
-- [`StorageV1Api$patch_csi_node()`](#method-StorageV1Api-patch_csi_node)
+    api$delete_collection_csi_driver(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-- [`StorageV1Api$delete_csi_node()`](#method-StorageV1Api-delete_csi_node)
+### read_csi_driver()
 
-- [`StorageV1Api$list_csi_storage_capacity_for_all_namespaces()`](#method-StorageV1Api-list_csi_storage_capacity_for_all_namespaces)
+Read the specified CSIDriver
 
-- [`StorageV1Api$list_namespaced_csi_storage_capacity()`](#method-StorageV1Api-list_namespaced_csi_storage_capacity)
 
-- [`StorageV1Api$create_namespaced_csi_storage_capacity()`](#method-StorageV1Api-create_namespaced_csi_storage_capacity)
+    api$read_csi_driver(name, pretty = NULL)
 
-- [`StorageV1Api$delete_collection_namespaced_csi_storage_capacity()`](#method-StorageV1Api-delete_collection_namespaced_csi_storage_capacity)
+### replace_csi_driver()
 
-- [`StorageV1Api$read_namespaced_csi_storage_capacity()`](#method-StorageV1Api-read_namespaced_csi_storage_capacity)
+Replace the specified CSIDriver
 
-- [`StorageV1Api$replace_namespaced_csi_storage_capacity()`](#method-StorageV1Api-replace_namespaced_csi_storage_capacity)
 
-- [`StorageV1Api$patch_namespaced_csi_storage_capacity()`](#method-StorageV1Api-patch_namespaced_csi_storage_capacity)
+    api$replace_csi_driver(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- [`StorageV1Api$delete_namespaced_csi_storage_capacity()`](#method-StorageV1Api-delete_namespaced_csi_storage_capacity)
+### patch_csi_driver()
 
-- [`StorageV1Api$list_storage_class()`](#method-StorageV1Api-list_storage_class)
+Partially update the specified CSIDriver
 
-- [`StorageV1Api$create_storage_class()`](#method-StorageV1Api-create_storage_class)
 
-- [`StorageV1Api$delete_collection_storage_class()`](#method-StorageV1Api-delete_collection_storage_class)
+    api$patch_csi_driver(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-- [`StorageV1Api$read_storage_class()`](#method-StorageV1Api-read_storage_class)
+### delete_csi_driver()
 
-- [`StorageV1Api$replace_storage_class()`](#method-StorageV1Api-replace_storage_class)
+Delete a CSIDriver
 
-- [`StorageV1Api$patch_storage_class()`](#method-StorageV1Api-patch_storage_class)
 
-- [`StorageV1Api$delete_storage_class()`](#method-StorageV1Api-delete_storage_class)
-
-- [`StorageV1Api$list_volume_attachment()`](#method-StorageV1Api-list_volume_attachment)
-
-- [`StorageV1Api$create_volume_attachment()`](#method-StorageV1Api-create_volume_attachment)
-
-- [`StorageV1Api$delete_collection_volume_attachment()`](#method-StorageV1Api-delete_collection_volume_attachment)
-
-- [`StorageV1Api$read_volume_attachment()`](#method-StorageV1Api-read_volume_attachment)
-
-- [`StorageV1Api$replace_volume_attachment()`](#method-StorageV1Api-replace_volume_attachment)
-
-- [`StorageV1Api$patch_volume_attachment()`](#method-StorageV1Api-patch_volume_attachment)
-
-- [`StorageV1Api$delete_volume_attachment()`](#method-StorageV1Api-delete_volume_attachment)
-
-- [`StorageV1Api$read_volume_attachment_status()`](#method-StorageV1Api-read_volume_attachment_status)
-
-- [`StorageV1Api$replace_volume_attachment_status()`](#method-StorageV1Api-replace_volume_attachment_status)
-
-- [`StorageV1Api$patch_volume_attachment_status()`](#method-StorageV1Api-patch_volume_attachment_status)
-
-- [`StorageV1Api$watch_csi_driver_list()`](#method-StorageV1Api-watch_csi_driver_list)
-
-- [`StorageV1Api$watch_csi_driver()`](#method-StorageV1Api-watch_csi_driver)
-
-- [`StorageV1Api$watch_csi_node_list()`](#method-StorageV1Api-watch_csi_node_list)
-
-- [`StorageV1Api$watch_csi_node()`](#method-StorageV1Api-watch_csi_node)
-
-- [`StorageV1Api$watch_csi_storage_capacity_list_for_all_namespaces()`](#method-StorageV1Api-watch_csi_storage_capacity_list_for_all_namespaces)
-
-- [`StorageV1Api$watch_namespaced_csi_storage_capacity_list()`](#method-StorageV1Api-watch_namespaced_csi_storage_capacity_list)
-
-- [`StorageV1Api$watch_namespaced_csi_storage_capacity()`](#method-StorageV1Api-watch_namespaced_csi_storage_capacity)
-
-- [`StorageV1Api$watch_storage_class_list()`](#method-StorageV1Api-watch_storage_class_list)
-
-- [`StorageV1Api$watch_storage_class()`](#method-StorageV1Api-watch_storage_class)
-
-- [`StorageV1Api$watch_volume_attachment_list()`](#method-StorageV1Api-watch_volume_attachment_list)
-
-- [`StorageV1Api$watch_volume_attachment()`](#method-StorageV1Api-watch_volume_attachment)
-
-- [`StorageV1Api$clone()`](#method-StorageV1Api-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    StorageV1Api$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getStorageV1APIResources get available resources
-  listStorageV1CSIDriver list or watch objects of kind CSIDriver
-
-------------------------------------------------------------------------
-
-### Method `get_api_resources()`
-
-#### Usage
-
-    StorageV1Api$get_api_resources()
-
-------------------------------------------------------------------------
-
-### Method `list_csi_driver()`
-
-#### Usage
-
-    StorageV1Api$list_csi_driver(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createStorageV1CSIDriver create a CSIDriver
-
-------------------------------------------------------------------------
-
-### Method `create_csi_driver()`
-
-#### Usage
-
-    StorageV1Api$create_csi_driver(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteStorageV1CollectionCSIDriver delete collection of
-  CSIDriver
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_csi_driver()`
-
-#### Usage
-
-    StorageV1Api$delete_collection_csi_driver(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_csi_driver(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### list_csi_node()
 
-- `pretty`:
+List or watch objects of kind CSINode
 
-  = NULL
 
-- `continue`:
+    api$list_csi_node(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_csi_node()
 
-- `dry_run`:
+Create a CSINode
 
-  = NULL
 
-- `field_selector`:
+    api$create_csi_node(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_csi_node()
 
-- `grace_period_seconds`:
+Delete collection of CSINode
 
-  = NULL
 
-- `label_selector`:
+    api$delete_collection_csi_node(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-  = NULL
+### read_csi_node()
 
-- `limit`:
+Read the specified CSINode
 
-  = NULL
 
-- `orphan_dependents`:
+    api$read_csi_node(name, pretty = NULL)
 
-  = NULL
+### replace_csi_node()
 
-- `propagation_policy`:
+Replace the specified CSINode
 
-  = NULL
 
-- `resource_version`:
+    api$replace_csi_node(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_csi_node()
 
-- `resource_version_match`:
+Partially update the specified CSINode
 
-  = NULL
 
-- `send_initial_events`:
+    api$patch_csi_node(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### delete_csi_node()
 
-- `timeout_seconds`:
+Delete a CSINode
 
-  = NULL
 
-- `body`:
-
-  = NULL readStorageV1CSIDriver read the specified CSIDriver
-
-------------------------------------------------------------------------
-
-### Method `read_csi_driver()`
-
-#### Usage
-
-    StorageV1Api$read_csi_driver(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceStorageV1CSIDriver replace the specified CSIDriver
-
-------------------------------------------------------------------------
-
-### Method `replace_csi_driver()`
-
-#### Usage
-
-    StorageV1Api$replace_csi_driver(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchStorageV1CSIDriver partially update the specified
-  CSIDriver
-
-------------------------------------------------------------------------
-
-### Method `patch_csi_driver()`
-
-#### Usage
-
-    StorageV1Api$patch_csi_driver(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteStorageV1CSIDriver delete a
-  CSIDriver
-
-------------------------------------------------------------------------
-
-### Method `delete_csi_driver()`
-
-#### Usage
-
-    StorageV1Api$delete_csi_driver(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_csi_node(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### read_csi_node_status()
 
-- `pretty`:
+Read status of the specified CSINode. Added in Kubernetes 1.37.
 
-  = NULL
 
-- `dry_run`:
+    api$read_csi_node_status(name, pretty = NULL)
 
-  = NULL
+### replace_csi_node_status()
 
-- `grace_period_seconds`:
+Replace status of the specified CSINode. Added in Kubernetes 1.37.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_csi_node_status(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_csi_node_status()
 
-- `propagation_policy`:
+Partially update status of the specified CSINode. Added in Kubernetes
+1.37.
 
-  = NULL
 
-- `body`:
+    api$patch_csi_node_status(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL listStorageV1CSINode list or watch objects of kind CSINode
+### list_csi_storage_capacity_for_all_namespaces()
 
-------------------------------------------------------------------------
+List or watch objects of kind CSIStorageCapacity
 
-### Method `list_csi_node()`
 
-#### Usage
+    api$list_csi_storage_capacity_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    StorageV1Api$list_csi_node(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### list_namespaced_csi_storage_capacity()
 
-#### Arguments
+List or watch objects of kind CSIStorageCapacity
 
-- `pretty`:
 
-  = NULL
+    api$list_namespaced_csi_storage_capacity(namespace, pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-- `allow_watch_bookmarks`:
+### create_namespaced_csi_storage_capacity()
 
-  = NULL
+Create a CSIStorageCapacity
 
-- `continue`:
 
-  = NULL
+    api$create_namespaced_csi_storage_capacity(namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-- `field_selector`:
+### delete_collection_namespaced_csi_storage_capacity()
 
-  = NULL
+Delete collection of CSIStorageCapacity
 
-- `label_selector`:
 
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createStorageV1CSINode create a CSINode
-
-------------------------------------------------------------------------
-
-### Method `create_csi_node()`
-
-#### Usage
-
-    StorageV1Api$create_csi_node(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteStorageV1CollectionCSINode delete collection of CSINode
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_csi_node()`
-
-#### Usage
-
-    StorageV1Api$delete_collection_csi_node(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_collection_namespaced_csi_storage_capacity(namespace,
+      pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_namespaced_csi_storage_capacity()
 
-- `pretty`:
+Read the specified CSIStorageCapacity
 
-  = NULL
 
-- `continue`:
+    api$read_namespaced_csi_storage_capacity(name, namespace, pretty = NULL)
 
-  = NULL
+### replace_namespaced_csi_storage_capacity()
 
-- `dry_run`:
+Replace the specified CSIStorageCapacity
 
-  = NULL
 
-- `field_selector`:
+    api$replace_namespaced_csi_storage_capacity(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL)
 
-  = NULL
+### patch_namespaced_csi_storage_capacity()
 
-- `grace_period_seconds`:
+Partially update the specified CSIStorageCapacity
 
-  = NULL
 
-- `label_selector`:
+    api$patch_namespaced_csi_storage_capacity(name, namespace, body,
+      pretty = NULL, dry_run = NULL, field_manager = NULL,
+      field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-  = NULL
+### delete_namespaced_csi_storage_capacity()
 
-- `limit`:
+Delete a CSIStorageCapacity
 
-  = NULL
 
-- `orphan_dependents`:
+    api$delete_namespaced_csi_storage_capacity(name, namespace,
+      pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-  = NULL
+### list_storage_class()
 
-- `propagation_policy`:
+List or watch objects of kind StorageClass
 
-  = NULL
 
-- `resource_version`:
+    api$list_storage_class(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_storage_class()
 
-- `resource_version_match`:
+Create a StorageClass
 
-  = NULL
 
-- `send_initial_events`:
+    api$create_storage_class(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_storage_class()
 
-- `timeout_seconds`:
+Delete collection of StorageClass
 
-  = NULL
 
-- `body`:
+    api$delete_collection_storage_class(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-  = NULL readStorageV1CSINode read the specified CSINode
+### read_storage_class()
 
-------------------------------------------------------------------------
+Read the specified StorageClass
 
-### Method `read_csi_node()`
 
-#### Usage
+    api$read_storage_class(name, pretty = NULL)
 
-    StorageV1Api$read_csi_node(name, pretty = NULL)
+### replace_storage_class()
 
-#### Arguments
+Replace the specified StorageClass
 
-- `pretty`:
 
-  = NULL replaceStorageV1CSINode replace the specified CSINode
+    api$replace_storage_class(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-------------------------------------------------------------------------
+### patch_storage_class()
 
-### Method `replace_csi_node()`
+Partially update the specified StorageClass
 
-#### Usage
 
-    StorageV1Api$replace_csi_node(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$patch_storage_class(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-#### Arguments
+### delete_storage_class()
 
-- `pretty`:
+Delete a StorageClass
 
-  = NULL
 
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchStorageV1CSINode partially update the specified CSINode
-
-------------------------------------------------------------------------
-
-### Method `patch_csi_node()`
-
-#### Usage
-
-    StorageV1Api$patch_csi_node(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteStorageV1CSINode delete a
-  CSINode
-
-------------------------------------------------------------------------
-
-### Method `delete_csi_node()`
-
-#### Usage
-
-    StorageV1Api$delete_csi_node(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_storage_class(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### list_volume_attachment()
 
-- `pretty`:
+List or watch objects of kind VolumeAttachment
 
-  = NULL
 
-- `dry_run`:
+    api$list_volume_attachment(pretty = NULL, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_volume_attachment()
 
-- `grace_period_seconds`:
+Create a VolumeAttachment
 
-  = NULL
 
-- `orphan_dependents`:
+    api$create_volume_attachment(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_volume_attachment()
 
-- `propagation_policy`:
+Delete collection of VolumeAttachment
 
-  = NULL
 
-- `body`:
+    api$delete_collection_volume_attachment(pretty = NULL, continue = NULL,
+      dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-  = NULL listStorageV1CSIStorageCapacityForAllNamespaces list or watch
-  objects of kind CSIStorageCapacity
+### read_volume_attachment()
 
-------------------------------------------------------------------------
+Read the specified VolumeAttachment
 
-### Method `list_csi_storage_capacity_for_all_namespaces()`
 
-#### Usage
+    api$read_volume_attachment(name, pretty = NULL)
 
-    StorageV1Api$list_csi_storage_capacity_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
+### replace_volume_attachment()
 
-#### Arguments
+Replace the specified VolumeAttachment
 
-- `allow_watch_bookmarks`:
 
-  = NULL
+    api$replace_volume_attachment(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-- `continue`:
+### patch_volume_attachment()
 
-  = NULL
+Partially update the specified VolumeAttachment
 
-- `field_selector`:
 
-  = NULL
+    api$patch_volume_attachment(name, body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL, force = NULL,
+      content_type = "application/json-patch+json")
 
-- `label_selector`:
+### delete_volume_attachment()
 
-  = NULL
+Delete a VolumeAttachment
 
-- `limit`:
 
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL listStorageV1NamespacedCSIStorageCapacity list or watch objects
-  of kind CSIStorageCapacity
-
-------------------------------------------------------------------------
-
-### Method `list_namespaced_csi_storage_capacity()`
-
-#### Usage
-
-    StorageV1Api$list_namespaced_csi_storage_capacity(
-      namespace,
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createStorageV1NamespacedCSIStorageCapacity create a
-  CSIStorageCapacity
-
-------------------------------------------------------------------------
-
-### Method `create_namespaced_csi_storage_capacity()`
-
-#### Usage
-
-    StorageV1Api$create_namespaced_csi_storage_capacity(
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteStorageV1CollectionNamespacedCSIStorageCapacity delete
-  collection of CSIStorageCapacity
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_namespaced_csi_storage_capacity()`
-
-#### Usage
-
-    StorageV1Api$delete_collection_namespaced_csi_storage_capacity(
-      namespace,
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_volume_attachment(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### read_volume_attachment_status()
 
-- `pretty`:
+Read status of the specified VolumeAttachment
 
-  = NULL
 
-- `continue`:
+    api$read_volume_attachment_status(name, pretty = NULL)
 
-  = NULL
+### replace_volume_attachment_status()
 
-- `dry_run`:
+Replace status of the specified VolumeAttachment
 
-  = NULL
 
-- `field_selector`:
+    api$replace_volume_attachment_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_volume_attachment_status()
 
-- `grace_period_seconds`:
+Partially update status of the specified VolumeAttachment
 
-  = NULL
 
-- `label_selector`:
+    api$patch_volume_attachment_status(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL
+### list_volume_attributes_class()
 
-- `limit`:
+List or watch objects of kind VolumeAttributesClass. Added in Kubernetes
+1.34.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$list_volume_attributes_class(pretty = NULL,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### create_volume_attributes_class()
 
-- `propagation_policy`:
+Create a VolumeAttributesClass. Added in Kubernetes 1.34.
 
-  = NULL
 
-- `resource_version`:
+    api$create_volume_attributes_class(body, pretty = NULL, dry_run = NULL,
+      field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### delete_collection_volume_attributes_class()
 
-- `resource_version_match`:
+Delete collection of VolumeAttributesClass. Added in Kubernetes 1.34.
 
-  = NULL
 
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readStorageV1NamespacedCSIStorageCapacity read the specified
-  CSIStorageCapacity
-
-------------------------------------------------------------------------
-
-### Method `read_namespaced_csi_storage_capacity()`
-
-#### Usage
-
-    StorageV1Api$read_namespaced_csi_storage_capacity(
-      name,
-      namespace,
-      pretty = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceStorageV1NamespacedCSIStorageCapacity replace the
-  specified CSIStorageCapacity
-
-------------------------------------------------------------------------
-
-### Method `replace_namespaced_csi_storage_capacity()`
-
-#### Usage
-
-    StorageV1Api$replace_namespaced_csi_storage_capacity(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchStorageV1NamespacedCSIStorageCapacity partially update the
-  specified CSIStorageCapacity
-
-------------------------------------------------------------------------
-
-### Method `patch_namespaced_csi_storage_capacity()`
-
-#### Usage
-
-    StorageV1Api$patch_namespaced_csi_storage_capacity(
-      name,
-      namespace,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json"
-  deleteStorageV1NamespacedCSIStorageCapacity delete a
-  CSIStorageCapacity
-
-------------------------------------------------------------------------
-
-### Method `delete_namespaced_csi_storage_capacity()`
-
-#### Usage
-
-    StorageV1Api$delete_namespaced_csi_storage_capacity(
-      name,
-      namespace,
-      pretty = NULL,
-      dry_run = NULL,
+    api$delete_collection_volume_attributes_class(pretty = NULL,
+      continue = NULL, dry_run = NULL, field_selector = NULL,
       grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+      propagation_policy = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 
-#### Arguments
+### read_volume_attributes_class()
 
-- `pretty`:
+Read the specified VolumeAttributesClass. Added in Kubernetes 1.34.
 
-  = NULL
 
-- `dry_run`:
+    api$read_volume_attributes_class(name, pretty = NULL)
 
-  = NULL
+### replace_volume_attributes_class()
 
-- `grace_period_seconds`:
+Replace the specified VolumeAttributesClass. Added in Kubernetes 1.34.
 
-  = NULL
 
-- `orphan_dependents`:
+    api$replace_volume_attributes_class(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL)
 
-  = NULL
+### patch_volume_attributes_class()
 
-- `propagation_policy`:
+Partially update the specified VolumeAttributesClass. Added in
+Kubernetes 1.34.
 
-  = NULL
 
-- `body`:
+    api$patch_volume_attributes_class(name, body, pretty = NULL,
+      dry_run = NULL, field_manager = NULL, field_validation = NULL,
+      force = NULL, content_type = "application/json-patch+json")
 
-  = NULL listStorageV1StorageClass list or watch objects of kind
-  StorageClass
+### delete_volume_attributes_class()
 
-------------------------------------------------------------------------
+Delete a VolumeAttributesClass. Added in Kubernetes 1.34.
 
-### Method `list_storage_class()`
 
-#### Usage
-
-    StorageV1Api$list_storage_class(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createStorageV1StorageClass create a StorageClass
-
-------------------------------------------------------------------------
-
-### Method `create_storage_class()`
-
-#### Usage
-
-    StorageV1Api$create_storage_class(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteStorageV1CollectionStorageClass delete collection of
-  StorageClass
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_storage_class()`
-
-#### Usage
-
-    StorageV1Api$delete_collection_storage_class(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
+    api$delete_volume_attributes_class(name, pretty = NULL, dry_run = NULL,
       grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
+      ignore_store_read_error_with_cluster_breaking_potential = NULL,
+      orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 
-#### Arguments
+### watch_csi_driver_list()
 
-- `pretty`:
+Watch individual changes to a list of CSIDriver. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `continue`:
+    api$watch_csi_driver_list(allow_watch_bookmarks = NULL, continue = NULL,
+      field_selector = NULL, label_selector = NULL, limit = NULL,
+      pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_csi_driver()
 
-- `dry_run`:
+Watch changes to an object of kind CSIDriver. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `field_selector`:
+    api$watch_csi_driver(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_csi_node_list()
 
-- `grace_period_seconds`:
+Watch individual changes to a list of CSINode. deprecated: use the
+'watch' parameter with a list operation instead
 
-  = NULL
 
-- `label_selector`:
+    api$watch_csi_node_list(allow_watch_bookmarks = NULL, continue = NULL,
+      field_selector = NULL, label_selector = NULL, limit = NULL,
+      pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_csi_node()
 
-- `limit`:
+Watch changes to an object of kind CSINode. deprecated: use the 'watch'
+parameter with a list operation instead, filtered to a single item with
+the 'fieldSelector' parameter
 
-  = NULL
 
-- `orphan_dependents`:
+    api$watch_csi_node(name, allow_watch_bookmarks = NULL, continue = NULL,
+      field_selector = NULL, label_selector = NULL, limit = NULL,
+      pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_csi_storage_capacity_list_for_all_namespaces()
 
-- `propagation_policy`:
+Watch individual changes to a list of CSIStorageCapacity. deprecated:
+use the 'watch' parameter with a list operation instead
 
-  = NULL
 
-- `resource_version`:
+    api$watch_csi_storage_capacity_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_csi_storage_capacity_list()
 
-- `resource_version_match`:
+Watch individual changes to a list of CSIStorageCapacity. deprecated:
+use the 'watch' parameter with a list operation instead
 
-  = NULL
 
-- `send_initial_events`:
+    api$watch_namespaced_csi_storage_capacity_list(namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_namespaced_csi_storage_capacity()
 
-- `timeout_seconds`:
+Watch changes to an object of kind CSIStorageCapacity. deprecated: use
+the 'watch' parameter with a list operation instead, filtered to a
+single item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `body`:
+    api$watch_namespaced_csi_storage_capacity(name, namespace,
+      allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+      label_selector = NULL, limit = NULL, pretty = NULL,
+      resource_version = NULL, resource_version_match = NULL,
+      send_initial_events = NULL, shard_selector = NULL,
+      timeout_seconds = NULL, watch = NULL)
 
-  = NULL readStorageV1StorageClass read the specified StorageClass
+### watch_storage_class_list()
 
-------------------------------------------------------------------------
+Watch individual changes to a list of StorageClass. deprecated: use the
+'watch' parameter with a list operation instead
 
-### Method `read_storage_class()`
 
-#### Usage
+    api$watch_storage_class_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-    StorageV1Api$read_storage_class(name, pretty = NULL)
+### watch_storage_class()
 
-#### Arguments
+Watch changes to an object of kind StorageClass. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-- `pretty`:
 
-  = NULL replaceStorageV1StorageClass replace the specified StorageClass
+    api$watch_storage_class(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-------------------------------------------------------------------------
+### watch_volume_attachment_list()
 
-### Method `replace_storage_class()`
+Watch individual changes to a list of VolumeAttachment. deprecated: use
+the 'watch' parameter with a list operation instead
 
-#### Usage
 
-    StorageV1Api$replace_storage_class(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
+    api$watch_volume_attachment_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-#### Arguments
+### watch_volume_attachment()
 
-- `pretty`:
+Watch changes to an object of kind VolumeAttachment. deprecated: use the
+'watch' parameter with a list operation instead, filtered to a single
+item with the 'fieldSelector' parameter
 
-  = NULL
 
-- `dry_run`:
+    api$watch_volume_attachment(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL
+### watch_volume_attributes_class_list()
 
-- `field_manager`:
+Watch individual changes to a list of VolumeAttributesClass. deprecated:
+use the 'watch' parameter with a list operation instead. Added in
+Kubernetes 1.34.
 
-  = NULL
 
-- `field_validation`:
+    api$watch_volume_attributes_class_list(allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 
-  = NULL patchStorageV1StorageClass partially update the specified
-  StorageClass
+### watch_volume_attributes_class()
 
-------------------------------------------------------------------------
+Watch changes to an object of kind VolumeAttributesClass. deprecated:
+use the 'watch' parameter with a list operation instead, filtered to a
+single item with the 'fieldSelector' parameter. Added in Kubernetes
+1.34.
 
-### Method `patch_storage_class()`
 
-#### Usage
-
-    StorageV1Api$patch_storage_class(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteStorageV1StorageClass delete a
-  StorageClass
-
-------------------------------------------------------------------------
-
-### Method `delete_storage_class()`
-
-#### Usage
-
-    StorageV1Api$delete_storage_class(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL listStorageV1VolumeAttachment list or watch objects of kind
-  VolumeAttachment
-
-------------------------------------------------------------------------
-
-### Method `list_volume_attachment()`
-
-#### Usage
-
-    StorageV1Api$list_volume_attachment(
-      pretty = NULL,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL createStorageV1VolumeAttachment create a VolumeAttachment
-
-------------------------------------------------------------------------
-
-### Method `create_volume_attachment()`
-
-#### Usage
-
-    StorageV1Api$create_volume_attachment(
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL deleteStorageV1CollectionVolumeAttachment delete collection of
-  VolumeAttachment
-
-------------------------------------------------------------------------
-
-### Method `delete_collection_volume_attachment()`
-
-#### Usage
-
-    StorageV1Api$delete_collection_volume_attachment(
-      pretty = NULL,
-      continue = NULL,
-      dry_run = NULL,
-      field_selector = NULL,
-      grace_period_seconds = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readStorageV1VolumeAttachment read the specified
-  VolumeAttachment
-
-------------------------------------------------------------------------
-
-### Method `read_volume_attachment()`
-
-#### Usage
-
-    StorageV1Api$read_volume_attachment(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceStorageV1VolumeAttachment replace the specified
-  VolumeAttachment
-
-------------------------------------------------------------------------
-
-### Method `replace_volume_attachment()`
-
-#### Usage
-
-    StorageV1Api$replace_volume_attachment(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchStorageV1VolumeAttachment partially update the specified
-  VolumeAttachment
-
-------------------------------------------------------------------------
-
-### Method `patch_volume_attachment()`
-
-#### Usage
-
-    StorageV1Api$patch_volume_attachment(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" deleteStorageV1VolumeAttachment delete
-  a VolumeAttachment
-
-------------------------------------------------------------------------
-
-### Method `delete_volume_attachment()`
-
-#### Usage
-
-    StorageV1Api$delete_volume_attachment(
-      name,
-      pretty = NULL,
-      dry_run = NULL,
-      grace_period_seconds = NULL,
-      orphan_dependents = NULL,
-      propagation_policy = NULL,
-      body = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `grace_period_seconds`:
-
-  = NULL
-
-- `orphan_dependents`:
-
-  = NULL
-
-- `propagation_policy`:
-
-  = NULL
-
-- `body`:
-
-  = NULL readStorageV1VolumeAttachmentStatus read status of the
-  specified VolumeAttachment
-
-------------------------------------------------------------------------
-
-### Method `read_volume_attachment_status()`
-
-#### Usage
-
-    StorageV1Api$read_volume_attachment_status(name, pretty = NULL)
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL replaceStorageV1VolumeAttachmentStatus replace status of the
-  specified VolumeAttachment
-
-------------------------------------------------------------------------
-
-### Method `replace_volume_attachment_status()`
-
-#### Usage
-
-    StorageV1Api$replace_volume_attachment_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL patchStorageV1VolumeAttachmentStatus partially update status of
-  the specified VolumeAttachment
-
-------------------------------------------------------------------------
-
-### Method `patch_volume_attachment_status()`
-
-#### Usage
-
-    StorageV1Api$patch_volume_attachment_status(
-      name,
-      body,
-      pretty = NULL,
-      dry_run = NULL,
-      field_manager = NULL,
-      field_validation = NULL,
-      force = NULL,
-      content_type = "application/json-patch+json"
-    )
-
-#### Arguments
-
-- `pretty`:
-
-  = NULL
-
-- `dry_run`:
-
-  = NULL
-
-- `field_manager`:
-
-  = NULL
-
-- `field_validation`:
-
-  = NULL
-
-- `force`:
-
-  = NULL
-
-- `content_type`:
-
-  = "application/json-patch+json" watchStorageV1CSIDriverList watch
-  individual changes to a list of CSIDriver. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_csi_driver_list()`
-
-#### Usage
-
-    StorageV1Api$watch_csi_driver_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchStorageV1CSIDriver watch changes to an object of kind
-  CSIDriver. deprecated: use the 'watch' parameter with a list operation
-  instead, filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_csi_driver()`
-
-#### Usage
-
-    StorageV1Api$watch_csi_driver(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchStorageV1CSINodeList watch individual changes to a list of
-  CSINode. deprecated: use the 'watch' parameter with a list operation
-  instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_csi_node_list()`
-
-#### Usage
-
-    StorageV1Api$watch_csi_node_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchStorageV1CSINode watch changes to an object of kind
-  CSINode. deprecated: use the 'watch' parameter with a list operation
-  instead, filtered to a single item with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_csi_node()`
-
-#### Usage
-
-    StorageV1Api$watch_csi_node(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchStorageV1CSIStorageCapacityListForAllNamespaces watch
-  individual changes to a list of CSIStorageCapacity. deprecated: use
-  the 'watch' parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_csi_storage_capacity_list_for_all_namespaces()`
-
-#### Usage
-
-    StorageV1Api$watch_csi_storage_capacity_list_for_all_namespaces(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchStorageV1NamespacedCSIStorageCapacityList watch individual
-  changes to a list of CSIStorageCapacity. deprecated: use the 'watch'
-  parameter with a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_csi_storage_capacity_list()`
-
-#### Usage
-
-    StorageV1Api$watch_namespaced_csi_storage_capacity_list(
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchStorageV1NamespacedCSIStorageCapacity watch changes to an
-  object of kind CSIStorageCapacity. deprecated: use the 'watch'
-  parameter with a list operation instead, filtered to a single item
-  with the 'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_namespaced_csi_storage_capacity()`
-
-#### Usage
-
-    StorageV1Api$watch_namespaced_csi_storage_capacity(
-      name,
-      namespace,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchStorageV1StorageClassList watch individual changes to a
-  list of StorageClass. deprecated: use the 'watch' parameter with a
-  list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_storage_class_list()`
-
-#### Usage
-
-    StorageV1Api$watch_storage_class_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchStorageV1StorageClass watch changes to an object of kind
-  StorageClass. deprecated: use the 'watch' parameter with a list
-  operation instead, filtered to a single item with the 'fieldSelector'
-  parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_storage_class()`
-
-#### Usage
-
-    StorageV1Api$watch_storage_class(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchStorageV1VolumeAttachmentList watch individual changes to
-  a list of VolumeAttachment. deprecated: use the 'watch' parameter with
-  a list operation instead.
-
-------------------------------------------------------------------------
-
-### Method `watch_volume_attachment_list()`
-
-#### Usage
-
-    StorageV1Api$watch_volume_attachment_list(
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL watchStorageV1VolumeAttachment watch changes to an object of
-  kind VolumeAttachment. deprecated: use the 'watch' parameter with a
-  list operation instead, filtered to a single item with the
-  'fieldSelector' parameter.
-
-------------------------------------------------------------------------
-
-### Method `watch_volume_attachment()`
-
-#### Usage
-
-    StorageV1Api$watch_volume_attachment(
-      name,
-      allow_watch_bookmarks = NULL,
-      continue = NULL,
-      field_selector = NULL,
-      label_selector = NULL,
-      limit = NULL,
-      pretty = NULL,
-      resource_version = NULL,
-      resource_version_match = NULL,
-      send_initial_events = NULL,
-      timeout_seconds = NULL,
-      watch = NULL
-    )
-
-#### Arguments
-
-- `allow_watch_bookmarks`:
-
-  = NULL
-
-- `continue`:
-
-  = NULL
-
-- `field_selector`:
-
-  = NULL
-
-- `label_selector`:
-
-  = NULL
-
-- `limit`:
-
-  = NULL
-
-- `pretty`:
-
-  = NULL
-
-- `resource_version`:
-
-  = NULL
-
-- `resource_version_match`:
-
-  = NULL
-
-- `send_initial_events`:
-
-  = NULL
-
-- `timeout_seconds`:
-
-  = NULL
-
-- `watch`:
-
-  = NULL
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    StorageV1Api$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$watch_volume_attributes_class(name, allow_watch_bookmarks = NULL,
+      continue = NULL, field_selector = NULL, label_selector = NULL,
+      limit = NULL, pretty = NULL, resource_version = NULL,
+      resource_version_match = NULL, send_initial_events = NULL,
+      shard_selector = NULL, timeout_seconds = NULL, watch = NULL)

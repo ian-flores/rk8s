@@ -1,60 +1,35 @@
 # V1IngressSpec
 
-V1IngressSpec
-
-V1IngressSpec
-
-## Details
-
 IngressSpec describes the Ingress the user wishes to exist.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1IngressSpec$new()`](#method-V1IngressSpec-new)
+    V1IngressSpec$new(default_backend = NULL, ingress_class_name = NULL,
+      rules = NULL, tls = NULL)
+    x <- V1IngressSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1IngressSpec$to_list()`](#method-V1IngressSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1IngressSpec$clone()`](#method-V1IngressSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `default_backend`:
 
-### Method `new()`
+  [V1IngressBackend](https://ian-flores.github.io/rk8s/reference/V1IngressBackend.md).
 
-Construct.
+- `ingress_class_name`:
 
-#### Usage
+  String.
 
-    V1IngressSpec$new(
-      default_backend = NULL,
-      ingress_class_name = NULL,
-      rules = NULL,
-      tls = NULL
-    )
+- `rules`:
 
-------------------------------------------------------------------------
+  List of
+  [V1IngressRule](https://ian-flores.github.io/rk8s/reference/V1IngressRule.md).
 
-### Method `to_list()`
+- `tls`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1IngressSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1IngressTLS](https://ian-flores.github.io/rk8s/reference/V1IngressTLS.md).

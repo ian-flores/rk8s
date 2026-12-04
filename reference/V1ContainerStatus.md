@@ -1,71 +1,84 @@
 # V1ContainerStatus
 
-V1ContainerStatus
-
-V1ContainerStatus
-
-## Details
-
 ContainerStatus contains details for the current status of this
 container.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ContainerStatus$new()`](#method-V1ContainerStatus-new)
+    V1ContainerStatus$new(allocated_resources = NULL,
+      allocated_resources_status = NULL, container_id = NULL, image = NULL,
+      image_id = NULL, last_state = NULL, name = NULL, ready = NULL,
+      resources = NULL, restart_count = NULL, started = NULL, state = NULL,
+      stop_signal = NULL, user = NULL, volume_mounts = NULL)
+    x <- V1ContainerStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1ContainerStatus$to_list()`](#method-V1ContainerStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ContainerStatus$clone()`](#method-V1ContainerStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `allocated_resources`:
 
-### Method `new()`
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-Construct.
+- `allocated_resources_status`:
 
-#### Usage
+  List of
+  [V1ResourceStatus](https://ian-flores.github.io/rk8s/reference/V1ResourceStatus.md).
 
-    V1ContainerStatus$new(
-      allocated_resources = NULL,
-      allocated_resources_status = NULL,
-      container_id = NULL,
-      image = NULL,
-      image_id = NULL,
-      last_state = NULL,
-      name = NULL,
-      ready = NULL,
-      resources = NULL,
-      restart_count = NULL,
-      started = NULL,
-      state = NULL,
-      user = NULL,
-      volume_mounts = NULL
-    )
+- `container_id`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `image`:
 
-Convert to a plain named list (JSON keys).
+  String. Required.
 
-#### Usage
+- `image_id`:
 
-    V1ContainerStatus$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `last_state`:
 
-### Method `clone()`
+  [V1ContainerState](https://ian-flores.github.io/rk8s/reference/V1ContainerState.md).
 
-The objects of this class are cloneable with this method.
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V1ContainerStatus$clone(deep = FALSE)
+- `ready`:
 
-#### Arguments
+  Logical. Required.
 
-- `deep`:
+- `resources`:
 
-  Whether to make a deep clone.
+  [V1ResourceRequirements](https://ian-flores.github.io/rk8s/reference/V1ResourceRequirements.md).
+
+- `restart_count`:
+
+  Integer. Required.
+
+- `started`:
+
+  Logical.
+
+- `state`:
+
+  [V1ContainerState](https://ian-flores.github.io/rk8s/reference/V1ContainerState.md).
+
+- `stop_signal`:
+
+  String.
+
+- `user`:
+
+  [V1ContainerUser](https://ian-flores.github.io/rk8s/reference/V1ContainerUser.md).
+
+- `volume_mounts`:
+
+  List of
+  [V1VolumeMountStatus](https://ian-flores.github.io/rk8s/reference/V1VolumeMountStatus.md).

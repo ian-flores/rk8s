@@ -1,56 +1,25 @@
 # V1DaemonSetUpdateStrategy
 
-V1DaemonSetUpdateStrategy
-
-V1DaemonSetUpdateStrategy
-
-## Details
-
 DaemonSetUpdateStrategy is a struct used to control the update strategy
 for a DaemonSet.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1DaemonSetUpdateStrategy$new()`](#method-V1DaemonSetUpdateStrategy-new)
-
-- [`V1DaemonSetUpdateStrategy$to_list()`](#method-V1DaemonSetUpdateStrategy-to_list)
-
-- [`V1DaemonSetUpdateStrategy$clone()`](#method-V1DaemonSetUpdateStrategy-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1DaemonSetUpdateStrategy$new(rolling_update = NULL, type = NULL)
+    x <- V1DaemonSetUpdateStrategy$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `rolling_update`:
 
-#### Usage
+  [V1RollingUpdateDaemonSet](https://ian-flores.github.io/rk8s/reference/V1RollingUpdateDaemonSet.md).
 
-    V1DaemonSetUpdateStrategy$to_list()
+- `type`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1DaemonSetUpdateStrategy$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

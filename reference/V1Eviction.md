@@ -1,63 +1,36 @@
 # V1Eviction
 
-V1Eviction
-
-V1Eviction
-
-## Details
-
 Eviction evicts a pod from its node subject to certain policies and
 safety constraints. This is a subresource of Pod. A request to cause
 such an eviction is created by POSTing to .../pods/\<pod
 name\>/evictions.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1Eviction$new()`](#method-V1Eviction-new)
+    V1Eviction$new(api_version = NULL, delete_options = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1Eviction$from_list(list(...))
+    x$to_list()
 
-- [`V1Eviction$to_list()`](#method-V1Eviction-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1Eviction$clone()`](#method-V1Eviction-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `delete_options`:
 
-#### Usage
+  [V1DeleteOptions](https://ian-flores.github.io/rk8s/reference/V1DeleteOptions.md).
 
-    V1Eviction$new(
-      api_version = NULL,
-      delete_options = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1Eviction$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Eviction$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).

@@ -1,62 +1,39 @@
 # V1SubjectAccessReview
 
-V1SubjectAccessReview
-
-V1SubjectAccessReview
-
-## Details
-
 SubjectAccessReview checks whether or not a user or group can perform an
 action.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1SubjectAccessReview$new()`](#method-V1SubjectAccessReview-new)
+    V1SubjectAccessReview$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V1SubjectAccessReview$from_list(list(...))
+    x$to_list()
 
-- [`V1SubjectAccessReview$to_list()`](#method-V1SubjectAccessReview-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1SubjectAccessReview$clone()`](#method-V1SubjectAccessReview-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1SubjectAccessReview$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1SubjectAccessReviewSpec](https://ian-flores.github.io/rk8s/reference/V1SubjectAccessReviewSpec.md).
+  Required.
 
-#### Usage
+- `status`:
 
-    V1SubjectAccessReview$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SubjectAccessReview$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1SubjectAccessReviewStatus](https://ian-flores.github.io/rk8s/reference/V1SubjectAccessReviewStatus.md).

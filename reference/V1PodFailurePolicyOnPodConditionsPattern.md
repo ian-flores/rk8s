@@ -1,56 +1,25 @@
 # V1PodFailurePolicyOnPodConditionsPattern
 
-V1PodFailurePolicyOnPodConditionsPattern
-
-V1PodFailurePolicyOnPodConditionsPattern
-
-## Details
-
 PodFailurePolicyOnPodConditionsPattern describes a pattern for matching
 an actual pod condition type.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1PodFailurePolicyOnPodConditionsPattern$new()`](#method-V1PodFailurePolicyOnPodConditionsPattern-new)
-
-- [`V1PodFailurePolicyOnPodConditionsPattern$to_list()`](#method-V1PodFailurePolicyOnPodConditionsPattern-to_list)
-
-- [`V1PodFailurePolicyOnPodConditionsPattern$clone()`](#method-V1PodFailurePolicyOnPodConditionsPattern-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1PodFailurePolicyOnPodConditionsPattern$new(status = NULL, type = NULL)
+    x <- V1PodFailurePolicyOnPodConditionsPattern$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `status`:
 
-#### Usage
+  String.
 
-    V1PodFailurePolicyOnPodConditionsPattern$to_list()
+- `type`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodFailurePolicyOnPodConditionsPattern$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

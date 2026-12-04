@@ -1,61 +1,34 @@
 # V1PodTemplate
 
-V1PodTemplate
-
-V1PodTemplate
-
-## Details
-
 PodTemplate describes a template for creating copies of a predefined
 pod.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PodTemplate$new()`](#method-V1PodTemplate-new)
+    V1PodTemplate$new(api_version = NULL, kind = NULL, metadata = NULL,
+      template = NULL)
+    x <- V1PodTemplate$from_list(list(...))
+    x$to_list()
 
-- [`V1PodTemplate$to_list()`](#method-V1PodTemplate-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PodTemplate$clone()`](#method-V1PodTemplate-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1PodTemplate$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      template = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `template`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1PodTemplate$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodTemplate$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1PodTemplateSpec](https://ian-flores.github.io/rk8s/reference/V1PodTemplateSpec.md).

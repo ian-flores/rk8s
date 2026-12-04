@@ -1,60 +1,34 @@
 # V1VsphereVirtualDiskVolumeSource
 
-V1VsphereVirtualDiskVolumeSource
-
-V1VsphereVirtualDiskVolumeSource
-
-## Details
-
 Represents a vSphere volume resource.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1VsphereVirtualDiskVolumeSource$new()`](#method-V1VsphereVirtualDiskVolumeSource-new)
+    V1VsphereVirtualDiskVolumeSource$new(fs_type = NULL,
+      storage_policy_id = NULL, storage_policy_name = NULL,
+      volume_path = NULL)
+    x <- V1VsphereVirtualDiskVolumeSource$from_list(list(...))
+    x$to_list()
 
-- [`V1VsphereVirtualDiskVolumeSource$to_list()`](#method-V1VsphereVirtualDiskVolumeSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1VsphereVirtualDiskVolumeSource$clone()`](#method-V1VsphereVirtualDiskVolumeSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `fs_type`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `storage_policy_id`:
 
-#### Usage
+  String.
 
-    V1VsphereVirtualDiskVolumeSource$new(
-      fs_type = NULL,
-      storage_policy_id = NULL,
-      storage_policy_name = NULL,
-      volume_path = NULL
-    )
+- `storage_policy_name`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `volume_path`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1VsphereVirtualDiskVolumeSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1VsphereVirtualDiskVolumeSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

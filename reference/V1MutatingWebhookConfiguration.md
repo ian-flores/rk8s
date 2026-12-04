@@ -1,61 +1,35 @@
 # V1MutatingWebhookConfiguration
 
-V1MutatingWebhookConfiguration
-
-V1MutatingWebhookConfiguration
-
-## Details
-
 MutatingWebhookConfiguration describes the configuration of and
 admission webhook that accept or reject and may change the object.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1MutatingWebhookConfiguration$new()`](#method-V1MutatingWebhookConfiguration-new)
+    V1MutatingWebhookConfiguration$new(api_version = NULL, kind = NULL,
+      metadata = NULL, webhooks = NULL)
+    x <- V1MutatingWebhookConfiguration$from_list(list(...))
+    x$to_list()
 
-- [`V1MutatingWebhookConfiguration$to_list()`](#method-V1MutatingWebhookConfiguration-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1MutatingWebhookConfiguration$clone()`](#method-V1MutatingWebhookConfiguration-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1MutatingWebhookConfiguration$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      webhooks = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `webhooks`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1MutatingWebhookConfiguration$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1MutatingWebhookConfiguration$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1MutatingWebhook](https://ian-flores.github.io/rk8s/reference/V1MutatingWebhook.md).

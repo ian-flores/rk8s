@@ -1,55 +1,28 @@
 # V1PortStatus
 
-V1PortStatus
+PortStatus represents the error condition of a service port
 
-V1PortStatus
+## Constructor
 
-## Details
-
-(no description)
-
-## Methods
-
-### Public methods
-
-- [`V1PortStatus$new()`](#method-V1PortStatus-new)
-
-- [`V1PortStatus$to_list()`](#method-V1PortStatus-to_list)
-
-- [`V1PortStatus$clone()`](#method-V1PortStatus-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1PortStatus$new(error = NULL, port = NULL, protocol = NULL)
+    x <- V1PortStatus$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `error`:
 
-#### Usage
+  String.
 
-    V1PortStatus$to_list()
+- `port`:
 
-------------------------------------------------------------------------
+  Integer. Required.
 
-### Method `clone()`
+- `protocol`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PortStatus$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

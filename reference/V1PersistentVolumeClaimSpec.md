@@ -1,66 +1,56 @@
 # V1PersistentVolumeClaimSpec
 
-V1PersistentVolumeClaimSpec
-
-V1PersistentVolumeClaimSpec
-
-## Details
-
 PersistentVolumeClaimSpec describes the common attributes of storage
 devices and allows a Source for provider-specific attributes
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PersistentVolumeClaimSpec$new()`](#method-V1PersistentVolumeClaimSpec-new)
+    V1PersistentVolumeClaimSpec$new(access_modes = NULL, data_source = NULL,
+      data_source_ref = NULL, resources = NULL, selector = NULL,
+      storage_class_name = NULL, volume_attributes_class_name = NULL,
+      volume_mode = NULL, volume_name = NULL)
+    x <- V1PersistentVolumeClaimSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1PersistentVolumeClaimSpec$to_list()`](#method-V1PersistentVolumeClaimSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PersistentVolumeClaimSpec$clone()`](#method-V1PersistentVolumeClaimSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `access_modes`:
 
-### Method `new()`
+  List of strings.
 
-Construct.
+- `data_source`:
 
-#### Usage
+  [V1TypedLocalObjectReference](https://ian-flores.github.io/rk8s/reference/V1TypedLocalObjectReference.md).
 
-    V1PersistentVolumeClaimSpec$new(
-      access_modes = NULL,
-      data_source = NULL,
-      data_source_ref = NULL,
-      resources = NULL,
-      selector = NULL,
-      storage_class_name = NULL,
-      volume_attributes_class_name = NULL,
-      volume_mode = NULL,
-      volume_name = NULL
-    )
+- `data_source_ref`:
 
-------------------------------------------------------------------------
+  [V1TypedObjectReference](https://ian-flores.github.io/rk8s/reference/V1TypedObjectReference.md).
 
-### Method `to_list()`
+- `resources`:
 
-Convert to a plain named list (JSON keys).
+  [V1VolumeResourceRequirements](https://ian-flores.github.io/rk8s/reference/V1VolumeResourceRequirements.md).
 
-#### Usage
+- `selector`:
 
-    V1PersistentVolumeClaimSpec$to_list()
+  [V1LabelSelector](https://ian-flores.github.io/rk8s/reference/V1LabelSelector.md).
 
-------------------------------------------------------------------------
+- `storage_class_name`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `volume_attributes_class_name`:
 
-#### Usage
+  String.
 
-    V1PersistentVolumeClaimSpec$clone(deep = FALSE)
+- `volume_mode`:
 
-#### Arguments
+  String.
 
-- `deep`:
+- `volume_name`:
 
-  Whether to make a deep clone.
+  String.

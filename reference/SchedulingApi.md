@@ -1,64 +1,21 @@
 # SchedulingApi
 
-SchedulingApi
+Typed client for the `Scheduling` operations of the Kubernetes API.
 
-SchedulingApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Scheduling\` surface. See
-generated methods for available operations.
+    api <- SchedulingApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`SchedulingApi$new()`](#method-SchedulingApi-new)
+Get information of a group
 
-- [`SchedulingApi$get_api_group()`](#method-SchedulingApi-get_api_group)
 
-- [`SchedulingApi$clone()`](#method-SchedulingApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    SchedulingApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getSchedulingAPIGroup get information of a group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    SchedulingApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    SchedulingApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

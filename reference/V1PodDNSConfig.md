@@ -1,56 +1,30 @@
 # V1PodDNSConfig
 
-V1PodDNSConfig
-
-V1PodDNSConfig
-
-## Details
-
 PodDNSConfig defines the DNS parameters of a pod in addition to those
 generated from DNSPolicy.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1PodDNSConfig$new()`](#method-V1PodDNSConfig-new)
-
-- [`V1PodDNSConfig$to_list()`](#method-V1PodDNSConfig-to_list)
-
-- [`V1PodDNSConfig$clone()`](#method-V1PodDNSConfig-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1PodDNSConfig$new(nameservers = NULL, options = NULL, searches = NULL)
+    x <- V1PodDNSConfig$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `nameservers`:
 
-#### Usage
+  List of strings.
 
-    V1PodDNSConfig$to_list()
+- `options`:
 
-------------------------------------------------------------------------
+  List of
+  [V1PodDNSConfigOption](https://ian-flores.github.io/rk8s/reference/V1PodDNSConfigOption.md).
 
-### Method `clone()`
+- `searches`:
 
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1PodDNSConfig$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of strings.

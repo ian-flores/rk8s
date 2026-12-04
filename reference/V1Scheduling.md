@@ -1,56 +1,26 @@
 # V1Scheduling
 
-V1Scheduling
-
-V1Scheduling
-
-## Details
-
 Scheduling specifies the scheduling constraints for nodes supporting a
 RuntimeClass.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1Scheduling$new()`](#method-V1Scheduling-new)
-
-- [`V1Scheduling$to_list()`](#method-V1Scheduling-to_list)
-
-- [`V1Scheduling$clone()`](#method-V1Scheduling-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1Scheduling$new(node_selector = NULL, tolerations = NULL)
+    x <- V1Scheduling$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `node_selector`:
 
-#### Usage
+  Named list of strings.
 
-    V1Scheduling$to_list()
+- `tolerations`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1Scheduling$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1Toleration](https://ian-flores.github.io/rk8s/reference/V1Toleration.md).

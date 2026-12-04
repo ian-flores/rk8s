@@ -1,56 +1,29 @@
 # V1beta1MatchCondition
 
-V1beta1MatchCondition
-
-V1beta1MatchCondition
-
-## Details
-
 MatchCondition represents a condition which must be fulfilled for a
 request to be sent to a webhook.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.28; clusters on older releases don't serve it.
 
-- [`V1beta1MatchCondition$new()`](#method-V1beta1MatchCondition-new)
+## Constructor
 
-- [`V1beta1MatchCondition$to_list()`](#method-V1beta1MatchCondition-to_list)
-
-- [`V1beta1MatchCondition$clone()`](#method-V1beta1MatchCondition-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1beta1MatchCondition$new(expression = NULL, name = NULL)
+    x <- V1beta1MatchCondition$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `expression`:
 
-#### Usage
+  String. Required.
 
-    V1beta1MatchCondition$to_list()
+- `name`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1beta1MatchCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

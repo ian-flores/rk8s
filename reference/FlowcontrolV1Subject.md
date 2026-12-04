@@ -1,62 +1,39 @@
 # FlowcontrolV1Subject
 
-FlowcontrolV1Subject
-
-FlowcontrolV1Subject
-
-## Details
-
 Subject matches the originator of a request, as identified by the
 request authentication system. There are three ways of matching an
 originator; by user, group, or service account.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 
-- [`FlowcontrolV1Subject$new()`](#method-FlowcontrolV1Subject-new)
+## Constructor
 
-- [`FlowcontrolV1Subject$to_list()`](#method-FlowcontrolV1Subject-to_list)
 
-- [`FlowcontrolV1Subject$clone()`](#method-FlowcontrolV1Subject-clone)
+    FlowcontrolV1Subject$new(group = NULL, kind = NULL,
+      service_account = NULL, user = NULL)
+    x <- FlowcontrolV1Subject$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `group`:
 
-#### Usage
+  [V1GroupSubject](https://ian-flores.github.io/rk8s/reference/V1GroupSubject.md).
 
-    FlowcontrolV1Subject$new(
-      group = NULL,
-      kind = NULL,
-      service_account = NULL,
-      user = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `service_account`:
 
-Convert to a plain named list (JSON keys).
+  [V1ServiceAccountSubject](https://ian-flores.github.io/rk8s/reference/V1ServiceAccountSubject.md).
 
-#### Usage
+- `user`:
 
-    FlowcontrolV1Subject$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    FlowcontrolV1Subject$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1UserSubject](https://ian-flores.github.io/rk8s/reference/V1UserSubject.md).

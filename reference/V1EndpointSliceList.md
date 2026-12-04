@@ -1,60 +1,35 @@
 # V1EndpointSliceList
 
-V1EndpointSliceList
-
-V1EndpointSliceList
-
-## Details
-
 EndpointSliceList represents a list of endpoint slices
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1EndpointSliceList$new()`](#method-V1EndpointSliceList-new)
+    V1EndpointSliceList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1EndpointSliceList$from_list(list(...))
+    x$to_list()
 
-- [`V1EndpointSliceList$to_list()`](#method-V1EndpointSliceList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1EndpointSliceList$clone()`](#method-V1EndpointSliceList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1EndpointSlice](https://ian-flores.github.io/rk8s/reference/V1EndpointSlice.md).
+  Required.
 
-    V1EndpointSliceList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1EndpointSliceList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EndpointSliceList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

@@ -1,57 +1,35 @@
 # RbacV1Subject
 
-RbacV1Subject
-
-RbacV1Subject
-
-## Details
-
 Subject contains a reference to the object or user identities a role
 binding applies to. This can either hold a direct API object reference,
 or a value for non-objects such as user and group names.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`RbacV1Subject$new()`](#method-RbacV1Subject-new)
+    RbacV1Subject$new(api_group = NULL, kind = NULL, name = NULL,
+      namespace = NULL)
+    x <- RbacV1Subject$from_list(list(...))
+    x$to_list()
 
-- [`RbacV1Subject$to_list()`](#method-RbacV1Subject-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`RbacV1Subject$clone()`](#method-RbacV1Subject-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_group`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String. Required.
 
-    RbacV1Subject$new(api_group = NULL, kind = NULL, name = NULL, namespace = NULL)
+- `name`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `to_list()`
+- `namespace`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    RbacV1Subject$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    RbacV1Subject$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

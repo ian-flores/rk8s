@@ -1,60 +1,35 @@
 # V1NetworkPolicyList
 
-V1NetworkPolicyList
-
-V1NetworkPolicyList
-
-## Details
-
 NetworkPolicyList is a list of NetworkPolicy objects.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1NetworkPolicyList$new()`](#method-V1NetworkPolicyList-new)
+    V1NetworkPolicyList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1NetworkPolicyList$from_list(list(...))
+    x$to_list()
 
-- [`V1NetworkPolicyList$to_list()`](#method-V1NetworkPolicyList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1NetworkPolicyList$clone()`](#method-V1NetworkPolicyList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1NetworkPolicy](https://ian-flores.github.io/rk8s/reference/V1NetworkPolicy.md).
+  Required.
 
-    V1NetworkPolicyList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1NetworkPolicyList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NetworkPolicyList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

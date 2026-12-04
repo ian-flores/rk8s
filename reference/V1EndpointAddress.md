@@ -1,60 +1,34 @@
 # V1EndpointAddress
 
-V1EndpointAddress
+EndpointAddress is a tuple that describes single IP address. Deprecated:
+This API is deprecated in v1.33+.
 
-V1EndpointAddress
+## Constructor
 
-## Details
 
-EndpointAddress is a tuple that describes single IP address.
+    V1EndpointAddress$new(hostname = NULL, ip = NULL, node_name = NULL,
+      target_ref = NULL)
+    x <- V1EndpointAddress$from_list(list(...))
+    x$to_list()
 
-## Methods
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Public methods
+## Fields
 
-- [`V1EndpointAddress$new()`](#method-V1EndpointAddress-new)
+- `hostname`:
 
-- [`V1EndpointAddress$to_list()`](#method-V1EndpointAddress-to_list)
+  String.
 
-- [`V1EndpointAddress$clone()`](#method-V1EndpointAddress-clone)
+- `ip`:
 
-------------------------------------------------------------------------
+  String. Required.
 
-### Method `new()`
+- `node_name`:
 
-Construct.
+  String.
 
-#### Usage
+- `target_ref`:
 
-    V1EndpointAddress$new(
-      hostname = NULL,
-      ip = NULL,
-      node_name = NULL,
-      target_ref = NULL
-    )
-
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1EndpointAddress$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EndpointAddress$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ObjectReference](https://ian-flores.github.io/rk8s/reference/V1ObjectReference.md).

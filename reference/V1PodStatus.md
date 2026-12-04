@@ -1,74 +1,124 @@
 # V1PodStatus
 
-V1PodStatus
-
-V1PodStatus
-
-## Details
-
 PodStatus represents information about the status of a pod. Status may
 trail the actual state of a system, especially if the node that hosts
 the pod cannot contact the control plane.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1PodStatus$new()`](#method-V1PodStatus-new)
+    V1PodStatus$new(allocated_resources = NULL, conditions = NULL,
+      container_statuses = NULL, ephemeral_container_statuses = NULL,
+      extended_resource_claim_status = NULL, host_ip = NULL,
+      host_i_ps = NULL, init_container_statuses = NULL, message = NULL,
+      node_allocatable_resource_claim_statuses = NULL,
+      nominated_node_name = NULL, observed_generation = NULL, phase = NULL,
+      pod_ip = NULL, pod_i_ps = NULL, qos_class = NULL, reason = NULL,
+      resize = NULL, resource_claim_statuses = NULL, resources = NULL,
+      start_time = NULL, volume_health = NULL)
+    x <- V1PodStatus$from_list(list(...))
+    x$to_list()
 
-- [`V1PodStatus$to_list()`](#method-V1PodStatus-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1PodStatus$clone()`](#method-V1PodStatus-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `allocated_resources`:
 
-### Method `new()`
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-Construct.
+- `conditions`:
 
-#### Usage
+  List of
+  [V1PodCondition](https://ian-flores.github.io/rk8s/reference/V1PodCondition.md).
 
-    V1PodStatus$new(
-      conditions = NULL,
-      container_statuses = NULL,
-      ephemeral_container_statuses = NULL,
-      host_ip = NULL,
-      host_i_ps = NULL,
-      init_container_statuses = NULL,
-      message = NULL,
-      nominated_node_name = NULL,
-      phase = NULL,
-      pod_ip = NULL,
-      pod_i_ps = NULL,
-      qos_class = NULL,
-      reason = NULL,
-      resize = NULL,
-      resource_claim_statuses = NULL,
-      start_time = NULL
-    )
+- `container_statuses`:
 
-------------------------------------------------------------------------
+  List of
+  [V1ContainerStatus](https://ian-flores.github.io/rk8s/reference/V1ContainerStatus.md).
 
-### Method `to_list()`
+- `ephemeral_container_statuses`:
 
-Convert to a plain named list (JSON keys).
+  List of
+  [V1ContainerStatus](https://ian-flores.github.io/rk8s/reference/V1ContainerStatus.md).
 
-#### Usage
+- `extended_resource_claim_status`:
 
-    V1PodStatus$to_list()
+  [V1PodExtendedResourceClaimStatus](https://ian-flores.github.io/rk8s/reference/V1PodExtendedResourceClaimStatus.md).
 
-------------------------------------------------------------------------
+- `host_ip`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `host_i_ps`:
 
-#### Usage
+  List of
+  [V1HostIP](https://ian-flores.github.io/rk8s/reference/V1HostIP.md).
 
-    V1PodStatus$clone(deep = FALSE)
+- `init_container_statuses`:
 
-#### Arguments
+  List of
+  [V1ContainerStatus](https://ian-flores.github.io/rk8s/reference/V1ContainerStatus.md).
 
-- `deep`:
+- `message`:
 
-  Whether to make a deep clone.
+  String.
+
+- `node_allocatable_resource_claim_statuses`:
+
+  List of
+  [V1NodeAllocatableResourceClaimStatus](https://ian-flores.github.io/rk8s/reference/V1NodeAllocatableResourceClaimStatus.md).
+
+- `nominated_node_name`:
+
+  String.
+
+- `observed_generation`:
+
+  Integer.
+
+- `phase`:
+
+  String.
+
+- `pod_ip`:
+
+  String.
+
+- `pod_i_ps`:
+
+  List of
+  [V1PodIP](https://ian-flores.github.io/rk8s/reference/V1PodIP.md).
+
+- `qos_class`:
+
+  String.
+
+- `reason`:
+
+  String.
+
+- `resize`:
+
+  String.
+
+- `resource_claim_statuses`:
+
+  List of
+  [V1PodResourceClaimStatus](https://ian-flores.github.io/rk8s/reference/V1PodResourceClaimStatus.md).
+
+- `resources`:
+
+  [V1ResourceRequirements](https://ian-flores.github.io/rk8s/reference/V1ResourceRequirements.md).
+
+- `start_time`:
+
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
+
+- `volume_health`:
+
+  List of
+  [V1PodVolumeHealth](https://ian-flores.github.io/rk8s/reference/V1PodVolumeHealth.md).

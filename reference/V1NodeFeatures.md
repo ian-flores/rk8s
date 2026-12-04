@@ -1,57 +1,26 @@
 # V1NodeFeatures
 
-V1NodeFeatures
-
-V1NodeFeatures
-
-## Details
-
 NodeFeatures describes the set of features implemented by the CRI
 implementation. The features contained in the NodeFeatures should depend
 only on the cri implementation independent of runtime handlers.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.31; clusters on older releases don't serve it.
 
-- [`V1NodeFeatures$new()`](#method-V1NodeFeatures-new)
+## Constructor
 
-- [`V1NodeFeatures$to_list()`](#method-V1NodeFeatures-to_list)
-
-- [`V1NodeFeatures$clone()`](#method-V1NodeFeatures-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1NodeFeatures$new(supplemental_groups_policy = NULL)
+    x <- V1NodeFeatures$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `supplemental_groups_policy`:
 
-#### Usage
-
-    V1NodeFeatures$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1NodeFeatures$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Logical.

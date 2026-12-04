@@ -1,57 +1,31 @@
 # V1SuccessPolicyRule
 
-V1SuccessPolicyRule
-
-V1SuccessPolicyRule
-
-## Details
-
 SuccessPolicyRule describes rule for declaring a Job as succeeded. Each
 rule must have at least one of the "succeededIndexes" or
 "succeededCount" specified.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1SuccessPolicyRule$new()`](#method-V1SuccessPolicyRule-new)
+## Constructor
 
-- [`V1SuccessPolicyRule$to_list()`](#method-V1SuccessPolicyRule-to_list)
 
-- [`V1SuccessPolicyRule$clone()`](#method-V1SuccessPolicyRule-clone)
+    V1SuccessPolicyRule$new(succeeded_count = NULL,
+      succeeded_indexes = NULL)
+    x <- V1SuccessPolicyRule$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `new()`
+## Fields
 
-Construct.
+- `succeeded_count`:
 
-#### Usage
+  Integer.
 
-    V1SuccessPolicyRule$new(succeeded_count = NULL, succeeded_indexes = NULL)
+- `succeeded_indexes`:
 
-------------------------------------------------------------------------
-
-### Method `to_list()`
-
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1SuccessPolicyRule$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SuccessPolicyRule$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

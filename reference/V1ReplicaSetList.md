@@ -1,60 +1,35 @@
 # V1ReplicaSetList
 
-V1ReplicaSetList
-
-V1ReplicaSetList
-
-## Details
-
 ReplicaSetList is a collection of ReplicaSets.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ReplicaSetList$new()`](#method-V1ReplicaSetList-new)
+    V1ReplicaSetList$new(api_version = NULL, items = NULL, kind = NULL,
+      metadata = NULL)
+    x <- V1ReplicaSetList$from_list(list(...))
+    x$to_list()
 
-- [`V1ReplicaSetList$to_list()`](#method-V1ReplicaSetList-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ReplicaSetList$clone()`](#method-V1ReplicaSetList-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `items`:
 
-#### Usage
+  List of
+  [V1ReplicaSet](https://ian-flores.github.io/rk8s/reference/V1ReplicaSet.md).
+  Required.
 
-    V1ReplicaSetList$new(
-      api_version = NULL,
-      items = NULL,
-      kind = NULL,
-      metadata = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ReplicaSetList$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ReplicaSetList$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ListMeta](https://ian-flores.github.io/rk8s/reference/V1ListMeta.md).

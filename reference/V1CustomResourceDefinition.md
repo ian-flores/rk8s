@@ -1,63 +1,40 @@
 # V1CustomResourceDefinition
 
-V1CustomResourceDefinition
-
-V1CustomResourceDefinition
-
-## Details
-
 CustomResourceDefinition represents a resource that should be exposed on
 the API server. Its name MUST be in the format
 \<.spec.name\>.\<.spec.group\>.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1CustomResourceDefinition$new()`](#method-V1CustomResourceDefinition-new)
+    V1CustomResourceDefinition$new(api_version = NULL, kind = NULL,
+      metadata = NULL, spec = NULL, status = NULL)
+    x <- V1CustomResourceDefinition$from_list(list(...))
+    x$to_list()
 
-- [`V1CustomResourceDefinition$to_list()`](#method-V1CustomResourceDefinition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1CustomResourceDefinition$clone()`](#method-V1CustomResourceDefinition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1CustomResourceDefinition$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      spec = NULL,
-      status = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `spec`:
 
-Convert to a plain named list (JSON keys).
+  [V1CustomResourceDefinitionSpec](https://ian-flores.github.io/rk8s/reference/V1CustomResourceDefinitionSpec.md).
+  Required.
 
-#### Usage
+- `status`:
 
-    V1CustomResourceDefinition$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1CustomResourceDefinition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1CustomResourceDefinitionStatus](https://ian-flores.github.io/rk8s/reference/V1CustomResourceDefinitionStatus.md).

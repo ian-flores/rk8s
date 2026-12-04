@@ -1,61 +1,35 @@
 # V1WindowsSecurityContextOptions
 
-V1WindowsSecurityContextOptions
-
-V1WindowsSecurityContextOptions
-
-## Details
-
 WindowsSecurityContextOptions contain Windows-specific options and
 credentials.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1WindowsSecurityContextOptions$new()`](#method-V1WindowsSecurityContextOptions-new)
+    V1WindowsSecurityContextOptions$new(gmsa_credential_spec = NULL,
+      gmsa_credential_spec_name = NULL, host_process = NULL,
+      run_as_user_name = NULL)
+    x <- V1WindowsSecurityContextOptions$from_list(list(...))
+    x$to_list()
 
-- [`V1WindowsSecurityContextOptions$to_list()`](#method-V1WindowsSecurityContextOptions-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1WindowsSecurityContextOptions$clone()`](#method-V1WindowsSecurityContextOptions-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `gmsa_credential_spec`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `gmsa_credential_spec_name`:
 
-#### Usage
+  String.
 
-    V1WindowsSecurityContextOptions$new(
-      gmsa_credential_spec = NULL,
-      gmsa_credential_spec_name = NULL,
-      host_process = NULL,
-      run_as_user_name = NULL
-    )
+- `host_process`:
 
-------------------------------------------------------------------------
+  Logical.
 
-### Method `to_list()`
+- `run_as_user_name`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1WindowsSecurityContextOptions$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1WindowsSecurityContextOptions$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

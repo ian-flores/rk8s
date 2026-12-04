@@ -1,55 +1,20 @@
 # V1SessionAffinityConfig
 
-V1SessionAffinityConfig
-
-V1SessionAffinityConfig
-
-## Details
-
 SessionAffinityConfig represents the configurations of session affinity.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1SessionAffinityConfig$new()`](#method-V1SessionAffinityConfig-new)
-
-- [`V1SessionAffinityConfig$to_list()`](#method-V1SessionAffinityConfig-to_list)
-
-- [`V1SessionAffinityConfig$clone()`](#method-V1SessionAffinityConfig-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1SessionAffinityConfig$new(client_ip = NULL)
+    x <- V1SessionAffinityConfig$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `client_ip`:
 
-#### Usage
-
-    V1SessionAffinityConfig$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SessionAffinityConfig$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ClientIPConfig](https://ian-flores.github.io/rk8s/reference/V1ClientIPConfig.md).

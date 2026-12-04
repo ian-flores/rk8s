@@ -1,56 +1,25 @@
 # V1SecretReference
 
-V1SecretReference
-
-V1SecretReference
-
-## Details
-
 SecretReference represents a Secret Reference. It has enough information
 to retrieve secret in any namespace
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1SecretReference$new()`](#method-V1SecretReference-new)
-
-- [`V1SecretReference$to_list()`](#method-V1SecretReference-to_list)
-
-- [`V1SecretReference$clone()`](#method-V1SecretReference-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1SecretReference$new(name = NULL, namespace = NULL)
+    x <- V1SecretReference$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String.
 
-    V1SecretReference$to_list()
+- `namespace`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1SecretReference$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String.

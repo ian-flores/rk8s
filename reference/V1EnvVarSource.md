@@ -1,60 +1,37 @@
 # V1EnvVarSource
 
-V1EnvVarSource
-
-V1EnvVarSource
-
-## Details
-
 EnvVarSource represents a source for the value of an EnvVar.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1EnvVarSource$new()`](#method-V1EnvVarSource-new)
+    V1EnvVarSource$new(config_map_key_ref = NULL, field_ref = NULL,
+      file_key_ref = NULL, resource_field_ref = NULL, secret_key_ref = NULL)
+    x <- V1EnvVarSource$from_list(list(...))
+    x$to_list()
 
-- [`V1EnvVarSource$to_list()`](#method-V1EnvVarSource-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1EnvVarSource$clone()`](#method-V1EnvVarSource-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `config_map_key_ref`:
 
-### Method `new()`
+  [V1ConfigMapKeySelector](https://ian-flores.github.io/rk8s/reference/V1ConfigMapKeySelector.md).
 
-Construct.
+- `field_ref`:
 
-#### Usage
+  [V1ObjectFieldSelector](https://ian-flores.github.io/rk8s/reference/V1ObjectFieldSelector.md).
 
-    V1EnvVarSource$new(
-      config_map_key_ref = NULL,
-      field_ref = NULL,
-      resource_field_ref = NULL,
-      secret_key_ref = NULL
-    )
+- `file_key_ref`:
 
-------------------------------------------------------------------------
+  [V1FileKeySelector](https://ian-flores.github.io/rk8s/reference/V1FileKeySelector.md).
 
-### Method `to_list()`
+- `resource_field_ref`:
 
-Convert to a plain named list (JSON keys).
+  [V1ResourceFieldSelector](https://ian-flores.github.io/rk8s/reference/V1ResourceFieldSelector.md).
 
-#### Usage
+- `secret_key_ref`:
 
-    V1EnvVarSource$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1EnvVarSource$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1SecretKeySelector](https://ian-flores.github.io/rk8s/reference/V1SecretKeySelector.md).

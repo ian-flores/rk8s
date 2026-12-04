@@ -1,59 +1,33 @@
 # V1TokenRequestSpec
 
-V1TokenRequestSpec
-
-V1TokenRequestSpec
-
-## Details
-
 TokenRequestSpec contains client provided parameters of a token request.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1TokenRequestSpec$new()`](#method-V1TokenRequestSpec-new)
+    V1TokenRequestSpec$new(attestations = NULL, audiences = NULL,
+      bound_object_ref = NULL, expiration_seconds = NULL)
+    x <- V1TokenRequestSpec$from_list(list(...))
+    x$to_list()
 
-- [`V1TokenRequestSpec$to_list()`](#method-V1TokenRequestSpec-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1TokenRequestSpec$clone()`](#method-V1TokenRequestSpec-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `attestations`:
 
-### Method `new()`
+  Named list of list of stringss.
 
-Construct.
+- `audiences`:
 
-#### Usage
+  List of strings.
 
-    V1TokenRequestSpec$new(
-      audiences = NULL,
-      bound_object_ref = NULL,
-      expiration_seconds = NULL
-    )
+- `bound_object_ref`:
 
-------------------------------------------------------------------------
+  [V1BoundObjectReference](https://ian-flores.github.io/rk8s/reference/V1BoundObjectReference.md).
 
-### Method `to_list()`
+- `expiration_seconds`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1TokenRequestSpec$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1TokenRequestSpec$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  Integer.

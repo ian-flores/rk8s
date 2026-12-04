@@ -1,62 +1,43 @@
 # V2HorizontalPodAutoscalerCondition
 
-V2HorizontalPodAutoscalerCondition
-
-V2HorizontalPodAutoscalerCondition
-
-## Details
-
 HorizontalPodAutoscalerCondition describes the state of a
 HorizontalPodAutoscaler at a certain point.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V2HorizontalPodAutoscalerCondition$new()`](#method-V2HorizontalPodAutoscalerCondition-new)
+    V2HorizontalPodAutoscalerCondition$new(last_transition_time = NULL,
+      message = NULL, observed_generation = NULL, reason = NULL,
+      status = NULL, type = NULL)
+    x <- V2HorizontalPodAutoscalerCondition$from_list(list(...))
+    x$to_list()
 
-- [`V2HorizontalPodAutoscalerCondition$to_list()`](#method-V2HorizontalPodAutoscalerCondition-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V2HorizontalPodAutoscalerCondition$clone()`](#method-V2HorizontalPodAutoscalerCondition-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `last_transition_time`:
 
-### Method `new()`
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-Construct.
+- `message`:
 
-#### Usage
+  String.
 
-    V2HorizontalPodAutoscalerCondition$new(
-      last_transition_time = NULL,
-      message = NULL,
-      reason = NULL,
-      status = NULL,
-      type = NULL
-    )
+- `observed_generation`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `reason`:
 
-Convert to a plain named list (JSON keys).
+  String.
 
-#### Usage
+- `status`:
 
-    V2HorizontalPodAutoscalerCondition$to_list()
+  String. Required.
 
-------------------------------------------------------------------------
+- `type`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V2HorizontalPodAutoscalerCondition$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

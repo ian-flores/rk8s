@@ -1,63 +1,47 @@
 # V1LimitRangeItem
 
-V1LimitRangeItem
-
-V1LimitRangeItem
-
-## Details
-
 LimitRangeItem defines a min/max usage limit for any resource that
 matches on kind.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1LimitRangeItem$new()`](#method-V1LimitRangeItem-new)
+    V1LimitRangeItem$new(default = NULL, default_request = NULL, max = NULL,
+      max_limit_request_ratio = NULL, min = NULL, type = NULL)
+    x <- V1LimitRangeItem$from_list(list(...))
+    x$to_list()
 
-- [`V1LimitRangeItem$to_list()`](#method-V1LimitRangeItem-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1LimitRangeItem$clone()`](#method-V1LimitRangeItem-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `default`:
 
-### Method `new()`
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-Construct.
+- `default_request`:
 
-#### Usage
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-    V1LimitRangeItem$new(
-      default = NULL,
-      default_request = NULL,
-      max = NULL,
-      max_limit_request_ratio = NULL,
-      min = NULL,
-      type = NULL
-    )
+- `max`:
 
-------------------------------------------------------------------------
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-### Method `to_list()`
+- `max_limit_request_ratio`:
 
-Convert to a plain named list (JSON keys).
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-#### Usage
+- `min`:
 
-    V1LimitRangeItem$to_list()
+  Named list of
+  [Quantity](https://ian-flores.github.io/rk8s/reference/Quantity.md).
 
-------------------------------------------------------------------------
+- `type`:
 
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1LimitRangeItem$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.

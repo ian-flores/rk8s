@@ -1,72 +1,84 @@
 # V1ObjectMeta
 
-V1ObjectMeta
-
-V1ObjectMeta
-
-## Details
-
 ObjectMeta is metadata that all persisted resources must have, which
 includes all objects users must create.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ObjectMeta$new()`](#method-V1ObjectMeta-new)
+    V1ObjectMeta$new(annotations = NULL, creation_timestamp = NULL,
+      deletion_grace_period_seconds = NULL, deletion_timestamp = NULL,
+      finalizers = NULL, generate_name = NULL, generation = NULL,
+      labels = NULL, managed_fields = NULL, name = NULL, namespace = NULL,
+      owner_references = NULL, resource_version = NULL, self_link = NULL,
+      uid = NULL)
+    x <- V1ObjectMeta$from_list(list(...))
+    x$to_list()
 
-- [`V1ObjectMeta$to_list()`](#method-V1ObjectMeta-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ObjectMeta$clone()`](#method-V1ObjectMeta-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `annotations`:
 
-### Method `new()`
+  Named list of strings.
 
-Construct.
+- `creation_timestamp`:
 
-#### Usage
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-    V1ObjectMeta$new(
-      annotations = NULL,
-      creation_timestamp = NULL,
-      deletion_grace_period_seconds = NULL,
-      deletion_timestamp = NULL,
-      finalizers = NULL,
-      generate_name = NULL,
-      generation = NULL,
-      labels = NULL,
-      managed_fields = NULL,
-      name = NULL,
-      namespace = NULL,
-      owner_references = NULL,
-      resource_version = NULL,
-      self_link = NULL,
-      uid = NULL
-    )
+- `deletion_grace_period_seconds`:
 
-------------------------------------------------------------------------
+  Integer.
 
-### Method `to_list()`
+- `deletion_timestamp`:
 
-Convert to a plain named list (JSON keys).
+  [V1Time](https://ian-flores.github.io/rk8s/reference/V1Time.md).
 
-#### Usage
+- `finalizers`:
 
-    V1ObjectMeta$to_list()
+  List of strings.
 
-------------------------------------------------------------------------
+- `generate_name`:
 
-### Method `clone()`
+  String.
 
-The objects of this class are cloneable with this method.
+- `generation`:
 
-#### Usage
+  Integer.
 
-    V1ObjectMeta$clone(deep = FALSE)
+- `labels`:
 
-#### Arguments
+  Named list of strings.
 
-- `deep`:
+- `managed_fields`:
 
-  Whether to make a deep clone.
+  List of
+  [V1ManagedFieldsEntry](https://ian-flores.github.io/rk8s/reference/V1ManagedFieldsEntry.md).
+
+- `name`:
+
+  String.
+
+- `namespace`:
+
+  String.
+
+- `owner_references`:
+
+  List of
+  [V1OwnerReference](https://ian-flores.github.io/rk8s/reference/V1OwnerReference.md).
+
+- `resource_version`:
+
+  String.
+
+- `self_link`:
+
+  String.
+
+- `uid`:
+
+  String.

@@ -1,62 +1,39 @@
 # V1ClusterRole
 
-V1ClusterRole
-
-V1ClusterRole
-
-## Details
-
 ClusterRole is a cluster level, logical grouping of PolicyRules that can
 be referenced as a unit by a RoleBinding or ClusterRoleBinding.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ClusterRole$new()`](#method-V1ClusterRole-new)
+    V1ClusterRole$new(aggregation_rule = NULL, api_version = NULL,
+      kind = NULL, metadata = NULL, rules = NULL)
+    x <- V1ClusterRole$from_list(list(...))
+    x$to_list()
 
-- [`V1ClusterRole$to_list()`](#method-V1ClusterRole-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ClusterRole$clone()`](#method-V1ClusterRole-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `aggregation_rule`:
 
-### Method `new()`
+  [V1AggregationRule](https://ian-flores.github.io/rk8s/reference/V1AggregationRule.md).
 
-Construct.
+- `api_version`:
 
-#### Usage
+  String.
 
-    V1ClusterRole$new(
-      aggregation_rule = NULL,
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      rules = NULL
-    )
+- `kind`:
 
-------------------------------------------------------------------------
+  String.
 
-### Method `to_list()`
+- `metadata`:
 
-Convert to a plain named list (JSON keys).
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-#### Usage
+- `rules`:
 
-    V1ClusterRole$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ClusterRole$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1PolicyRule](https://ian-flores.github.io/rk8s/reference/V1PolicyRule.md).

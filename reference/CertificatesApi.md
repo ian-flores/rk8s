@@ -1,64 +1,21 @@
 # CertificatesApi
 
-CertificatesApi
+Typed client for the `Certificates` operations of the Kubernetes API.
 
-CertificatesApi
+## Constructor
 
-## Details
 
-Typed Kubernetes API client for the \`Certificates\` surface. See
-generated methods for available operations.
+    api <- CertificatesApi$new(api_client = ApiClient$new())
 
-## Public fields
-
-- `api_client`:
-
-  The backing \[ApiClient\].
+See
+[rk8s_api_classes](https://ian-flores.github.io/rk8s/reference/rk8s_api_classes.md)
+for the arguments the methods share.
 
 ## Methods
 
-### Public methods
+### get_api_group()
 
-- [`CertificatesApi$new()`](#method-CertificatesApi-new)
+Get information of a group
 
-- [`CertificatesApi$get_api_group()`](#method-CertificatesApi-get_api_group)
 
-- [`CertificatesApi$clone()`](#method-CertificatesApi-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-#### Usage
-
-    CertificatesApi$new(api_client = ApiClient$new())
-
-#### Arguments
-
-- `api_client`:
-
-  An \[ApiClient\]. getCertificatesAPIGroup get information of a group
-
-------------------------------------------------------------------------
-
-### Method `get_api_group()`
-
-#### Usage
-
-    CertificatesApi$get_api_group()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    CertificatesApi$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+    api$get_api_group()

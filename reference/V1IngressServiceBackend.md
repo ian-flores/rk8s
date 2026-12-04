@@ -1,55 +1,24 @@
 # V1IngressServiceBackend
 
-V1IngressServiceBackend
-
-V1IngressServiceBackend
-
-## Details
-
 IngressServiceBackend references a Kubernetes Service as a Backend.
 
-## Methods
+## Constructor
 
-### Public methods
-
-- [`V1IngressServiceBackend$new()`](#method-V1IngressServiceBackend-new)
-
-- [`V1IngressServiceBackend$to_list()`](#method-V1IngressServiceBackend-to_list)
-
-- [`V1IngressServiceBackend$clone()`](#method-V1IngressServiceBackend-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1IngressServiceBackend$new(name = NULL, port = NULL)
+    x <- V1IngressServiceBackend$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `name`:
 
-#### Usage
+  String. Required.
 
-    V1IngressServiceBackend$to_list()
+- `port`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1IngressServiceBackend$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  [V1ServiceBackendPort](https://ian-flores.github.io/rk8s/reference/V1ServiceBackendPort.md).

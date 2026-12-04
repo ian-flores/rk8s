@@ -1,61 +1,35 @@
 # V1ValidatingWebhookConfiguration
 
-V1ValidatingWebhookConfiguration
-
-V1ValidatingWebhookConfiguration
-
-## Details
-
 ValidatingWebhookConfiguration describes the configuration of and
 admission webhook that accept or reject and object without changing it.
 
-## Methods
+## Constructor
 
-### Public methods
 
-- [`V1ValidatingWebhookConfiguration$new()`](#method-V1ValidatingWebhookConfiguration-new)
+    V1ValidatingWebhookConfiguration$new(api_version = NULL, kind = NULL,
+      metadata = NULL, webhooks = NULL)
+    x <- V1ValidatingWebhookConfiguration$from_list(list(...))
+    x$to_list()
 
-- [`V1ValidatingWebhookConfiguration$to_list()`](#method-V1ValidatingWebhookConfiguration-to_list)
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-- [`V1ValidatingWebhookConfiguration$clone()`](#method-V1ValidatingWebhookConfiguration-clone)
+## Fields
 
-------------------------------------------------------------------------
+- `api_version`:
 
-### Method `new()`
+  String.
 
-Construct.
+- `kind`:
 
-#### Usage
+  String.
 
-    V1ValidatingWebhookConfiguration$new(
-      api_version = NULL,
-      kind = NULL,
-      metadata = NULL,
-      webhooks = NULL
-    )
+- `metadata`:
 
-------------------------------------------------------------------------
+  [V1ObjectMeta](https://ian-flores.github.io/rk8s/reference/V1ObjectMeta.md).
 
-### Method `to_list()`
+- `webhooks`:
 
-Convert to a plain named list (JSON keys).
-
-#### Usage
-
-    V1ValidatingWebhookConfiguration$to_list()
-
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1ValidatingWebhookConfiguration$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  List of
+  [V1ValidatingWebhook](https://ian-flores.github.io/rk8s/reference/V1ValidatingWebhook.md).

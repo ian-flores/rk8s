@@ -1,56 +1,29 @@
 # V1AuditAnnotation
 
-V1AuditAnnotation
-
-V1AuditAnnotation
-
-## Details
-
 AuditAnnotation describes how to produce an audit annotation for an API
 request.
 
-## Methods
+## Details
 
-### Public methods
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 
-- [`V1AuditAnnotation$new()`](#method-V1AuditAnnotation-new)
+## Constructor
 
-- [`V1AuditAnnotation$to_list()`](#method-V1AuditAnnotation-to_list)
-
-- [`V1AuditAnnotation$clone()`](#method-V1AuditAnnotation-clone)
-
-------------------------------------------------------------------------
-
-### Method `new()`
-
-Construct.
-
-#### Usage
 
     V1AuditAnnotation$new(key = NULL, value_expression = NULL)
+    x <- V1AuditAnnotation$from_list(list(...))
+    x$to_list()
 
-------------------------------------------------------------------------
+See
+[rk8s_models](https://ian-flores.github.io/rk8s/reference/rk8s_models.md)
+for how model classes work.
 
-### Method `to_list()`
+## Fields
 
-Convert to a plain named list (JSON keys).
+- `key`:
 
-#### Usage
+  String. Required.
 
-    V1AuditAnnotation$to_list()
+- `value_expression`:
 
-------------------------------------------------------------------------
-
-### Method `clone()`
-
-The objects of this class are cloneable with this method.
-
-#### Usage
-
-    V1AuditAnnotation$clone(deep = FALSE)
-
-#### Arguments
-
-- `deep`:
-
-  Whether to make a deep clone.
+  String. Required.
