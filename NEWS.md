@@ -225,7 +225,10 @@
 * The health server no longer blocks the manager loop on a client that
   connects and sends nothing (it used to stall for about 4 seconds per
   such connection): requests are read without blocking, and a request
-  whose head has not arrived within 2 seconds is dropped.
+  whose head has not arrived within 2 seconds is dropped. It now uses the
+  package's own socket code, because base R's `socketSelect()` waits at
+  least 0.2 seconds on Windows even with `timeout = 0`, which slowed every
+  turn of the loop there.
 * Watches, informers and `Manager` survive an API server that restarts or
   is briefly unreachable: connection errors, and HTTP 429 and 5xx when a
   watch (re)connects, are retried with jittered backoff capped at 30

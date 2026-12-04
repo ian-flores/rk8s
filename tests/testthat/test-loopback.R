@@ -15,6 +15,17 @@ test_that("lb_listen binds 127.0.0.1, picks a port for 0, and refuses a taken on
   expect_error(lb_listen(70000L), class = "rk8s_socket_error")
 })
 
+test_that("lb_listen(any = TRUE) listens on every interface", {
+  # The health server uses it: the kubelet probes the pod IP.
+  l <- lb_listen(0L, any = TRUE)
+  withr::defer(lb_close(l$fd))
+  addrs <- listen_addresses(l$port)
+  skip_if(is.null(addrs), "neither lsof nor ss is available")
+  expect_true(all(addrs %in% c("*", "0.0.0.0")), label = paste(addrs, collapse = ","))
+  con <- connect_to(l$port)
+  close(con)
+})
+
 test_that("lb_accept waits at most its timeout and returns NA without a client", {
   l <- lb_listen(0L)
   withr::defer(lb_close(l$fd))

@@ -6,7 +6,8 @@
  *
  * Every socket is non-blocking. The routines, called from R with .Call:
  *
- *   rk8s_lb_listen(port)          -> integer c(fd, bound port); port 0 picks one
+ *   rk8s_lb_listen(port, any)     -> integer c(fd, bound port); port 0 picks one;
+ *                                    any = TRUE binds every interface, else 127.0.0.1
  *   rk8s_lb_accept(fd, ms)        -> client fd, or NA if none arrived in time
  *   rk8s_lb_recv(fd, max)         -> raw bytes; raw(0) if none yet; NULL at EOF
  *   rk8s_lb_send(fd, bytes)       -> number of bytes written (0 if it would block)
@@ -149,8 +150,10 @@ static int wait_readable(rk8s_sock s, int ms) {
 
 /* ---- routines ------------------------------------------------------------ */
 
-SEXP rk8s_lb_listen(SEXP port_) {
+SEXP rk8s_lb_listen(SEXP port_, SEXP any_) {
   int port = Rf_asInteger(port_);
+  int any = Rf_asLogical(any_) == TRUE;
+  const char *where = any ? "0.0.0.0" : "127.0.0.1";
   rk8s_sock s;
   struct sockaddr_in addr;
   socklen_t len = sizeof(addr);
@@ -173,17 +176,17 @@ SEXP rk8s_lb_listen(SEXP port_) {
 #endif
   memset(&addr, 0, sizeof(addr));
   addr.sin_family = AF_INET;
-  addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+  addr.sin_addr.s_addr = htonl(any ? INADDR_ANY : INADDR_LOOPBACK);
   addr.sin_port = htons((unsigned short) port);
   if (bind(s, (struct sockaddr *) &addr, sizeof(addr)) != 0) {
     err = last_error();
     rk8s_closesock(s);
-    Rf_error("cannot listen on 127.0.0.1:%d: %s", port, error_text(err));
+    Rf_error("cannot listen on %s:%d: %s", where, port, error_text(err));
   }
   if (listen(s, 64) != 0 || set_nonblocking(s) != 0) {
     err = last_error();
     rk8s_closesock(s);
-    Rf_error("cannot listen on 127.0.0.1:%d: %s", port, error_text(err));
+    Rf_error("cannot listen on %s:%d: %s", where, port, error_text(err));
   }
   if (getsockname(s, (struct sockaddr *) &addr, &len) != 0) {
     err = last_error();
@@ -289,7 +292,7 @@ SEXP rk8s_lb_close(SEXP fd) {
 /* ---- registration ------------------------------------------------------- */
 
 static const R_CallMethodDef call_methods[] = {
-  {"rk8s_lb_listen", (DL_FUNC) &rk8s_lb_listen, 1},
+  {"rk8s_lb_listen", (DL_FUNC) &rk8s_lb_listen, 2},
   {"rk8s_lb_accept", (DL_FUNC) &rk8s_lb_accept, 2},
   {"rk8s_lb_recv",   (DL_FUNC) &rk8s_lb_recv,   2},
   {"rk8s_lb_send",   (DL_FUNC) &rk8s_lb_send,   2},

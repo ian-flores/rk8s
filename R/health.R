@@ -22,7 +22,10 @@ HealthServer <- R6::R6Class(
     initialize = function(port, request_timeout = 2) {
       self$port <- as.integer(port)
       self$request_timeout <- request_timeout
-      private$srv <- serverSocket(self$port)
+      # Every interface: the kubelet probes the pod IP. Through the C
+      # helper, because base R sockets can't poll on Windows (see
+      # R/loopback.R).
+      private$srv <- lb_listen(self$port, any = TRUE)$fd
       private$pending <- list()
     },
 
@@ -30,31 +33,26 @@ HealthServer <- R6::R6Class(
     poll = function(ready = TRUE) {
       if (is.null(private$srv)) return(invisible(0L))
       repeat {
-        waiting <- tryCatch(socketSelect(list(private$srv), timeout = 0),
-                            error = function(e) FALSE)
-        if (!isTRUE(waiting[1])) break
-        con <- tryCatch(
-          socketAccept(private$srv, blocking = FALSE, open = "r+b"),
-          error = function(e) NULL)
-        if (is.null(con)) break
+        fd <- tryCatch(lb_accept(private$srv, 0L), error = function(e) NA)
+        if (is.na(fd)) break
         private$pending[[length(private$pending) + 1L]] <-
-          list(con = con, buf = raw(0), since = as.numeric(Sys.time()))
+          list(fd = fd, buf = raw(0), since = as.numeric(Sys.time()))
       }
       n <- 0L
       keep <- list()
       for (p in private$pending) {
-        chunk <- tryCatch(readBin(p$con, raw(), 8192L), error = function(e) NULL)
-        if (is.null(chunk)) { try(close(p$con), silent = TRUE); next }
+        chunk <- tryCatch(lb_recv(p$fd, 8192L), error = function(e) NULL)
+        if (is.null(chunk)) { private$drop(p$fd); next }
         p$buf <- c(p$buf, chunk)
         head <- rawToChar(p$buf[p$buf != as.raw(0L)])
         if (grepl("\r?\n\r?\n", head)) {
-          tryCatch(private$answer(p$con, head, isTRUE(ready)),
+          tryCatch(private$answer(p$fd, head, isTRUE(ready)),
                    error = function(e) NULL)
-          try(close(p$con), silent = TRUE)
+          private$drop(p$fd)
           n <- n + 1L
         } else if (as.numeric(Sys.time()) - p$since > self$request_timeout ||
                    length(p$buf) > 65536L) {
-          try(close(p$con), silent = TRUE)
+          private$drop(p$fd)
         } else {
           keep[[length(keep) + 1L]] <- p
         }
@@ -64,9 +62,9 @@ HealthServer <- R6::R6Class(
     },
 
     close = function() {
-      for (p in private$pending) try(close(p$con), silent = TRUE)
+      for (p in private$pending) private$drop(p$fd)
       private$pending <- list()
-      if (!is.null(private$srv)) try(close(private$srv), silent = TRUE)
+      if (!is.null(private$srv)) private$drop(private$srv)
       private$srv <- NULL
       invisible(self)
     }
@@ -76,7 +74,19 @@ HealthServer <- R6::R6Class(
     srv = NULL,
     pending = NULL,   # connections whose request head hasn't fully arrived
 
-    answer = function(con, head, ready) {
+    drop = function(fd) try(lb_close(fd), silent = TRUE),
+
+    # The response is a few hundred bytes; a fresh socket takes it at once,
+    # but keep writing briefly in case it only takes part.
+    send_all = function(fd, bytes) {
+      deadline <- as.numeric(Sys.time()) + 1
+      while (length(bytes) && as.numeric(Sys.time()) < deadline) {
+        sent <- lb_send(fd, bytes)
+        if (sent > 0) bytes <- bytes[-seq_len(sent)] else Sys.sleep(0.001)
+      }
+    },
+
+    answer = function(fd, head, ready) {
       line <- strsplit(head, "\r?\n")[[1]][1]
       path <- sub("^[A-Z]+ ([^ ?]*).*$", "\\1", line)
       res <- switch(path,
@@ -85,12 +95,11 @@ HealthServer <- R6::R6Class(
                      else list(503L, "Service Unavailable", "not ready"),
         list(404L, "Not Found", "not found"))
       body <- paste0(res[[3]], "\n")
-      writeBin(charToRaw(paste0(
+      private$send_all(fd, charToRaw(paste0(
         "HTTP/1.1 ", res[[1]], " ", res[[2]], "\r\n",
         "Content-Type: text/plain\r\n",
         "Content-Length: ", nchar(body, type = "bytes"), "\r\n",
-        "Connection: close\r\n\r\n", body)), con)
-      flush(con)
+        "Connection: close\r\n\r\n", body)))
     }
   )
 )

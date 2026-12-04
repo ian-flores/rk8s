@@ -1,6 +1,10 @@
-# R side of src/loopback.c: a non-blocking TCP listener on 127.0.0.1 only,
-# used by pod_port_forward(). Socket descriptors are integers. Failures are
-# `rk8s_socket_error` conditions.
+# R side of src/loopback.c: a non-blocking TCP listener, on 127.0.0.1 for
+# pod_port_forward() and on every interface for the health server. Socket
+# descriptors are integers. Failures are `rk8s_socket_error` conditions.
+#
+# Base R's socketSelect() and socketAccept() can't poll on Windows: they
+# wait at least 0.2 s even with timeout = 0 (R_SocketWaitMultiple in
+# src/modules/internet/Rsock.c), so code that polls uses these instead.
 
 lb_call <- function(expr) {
   tryCatch(expr, error = function(e) {
@@ -8,9 +12,10 @@ lb_call <- function(expr) {
   })
 }
 
-# Listen on 127.0.0.1:port (0 picks a free port): list(fd, port).
-lb_listen <- function(port = 0L) {
-  r <- lb_call(.Call(rk8s_lb_listen, as.integer(port)))
+# Listen on 127.0.0.1:port, or on every interface with `any = TRUE` (0
+# picks a free port): list(fd, port).
+lb_listen <- function(port = 0L, any = FALSE) {
+  r <- lb_call(.Call(rk8s_lb_listen, as.integer(port), isTRUE(any)))
   list(fd = r[[1]], port = r[[2]])
 }
 
