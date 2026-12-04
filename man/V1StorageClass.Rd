@@ -4,69 +4,37 @@
 \alias{V1StorageClass}
 \title{V1StorageClass}
 \description{
-V1StorageClass
-
-V1StorageClass
+StorageClass describes the parameters for a class of storage for which PersistentVolumes can be dynamically provisioned.
 }
 \details{
-StorageClass describes the parameters for a class of storage for which PersistentVolumes can be dynamically provisioned.
-
 StorageClasses are non-namespaced; the name of the storage class according to etcd is in ObjectMeta.Name.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1StorageClass-new}{\code{V1StorageClass$new()}}
-\item \href{#method-V1StorageClass-to_list}{\code{V1StorageClass$to_list()}}
-\item \href{#method-V1StorageClass-clone}{\code{V1StorageClass$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1StorageClass$new(allow_volume_expansion = NULL,
+  allowed_topologies = NULL, api_version = NULL, kind = NULL,
+  metadata = NULL, mount_options = NULL, parameters = NULL,
+  provisioner = NULL, reclaim_policy = NULL, volume_binding_mode = NULL)
+x <- V1StorageClass$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1StorageClass-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1StorageClass-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1StorageClass$new(
-  allow_volume_expansion = NULL,
-  allowed_topologies = NULL,
-  api_version = NULL,
-  kind = NULL,
-  metadata = NULL,
-  mount_options = NULL,
-  parameters = NULL,
-  provisioner = NULL,
-  reclaim_policy = NULL,
-  volume_binding_mode = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1StorageClass-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1StorageClass-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1StorageClass$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1StorageClass-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1StorageClass-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1StorageClass$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{allow_volume_expansion}}{Logical.}
+  \item{\code{allowed_topologies}}{List of \link{V1TopologySelectorTerm}.}
+  \item{\code{api_version}}{String.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ObjectMeta}.}
+  \item{\code{mount_options}}{List of strings.}
+  \item{\code{parameters}}{Named list of strings.}
+  \item{\code{provisioner}}{String. Required.}
+  \item{\code{reclaim_policy}}{String.}
+  \item{\code{volume_binding_mode}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

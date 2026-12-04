@@ -3,31 +3,24 @@
 #' V1SelfSubjectReviewStatus
 #'
 #' SelfSubjectReviewStatus is filled by the kube-apiserver and sent back to a user.
+#'
+#' Added in Kubernetes 1.28; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SelfSubjectReviewStatus$new(user_info = NULL)
+#' x <- V1SelfSubjectReviewStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{user_info}}{\link{V1UserInfo}.}
+#' }
 #' @name V1SelfSubjectReviewStatus
 #' @noMd
-#' @export
-V1SelfSubjectReviewStatus <- R6::R6Class(
-  "V1SelfSubjectReviewStatus",
-  public = list(
-    `user_info` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`user_info` = NULL) {
-      self$`user_info` <- `user_info`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["userInfo"]] <- if (!is.null(self$`user_info`)) self$`user_info`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SelfSubjectReviewStatus$from_list <- function(x) {
-  V1SelfSubjectReviewStatus$new(
-    `user_info` = if (is.null(x[["userInfo"]])) NULL else V1UserInfo$from_list(x[["userInfo"]])
-  )
-}
+V1SelfSubjectReviewStatus <- NULL
 

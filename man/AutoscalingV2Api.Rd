@@ -4,650 +4,153 @@
 \alias{AutoscalingV2Api}
 \title{AutoscalingV2Api}
 \description{
-AutoscalingV2Api
+Typed client for the \code{AutoscalingV2} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-AutoscalingV2Api
+\preformatted{
+api <- AutoscalingV2Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `AutoscalingV2` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-AutoscalingV2Api-new}{\code{AutoscalingV2Api$new()}}
-\item \href{#method-AutoscalingV2Api-get_api_resources}{\code{AutoscalingV2Api$get_api_resources()}}
-\item \href{#method-AutoscalingV2Api-list_horizontal_pod_autoscaler_for_all_namespaces}{\code{AutoscalingV2Api$list_horizontal_pod_autoscaler_for_all_namespaces()}}
-\item \href{#method-AutoscalingV2Api-list_namespaced_horizontal_pod_autoscaler}{\code{AutoscalingV2Api$list_namespaced_horizontal_pod_autoscaler()}}
-\item \href{#method-AutoscalingV2Api-create_namespaced_horizontal_pod_autoscaler}{\code{AutoscalingV2Api$create_namespaced_horizontal_pod_autoscaler()}}
-\item \href{#method-AutoscalingV2Api-delete_collection_namespaced_horizontal_pod_autoscaler}{\code{AutoscalingV2Api$delete_collection_namespaced_horizontal_pod_autoscaler()}}
-\item \href{#method-AutoscalingV2Api-read_namespaced_horizontal_pod_autoscaler}{\code{AutoscalingV2Api$read_namespaced_horizontal_pod_autoscaler()}}
-\item \href{#method-AutoscalingV2Api-replace_namespaced_horizontal_pod_autoscaler}{\code{AutoscalingV2Api$replace_namespaced_horizontal_pod_autoscaler()}}
-\item \href{#method-AutoscalingV2Api-patch_namespaced_horizontal_pod_autoscaler}{\code{AutoscalingV2Api$patch_namespaced_horizontal_pod_autoscaler()}}
-\item \href{#method-AutoscalingV2Api-delete_namespaced_horizontal_pod_autoscaler}{\code{AutoscalingV2Api$delete_namespaced_horizontal_pod_autoscaler()}}
-\item \href{#method-AutoscalingV2Api-read_namespaced_horizontal_pod_autoscaler_status}{\code{AutoscalingV2Api$read_namespaced_horizontal_pod_autoscaler_status()}}
-\item \href{#method-AutoscalingV2Api-replace_namespaced_horizontal_pod_autoscaler_status}{\code{AutoscalingV2Api$replace_namespaced_horizontal_pod_autoscaler_status()}}
-\item \href{#method-AutoscalingV2Api-patch_namespaced_horizontal_pod_autoscaler_status}{\code{AutoscalingV2Api$patch_namespaced_horizontal_pod_autoscaler_status()}}
-\item \href{#method-AutoscalingV2Api-watch_horizontal_pod_autoscaler_list_for_all_namespaces}{\code{AutoscalingV2Api$watch_horizontal_pod_autoscaler_list_for_all_namespaces()}}
-\item \href{#method-AutoscalingV2Api-watch_namespaced_horizontal_pod_autoscaler_list}{\code{AutoscalingV2Api$watch_namespaced_horizontal_pod_autoscaler_list()}}
-\item \href{#method-AutoscalingV2Api-watch_namespaced_horizontal_pod_autoscaler}{\code{AutoscalingV2Api$watch_namespaced_horizontal_pod_autoscaler()}}
-\item \href{#method-AutoscalingV2Api-clone}{\code{AutoscalingV2Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getAutoscalingV2APIResources
-get available resources
-listAutoscalingV2HorizontalPodAutoscalerForAllNamespaces
-list or watch objects of kind HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
+\subsection{list_horizontal_pod_autoscaler_for_all_namespaces()}{
+List or watch objects of kind HorizontalPodAutoscaler
+\preformatted{
+api$list_horizontal_pod_autoscaler_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-list_horizontal_pod_autoscaler_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-list_horizontal_pod_autoscaler_for_all_namespaces}{}}}
-\subsection{Method \code{list_horizontal_pod_autoscaler_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$list_horizontal_pod_autoscaler_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listAutoscalingV2NamespacedHorizontalPodAutoscaler
-list or watch objects of kind HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
+\subsection{list_namespaced_horizontal_pod_autoscaler()}{
+List or watch objects of kind HorizontalPodAutoscaler
+\preformatted{
+api$list_namespaced_horizontal_pod_autoscaler(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-list_namespaced_horizontal_pod_autoscaler"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-list_namespaced_horizontal_pod_autoscaler}{}}}
-\subsection{Method \code{list_namespaced_horizontal_pod_autoscaler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$list_namespaced_horizontal_pod_autoscaler(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createAutoscalingV2NamespacedHorizontalPodAutoscaler
-create a HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
+\subsection{create_namespaced_horizontal_pod_autoscaler()}{
+Create a HorizontalPodAutoscaler
+\preformatted{
+api$create_namespaced_horizontal_pod_autoscaler(namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-create_namespaced_horizontal_pod_autoscaler"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-create_namespaced_horizontal_pod_autoscaler}{}}}
-\subsection{Method \code{create_namespaced_horizontal_pod_autoscaler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$create_namespaced_horizontal_pod_autoscaler(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteAutoscalingV2CollectionNamespacedHorizontalPodAutoscaler
-delete collection of HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-delete_collection_namespaced_horizontal_pod_autoscaler"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-delete_collection_namespaced_horizontal_pod_autoscaler}{}}}
-\subsection{Method \code{delete_collection_namespaced_horizontal_pod_autoscaler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$delete_collection_namespaced_horizontal_pod_autoscaler(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{delete_collection_namespaced_horizontal_pod_autoscaler()}{
+Delete collection of HorizontalPodAutoscaler
+\preformatted{
+api$delete_collection_namespaced_horizontal_pod_autoscaler(namespace,
+  pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readAutoscalingV2NamespacedHorizontalPodAutoscaler
-read the specified HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-read_namespaced_horizontal_pod_autoscaler"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-read_namespaced_horizontal_pod_autoscaler}{}}}
-\subsection{Method \code{read_namespaced_horizontal_pod_autoscaler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$read_namespaced_horizontal_pod_autoscaler(
-  name,
-  namespace,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceAutoscalingV2NamespacedHorizontalPodAutoscaler
-replace the specified HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_horizontal_pod_autoscaler()}{
+Read the specified HorizontalPodAutoscaler
+\preformatted{
+api$read_namespaced_horizontal_pod_autoscaler(name, namespace,
+  pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-replace_namespaced_horizontal_pod_autoscaler"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-replace_namespaced_horizontal_pod_autoscaler}{}}}
-\subsection{Method \code{replace_namespaced_horizontal_pod_autoscaler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$replace_namespaced_horizontal_pod_autoscaler(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchAutoscalingV2NamespacedHorizontalPodAutoscaler
-partially update the specified HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_horizontal_pod_autoscaler()}{
+Replace the specified HorizontalPodAutoscaler
+\preformatted{
+api$replace_namespaced_horizontal_pod_autoscaler(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-patch_namespaced_horizontal_pod_autoscaler"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-patch_namespaced_horizontal_pod_autoscaler}{}}}
-\subsection{Method \code{patch_namespaced_horizontal_pod_autoscaler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$patch_namespaced_horizontal_pod_autoscaler(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteAutoscalingV2NamespacedHorizontalPodAutoscaler
-delete a HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_horizontal_pod_autoscaler()}{
+Partially update the specified HorizontalPodAutoscaler
+\preformatted{
+api$patch_namespaced_horizontal_pod_autoscaler(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-delete_namespaced_horizontal_pod_autoscaler"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-delete_namespaced_horizontal_pod_autoscaler}{}}}
-\subsection{Method \code{delete_namespaced_horizontal_pod_autoscaler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$delete_namespaced_horizontal_pod_autoscaler(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readAutoscalingV2NamespacedHorizontalPodAutoscalerStatus
-read status of the specified HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_namespaced_horizontal_pod_autoscaler()}{
+Delete a HorizontalPodAutoscaler
+\preformatted{
+api$delete_namespaced_horizontal_pod_autoscaler(name, namespace,
+  pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-read_namespaced_horizontal_pod_autoscaler_status"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-read_namespaced_horizontal_pod_autoscaler_status}{}}}
-\subsection{Method \code{read_namespaced_horizontal_pod_autoscaler_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$read_namespaced_horizontal_pod_autoscaler_status(
-  name,
-  namespace,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceAutoscalingV2NamespacedHorizontalPodAutoscalerStatus
-replace status of the specified HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_horizontal_pod_autoscaler_status()}{
+Read status of the specified HorizontalPodAutoscaler
+\preformatted{
+api$read_namespaced_horizontal_pod_autoscaler_status(name, namespace,
+  pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-replace_namespaced_horizontal_pod_autoscaler_status"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-replace_namespaced_horizontal_pod_autoscaler_status}{}}}
-\subsection{Method \code{replace_namespaced_horizontal_pod_autoscaler_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$replace_namespaced_horizontal_pod_autoscaler_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchAutoscalingV2NamespacedHorizontalPodAutoscalerStatus
-partially update status of the specified HorizontalPodAutoscaler}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_horizontal_pod_autoscaler_status()}{
+Replace status of the specified HorizontalPodAutoscaler
+\preformatted{
+api$replace_namespaced_horizontal_pod_autoscaler_status(name, namespace,
+  body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-patch_namespaced_horizontal_pod_autoscaler_status"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-patch_namespaced_horizontal_pod_autoscaler_status}{}}}
-\subsection{Method \code{patch_namespaced_horizontal_pod_autoscaler_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$patch_namespaced_horizontal_pod_autoscaler_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-watchAutoscalingV2HorizontalPodAutoscalerListForAllNamespaces
-watch individual changes to a list of HorizontalPodAutoscaler. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_horizontal_pod_autoscaler_status()}{
+Partially update status of the specified HorizontalPodAutoscaler
+\preformatted{
+api$patch_namespaced_horizontal_pod_autoscaler_status(name, namespace,
+  body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-watch_horizontal_pod_autoscaler_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-watch_horizontal_pod_autoscaler_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_horizontal_pod_autoscaler_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$watch_horizontal_pod_autoscaler_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchAutoscalingV2NamespacedHorizontalPodAutoscalerList
-watch individual changes to a list of HorizontalPodAutoscaler. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_horizontal_pod_autoscaler_list_for_all_namespaces()}{
+Watch individual changes to a list of HorizontalPodAutoscaler. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_horizontal_pod_autoscaler_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-watch_namespaced_horizontal_pod_autoscaler_list"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-watch_namespaced_horizontal_pod_autoscaler_list}{}}}
-\subsection{Method \code{watch_namespaced_horizontal_pod_autoscaler_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$watch_namespaced_horizontal_pod_autoscaler_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchAutoscalingV2NamespacedHorizontalPodAutoscaler
-watch changes to an object of kind HorizontalPodAutoscaler. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_namespaced_horizontal_pod_autoscaler_list()}{
+Watch individual changes to a list of HorizontalPodAutoscaler. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_horizontal_pod_autoscaler_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-watch_namespaced_horizontal_pod_autoscaler"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-watch_namespaced_horizontal_pod_autoscaler}{}}}
-\subsection{Method \code{watch_namespaced_horizontal_pod_autoscaler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$watch_namespaced_horizontal_pod_autoscaler(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AutoscalingV2Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-AutoscalingV2Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AutoscalingV2Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_namespaced_horizontal_pod_autoscaler()}{
+Watch changes to an object of kind HorizontalPodAutoscaler. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_horizontal_pod_autoscaler(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
 }
+

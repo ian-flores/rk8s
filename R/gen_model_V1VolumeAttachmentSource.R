@@ -2,36 +2,25 @@
 
 #' V1VolumeAttachmentSource
 #'
-#' VolumeAttachmentSource represents a volume that should be attached. Right now only PersistenVolumes can be attached via external attacher, in future we may allow also inline volumes in pods. Exactly one member can be set.
+#' VolumeAttachmentSource represents a volume that should be attached. Right now only PersistentVolumes can be attached via external attacher, in the future we may allow also inline volumes in pods. Exactly one member can be set.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1VolumeAttachmentSource$new(inline_volume_spec = NULL,
+#'   persistent_volume_name = NULL)
+#' x <- V1VolumeAttachmentSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{inline_volume_spec}}{\link{V1PersistentVolumeSpec}.}
+#'   \item{\code{persistent_volume_name}}{String.}
+#' }
 #' @name V1VolumeAttachmentSource
 #' @noMd
-#' @export
-V1VolumeAttachmentSource <- R6::R6Class(
-  "V1VolumeAttachmentSource",
-  public = list(
-    `inline_volume_spec` = NULL,
-    `persistent_volume_name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`inline_volume_spec` = NULL, `persistent_volume_name` = NULL) {
-      self$`inline_volume_spec` <- `inline_volume_spec`
-      self$`persistent_volume_name` <- `persistent_volume_name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["inlineVolumeSpec"]] <- if (!is.null(self$`inline_volume_spec`)) self$`inline_volume_spec`$to_list() else NULL
-      out[["persistentVolumeName"]] <- self$`persistent_volume_name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1VolumeAttachmentSource$from_list <- function(x) {
-  V1VolumeAttachmentSource$new(
-    `inline_volume_spec` = if (is.null(x[["inlineVolumeSpec"]])) NULL else V1PersistentVolumeSpec$from_list(x[["inlineVolumeSpec"]]),
-    `persistent_volume_name` = x[["persistentVolumeName"]]
-  )
-}
+V1VolumeAttachmentSource <- NULL
 

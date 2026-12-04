@@ -4,64 +4,34 @@
 \alias{V1ValidatingAdmissionPolicySpec}
 \title{V1ValidatingAdmissionPolicySpec}
 \description{
-V1ValidatingAdmissionPolicySpec
-
-V1ValidatingAdmissionPolicySpec
-}
-\details{
 ValidatingAdmissionPolicySpec is the specification of the desired behavior of the AdmissionPolicy.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ValidatingAdmissionPolicySpec-new}{\code{V1ValidatingAdmissionPolicySpec$new()}}
-\item \href{#method-V1ValidatingAdmissionPolicySpec-to_list}{\code{V1ValidatingAdmissionPolicySpec$to_list()}}
-\item \href{#method-V1ValidatingAdmissionPolicySpec-clone}{\code{V1ValidatingAdmissionPolicySpec$clone()}}
+\details{
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1ValidatingAdmissionPolicySpec$new(audit_annotations = NULL,
+  failure_policy = NULL, match_conditions = NULL,
+  match_constraints = NULL, param_kind = NULL, validations = NULL,
+  variables = NULL)
+x <- V1ValidatingAdmissionPolicySpec$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicySpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicySpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicySpec$new(
-  audit_annotations = NULL,
-  failure_policy = NULL,
-  match_conditions = NULL,
-  match_constraints = NULL,
-  param_kind = NULL,
-  validations = NULL,
-  variables = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicySpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicySpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicySpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicySpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicySpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicySpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{audit_annotations}}{List of \link{V1AuditAnnotation}.}
+  \item{\code{failure_policy}}{String.}
+  \item{\code{match_conditions}}{List of \link{V1MatchCondition}.}
+  \item{\code{match_constraints}}{\link{V1MatchResources}.}
+  \item{\code{param_kind}}{\link{V1ParamKind}.}
+  \item{\code{validations}}{List of \link{V1Validation}.}
+  \item{\code{variables}}{List of \link{V1Variable}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

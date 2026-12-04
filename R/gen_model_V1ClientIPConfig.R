@@ -3,31 +3,22 @@
 #' V1ClientIPConfig
 #'
 #' ClientIPConfig represents the configurations of Client IP based session affinity.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ClientIPConfig$new(timeout_seconds = NULL)
+#' x <- V1ClientIPConfig$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{timeout_seconds}}{Integer.}
+#' }
 #' @name V1ClientIPConfig
 #' @noMd
-#' @export
-V1ClientIPConfig <- R6::R6Class(
-  "V1ClientIPConfig",
-  public = list(
-    `timeout_seconds` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`timeout_seconds` = NULL) {
-      self$`timeout_seconds` <- `timeout_seconds`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["timeoutSeconds"]] <- self$`timeout_seconds`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ClientIPConfig$from_list <- function(x) {
-  V1ClientIPConfig$new(
-    `timeout_seconds` = x[["timeoutSeconds"]]
-  )
-}
+V1ClientIPConfig <- NULL
 

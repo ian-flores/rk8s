@@ -3,43 +3,27 @@
 #' V1PodDisruptionBudgetSpec
 #'
 #' PodDisruptionBudgetSpec is a description of a PodDisruptionBudget.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodDisruptionBudgetSpec$new(max_unavailable = NULL,
+#'   min_available = NULL, selector = NULL,
+#'   unhealthy_pod_eviction_policy = NULL)
+#' x <- V1PodDisruptionBudgetSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{max_unavailable}}{\link{IntOrString}.}
+#'   \item{\code{min_available}}{\link{IntOrString}.}
+#'   \item{\code{selector}}{\link{V1LabelSelector}.}
+#'   \item{\code{unhealthy_pod_eviction_policy}}{String.}
+#' }
 #' @name V1PodDisruptionBudgetSpec
 #' @noMd
-#' @export
-V1PodDisruptionBudgetSpec <- R6::R6Class(
-  "V1PodDisruptionBudgetSpec",
-  public = list(
-    `max_unavailable` = NULL,
-    `min_available` = NULL,
-    `selector` = NULL,
-    `unhealthy_pod_eviction_policy` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`max_unavailable` = NULL, `min_available` = NULL, `selector` = NULL, `unhealthy_pod_eviction_policy` = NULL) {
-      self$`max_unavailable` <- `max_unavailable`
-      self$`min_available` <- `min_available`
-      self$`selector` <- `selector`
-      self$`unhealthy_pod_eviction_policy` <- `unhealthy_pod_eviction_policy`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["maxUnavailable"]] <- if (!is.null(self$`max_unavailable`)) self$`max_unavailable`$to_list() else NULL
-      out[["minAvailable"]] <- if (!is.null(self$`min_available`)) self$`min_available`$to_list() else NULL
-      out[["selector"]] <- if (!is.null(self$`selector`)) self$`selector`$to_list() else NULL
-      out[["unhealthyPodEvictionPolicy"]] <- self$`unhealthy_pod_eviction_policy`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodDisruptionBudgetSpec$from_list <- function(x) {
-  V1PodDisruptionBudgetSpec$new(
-    `max_unavailable` = if (is.null(x[["maxUnavailable"]])) NULL else IntOrString$from_list(x[["maxUnavailable"]]),
-    `min_available` = if (is.null(x[["minAvailable"]])) NULL else IntOrString$from_list(x[["minAvailable"]]),
-    `selector` = if (is.null(x[["selector"]])) NULL else V1LabelSelector$from_list(x[["selector"]]),
-    `unhealthy_pod_eviction_policy` = x[["unhealthyPodEvictionPolicy"]]
-  )
-}
+V1PodDisruptionBudgetSpec <- NULL
 

@@ -4,132 +4,37 @@
 \alias{AuthenticationV1Api}
 \title{AuthenticationV1Api}
 \description{
-AuthenticationV1Api
+Typed client for the \code{AuthenticationV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-AuthenticationV1Api
+\preformatted{
+api <- AuthenticationV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `AuthenticationV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-AuthenticationV1Api-new}{\code{AuthenticationV1Api$new()}}
-\item \href{#method-AuthenticationV1Api-get_api_resources}{\code{AuthenticationV1Api$get_api_resources()}}
-\item \href{#method-AuthenticationV1Api-create_self_subject_review}{\code{AuthenticationV1Api$create_self_subject_review()}}
-\item \href{#method-AuthenticationV1Api-create_token_review}{\code{AuthenticationV1Api$create_token_review()}}
-\item \href{#method-AuthenticationV1Api-clone}{\code{AuthenticationV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthenticationV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthenticationV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthenticationV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
+\subsection{create_self_subject_review()}{
+Create a SelfSubjectReview. Added in Kubernetes 1.28.
+\preformatted{
+api$create_self_subject_review(body, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, pretty = NULL)
+}
+}
+\subsection{create_token_review()}{
+Create a TokenReview
+\preformatted{
+api$create_token_review(body, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, pretty = NULL)
+}
+}
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getAuthenticationV1APIResources
-get available resources
-createAuthenticationV1SelfSubjectReview
-create a SelfSubjectReview}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthenticationV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthenticationV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthenticationV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthenticationV1Api-create_self_subject_review"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthenticationV1Api-create_self_subject_review}{}}}
-\subsection{Method \code{create_self_subject_review()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthenticationV1Api$create_self_subject_review(
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL
-createAuthenticationV1TokenReview
-create a TokenReview}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthenticationV1Api-create_token_review"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthenticationV1Api-create_token_review}{}}}
-\subsection{Method \code{create_token_review()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthenticationV1Api$create_token_review(
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AuthenticationV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-AuthenticationV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AuthenticationV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

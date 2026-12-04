@@ -4,441 +4,102 @@
 \alias{SchedulingV1Api}
 \title{SchedulingV1Api}
 \description{
-SchedulingV1Api
+Typed client for the \code{SchedulingV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-SchedulingV1Api
+\preformatted{
+api <- SchedulingV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `SchedulingV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-SchedulingV1Api-new}{\code{SchedulingV1Api$new()}}
-\item \href{#method-SchedulingV1Api-get_api_resources}{\code{SchedulingV1Api$get_api_resources()}}
-\item \href{#method-SchedulingV1Api-list_priority_class}{\code{SchedulingV1Api$list_priority_class()}}
-\item \href{#method-SchedulingV1Api-create_priority_class}{\code{SchedulingV1Api$create_priority_class()}}
-\item \href{#method-SchedulingV1Api-delete_collection_priority_class}{\code{SchedulingV1Api$delete_collection_priority_class()}}
-\item \href{#method-SchedulingV1Api-read_priority_class}{\code{SchedulingV1Api$read_priority_class()}}
-\item \href{#method-SchedulingV1Api-replace_priority_class}{\code{SchedulingV1Api$replace_priority_class()}}
-\item \href{#method-SchedulingV1Api-patch_priority_class}{\code{SchedulingV1Api$patch_priority_class()}}
-\item \href{#method-SchedulingV1Api-delete_priority_class}{\code{SchedulingV1Api$delete_priority_class()}}
-\item \href{#method-SchedulingV1Api-watch_priority_class_list}{\code{SchedulingV1Api$watch_priority_class_list()}}
-\item \href{#method-SchedulingV1Api-watch_priority_class}{\code{SchedulingV1Api$watch_priority_class()}}
-\item \href{#method-SchedulingV1Api-clone}{\code{SchedulingV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getSchedulingV1APIResources
-get available resources
-listSchedulingV1PriorityClass
-list or watch objects of kind PriorityClass}
-}
-\if{html}{\out{</div>}}
+\subsection{list_priority_class()}{
+List or watch objects of kind PriorityClass
+\preformatted{
+api$list_priority_class(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-list_priority_class"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-list_priority_class}{}}}
-\subsection{Method \code{list_priority_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$list_priority_class(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createSchedulingV1PriorityClass
-create a PriorityClass}
-}
-\if{html}{\out{</div>}}
+\subsection{create_priority_class()}{
+Create a PriorityClass
+\preformatted{
+api$create_priority_class(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-create_priority_class"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-create_priority_class}{}}}
-\subsection{Method \code{create_priority_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$create_priority_class(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteSchedulingV1CollectionPriorityClass
-delete collection of PriorityClass}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_collection_priority_class()}{
+Delete collection of PriorityClass
+\preformatted{
+api$delete_collection_priority_class(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-delete_collection_priority_class"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-delete_collection_priority_class}{}}}
-\subsection{Method \code{delete_collection_priority_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$delete_collection_priority_class(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{read_priority_class()}{
+Read the specified PriorityClass
+\preformatted{
+api$read_priority_class(name, pretty = NULL)
+}
+}
+\subsection{replace_priority_class()}{
+Replace the specified PriorityClass
+\preformatted{
+api$replace_priority_class(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_priority_class()}{
+Partially update the specified PriorityClass
+\preformatted{
+api$patch_priority_class(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_priority_class()}{
+Delete a PriorityClass
+\preformatted{
+api$delete_priority_class(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readSchedulingV1PriorityClass
-read the specified PriorityClass}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-read_priority_class"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-read_priority_class}{}}}
-\subsection{Method \code{read_priority_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$read_priority_class(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceSchedulingV1PriorityClass
-replace the specified PriorityClass}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_priority_class_list()}{
+Watch individual changes to a list of PriorityClass. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_priority_class_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-replace_priority_class"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-replace_priority_class}{}}}
-\subsection{Method \code{replace_priority_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$replace_priority_class(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchSchedulingV1PriorityClass
-partially update the specified PriorityClass}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-patch_priority_class"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-patch_priority_class}{}}}
-\subsection{Method \code{patch_priority_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$patch_priority_class(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteSchedulingV1PriorityClass
-delete a PriorityClass}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-delete_priority_class"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-delete_priority_class}{}}}
-\subsection{Method \code{delete_priority_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$delete_priority_class(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-watchSchedulingV1PriorityClassList
-watch individual changes to a list of PriorityClass. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-watch_priority_class_list"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-watch_priority_class_list}{}}}
-\subsection{Method \code{watch_priority_class_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$watch_priority_class_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchSchedulingV1PriorityClass
-watch changes to an object of kind PriorityClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-watch_priority_class"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-watch_priority_class}{}}}
-\subsection{Method \code{watch_priority_class()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$watch_priority_class(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SchedulingV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-SchedulingV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SchedulingV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_priority_class()}{
+Watch changes to an object of kind PriorityClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_priority_class(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
 }
+

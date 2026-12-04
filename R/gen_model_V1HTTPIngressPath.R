@@ -3,41 +3,24 @@
 #' V1HTTPIngressPath
 #'
 #' HTTPIngressPath associates a path with a backend. Incoming urls matching the path are forwarded to the backend.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1HTTPIngressPath$new(backend = NULL, path = NULL, path_type = NULL)
+#' x <- V1HTTPIngressPath$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{backend}}{\link{V1IngressBackend}. Required.}
+#'   \item{\code{path}}{String.}
+#'   \item{\code{path_type}}{String. Required.}
+#' }
 #' @name V1HTTPIngressPath
 #' @noMd
-#' @export
-V1HTTPIngressPath <- R6::R6Class(
-  "V1HTTPIngressPath",
-  public = list(
-    `backend` = NULL,
-    `path` = NULL,
-    `path_type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`backend` = NULL, `path` = NULL, `path_type` = NULL) {
-      self$`backend` <- `backend`
-      self$`path` <- `path`
-      self$`path_type` <- `path_type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["backend"]] <- if (!is.null(self$`backend`)) self$`backend`$to_list() else NULL
-      out[["path"]] <- self$`path`
-      out[["pathType"]] <- self$`path_type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1HTTPIngressPath$from_list <- function(x) {
-  V1HTTPIngressPath$new(
-    `backend` = if (is.null(x[["backend"]])) NULL else V1IngressBackend$from_list(x[["backend"]]),
-    `path` = x[["path"]],
-    `path_type` = x[["pathType"]]
-  )
-}
-
-V1HTTPIngressPath$required_fields <- c("pathType", "backend")
+V1HTTPIngressPath <- NULL
 

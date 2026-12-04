@@ -3,33 +3,24 @@
 #' V1SuccessPolicy
 #'
 #' SuccessPolicy describes when a Job can be declared as succeeded based on the success of some indexes.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SuccessPolicy$new(rules = NULL)
+#' x <- V1SuccessPolicy$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{rules}}{List of \link{V1SuccessPolicyRule}. Required.}
+#' }
 #' @name V1SuccessPolicy
 #' @noMd
-#' @export
-V1SuccessPolicy <- R6::R6Class(
-  "V1SuccessPolicy",
-  public = list(
-    `rules` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`rules` = NULL) {
-      self$`rules` <- `rules`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["rules"]] <- if (!is.null(self$`rules`)) lapply(self$`rules`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SuccessPolicy$from_list <- function(x) {
-  V1SuccessPolicy$new(
-    `rules` = if (is.null(x[["rules"]])) NULL else lapply(x[["rules"]], V1SuccessPolicyRule$from_list)
-  )
-}
-
-V1SuccessPolicy$required_fields <- c("rules")
+V1SuccessPolicy <- NULL
 

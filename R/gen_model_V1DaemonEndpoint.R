@@ -3,33 +3,22 @@
 #' V1DaemonEndpoint
 #'
 #' DaemonEndpoint contains information about a single Daemon endpoint.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1DaemonEndpoint$new(port = NULL)
+#' x <- V1DaemonEndpoint$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{port}}{Integer. Required.}
+#' }
 #' @name V1DaemonEndpoint
 #' @noMd
-#' @export
-V1DaemonEndpoint <- R6::R6Class(
-  "V1DaemonEndpoint",
-  public = list(
-    `port` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`port` = NULL) {
-      self$`port` <- `port`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["Port"]] <- self$`port`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1DaemonEndpoint$from_list <- function(x) {
-  V1DaemonEndpoint$new(
-    `port` = x[["Port"]]
-  )
-}
-
-V1DaemonEndpoint$required_fields <- c("Port")
+V1DaemonEndpoint <- NULL
 

@@ -3,37 +3,26 @@
 #' V1ModifyVolumeStatus
 #'
 #' ModifyVolumeStatus represents the status object of ControllerModifyVolume operation
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ModifyVolumeStatus$new(status = NULL,
+#'   target_volume_attributes_class_name = NULL)
+#' x <- V1ModifyVolumeStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{status}}{String. Required.}
+#'   \item{\code{target_volume_attributes_class_name}}{String.}
+#' }
 #' @name V1ModifyVolumeStatus
 #' @noMd
-#' @export
-V1ModifyVolumeStatus <- R6::R6Class(
-  "V1ModifyVolumeStatus",
-  public = list(
-    `status` = NULL,
-    `target_volume_attributes_class_name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`status` = NULL, `target_volume_attributes_class_name` = NULL) {
-      self$`status` <- `status`
-      self$`target_volume_attributes_class_name` <- `target_volume_attributes_class_name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["status"]] <- self$`status`
-      out[["targetVolumeAttributesClassName"]] <- self$`target_volume_attributes_class_name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ModifyVolumeStatus$from_list <- function(x) {
-  V1ModifyVolumeStatus$new(
-    `status` = x[["status"]],
-    `target_volume_attributes_class_name` = x[["targetVolumeAttributesClassName"]]
-  )
-}
-
-V1ModifyVolumeStatus$required_fields <- c("status")
+V1ModifyVolumeStatus <- NULL
 

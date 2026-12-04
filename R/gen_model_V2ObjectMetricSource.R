@@ -3,41 +3,25 @@
 #' V2ObjectMetricSource
 #'
 #' ObjectMetricSource indicates how to scale on a metric describing a kubernetes object (for example, hits-per-second on an Ingress object).
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2ObjectMetricSource$new(described_object = NULL, metric = NULL,
+#'   target = NULL)
+#' x <- V2ObjectMetricSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{described_object}}{\link{V2CrossVersionObjectReference}. Required.}
+#'   \item{\code{metric}}{\link{V2MetricIdentifier}. Required.}
+#'   \item{\code{target}}{\link{V2MetricTarget}. Required.}
+#' }
 #' @name V2ObjectMetricSource
 #' @noMd
-#' @export
-V2ObjectMetricSource <- R6::R6Class(
-  "V2ObjectMetricSource",
-  public = list(
-    `described_object` = NULL,
-    `metric` = NULL,
-    `target` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`described_object` = NULL, `metric` = NULL, `target` = NULL) {
-      self$`described_object` <- `described_object`
-      self$`metric` <- `metric`
-      self$`target` <- `target`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["describedObject"]] <- if (!is.null(self$`described_object`)) self$`described_object`$to_list() else NULL
-      out[["metric"]] <- if (!is.null(self$`metric`)) self$`metric`$to_list() else NULL
-      out[["target"]] <- if (!is.null(self$`target`)) self$`target`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2ObjectMetricSource$from_list <- function(x) {
-  V2ObjectMetricSource$new(
-    `described_object` = if (is.null(x[["describedObject"]])) NULL else V2CrossVersionObjectReference$from_list(x[["describedObject"]]),
-    `metric` = if (is.null(x[["metric"]])) NULL else V2MetricIdentifier$from_list(x[["metric"]]),
-    `target` = if (is.null(x[["target"]])) NULL else V2MetricTarget$from_list(x[["target"]])
-  )
-}
-
-V2ObjectMetricSource$required_fields <- c("describedObject", "target", "metric")
+V2ObjectMetricSource <- NULL
 

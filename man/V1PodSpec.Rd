@@ -4,96 +4,81 @@
 \alias{V1PodSpec}
 \title{V1PodSpec}
 \description{
-V1PodSpec
-
-V1PodSpec
-}
-\details{
 PodSpec is a description of a pod.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1PodSpec-new}{\code{V1PodSpec$new()}}
-\item \href{#method-V1PodSpec-to_list}{\code{V1PodSpec$to_list()}}
-\item \href{#method-V1PodSpec-clone}{\code{V1PodSpec$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1PodSpec$new(active_deadline_seconds = NULL, affinity = NULL,
+  automount_service_account_token = NULL, containers = NULL,
+  dns_config = NULL, dns_policy = NULL, enable_service_links = NULL,
+  ephemeral_containers = NULL, eviction_responders = NULL,
+  host_aliases = NULL, host_ipc = NULL, host_network = NULL,
+  host_pid = NULL, host_users = NULL, hostname = NULL,
+  hostname_override = NULL, image_pull_secrets = NULL,
+  init_containers = NULL, node_name = NULL, node_selector = NULL,
+  os = NULL, overhead = NULL, preemption_policy = NULL, priority = NULL,
+  priority_class_name = NULL, readiness_gates = NULL,
+  resource_claims = NULL, resources = NULL, restart_policy = NULL,
+  runtime_class_name = NULL, scheduler_name = NULL,
+  scheduling_gates = NULL, scheduling_group = NULL,
+  security_context = NULL, service_account = NULL,
+  service_account_name = NULL, set_hostname_as_fqdn = NULL,
+  share_process_namespace = NULL, subdomain = NULL,
+  termination_grace_period_seconds = NULL, tolerations = NULL,
+  topology_spread_constraints = NULL, volumes = NULL)
+x <- V1PodSpec$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodSpec$new(
-  active_deadline_seconds = NULL,
-  affinity = NULL,
-  automount_service_account_token = NULL,
-  containers = NULL,
-  dns_config = NULL,
-  dns_policy = NULL,
-  enable_service_links = NULL,
-  ephemeral_containers = NULL,
-  host_aliases = NULL,
-  host_ipc = NULL,
-  host_network = NULL,
-  host_pid = NULL,
-  host_users = NULL,
-  hostname = NULL,
-  image_pull_secrets = NULL,
-  init_containers = NULL,
-  node_name = NULL,
-  node_selector = NULL,
-  os = NULL,
-  overhead = NULL,
-  preemption_policy = NULL,
-  priority = NULL,
-  priority_class_name = NULL,
-  readiness_gates = NULL,
-  resource_claims = NULL,
-  restart_policy = NULL,
-  runtime_class_name = NULL,
-  scheduler_name = NULL,
-  scheduling_gates = NULL,
-  security_context = NULL,
-  service_account = NULL,
-  service_account_name = NULL,
-  set_hostname_as_fqdn = NULL,
-  share_process_namespace = NULL,
-  subdomain = NULL,
-  termination_grace_period_seconds = NULL,
-  tolerations = NULL,
-  topology_spread_constraints = NULL,
-  volumes = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{active_deadline_seconds}}{Integer.}
+  \item{\code{affinity}}{\link{V1Affinity}.}
+  \item{\code{automount_service_account_token}}{Logical.}
+  \item{\code{containers}}{List of \link{V1Container}. Required.}
+  \item{\code{dns_config}}{\link{V1PodDNSConfig}.}
+  \item{\code{dns_policy}}{String.}
+  \item{\code{enable_service_links}}{Logical.}
+  \item{\code{ephemeral_containers}}{List of \link{V1EphemeralContainer}.}
+  \item{\code{eviction_responders}}{List of \link{V1EvictionResponder}.}
+  \item{\code{host_aliases}}{List of \link{V1HostAlias}.}
+  \item{\code{host_ipc}}{Logical.}
+  \item{\code{host_network}}{Logical.}
+  \item{\code{host_pid}}{Logical.}
+  \item{\code{host_users}}{Logical.}
+  \item{\code{hostname}}{String.}
+  \item{\code{hostname_override}}{String.}
+  \item{\code{image_pull_secrets}}{List of \link{V1LocalObjectReference}.}
+  \item{\code{init_containers}}{List of \link{V1Container}.}
+  \item{\code{node_name}}{String.}
+  \item{\code{node_selector}}{Named list of strings.}
+  \item{\code{os}}{\link{V1PodOS}.}
+  \item{\code{overhead}}{Named list of \link{Quantity}.}
+  \item{\code{preemption_policy}}{String.}
+  \item{\code{priority}}{Integer.}
+  \item{\code{priority_class_name}}{String.}
+  \item{\code{readiness_gates}}{List of \link{V1PodReadinessGate}.}
+  \item{\code{resource_claims}}{List of \link{V1PodResourceClaim}.}
+  \item{\code{resources}}{\link{V1ResourceRequirements}.}
+  \item{\code{restart_policy}}{String.}
+  \item{\code{runtime_class_name}}{String.}
+  \item{\code{scheduler_name}}{String.}
+  \item{\code{scheduling_gates}}{List of \link{V1PodSchedulingGate}.}
+  \item{\code{scheduling_group}}{\link{V1PodSchedulingGroup}.}
+  \item{\code{security_context}}{\link{V1PodSecurityContext}.}
+  \item{\code{service_account}}{String.}
+  \item{\code{service_account_name}}{String.}
+  \item{\code{set_hostname_as_fqdn}}{Logical.}
+  \item{\code{share_process_namespace}}{Logical.}
+  \item{\code{subdomain}}{String.}
+  \item{\code{termination_grace_period_seconds}}{Integer.}
+  \item{\code{tolerations}}{List of \link{V1Toleration}.}
+  \item{\code{topology_spread_constraints}}{List of \link{V1TopologySpreadConstraint}.}
+  \item{\code{volumes}}{List of \link{V1Volume}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

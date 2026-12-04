@@ -3,37 +3,25 @@
 #' V1beta1MatchCondition
 #'
 #' MatchCondition represents a condition which must be fulfilled for a request to be sent to a webhook.
+#'
+#' Added in Kubernetes 1.28; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1beta1MatchCondition$new(expression = NULL, name = NULL)
+#' x <- V1beta1MatchCondition$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{expression}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1beta1MatchCondition
 #' @noMd
-#' @export
-V1beta1MatchCondition <- R6::R6Class(
-  "V1beta1MatchCondition",
-  public = list(
-    `expression` = NULL,
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`expression` = NULL, `name` = NULL) {
-      self$`expression` <- `expression`
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["expression"]] <- self$`expression`
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1beta1MatchCondition$from_list <- function(x) {
-  V1beta1MatchCondition$new(
-    `expression` = x[["expression"]],
-    `name` = x[["name"]]
-  )
-}
-
-V1beta1MatchCondition$required_fields <- c("name", "expression")
+V1beta1MatchCondition <- NULL
 

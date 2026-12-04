@@ -3,43 +3,26 @@
 #' V1IngressSpec
 #'
 #' IngressSpec describes the Ingress the user wishes to exist.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1IngressSpec$new(default_backend = NULL, ingress_class_name = NULL,
+#'   rules = NULL, tls = NULL)
+#' x <- V1IngressSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{default_backend}}{\link{V1IngressBackend}.}
+#'   \item{\code{ingress_class_name}}{String.}
+#'   \item{\code{rules}}{List of \link{V1IngressRule}.}
+#'   \item{\code{tls}}{List of \link{V1IngressTLS}.}
+#' }
 #' @name V1IngressSpec
 #' @noMd
-#' @export
-V1IngressSpec <- R6::R6Class(
-  "V1IngressSpec",
-  public = list(
-    `default_backend` = NULL,
-    `ingress_class_name` = NULL,
-    `rules` = NULL,
-    `tls` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`default_backend` = NULL, `ingress_class_name` = NULL, `rules` = NULL, `tls` = NULL) {
-      self$`default_backend` <- `default_backend`
-      self$`ingress_class_name` <- `ingress_class_name`
-      self$`rules` <- `rules`
-      self$`tls` <- `tls`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["defaultBackend"]] <- if (!is.null(self$`default_backend`)) self$`default_backend`$to_list() else NULL
-      out[["ingressClassName"]] <- self$`ingress_class_name`
-      out[["rules"]] <- if (!is.null(self$`rules`)) lapply(self$`rules`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["tls"]] <- if (!is.null(self$`tls`)) lapply(self$`tls`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1IngressSpec$from_list <- function(x) {
-  V1IngressSpec$new(
-    `default_backend` = if (is.null(x[["defaultBackend"]])) NULL else V1IngressBackend$from_list(x[["defaultBackend"]]),
-    `ingress_class_name` = x[["ingressClassName"]],
-    `rules` = if (is.null(x[["rules"]])) NULL else lapply(x[["rules"]], V1IngressRule$from_list),
-    `tls` = if (is.null(x[["tls"]])) NULL else lapply(x[["tls"]], V1IngressTLS$from_list)
-  )
-}
+V1IngressSpec <- NULL
 

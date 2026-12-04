@@ -3,57 +3,31 @@
 #' V1VolumeMount
 #'
 #' VolumeMount describes a mounting of a Volume within a container.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1VolumeMount$new(bind_mount_options = NULL, mount_path = NULL,
+#'   mount_propagation = NULL, name = NULL, read_only = NULL,
+#'   recursive_read_only = NULL, sub_path = NULL, sub_path_expr = NULL)
+#' x <- V1VolumeMount$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{bind_mount_options}}{List of strings.}
+#'   \item{\code{mount_path}}{String. Required.}
+#'   \item{\code{mount_propagation}}{String.}
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{recursive_read_only}}{String.}
+#'   \item{\code{sub_path}}{String.}
+#'   \item{\code{sub_path_expr}}{String.}
+#' }
 #' @name V1VolumeMount
 #' @noMd
-#' @export
-V1VolumeMount <- R6::R6Class(
-  "V1VolumeMount",
-  public = list(
-    `mount_path` = NULL,
-    `mount_propagation` = NULL,
-    `name` = NULL,
-    `read_only` = NULL,
-    `recursive_read_only` = NULL,
-    `sub_path` = NULL,
-    `sub_path_expr` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`mount_path` = NULL, `mount_propagation` = NULL, `name` = NULL, `read_only` = NULL, `recursive_read_only` = NULL, `sub_path` = NULL, `sub_path_expr` = NULL) {
-      self$`mount_path` <- `mount_path`
-      self$`mount_propagation` <- `mount_propagation`
-      self$`name` <- `name`
-      self$`read_only` <- `read_only`
-      self$`recursive_read_only` <- `recursive_read_only`
-      self$`sub_path` <- `sub_path`
-      self$`sub_path_expr` <- `sub_path_expr`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["mountPath"]] <- self$`mount_path`
-      out[["mountPropagation"]] <- self$`mount_propagation`
-      out[["name"]] <- self$`name`
-      out[["readOnly"]] <- self$`read_only`
-      out[["recursiveReadOnly"]] <- self$`recursive_read_only`
-      out[["subPath"]] <- self$`sub_path`
-      out[["subPathExpr"]] <- self$`sub_path_expr`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1VolumeMount$from_list <- function(x) {
-  V1VolumeMount$new(
-    `mount_path` = x[["mountPath"]],
-    `mount_propagation` = x[["mountPropagation"]],
-    `name` = x[["name"]],
-    `read_only` = x[["readOnly"]],
-    `recursive_read_only` = x[["recursiveReadOnly"]],
-    `sub_path` = x[["subPath"]],
-    `sub_path_expr` = x[["subPathExpr"]]
-  )
-}
-
-V1VolumeMount$required_fields <- c("name", "mountPath")
+V1VolumeMount <- NULL
 

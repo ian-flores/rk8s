@@ -4,56 +4,22 @@
 \alias{V1EphemeralVolumeSource}
 \title{V1EphemeralVolumeSource}
 \description{
-V1EphemeralVolumeSource
-
-V1EphemeralVolumeSource
-}
-\details{
 Represents an ephemeral volume that is handled by a normal storage driver.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1EphemeralVolumeSource-new}{\code{V1EphemeralVolumeSource$new()}}
-\item \href{#method-V1EphemeralVolumeSource-to_list}{\code{V1EphemeralVolumeSource$to_list()}}
-\item \href{#method-V1EphemeralVolumeSource-clone}{\code{V1EphemeralVolumeSource$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1EphemeralVolumeSource$new(volume_claim_template = NULL)
+x <- V1EphemeralVolumeSource$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EphemeralVolumeSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EphemeralVolumeSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EphemeralVolumeSource$new(volume_claim_template = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EphemeralVolumeSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EphemeralVolumeSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EphemeralVolumeSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EphemeralVolumeSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EphemeralVolumeSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EphemeralVolumeSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+  \item{\code{volume_claim_template}}{\link{V1PersistentVolumeClaimTemplate}.}
 }
 }
-}
+

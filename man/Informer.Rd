@@ -28,6 +28,12 @@ the informer resumes from the last observed resourceVersion.
 the same work without blocking, so one process can drive several
 informers (and other work) from a single loop. \code{poll()} handles events
 that have arrived, firing handlers, and returns.
+\item Transient failures (the API server unreachable or restarting: connection
+errors, HTTP 429 and 5xx) are retried with jittered backoff capped at
+30 seconds, by default forever (\code{max_retries}), as client-go does.
+Each watch connection asks the server to end it after a random 5 to 10
+minutes and has a client-side limit shortly after, so a connection that
+went silently dead is replaced.
 \item On 410 Gone (the watch fell too far behind), the informer re-lists and
 reconciles the cache against the fresh list: objects that disappeared
 fire \code{on_delete}, new ones \code{on_add}, and changed ones (different
@@ -111,7 +117,8 @@ Construct.
   query_params = list(),
   object_from_list = NULL,
   page_size = 500L,
-  on_error = c("stop", "warn")
+  on_error = c("stop", "warn"),
+  max_retries = Inf
 )}\if{html}{\out{</div>}}
 }
 
@@ -133,6 +140,10 @@ used).}
 \item{\code{on_error}}{What to do when an event handler signals an error:
 \code{"stop"} (default) propagates it; \code{"warn"} turns it into a warning
 and carries on.}
+
+\item{\code{max_retries}}{How many consecutive transient failures of the
+watch, or of a re-list after 410 Gone, to retry before raising the
+error (\code{rk8s_connection_error} or the HTTP error). Default \code{Inf}.}
 }
 \if{html}{\out{</div>}}
 }

@@ -4,62 +4,31 @@
 \alias{V1beta1MatchResources}
 \title{V1beta1MatchResources}
 \description{
-V1beta1MatchResources
-
-V1beta1MatchResources
-}
-\details{
 MatchResources decides whether to run the admission control policy on an object based on whether it meets the match criteria. The exclude rules take precedence over include rules (if a resource matches both, it is excluded)
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1beta1MatchResources-new}{\code{V1beta1MatchResources$new()}}
-\item \href{#method-V1beta1MatchResources-to_list}{\code{V1beta1MatchResources$to_list()}}
-\item \href{#method-V1beta1MatchResources-clone}{\code{V1beta1MatchResources$clone()}}
+\details{
+Added in Kubernetes 1.28; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1beta1MatchResources$new(exclude_resource_rules = NULL,
+  match_policy = NULL, namespace_selector = NULL,
+  object_selector = NULL, resource_rules = NULL)
+x <- V1beta1MatchResources$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1beta1MatchResources-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1beta1MatchResources-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1beta1MatchResources$new(
-  exclude_resource_rules = NULL,
-  match_policy = NULL,
-  namespace_selector = NULL,
-  object_selector = NULL,
-  resource_rules = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1beta1MatchResources-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1beta1MatchResources-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1beta1MatchResources$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1beta1MatchResources-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1beta1MatchResources-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1beta1MatchResources$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{exclude_resource_rules}}{List of \link{V1beta1NamedRuleWithOperations}.}
+  \item{\code{match_policy}}{String.}
+  \item{\code{namespace_selector}}{\link{V1LabelSelector}.}
+  \item{\code{object_selector}}{\link{V1LabelSelector}.}
+  \item{\code{resource_rules}}{List of \link{V1beta1NamedRuleWithOperations}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

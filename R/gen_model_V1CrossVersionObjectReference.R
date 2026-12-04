@@ -3,41 +3,25 @@
 #' V1CrossVersionObjectReference
 #'
 #' CrossVersionObjectReference contains enough information to let you identify the referred resource.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CrossVersionObjectReference$new(api_version = NULL, kind = NULL,
+#'   name = NULL)
+#' x <- V1CrossVersionObjectReference$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{kind}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1CrossVersionObjectReference
 #' @noMd
-#' @export
-V1CrossVersionObjectReference <- R6::R6Class(
-  "V1CrossVersionObjectReference",
-  public = list(
-    `api_version` = NULL,
-    `kind` = NULL,
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `kind` = NULL, `name` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`kind` <- `kind`
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["kind"]] <- self$`kind`
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CrossVersionObjectReference$from_list <- function(x) {
-  V1CrossVersionObjectReference$new(
-    `api_version` = x[["apiVersion"]],
-    `kind` = x[["kind"]],
-    `name` = x[["name"]]
-  )
-}
-
-V1CrossVersionObjectReference$required_fields <- c("kind", "name")
+V1CrossVersionObjectReference <- NULL
 

@@ -3,21 +3,22 @@
 #' IntOrString
 #'
 #' IntOrString is a type that can hold an int32 or a string.  When used in JSON or YAML marshalling and unmarshalling, it produces or consumes the inner type.  This allows you to have, for example, a JSON field that can accept a name or number.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' IntOrString$new(value = NULL)
+#' x <- IntOrString$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{value}}{The value as sent on the wire (a string, number or list).}
+#' }
 #' @name IntOrString
 #' @noMd
-#' @export
-IntOrString <- R6::R6Class(
-  "IntOrString",
-  public = list(
-    #' @field value Underlying scalar / unstructured value.
-    value = NULL,
-    #' @description Construct.
-    #' @param value The underlying value.
-    initialize = function(value = NULL) { self$value <- value },
-    #' @description Return the underlying value (no key wrapping).
-    to_list = function() self$value
-  )
-)
+NULL
 
-IntOrString$from_list <- function(x) IntOrString$new(value = x)
+IntOrString <- NULL
 

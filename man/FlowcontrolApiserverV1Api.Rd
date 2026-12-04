@@ -4,996 +4,229 @@
 \alias{FlowcontrolApiserverV1Api}
 \title{FlowcontrolApiserverV1Api}
 \description{
-FlowcontrolApiserverV1Api
-
-FlowcontrolApiserverV1Api
+Typed client for the \code{FlowcontrolApiserverV1} operations of the Kubernetes API.
 }
 \details{
-Typed Kubernetes API client for the `FlowcontrolApiserverV1` surface. See generated methods for available operations.
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
+\section{Constructor}{
+
+\preformatted{
+api <- FlowcontrolApiserverV1Api$new(api_client = ApiClient$new())
 }
-\if{html}{\out{</div>}}
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-FlowcontrolApiserverV1Api-new}{\code{FlowcontrolApiserverV1Api$new()}}
-\item \href{#method-FlowcontrolApiserverV1Api-get_api_resources}{\code{FlowcontrolApiserverV1Api$get_api_resources()}}
-\item \href{#method-FlowcontrolApiserverV1Api-list_flow_schema}{\code{FlowcontrolApiserverV1Api$list_flow_schema()}}
-\item \href{#method-FlowcontrolApiserverV1Api-create_flow_schema}{\code{FlowcontrolApiserverV1Api$create_flow_schema()}}
-\item \href{#method-FlowcontrolApiserverV1Api-delete_collection_flow_schema}{\code{FlowcontrolApiserverV1Api$delete_collection_flow_schema()}}
-\item \href{#method-FlowcontrolApiserverV1Api-read_flow_schema}{\code{FlowcontrolApiserverV1Api$read_flow_schema()}}
-\item \href{#method-FlowcontrolApiserverV1Api-replace_flow_schema}{\code{FlowcontrolApiserverV1Api$replace_flow_schema()}}
-\item \href{#method-FlowcontrolApiserverV1Api-patch_flow_schema}{\code{FlowcontrolApiserverV1Api$patch_flow_schema()}}
-\item \href{#method-FlowcontrolApiserverV1Api-delete_flow_schema}{\code{FlowcontrolApiserverV1Api$delete_flow_schema()}}
-\item \href{#method-FlowcontrolApiserverV1Api-read_flow_schema_status}{\code{FlowcontrolApiserverV1Api$read_flow_schema_status()}}
-\item \href{#method-FlowcontrolApiserverV1Api-replace_flow_schema_status}{\code{FlowcontrolApiserverV1Api$replace_flow_schema_status()}}
-\item \href{#method-FlowcontrolApiserverV1Api-patch_flow_schema_status}{\code{FlowcontrolApiserverV1Api$patch_flow_schema_status()}}
-\item \href{#method-FlowcontrolApiserverV1Api-list_priority_level_configuration}{\code{FlowcontrolApiserverV1Api$list_priority_level_configuration()}}
-\item \href{#method-FlowcontrolApiserverV1Api-create_priority_level_configuration}{\code{FlowcontrolApiserverV1Api$create_priority_level_configuration()}}
-\item \href{#method-FlowcontrolApiserverV1Api-delete_collection_priority_level_configuration}{\code{FlowcontrolApiserverV1Api$delete_collection_priority_level_configuration()}}
-\item \href{#method-FlowcontrolApiserverV1Api-read_priority_level_configuration}{\code{FlowcontrolApiserverV1Api$read_priority_level_configuration()}}
-\item \href{#method-FlowcontrolApiserverV1Api-replace_priority_level_configuration}{\code{FlowcontrolApiserverV1Api$replace_priority_level_configuration()}}
-\item \href{#method-FlowcontrolApiserverV1Api-patch_priority_level_configuration}{\code{FlowcontrolApiserverV1Api$patch_priority_level_configuration()}}
-\item \href{#method-FlowcontrolApiserverV1Api-delete_priority_level_configuration}{\code{FlowcontrolApiserverV1Api$delete_priority_level_configuration()}}
-\item \href{#method-FlowcontrolApiserverV1Api-read_priority_level_configuration_status}{\code{FlowcontrolApiserverV1Api$read_priority_level_configuration_status()}}
-\item \href{#method-FlowcontrolApiserverV1Api-replace_priority_level_configuration_status}{\code{FlowcontrolApiserverV1Api$replace_priority_level_configuration_status()}}
-\item \href{#method-FlowcontrolApiserverV1Api-patch_priority_level_configuration_status}{\code{FlowcontrolApiserverV1Api$patch_priority_level_configuration_status()}}
-\item \href{#method-FlowcontrolApiserverV1Api-watch_flow_schema_list}{\code{FlowcontrolApiserverV1Api$watch_flow_schema_list()}}
-\item \href{#method-FlowcontrolApiserverV1Api-watch_flow_schema}{\code{FlowcontrolApiserverV1Api$watch_flow_schema()}}
-\item \href{#method-FlowcontrolApiserverV1Api-watch_priority_level_configuration_list}{\code{FlowcontrolApiserverV1Api$watch_priority_level_configuration_list()}}
-\item \href{#method-FlowcontrolApiserverV1Api-watch_priority_level_configuration}{\code{FlowcontrolApiserverV1Api$watch_priority_level_configuration()}}
-\item \href{#method-FlowcontrolApiserverV1Api-clone}{\code{FlowcontrolApiserverV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources. Added in Kubernetes 1.29.
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getFlowcontrolApiserverV1APIResources
-get available resources
-listFlowcontrolApiserverV1FlowSchema
-list or watch objects of kind FlowSchema}
-}
-\if{html}{\out{</div>}}
+\subsection{list_flow_schema()}{
+List or watch objects of kind FlowSchema. Added in Kubernetes 1.29.
+\preformatted{
+api$list_flow_schema(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-list_flow_schema"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-list_flow_schema}{}}}
-\subsection{Method \code{list_flow_schema()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$list_flow_schema(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createFlowcontrolApiserverV1FlowSchema
-create a FlowSchema}
-}
-\if{html}{\out{</div>}}
+\subsection{create_flow_schema()}{
+Create a FlowSchema. Added in Kubernetes 1.29.
+\preformatted{
+api$create_flow_schema(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-create_flow_schema"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-create_flow_schema}{}}}
-\subsection{Method \code{create_flow_schema()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$create_flow_schema(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteFlowcontrolApiserverV1CollectionFlowSchema
-delete collection of FlowSchema}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_collection_flow_schema()}{
+Delete collection of FlowSchema. Added in Kubernetes 1.29.
+\preformatted{
+api$delete_collection_flow_schema(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-delete_collection_flow_schema"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-delete_collection_flow_schema}{}}}
-\subsection{Method \code{delete_collection_flow_schema()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$delete_collection_flow_schema(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{read_flow_schema()}{
+Read the specified FlowSchema. Added in Kubernetes 1.29.
+\preformatted{
+api$read_flow_schema(name, pretty = NULL)
+}
+}
+\subsection{replace_flow_schema()}{
+Replace the specified FlowSchema. Added in Kubernetes 1.29.
+\preformatted{
+api$replace_flow_schema(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_flow_schema()}{
+Partially update the specified FlowSchema. Added in Kubernetes 1.29.
+\preformatted{
+api$patch_flow_schema(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_flow_schema()}{
+Delete a FlowSchema. Added in Kubernetes 1.29.
+\preformatted{
+api$delete_flow_schema(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readFlowcontrolApiserverV1FlowSchema
-read the specified FlowSchema}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-read_flow_schema"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-read_flow_schema}{}}}
-\subsection{Method \code{read_flow_schema()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$read_flow_schema(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceFlowcontrolApiserverV1FlowSchema
-replace the specified FlowSchema}
-}
-\if{html}{\out{</div>}}
+\subsection{read_flow_schema_status()}{
+Read status of the specified FlowSchema. Added in Kubernetes 1.29.
+\preformatted{
+api$read_flow_schema_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-replace_flow_schema"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-replace_flow_schema}{}}}
-\subsection{Method \code{replace_flow_schema()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$replace_flow_schema(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchFlowcontrolApiserverV1FlowSchema
-partially update the specified FlowSchema}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_flow_schema_status()}{
+Replace status of the specified FlowSchema. Added in Kubernetes 1.29.
+\preformatted{
+api$replace_flow_schema_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-patch_flow_schema"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-patch_flow_schema}{}}}
-\subsection{Method \code{patch_flow_schema()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$patch_flow_schema(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteFlowcontrolApiserverV1FlowSchema
-delete a FlowSchema}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_flow_schema_status()}{
+Partially update status of the specified FlowSchema. Added in Kubernetes 1.29.
+\preformatted{
+api$patch_flow_schema_status(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-delete_flow_schema"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-delete_flow_schema}{}}}
-\subsection{Method \code{delete_flow_schema()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$delete_flow_schema(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{list_priority_level_configuration()}{
+List or watch objects of kind PriorityLevelConfiguration. Added in Kubernetes 1.29.
+\preformatted{
+api$list_priority_level_configuration(pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_priority_level_configuration()}{
+Create a PriorityLevelConfiguration. Added in Kubernetes 1.29.
+\preformatted{
+api$create_priority_level_configuration(body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_priority_level_configuration()}{
+Delete collection of PriorityLevelConfiguration. Added in Kubernetes 1.29.
+\preformatted{
+api$delete_collection_priority_level_configuration(pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readFlowcontrolApiserverV1FlowSchemaStatus
-read status of the specified FlowSchema}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-read_flow_schema_status"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-read_flow_schema_status}{}}}
-\subsection{Method \code{read_flow_schema_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$read_flow_schema_status(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceFlowcontrolApiserverV1FlowSchemaStatus
-replace status of the specified FlowSchema}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-replace_flow_schema_status"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-replace_flow_schema_status}{}}}
-\subsection{Method \code{replace_flow_schema_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$replace_flow_schema_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchFlowcontrolApiserverV1FlowSchemaStatus
-partially update status of the specified FlowSchema}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-patch_flow_schema_status"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-patch_flow_schema_status}{}}}
-\subsection{Method \code{patch_flow_schema_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$patch_flow_schema_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listFlowcontrolApiserverV1PriorityLevelConfiguration
-list or watch objects of kind PriorityLevelConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-list_priority_level_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-list_priority_level_configuration}{}}}
-\subsection{Method \code{list_priority_level_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$list_priority_level_configuration(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createFlowcontrolApiserverV1PriorityLevelConfiguration
-create a PriorityLevelConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-create_priority_level_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-create_priority_level_configuration}{}}}
-\subsection{Method \code{create_priority_level_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$create_priority_level_configuration(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteFlowcontrolApiserverV1CollectionPriorityLevelConfiguration
-delete collection of PriorityLevelConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-delete_collection_priority_level_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-delete_collection_priority_level_configuration}{}}}
-\subsection{Method \code{delete_collection_priority_level_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$delete_collection_priority_level_configuration(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
-  grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readFlowcontrolApiserverV1PriorityLevelConfiguration
-read the specified PriorityLevelConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-read_priority_level_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-read_priority_level_configuration}{}}}
-\subsection{Method \code{read_priority_level_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$read_priority_level_configuration(
-  name,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceFlowcontrolApiserverV1PriorityLevelConfiguration
-replace the specified PriorityLevelConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-replace_priority_level_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-replace_priority_level_configuration}{}}}
-\subsection{Method \code{replace_priority_level_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$replace_priority_level_configuration(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchFlowcontrolApiserverV1PriorityLevelConfiguration
-partially update the specified PriorityLevelConfiguration}
-}
-\if{html}{\out{</div>}}
-}
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-patch_priority_level_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-patch_priority_level_configuration}{}}}
-\subsection{Method \code{patch_priority_level_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$patch_priority_level_configuration(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
+\subsection{read_priority_level_configuration()}{
+Read the specified PriorityLevelConfiguration. Added in Kubernetes 1.29.
+\preformatted{
+api$read_priority_level_configuration(name, pretty = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteFlowcontrolApiserverV1PriorityLevelConfiguration
-delete a PriorityLevelConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-delete_priority_level_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-delete_priority_level_configuration}{}}}
-\subsection{Method \code{delete_priority_level_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$delete_priority_level_configuration(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readFlowcontrolApiserverV1PriorityLevelConfigurationStatus
-read status of the specified PriorityLevelConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-read_priority_level_configuration_status"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-read_priority_level_configuration_status}{}}}
-\subsection{Method \code{read_priority_level_configuration_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$read_priority_level_configuration_status(
-  name,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceFlowcontrolApiserverV1PriorityLevelConfigurationStatus
-replace status of the specified PriorityLevelConfiguration}
 }
-\if{html}{\out{</div>}}
+\subsection{replace_priority_level_configuration()}{
+Replace the specified PriorityLevelConfiguration. Added in Kubernetes 1.29.
+\preformatted{
+api$replace_priority_level_configuration(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-replace_priority_level_configuration_status"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-replace_priority_level_configuration_status}{}}}
-\subsection{Method \code{replace_priority_level_configuration_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$replace_priority_level_configuration_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
+\subsection{patch_priority_level_configuration()}{
+Partially update the specified PriorityLevelConfiguration. Added in Kubernetes 1.29.
+\preformatted{
+api$patch_priority_level_configuration(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchFlowcontrolApiserverV1PriorityLevelConfigurationStatus
-partially update status of the specified PriorityLevelConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-patch_priority_level_configuration_status"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-patch_priority_level_configuration_status}{}}}
-\subsection{Method \code{patch_priority_level_configuration_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$patch_priority_level_configuration_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-watchFlowcontrolApiserverV1FlowSchemaList
-watch individual changes to a list of FlowSchema. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
 }
+\subsection{delete_priority_level_configuration()}{
+Delete a PriorityLevelConfiguration. Added in Kubernetes 1.29.
+\preformatted{
+api$delete_priority_level_configuration(name, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-watch_flow_schema_list"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-watch_flow_schema_list}{}}}
-\subsection{Method \code{watch_flow_schema_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$watch_flow_schema_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchFlowcontrolApiserverV1FlowSchema
-watch changes to an object of kind FlowSchema. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
 }
-\if{html}{\out{</div>}}
+\subsection{read_priority_level_configuration_status()}{
+Read status of the specified PriorityLevelConfiguration. Added in Kubernetes 1.29.
+\preformatted{
+api$read_priority_level_configuration_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-watch_flow_schema"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-watch_flow_schema}{}}}
-\subsection{Method \code{watch_flow_schema()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$watch_flow_schema(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
+\subsection{replace_priority_level_configuration_status()}{
+Replace status of the specified PriorityLevelConfiguration. Added in Kubernetes 1.29.
+\preformatted{
+api$replace_priority_level_configuration_status(name, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchFlowcontrolApiserverV1PriorityLevelConfigurationList
-watch individual changes to a list of PriorityLevelConfiguration. deprecated: use the 'watch' parameter with a list operation instead.}
 }
-\if{html}{\out{</div>}}
+\subsection{patch_priority_level_configuration_status()}{
+Partially update status of the specified PriorityLevelConfiguration. Added in Kubernetes 1.29.
+\preformatted{
+api$patch_priority_level_configuration_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-watch_priority_level_configuration_list"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-watch_priority_level_configuration_list}{}}}
-\subsection{Method \code{watch_priority_level_configuration_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$watch_priority_level_configuration_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
+\subsection{watch_flow_schema_list()}{
+Watch individual changes to a list of FlowSchema. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.29.
+\preformatted{
+api$watch_flow_schema_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchFlowcontrolApiserverV1PriorityLevelConfiguration
-watch changes to an object of kind PriorityLevelConfiguration. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
 }
-\if{html}{\out{</div>}}
+\subsection{watch_flow_schema()}{
+Watch changes to an object of kind FlowSchema. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.29.
+\preformatted{
+api$watch_flow_schema(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-watch_priority_level_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-watch_priority_level_configuration}{}}}
-\subsection{Method \code{watch_priority_level_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$watch_priority_level_configuration(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
+\subsection{watch_priority_level_configuration_list()}{
+Watch individual changes to a list of PriorityLevelConfiguration. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.29.
+\preformatted{
+api$watch_priority_level_configuration_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
 }
-\if{html}{\out{</div>}}
+\subsection{watch_priority_level_configuration()}{
+Watch changes to an object of kind PriorityLevelConfiguration. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.29.
+\preformatted{
+api$watch_priority_level_configuration(name,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-FlowcontrolApiserverV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-FlowcontrolApiserverV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{FlowcontrolApiserverV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

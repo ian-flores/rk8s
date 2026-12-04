@@ -54,8 +54,11 @@ mgr$controller("example.com/v1:Site", owns = "configmaps",
 mgr$run(leader_election = "site-operator", health_port = 8081L)
 ```
 
-Behind the verbs is a client generated from the Kubernetes 1.31 OpenAPI
+Behind the verbs is a client generated from the Kubernetes 1.37 OpenAPI
 spec (`CoreV1Api`, `V1Pod` and the rest) for anything they don't cover.
+
+rk8s supports the Kubernetes releases upstream still maintains (1.35 to
+1.37 today).
 
 ## Learn more
 

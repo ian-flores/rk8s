@@ -5,61 +5,29 @@
 \alias{V1ValidatingAdmissionPolicyBindingSpec}
 \title{V1ValidatingAdmissionPolicyBindingSpec}
 \description{
-V1ValidatingAdmissionPolicyBindingSpec
-
-V1ValidatingAdmissionPolicyBindingSpec
-}
-\details{
 ValidatingAdmissionPolicyBindingSpec is the specification of the ValidatingAdmissionPolicyBinding.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ValidatingAdmissionPolicyBindingSpec-new}{\code{V1ValidatingAdmissionPolicyBindingSpec$new()}}
-\item \href{#method-V1ValidatingAdmissionPolicyBindingSpec-to_list}{\code{V1ValidatingAdmissionPolicyBindingSpec$to_list()}}
-\item \href{#method-V1ValidatingAdmissionPolicyBindingSpec-clone}{\code{V1ValidatingAdmissionPolicyBindingSpec$clone()}}
+\details{
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1ValidatingAdmissionPolicyBindingSpec$new(match_resources = NULL,
+  param_ref = NULL, policy_name = NULL, validation_actions = NULL)
+x <- V1ValidatingAdmissionPolicyBindingSpec$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicyBindingSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicyBindingSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicyBindingSpec$new(
-  match_resources = NULL,
-  param_ref = NULL,
-  policy_name = NULL,
-  validation_actions = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicyBindingSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicyBindingSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicyBindingSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicyBindingSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicyBindingSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicyBindingSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{match_resources}}{\link{V1MatchResources}.}
+  \item{\code{param_ref}}{\link{V1ParamRef}.}
+  \item{\code{policy_name}}{String. Required.}
+  \item{\code{validation_actions}}{List of strings. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

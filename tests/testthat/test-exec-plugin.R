@@ -150,3 +150,40 @@ test_that("HTTP 401 re-runs the plugin and retries once", {
   expect_true(client$call_api("/api")$ok)
   expect_equal(readLines(counter), "2")
 })
+
+test_that("interactiveMode decides whether the plugin is told it is interactive", {
+  withr::defer(rk8s:::exec_cache_clear())
+  out <- tempfile()
+  p <- fake_plugin(c(
+    sprintf("printf '%%s' \"$KUBERNETES_EXEC_INFO\" > '%s'", out),
+    sprintf("echo '%s'", cred_json(list(token = "t")))
+  ))
+  interactive_flag <- function(spec) {
+    rk8s:::exec_cache_clear()
+    rk8s:::exec_plugin_token(spec)
+    jsonlite::fromJSON(readLines(out, warn = FALSE))$spec$interactive
+  }
+  # Not on a terminal (as under testthat): never interactive, and "Always"
+  # is a clear error.
+  expect_false(interactive_flag(list(command = p)))
+  expect_error(rk8s:::exec_plugin_token(list(command = p, interactiveMode = "Always")),
+               "interactiveMode: Always", class = "rk8s_exec_error")
+  # On a terminal: interactive unless the plugin says Never.
+  local_mocked_bindings(exec_stdin_is_tty = function() TRUE)
+  expect_true(interactive_flag(list(command = p)))
+  expect_true(interactive_flag(list(command = p, interactiveMode = "Always")))
+  expect_false(interactive_flag(list(command = p, interactiveMode = "Never")))
+})
+
+test_that("plugin stderr (login prompts) is shown while the plugin runs", {
+  skip_if_not_installed("processx")
+  withr::defer(rk8s:::exec_cache_clear())
+  p <- fake_plugin(c(
+    "echo 'To sign in, open https://login.example/device and enter ABCD-1234' >&2",
+    sprintf("echo '%s'", cred_json(list(token = "tok-p")))
+  ))
+  shown <- utils::capture.output(
+    tok <- rk8s:::exec_plugin_token(list(command = p)), type = "message")
+  expect_equal(tok, "tok-p")
+  expect_true(any(grepl("enter ABCD-1234", shown, fixed = TRUE)))
+})

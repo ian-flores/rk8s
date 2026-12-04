@@ -76,20 +76,39 @@ ApiClient <- R6::R6Class(
         )
         resp <- private$perform(req, policy)
       }
+      if (identical(method, "DELETE") && httr2::resp_status(resp) == 404L &&
+          isTRUE(attr(resp, "rk8s_maybe_applied"))) {
+        # An earlier attempt's connection dropped after the request was
+        # sent, so that attempt may have deleted the object; the retry then
+        # finds it gone. Report the delete as done rather than "not found".
+        return(list(
+          kind = "Status", apiVersion = "v1", metadata = list(),
+          status = "Success", code = 200L,
+          message = paste0("deleted: the connection dropped before the API ",
+                           "server answered, and on retry the object was ",
+                           "already gone")))
+      }
       if (httr2::resp_status(resp) >= 400) api_stop(resp, method = method)
       private$deserialize(resp, response_type)
     },
 
     #' @description Substitute `{name}` placeholders in a path template.
+    #'   Each value is percent-encoded as one path segment, and a value that
+    #'   is empty, `"."` or `".."`, or contains `"/"`, is an error, so it
+    #'   cannot reach a different endpoint. The exceptions are `path` (the
+    #'   path behind a `proxy` operation) and `logpath` (a node log file),
+    #'   which may contain `"/"`: each of their segments is encoded and
+    #'   checked for `"."` and `".."`, and the slashes are kept.
     #' @param path_template E.g. `"/api/v1/namespaces/{namespace}/pods/{name}"`.
     #' @param path_params Named list of replacements.
     select_path = function(path_template, path_params = list()) {
       for (nm in names(path_params)) {
-        path_template <- gsub(
-          paste0("\\{", nm, "\\}"),
-          utils::URLencode(as.character(path_params[[nm]]), reserved = TRUE),
-          path_template, fixed = FALSE
-        )
+        value <- path_params[[nm]]
+        if (is.numeric(value)) value <- as.character(value)
+        enc <- if (nm %in% MULTI_SEGMENT_PATH_PARAMS) path_segments(value, nm)
+               else path_segment(value, nm)
+        path_template <- gsub(paste0("\\{", nm, "\\}"), enc, path_template,
+                              fixed = FALSE)
       }
       path_template
     }
@@ -110,6 +129,9 @@ ApiClient <- R6::R6Class(
       }
       retries <- max(0L, as.integer(cfg$max_retries %||% 0L))
       attempt <- 0L
+      # Did an earlier attempt fail in a way that may have reached the
+      # server (the connection dropped after the request was sent)?
+      maybe_applied <- FALSE
       repeat {
         attempt <- attempt + 1L
         out <- tryCatch(httr2::req_perform(req),
@@ -123,6 +145,7 @@ ApiClient <- R6::R6Class(
             Sys.sleep(delay)
             next
           }
+          if (maybe_applied) attr(out, "rk8s_maybe_applied") <- TRUE
           return(out)
         }
         curl_msg <- curl_message(out)
@@ -130,6 +153,7 @@ ApiClient <- R6::R6Class(
         if (attempt <= retries && policy$on_failure && !timed_out &&
             !is_tls_failure(curl_msg)) {
           delay <- retry_backoff(attempt)
+          if (!is_connect_failure(curl_msg)) maybe_applied <- TRUE
           log_retry(req, attempt, retries, delay, curl_msg)
           Sys.sleep(delay)
           next
@@ -311,6 +335,13 @@ is_timeout <- function(e, msg) {
     e <- e$parent
   }
   grepl("timed? ?out|Timeout was reached", msg, ignore.case = TRUE)
+}
+
+# A failure before the request could be sent (no connection was made), as
+# opposed to one that may have happened after the server got the request.
+is_connect_failure <- function(msg) {
+  grepl("Could not resolve|Couldn't resolve|Failed to connect|Connection refused|Could not connect",
+        msg %||% "", ignore.case = TRUE)
 }
 
 # Certificate and TLS handshake failures don't go away on retry.

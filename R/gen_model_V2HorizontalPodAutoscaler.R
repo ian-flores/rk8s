@@ -3,47 +3,27 @@
 #' V2HorizontalPodAutoscaler
 #'
 #' HorizontalPodAutoscaler is the configuration for a horizontal pod autoscaler, which automatically manages the replica count of any resource implementing the scale subresource based on the metrics specified.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2HorizontalPodAutoscaler$new(api_version = NULL, kind = NULL,
+#'   metadata = NULL, spec = NULL, status = NULL)
+#' x <- V2HorizontalPodAutoscaler$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#'   \item{\code{spec}}{\link{V2HorizontalPodAutoscalerSpec}. Required.}
+#'   \item{\code{status}}{\link{V2HorizontalPodAutoscalerStatus}.}
+#' }
 #' @name V2HorizontalPodAutoscaler
 #' @noMd
-#' @export
-V2HorizontalPodAutoscaler <- R6::R6Class(
-  "V2HorizontalPodAutoscaler",
-  public = list(
-    `api_version` = NULL,
-    `kind` = NULL,
-    `metadata` = NULL,
-    `spec` = NULL,
-    `status` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `kind` = NULL, `metadata` = NULL, `spec` = NULL, `status` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`kind` <- `kind`
-      self$`metadata` <- `metadata`
-      self$`spec` <- `spec`
-      self$`status` <- `status`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["kind"]] <- self$`kind`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["spec"]] <- if (!is.null(self$`spec`)) self$`spec`$to_list() else NULL
-      out[["status"]] <- if (!is.null(self$`status`)) self$`status`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2HorizontalPodAutoscaler$from_list <- function(x) {
-  V2HorizontalPodAutoscaler$new(
-    `api_version` = x[["apiVersion"]],
-    `kind` = x[["kind"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]]),
-    `spec` = if (is.null(x[["spec"]])) NULL else V2HorizontalPodAutoscalerSpec$from_list(x[["spec"]]),
-    `status` = if (is.null(x[["status"]])) NULL else V2HorizontalPodAutoscalerStatus$from_list(x[["status"]])
-  )
-}
+V2HorizontalPodAutoscaler <- NULL
 

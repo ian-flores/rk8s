@@ -3,53 +3,29 @@
 #' V1NodeCondition
 #'
 #' NodeCondition contains condition information for a node.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NodeCondition$new(last_heartbeat_time = NULL,
+#'   last_transition_time = NULL, message = NULL, reason = NULL,
+#'   status = NULL, type = NULL)
+#' x <- V1NodeCondition$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{last_heartbeat_time}}{\link{V1Time}.}
+#'   \item{\code{last_transition_time}}{\link{V1Time}.}
+#'   \item{\code{message}}{String.}
+#'   \item{\code{reason}}{String.}
+#'   \item{\code{status}}{String. Required.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1NodeCondition
 #' @noMd
-#' @export
-V1NodeCondition <- R6::R6Class(
-  "V1NodeCondition",
-  public = list(
-    `last_heartbeat_time` = NULL,
-    `last_transition_time` = NULL,
-    `message` = NULL,
-    `reason` = NULL,
-    `status` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`last_heartbeat_time` = NULL, `last_transition_time` = NULL, `message` = NULL, `reason` = NULL, `status` = NULL, `type` = NULL) {
-      self$`last_heartbeat_time` <- `last_heartbeat_time`
-      self$`last_transition_time` <- `last_transition_time`
-      self$`message` <- `message`
-      self$`reason` <- `reason`
-      self$`status` <- `status`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["lastHeartbeatTime"]] <- if (!is.null(self$`last_heartbeat_time`)) self$`last_heartbeat_time`$to_list() else NULL
-      out[["lastTransitionTime"]] <- if (!is.null(self$`last_transition_time`)) self$`last_transition_time`$to_list() else NULL
-      out[["message"]] <- self$`message`
-      out[["reason"]] <- self$`reason`
-      out[["status"]] <- self$`status`
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NodeCondition$from_list <- function(x) {
-  V1NodeCondition$new(
-    `last_heartbeat_time` = if (is.null(x[["lastHeartbeatTime"]])) NULL else V1Time$from_list(x[["lastHeartbeatTime"]]),
-    `last_transition_time` = if (is.null(x[["lastTransitionTime"]])) NULL else V1Time$from_list(x[["lastTransitionTime"]]),
-    `message` = x[["message"]],
-    `reason` = x[["reason"]],
-    `status` = x[["status"]],
-    `type` = x[["type"]]
-  )
-}
-
-V1NodeCondition$required_fields <- c("type", "status")
+V1NodeCondition <- NULL
 

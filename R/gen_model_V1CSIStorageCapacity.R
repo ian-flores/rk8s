@@ -11,57 +11,30 @@
 #' The producer of these objects can decide which approach is more suitable.
 #' 
 #' They are consumed by the kube-scheduler when a CSI driver opts into capacity-aware scheduling with CSIDriverSpec.StorageCapacity. The scheduler compares the MaximumVolumeSize against the requested size of pending volumes to filter out unsuitable nodes. If MaximumVolumeSize is unset, it falls back to a comparison against the less precise Capacity. If that is also unset, the scheduler assumes that capacity is insufficient and tries some other node.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CSIStorageCapacity$new(api_version = NULL, capacity = NULL,
+#'   kind = NULL, maximum_volume_size = NULL, metadata = NULL,
+#'   node_topology = NULL, storage_class_name = NULL)
+#' x <- V1CSIStorageCapacity$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{capacity}}{\link{Quantity}.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{maximum_volume_size}}{\link{Quantity}.}
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#'   \item{\code{node_topology}}{\link{V1LabelSelector}.}
+#'   \item{\code{storage_class_name}}{String. Required.}
+#' }
 #' @name V1CSIStorageCapacity
 #' @noMd
-#' @export
-V1CSIStorageCapacity <- R6::R6Class(
-  "V1CSIStorageCapacity",
-  public = list(
-    `api_version` = NULL,
-    `capacity` = NULL,
-    `kind` = NULL,
-    `maximum_volume_size` = NULL,
-    `metadata` = NULL,
-    `node_topology` = NULL,
-    `storage_class_name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `capacity` = NULL, `kind` = NULL, `maximum_volume_size` = NULL, `metadata` = NULL, `node_topology` = NULL, `storage_class_name` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`capacity` <- `capacity`
-      self$`kind` <- `kind`
-      self$`maximum_volume_size` <- `maximum_volume_size`
-      self$`metadata` <- `metadata`
-      self$`node_topology` <- `node_topology`
-      self$`storage_class_name` <- `storage_class_name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["capacity"]] <- if (!is.null(self$`capacity`)) self$`capacity`$to_list() else NULL
-      out[["kind"]] <- self$`kind`
-      out[["maximumVolumeSize"]] <- if (!is.null(self$`maximum_volume_size`)) self$`maximum_volume_size`$to_list() else NULL
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["nodeTopology"]] <- if (!is.null(self$`node_topology`)) self$`node_topology`$to_list() else NULL
-      out[["storageClassName"]] <- self$`storage_class_name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CSIStorageCapacity$from_list <- function(x) {
-  V1CSIStorageCapacity$new(
-    `api_version` = x[["apiVersion"]],
-    `capacity` = if (is.null(x[["capacity"]])) NULL else Quantity$from_list(x[["capacity"]]),
-    `kind` = x[["kind"]],
-    `maximum_volume_size` = if (is.null(x[["maximumVolumeSize"]])) NULL else Quantity$from_list(x[["maximumVolumeSize"]]),
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]]),
-    `node_topology` = if (is.null(x[["nodeTopology"]])) NULL else V1LabelSelector$from_list(x[["nodeTopology"]]),
-    `storage_class_name` = x[["storageClassName"]]
-  )
-}
-
-V1CSIStorageCapacity$required_fields <- c("storageClassName")
+V1CSIStorageCapacity <- NULL
 

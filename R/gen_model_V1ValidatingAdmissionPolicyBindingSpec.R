@@ -3,43 +3,28 @@
 #' V1ValidatingAdmissionPolicyBindingSpec
 #'
 #' ValidatingAdmissionPolicyBindingSpec is the specification of the ValidatingAdmissionPolicyBinding.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ValidatingAdmissionPolicyBindingSpec$new(match_resources = NULL,
+#'   param_ref = NULL, policy_name = NULL, validation_actions = NULL)
+#' x <- V1ValidatingAdmissionPolicyBindingSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{match_resources}}{\link{V1MatchResources}.}
+#'   \item{\code{param_ref}}{\link{V1ParamRef}.}
+#'   \item{\code{policy_name}}{String. Required.}
+#'   \item{\code{validation_actions}}{List of strings. Required.}
+#' }
 #' @name V1ValidatingAdmissionPolicyBindingSpec
 #' @noMd
-#' @export
-V1ValidatingAdmissionPolicyBindingSpec <- R6::R6Class(
-  "V1ValidatingAdmissionPolicyBindingSpec",
-  public = list(
-    `match_resources` = NULL,
-    `param_ref` = NULL,
-    `policy_name` = NULL,
-    `validation_actions` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`match_resources` = NULL, `param_ref` = NULL, `policy_name` = NULL, `validation_actions` = NULL) {
-      self$`match_resources` <- `match_resources`
-      self$`param_ref` <- `param_ref`
-      self$`policy_name` <- `policy_name`
-      self$`validation_actions` <- `validation_actions`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["matchResources"]] <- if (!is.null(self$`match_resources`)) self$`match_resources`$to_list() else NULL
-      out[["paramRef"]] <- if (!is.null(self$`param_ref`)) self$`param_ref`$to_list() else NULL
-      out[["policyName"]] <- self$`policy_name`
-      out[["validationActions"]] <- self$`validation_actions`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ValidatingAdmissionPolicyBindingSpec$from_list <- function(x) {
-  V1ValidatingAdmissionPolicyBindingSpec$new(
-    `match_resources` = if (is.null(x[["matchResources"]])) NULL else V1MatchResources$from_list(x[["matchResources"]]),
-    `param_ref` = if (is.null(x[["paramRef"]])) NULL else V1ParamRef$from_list(x[["paramRef"]]),
-    `policy_name` = x[["policyName"]],
-    `validation_actions` = x[["validationActions"]]
-  )
-}
+V1ValidatingAdmissionPolicyBindingSpec <- NULL
 

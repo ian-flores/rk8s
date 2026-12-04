@@ -4,63 +4,28 @@
 \alias{V1QuobyteVolumeSource}
 \title{V1QuobyteVolumeSource}
 \description{
-V1QuobyteVolumeSource
-
-V1QuobyteVolumeSource
-}
-\details{
 Represents a Quobyte mount that lasts the lifetime of a pod. Quobyte volumes do not support ownership management or SELinux relabeling.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1QuobyteVolumeSource-new}{\code{V1QuobyteVolumeSource$new()}}
-\item \href{#method-V1QuobyteVolumeSource-to_list}{\code{V1QuobyteVolumeSource$to_list()}}
-\item \href{#method-V1QuobyteVolumeSource-clone}{\code{V1QuobyteVolumeSource$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1QuobyteVolumeSource$new(group = NULL, read_only = NULL,
+  registry = NULL, tenant = NULL, user = NULL, volume = NULL)
+x <- V1QuobyteVolumeSource$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1QuobyteVolumeSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1QuobyteVolumeSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1QuobyteVolumeSource$new(
-  group = NULL,
-  read_only = NULL,
-  registry = NULL,
-  tenant = NULL,
-  user = NULL,
-  volume = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1QuobyteVolumeSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1QuobyteVolumeSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1QuobyteVolumeSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1QuobyteVolumeSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1QuobyteVolumeSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1QuobyteVolumeSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{group}}{String.}
+  \item{\code{read_only}}{Logical.}
+  \item{\code{registry}}{String. Required.}
+  \item{\code{tenant}}{String.}
+  \item{\code{user}}{String.}
+  \item{\code{volume}}{String. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

@@ -3,45 +3,25 @@
 #' V1Taint
 #'
 #' The node this Taint is attached to has the "effect" on any pod that does not tolerate the Taint.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Taint$new(effect = NULL, key = NULL, time_added = NULL, value = NULL)
+#' x <- V1Taint$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{effect}}{String. Required.}
+#'   \item{\code{key}}{String. Required.}
+#'   \item{\code{time_added}}{\link{V1Time}.}
+#'   \item{\code{value}}{String.}
+#' }
 #' @name V1Taint
 #' @noMd
-#' @export
-V1Taint <- R6::R6Class(
-  "V1Taint",
-  public = list(
-    `effect` = NULL,
-    `key` = NULL,
-    `time_added` = NULL,
-    `value` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`effect` = NULL, `key` = NULL, `time_added` = NULL, `value` = NULL) {
-      self$`effect` <- `effect`
-      self$`key` <- `key`
-      self$`time_added` <- `time_added`
-      self$`value` <- `value`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["effect"]] <- self$`effect`
-      out[["key"]] <- self$`key`
-      out[["timeAdded"]] <- if (!is.null(self$`time_added`)) self$`time_added`$to_list() else NULL
-      out[["value"]] <- self$`value`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Taint$from_list <- function(x) {
-  V1Taint$new(
-    `effect` = x[["effect"]],
-    `key` = x[["key"]],
-    `time_added` = if (is.null(x[["timeAdded"]])) NULL else V1Time$from_list(x[["timeAdded"]]),
-    `value` = x[["value"]]
-  )
-}
-
-V1Taint$required_fields <- c("key", "effect")
+V1Taint <- NULL
 

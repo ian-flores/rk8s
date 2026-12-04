@@ -3,31 +3,22 @@
 #' V1ExecAction
 #'
 #' ExecAction describes a "run in container" action.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ExecAction$new(command = NULL)
+#' x <- V1ExecAction$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{command}}{List of strings.}
+#' }
 #' @name V1ExecAction
 #' @noMd
-#' @export
-V1ExecAction <- R6::R6Class(
-  "V1ExecAction",
-  public = list(
-    `command` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`command` = NULL) {
-      self$`command` <- `command`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["command"]] <- self$`command`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ExecAction$from_list <- function(x) {
-  V1ExecAction$new(
-    `command` = x[["command"]]
-  )
-}
+V1ExecAction <- NULL
 

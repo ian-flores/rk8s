@@ -4,61 +4,26 @@
 \alias{V1SubjectAccessReviewStatus}
 \title{V1SubjectAccessReviewStatus}
 \description{
-V1SubjectAccessReviewStatus
-
-V1SubjectAccessReviewStatus
-}
-\details{
 SubjectAccessReviewStatus
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1SubjectAccessReviewStatus-new}{\code{V1SubjectAccessReviewStatus$new()}}
-\item \href{#method-V1SubjectAccessReviewStatus-to_list}{\code{V1SubjectAccessReviewStatus$to_list()}}
-\item \href{#method-V1SubjectAccessReviewStatus-clone}{\code{V1SubjectAccessReviewStatus$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1SubjectAccessReviewStatus$new(allowed = NULL, denied = NULL,
+  evaluation_error = NULL, reason = NULL)
+x <- V1SubjectAccessReviewStatus$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SubjectAccessReviewStatus-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SubjectAccessReviewStatus-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SubjectAccessReviewStatus$new(
-  allowed = NULL,
-  denied = NULL,
-  evaluation_error = NULL,
-  reason = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SubjectAccessReviewStatus-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SubjectAccessReviewStatus-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SubjectAccessReviewStatus$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SubjectAccessReviewStatus-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SubjectAccessReviewStatus-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SubjectAccessReviewStatus$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{allowed}}{Logical. Required.}
+  \item{\code{denied}}{Logical.}
+  \item{\code{evaluation_error}}{String.}
+  \item{\code{reason}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

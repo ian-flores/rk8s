@@ -4,56 +4,25 @@
 \alias{V1DownwardAPIVolumeSource}
 \title{V1DownwardAPIVolumeSource}
 \description{
-V1DownwardAPIVolumeSource
-
-V1DownwardAPIVolumeSource
-}
-\details{
 DownwardAPIVolumeSource represents a volume containing downward API info. Downward API volumes support ownership management and SELinux relabeling.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1DownwardAPIVolumeSource-new}{\code{V1DownwardAPIVolumeSource$new()}}
-\item \href{#method-V1DownwardAPIVolumeSource-to_list}{\code{V1DownwardAPIVolumeSource$to_list()}}
-\item \href{#method-V1DownwardAPIVolumeSource-clone}{\code{V1DownwardAPIVolumeSource$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1DownwardAPIVolumeSource$new(default_mode = NULL, default_user = NULL,
+  items = NULL)
+x <- V1DownwardAPIVolumeSource$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1DownwardAPIVolumeSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1DownwardAPIVolumeSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1DownwardAPIVolumeSource$new(default_mode = NULL, items = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1DownwardAPIVolumeSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1DownwardAPIVolumeSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1DownwardAPIVolumeSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1DownwardAPIVolumeSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1DownwardAPIVolumeSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1DownwardAPIVolumeSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{default_mode}}{Integer.}
+  \item{\code{default_user}}{Integer.}
+  \item{\code{items}}{List of \link{V1DownwardAPIVolumeFile}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

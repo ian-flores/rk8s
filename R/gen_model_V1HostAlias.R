@@ -3,37 +3,23 @@
 #' V1HostAlias
 #'
 #' HostAlias holds the mapping between IP and hostnames that will be injected as an entry in the pod's hosts file.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1HostAlias$new(hostnames = NULL, ip = NULL)
+#' x <- V1HostAlias$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{hostnames}}{List of strings.}
+#'   \item{\code{ip}}{String. Required.}
+#' }
 #' @name V1HostAlias
 #' @noMd
-#' @export
-V1HostAlias <- R6::R6Class(
-  "V1HostAlias",
-  public = list(
-    `hostnames` = NULL,
-    `ip` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`hostnames` = NULL, `ip` = NULL) {
-      self$`hostnames` <- `hostnames`
-      self$`ip` <- `ip`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["hostnames"]] <- self$`hostnames`
-      out[["ip"]] <- self$`ip`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1HostAlias$from_list <- function(x) {
-  V1HostAlias$new(
-    `hostnames` = x[["hostnames"]],
-    `ip` = x[["ip"]]
-  )
-}
-
-V1HostAlias$required_fields <- c("ip")
+V1HostAlias <- NULL
 

@@ -3,45 +3,26 @@
 #' V1ComponentCondition
 #'
 #' Information about the condition of a component.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ComponentCondition$new(error = NULL, message = NULL, status = NULL,
+#'   type = NULL)
+#' x <- V1ComponentCondition$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{error}}{String.}
+#'   \item{\code{message}}{String.}
+#'   \item{\code{status}}{String. Required.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1ComponentCondition
 #' @noMd
-#' @export
-V1ComponentCondition <- R6::R6Class(
-  "V1ComponentCondition",
-  public = list(
-    `error` = NULL,
-    `message` = NULL,
-    `status` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`error` = NULL, `message` = NULL, `status` = NULL, `type` = NULL) {
-      self$`error` <- `error`
-      self$`message` <- `message`
-      self$`status` <- `status`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["error"]] <- self$`error`
-      out[["message"]] <- self$`message`
-      out[["status"]] <- self$`status`
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ComponentCondition$from_list <- function(x) {
-  V1ComponentCondition$new(
-    `error` = x[["error"]],
-    `message` = x[["message"]],
-    `status` = x[["status"]],
-    `type` = x[["type"]]
-  )
-}
-
-V1ComponentCondition$required_fields <- c("type", "status")
+V1ComponentCondition <- NULL
 

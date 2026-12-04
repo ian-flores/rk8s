@@ -3,45 +3,26 @@
 #' V1NetworkPolicySpec
 #'
 #' NetworkPolicySpec provides the specification of a NetworkPolicy
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NetworkPolicySpec$new(egress = NULL, ingress = NULL,
+#'   pod_selector = NULL, policy_types = NULL)
+#' x <- V1NetworkPolicySpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{egress}}{List of \link{V1NetworkPolicyEgressRule}.}
+#'   \item{\code{ingress}}{List of \link{V1NetworkPolicyIngressRule}.}
+#'   \item{\code{pod_selector}}{\link{V1LabelSelector}.}
+#'   \item{\code{policy_types}}{List of strings.}
+#' }
 #' @name V1NetworkPolicySpec
 #' @noMd
-#' @export
-V1NetworkPolicySpec <- R6::R6Class(
-  "V1NetworkPolicySpec",
-  public = list(
-    `egress` = NULL,
-    `ingress` = NULL,
-    `pod_selector` = NULL,
-    `policy_types` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`egress` = NULL, `ingress` = NULL, `pod_selector` = NULL, `policy_types` = NULL) {
-      self$`egress` <- `egress`
-      self$`ingress` <- `ingress`
-      self$`pod_selector` <- `pod_selector`
-      self$`policy_types` <- `policy_types`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["egress"]] <- if (!is.null(self$`egress`)) lapply(self$`egress`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["ingress"]] <- if (!is.null(self$`ingress`)) lapply(self$`ingress`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["podSelector"]] <- if (!is.null(self$`pod_selector`)) self$`pod_selector`$to_list() else NULL
-      out[["policyTypes"]] <- self$`policy_types`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NetworkPolicySpec$from_list <- function(x) {
-  V1NetworkPolicySpec$new(
-    `egress` = if (is.null(x[["egress"]])) NULL else lapply(x[["egress"]], V1NetworkPolicyEgressRule$from_list),
-    `ingress` = if (is.null(x[["ingress"]])) NULL else lapply(x[["ingress"]], V1NetworkPolicyIngressRule$from_list),
-    `pod_selector` = if (is.null(x[["podSelector"]])) NULL else V1LabelSelector$from_list(x[["podSelector"]]),
-    `policy_types` = x[["policyTypes"]]
-  )
-}
-
-V1NetworkPolicySpec$required_fields <- c("podSelector")
+V1NetworkPolicySpec <- NULL
 

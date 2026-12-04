@@ -4,60 +4,25 @@
 \alias{V1NetworkPolicyPeer}
 \title{V1NetworkPolicyPeer}
 \description{
-V1NetworkPolicyPeer
-
-V1NetworkPolicyPeer
-}
-\details{
 NetworkPolicyPeer describes a peer to allow traffic to/from. Only certain combinations of fields are allowed
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1NetworkPolicyPeer-new}{\code{V1NetworkPolicyPeer$new()}}
-\item \href{#method-V1NetworkPolicyPeer-to_list}{\code{V1NetworkPolicyPeer$to_list()}}
-\item \href{#method-V1NetworkPolicyPeer-clone}{\code{V1NetworkPolicyPeer$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1NetworkPolicyPeer$new(ip_block = NULL, namespace_selector = NULL,
+  pod_selector = NULL)
+x <- V1NetworkPolicyPeer$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1NetworkPolicyPeer-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1NetworkPolicyPeer-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1NetworkPolicyPeer$new(
-  ip_block = NULL,
-  namespace_selector = NULL,
-  pod_selector = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1NetworkPolicyPeer-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1NetworkPolicyPeer-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1NetworkPolicyPeer$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1NetworkPolicyPeer-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1NetworkPolicyPeer-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1NetworkPolicyPeer$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{ip_block}}{\link{V1IPBlock}.}
+  \item{\code{namespace_selector}}{\link{V1LabelSelector}.}
+  \item{\code{pod_selector}}{\link{V1LabelSelector}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

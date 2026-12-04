@@ -119,3 +119,37 @@ test_that("a standby manager answers probes and still honours stop_seconds", {
   statuses <- trimws(readLines(log))
   expect_true("200" %in% statuses)             # answered while on standby
 })
+
+test_that("a client that connects and sends nothing does not stall poll()", {
+  port <- pick_free_port()
+  h <- HealthServer$new(port)
+  withr::defer(h$close())
+  silent <- socketConnection("127.0.0.1", port, blocking = TRUE, open = "r+b")
+  withr::defer(close(silent))
+  t0 <- Sys.time()
+  for (i in 1:5) h$poll(TRUE)
+  took <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
+  expect_lt(took, 0.5, label = sprintf("5 polls took %.2fs", took))
+  # Real probes are still answered while the silent client hangs around,
+  # and the silent one is dropped after request_timeout (2s).
+  r <- probe(port, "/healthz", function() h$poll(TRUE))
+  expect_equal(r[["/healthz"]]$status, 200L)
+  Sys.sleep(2.2)
+  h$poll(TRUE)
+  expect_length(h$.__enclos_env__$private$pending, 0L)
+})
+
+test_that("a request head that arrives in pieces is answered", {
+  port <- pick_free_port()
+  h <- HealthServer$new(port)
+  withr::defer(h$close())
+  con <- socketConnection("127.0.0.1", port, blocking = TRUE, open = "r+b",
+                          timeout = 3)
+  withr::defer(close(con))
+  writeBin(charToRaw("GET /readyz HTTP/1.1\r\nHost: x\r\n"), con)
+  h$poll(FALSE)
+  writeBin(charToRaw("\r\n"), con)
+  deadline <- Sys.time() + 3
+  while (h$poll(FALSE) == 0L && Sys.time() < deadline) Sys.sleep(0.02)
+  expect_match(readLines(con, n = 1), "^HTTP/1.1 503")
+})

@@ -2,736 +2,270 @@
 
 #' BatchV1Api
 #'
-#' Typed Kubernetes API client for the `BatchV1` surface. See generated methods for available operations.
+#' Typed client for the \code{BatchV1} operations of the Kubernetes API.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' api <- BatchV1Api$new(api_client = ApiClient$new())
+#' }
+#' See \link{rk8s_api_classes} for the arguments the methods share.
+#'
+#' @section Methods:
+#' \subsection{get_api_resources()}{
+#' Get available resources
+#' \preformatted{
+#' api$get_api_resources()
+#' }
+#' }
+#' \subsection{list_cron_job_for_all_namespaces()}{
+#' List or watch objects of kind CronJob
+#' \preformatted{
+#' api$list_cron_job_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_job_for_all_namespaces()}{
+#' List or watch objects of kind Job
+#' \preformatted{
+#' api$list_job_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{list_namespaced_cron_job()}{
+#' List or watch objects of kind CronJob
+#' \preformatted{
+#' api$list_namespaced_cron_job(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_cron_job()}{
+#' Create a CronJob
+#' \preformatted{
+#' api$create_namespaced_cron_job(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_cron_job()}{
+#' Delete collection of CronJob
+#' \preformatted{
+#' api$delete_collection_namespaced_cron_job(namespace, pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_cron_job()}{
+#' Read the specified CronJob
+#' \preformatted{
+#' api$read_namespaced_cron_job(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_cron_job()}{
+#' Replace the specified CronJob
+#' \preformatted{
+#' api$replace_namespaced_cron_job(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_cron_job()}{
+#' Partially update the specified CronJob
+#' \preformatted{
+#' api$patch_namespaced_cron_job(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_cron_job()}{
+#' Delete a CronJob
+#' \preformatted{
+#' api$delete_namespaced_cron_job(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_cron_job_status()}{
+#' Read status of the specified CronJob
+#' \preformatted{
+#' api$read_namespaced_cron_job_status(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_cron_job_status()}{
+#' Replace status of the specified CronJob
+#' \preformatted{
+#' api$replace_namespaced_cron_job_status(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_cron_job_status()}{
+#' Partially update status of the specified CronJob
+#' \preformatted{
+#' api$patch_namespaced_cron_job_status(name, namespace, body,
+#'   pretty = NULL, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{list_namespaced_job()}{
+#' List or watch objects of kind Job
+#' \preformatted{
+#' api$list_namespaced_job(namespace, pretty = NULL,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_namespaced_job()}{
+#' Create a Job
+#' \preformatted{
+#' api$create_namespaced_job(namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_namespaced_job()}{
+#' Delete collection of Job
+#' \preformatted{
+#' api$delete_collection_namespaced_job(namespace, pretty = NULL,
+#'   continue = NULL, dry_run = NULL, field_selector = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_job()}{
+#' Read the specified Job
+#' \preformatted{
+#' api$read_namespaced_job(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_job()}{
+#' Replace the specified Job
+#' \preformatted{
+#' api$replace_namespaced_job(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_job()}{
+#' Partially update the specified Job
+#' \preformatted{
+#' api$patch_namespaced_job(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_namespaced_job()}{
+#' Delete a Job
+#' \preformatted{
+#' api$delete_namespaced_job(name, namespace, pretty = NULL,
+#'   dry_run = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_namespaced_job_status()}{
+#' Read status of the specified Job
+#' \preformatted{
+#' api$read_namespaced_job_status(name, namespace, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_namespaced_job_status()}{
+#' Replace status of the specified Job
+#' \preformatted{
+#' api$replace_namespaced_job_status(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_namespaced_job_status()}{
+#' Partially update status of the specified Job
+#' \preformatted{
+#' api$patch_namespaced_job_status(name, namespace, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{watch_cron_job_list_for_all_namespaces()}{
+#' Watch individual changes to a list of CronJob. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_cron_job_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_job_list_for_all_namespaces()}{
+#' Watch individual changes to a list of Job. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_job_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_cron_job_list()}{
+#' Watch individual changes to a list of CronJob. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_cron_job_list(namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_cron_job()}{
+#' Watch changes to an object of kind CronJob. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_cron_job(name, namespace,
+#'   allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+#'   label_selector = NULL, limit = NULL, pretty = NULL,
+#'   resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_job_list()}{
+#' Watch individual changes to a list of Job. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_namespaced_job_list(namespace, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_namespaced_job()}{
+#' Watch changes to an object of kind Job. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_namespaced_job(name, namespace, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
 #' @name BatchV1Api
 #' @noMd
-#' @export
-BatchV1Api <- R6::R6Class(
-  "BatchV1Api",
-  public = list(
-    #' @field api_client The backing [ApiClient].
-    api_client = NULL,
-    #' @description
-    #' @param api_client An [ApiClient].
-    initialize = function(api_client = ApiClient$new()) {
-      self$api_client <- api_client
-    }
-    ,
-    #' getBatchV1APIResources
-    #' get available resources
-    get_api_resources = function() {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/",
-        method = "GET",
-        path_params = list(),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1APIResourceList",
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listBatchV1CronJobForAllNamespaces
-    #' list or watch objects of kind CronJob
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_cron_job_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/cronjobs",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1CronJobList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listBatchV1JobForAllNamespaces
-    #' list or watch objects of kind Job
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_job_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/jobs",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1JobList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listBatchV1NamespacedCronJob
-    #' list or watch objects of kind CronJob
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_cron_job = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/cronjobs",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1CronJobList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createBatchV1NamespacedCronJob
-    #' create a CronJob
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_cron_job = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/cronjobs",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CronJob",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteBatchV1CollectionNamespacedCronJob
-    #' delete collection of CronJob
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_cron_job = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/cronjobs",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readBatchV1NamespacedCronJob
-    #' read the specified CronJob
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_cron_job = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1CronJob",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceBatchV1NamespacedCronJob
-    #' replace the specified CronJob
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_cron_job = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CronJob",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchBatchV1NamespacedCronJob
-    #' partially update the specified CronJob
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_cron_job = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CronJob",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteBatchV1NamespacedCronJob
-    #' delete a CronJob
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_cron_job = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readBatchV1NamespacedCronJobStatus
-    #' read status of the specified CronJob
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_cron_job_status = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1CronJob",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceBatchV1NamespacedCronJobStatus
-    #' replace status of the specified CronJob
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_cron_job_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CronJob",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchBatchV1NamespacedCronJobStatus
-    #' partially update status of the specified CronJob
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_cron_job_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1CronJob",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listBatchV1NamespacedJob
-    #' list or watch objects of kind Job
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_namespaced_job = function(namespace, pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/jobs",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1JobList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createBatchV1NamespacedJob
-    #' create a Job
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_namespaced_job = function(namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/jobs",
-        method = "POST",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Job",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteBatchV1CollectionNamespacedJob
-    #' delete collection of Job
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_namespaced_job = function(namespace, pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/jobs",
-        method = "DELETE",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readBatchV1NamespacedJob
-    #' read the specified Job
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_job = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/jobs/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Job",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceBatchV1NamespacedJob
-    #' replace the specified Job
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_job = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/jobs/{name}",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Job",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchBatchV1NamespacedJob
-    #' partially update the specified Job
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_job = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/jobs/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Job",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteBatchV1NamespacedJob
-    #' delete a Job
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_namespaced_job = function(name, namespace, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/jobs/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readBatchV1NamespacedJobStatus
-    #' read status of the specified Job
-    #' @param name
-    #' @param namespace
-    #' @param pretty = NULL
-    read_namespaced_job_status = function(name, namespace, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/jobs/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1Job",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceBatchV1NamespacedJobStatus
-    #' replace status of the specified Job
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_namespaced_job_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/jobs/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Job",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchBatchV1NamespacedJobStatus
-    #' partially update status of the specified Job
-    #' @param name
-    #' @param namespace
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_namespaced_job_status = function(name, namespace, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/namespaces/{namespace}/jobs/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Job",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchBatchV1CronJobListForAllNamespaces
-    #' watch individual changes to a list of CronJob. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_cron_job_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/watch/cronjobs",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchBatchV1JobListForAllNamespaces
-    #' watch individual changes to a list of Job. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_job_list_for_all_namespaces = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/watch/jobs",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchBatchV1NamespacedCronJobList
-    #' watch individual changes to a list of CronJob. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_cron_job_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/watch/namespaces/{namespace}/cronjobs",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchBatchV1NamespacedCronJob
-    #' watch changes to an object of kind CronJob. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_cron_job = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/watch/namespaces/{namespace}/cronjobs/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchBatchV1NamespacedJobList
-    #' watch individual changes to a list of Job. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_job_list = function(namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/watch/namespaces/{namespace}/jobs",
-        method = "GET",
-        path_params = list(`namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchBatchV1NamespacedJob
-    #' watch changes to an object of kind Job. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param namespace
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_namespaced_job = function(name, namespace, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/batch/v1/watch/namespaces/{namespace}/jobs/{name}",
-        method = "GET",
-        path_params = list(`name` = name, `namespace` = namespace),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-  )
-)
+NULL
+
+BatchV1Api <- NULL
 

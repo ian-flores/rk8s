@@ -4,88 +4,62 @@
 \alias{V1PersistentVolumeSpec}
 \title{V1PersistentVolumeSpec}
 \description{
-V1PersistentVolumeSpec
-
-V1PersistentVolumeSpec
-}
-\details{
 PersistentVolumeSpec is the specification of a persistent volume.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1PersistentVolumeSpec-new}{\code{V1PersistentVolumeSpec$new()}}
-\item \href{#method-V1PersistentVolumeSpec-to_list}{\code{V1PersistentVolumeSpec$to_list()}}
-\item \href{#method-V1PersistentVolumeSpec-clone}{\code{V1PersistentVolumeSpec$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1PersistentVolumeSpec$new(access_modes = NULL,
+  aws_elastic_block_store = NULL, azure_disk = NULL, azure_file = NULL,
+  capacity = NULL, cephfs = NULL, cinder = NULL, claim_ref = NULL,
+  csi = NULL, fc = NULL, flex_volume = NULL, flocker = NULL,
+  gce_persistent_disk = NULL, glusterfs = NULL, host_path = NULL,
+  iscsi = NULL, local = NULL, mount_options = NULL, nfs = NULL,
+  node_affinity = NULL, persistent_volume_reclaim_policy = NULL,
+  photon_persistent_disk = NULL, portworx_volume = NULL, quobyte = NULL,
+  rbd = NULL, scale_io = NULL, storage_class_name = NULL,
+  storageos = NULL, volume_attributes_class_name = NULL,
+  volume_mode = NULL, vsphere_volume = NULL)
+x <- V1PersistentVolumeSpec$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PersistentVolumeSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PersistentVolumeSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PersistentVolumeSpec$new(
-  access_modes = NULL,
-  aws_elastic_block_store = NULL,
-  azure_disk = NULL,
-  azure_file = NULL,
-  capacity = NULL,
-  cephfs = NULL,
-  cinder = NULL,
-  claim_ref = NULL,
-  csi = NULL,
-  fc = NULL,
-  flex_volume = NULL,
-  flocker = NULL,
-  gce_persistent_disk = NULL,
-  glusterfs = NULL,
-  host_path = NULL,
-  iscsi = NULL,
-  local = NULL,
-  mount_options = NULL,
-  nfs = NULL,
-  node_affinity = NULL,
-  persistent_volume_reclaim_policy = NULL,
-  photon_persistent_disk = NULL,
-  portworx_volume = NULL,
-  quobyte = NULL,
-  rbd = NULL,
-  scale_io = NULL,
-  storage_class_name = NULL,
-  storageos = NULL,
-  volume_attributes_class_name = NULL,
-  volume_mode = NULL,
-  vsphere_volume = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PersistentVolumeSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PersistentVolumeSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PersistentVolumeSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PersistentVolumeSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PersistentVolumeSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PersistentVolumeSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{access_modes}}{List of strings.}
+  \item{\code{aws_elastic_block_store}}{\link{V1AWSElasticBlockStoreVolumeSource}.}
+  \item{\code{azure_disk}}{\link{V1AzureDiskVolumeSource}.}
+  \item{\code{azure_file}}{\link{V1AzureFilePersistentVolumeSource}.}
+  \item{\code{capacity}}{Named list of \link{Quantity}.}
+  \item{\code{cephfs}}{\link{V1CephFSPersistentVolumeSource}.}
+  \item{\code{cinder}}{\link{V1CinderPersistentVolumeSource}.}
+  \item{\code{claim_ref}}{\link{V1ObjectReference}.}
+  \item{\code{csi}}{\link{V1CSIPersistentVolumeSource}.}
+  \item{\code{fc}}{\link{V1FCVolumeSource}.}
+  \item{\code{flex_volume}}{\link{V1FlexPersistentVolumeSource}.}
+  \item{\code{flocker}}{\link{V1FlockerVolumeSource}.}
+  \item{\code{gce_persistent_disk}}{\link{V1GCEPersistentDiskVolumeSource}.}
+  \item{\code{glusterfs}}{\link{V1GlusterfsPersistentVolumeSource}.}
+  \item{\code{host_path}}{\link{V1HostPathVolumeSource}.}
+  \item{\code{iscsi}}{\link{V1ISCSIPersistentVolumeSource}.}
+  \item{\code{local}}{\link{V1LocalVolumeSource}.}
+  \item{\code{mount_options}}{List of strings.}
+  \item{\code{nfs}}{\link{V1NFSVolumeSource}.}
+  \item{\code{node_affinity}}{\link{V1VolumeNodeAffinity}.}
+  \item{\code{persistent_volume_reclaim_policy}}{String.}
+  \item{\code{photon_persistent_disk}}{\link{V1PhotonPersistentDiskVolumeSource}.}
+  \item{\code{portworx_volume}}{\link{V1PortworxVolumeSource}.}
+  \item{\code{quobyte}}{\link{V1QuobyteVolumeSource}.}
+  \item{\code{rbd}}{\link{V1RBDPersistentVolumeSource}.}
+  \item{\code{scale_io}}{\link{V1ScaleIOPersistentVolumeSource}.}
+  \item{\code{storage_class_name}}{String.}
+  \item{\code{storageos}}{\link{V1StorageOSPersistentVolumeSource}.}
+  \item{\code{volume_attributes_class_name}}{String.}
+  \item{\code{volume_mode}}{String.}
+  \item{\code{vsphere_volume}}{\link{V1VsphereVirtualDiskVolumeSource}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

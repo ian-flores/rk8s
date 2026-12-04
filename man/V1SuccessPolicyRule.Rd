@@ -4,56 +4,27 @@
 \alias{V1SuccessPolicyRule}
 \title{V1SuccessPolicyRule}
 \description{
-V1SuccessPolicyRule
-
-V1SuccessPolicyRule
-}
-\details{
 SuccessPolicyRule describes rule for declaring a Job as succeeded. Each rule must have at least one of the "succeededIndexes" or "succeededCount" specified.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1SuccessPolicyRule-new}{\code{V1SuccessPolicyRule$new()}}
-\item \href{#method-V1SuccessPolicyRule-to_list}{\code{V1SuccessPolicyRule$to_list()}}
-\item \href{#method-V1SuccessPolicyRule-clone}{\code{V1SuccessPolicyRule$clone()}}
+\details{
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1SuccessPolicyRule$new(succeeded_count = NULL,
+  succeeded_indexes = NULL)
+x <- V1SuccessPolicyRule$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SuccessPolicyRule-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SuccessPolicyRule-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SuccessPolicyRule$new(succeeded_count = NULL, succeeded_indexes = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SuccessPolicyRule-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SuccessPolicyRule-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SuccessPolicyRule$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SuccessPolicyRule-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SuccessPolicyRule-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SuccessPolicyRule$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{succeeded_count}}{Integer.}
+  \item{\code{succeeded_indexes}}{String.}
 }
 }
+

@@ -3,47 +3,30 @@
 #' V1beta1MatchResources
 #'
 #' MatchResources decides whether to run the admission control policy on an object based on whether it meets the match criteria. The exclude rules take precedence over include rules (if a resource matches both, it is excluded)
+#'
+#' Added in Kubernetes 1.28; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1beta1MatchResources$new(exclude_resource_rules = NULL,
+#'   match_policy = NULL, namespace_selector = NULL,
+#'   object_selector = NULL, resource_rules = NULL)
+#' x <- V1beta1MatchResources$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{exclude_resource_rules}}{List of \link{V1beta1NamedRuleWithOperations}.}
+#'   \item{\code{match_policy}}{String.}
+#'   \item{\code{namespace_selector}}{\link{V1LabelSelector}.}
+#'   \item{\code{object_selector}}{\link{V1LabelSelector}.}
+#'   \item{\code{resource_rules}}{List of \link{V1beta1NamedRuleWithOperations}.}
+#' }
 #' @name V1beta1MatchResources
 #' @noMd
-#' @export
-V1beta1MatchResources <- R6::R6Class(
-  "V1beta1MatchResources",
-  public = list(
-    `exclude_resource_rules` = NULL,
-    `match_policy` = NULL,
-    `namespace_selector` = NULL,
-    `object_selector` = NULL,
-    `resource_rules` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`exclude_resource_rules` = NULL, `match_policy` = NULL, `namespace_selector` = NULL, `object_selector` = NULL, `resource_rules` = NULL) {
-      self$`exclude_resource_rules` <- `exclude_resource_rules`
-      self$`match_policy` <- `match_policy`
-      self$`namespace_selector` <- `namespace_selector`
-      self$`object_selector` <- `object_selector`
-      self$`resource_rules` <- `resource_rules`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["excludeResourceRules"]] <- if (!is.null(self$`exclude_resource_rules`)) lapply(self$`exclude_resource_rules`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["matchPolicy"]] <- self$`match_policy`
-      out[["namespaceSelector"]] <- if (!is.null(self$`namespace_selector`)) self$`namespace_selector`$to_list() else NULL
-      out[["objectSelector"]] <- if (!is.null(self$`object_selector`)) self$`object_selector`$to_list() else NULL
-      out[["resourceRules"]] <- if (!is.null(self$`resource_rules`)) lapply(self$`resource_rules`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1beta1MatchResources$from_list <- function(x) {
-  V1beta1MatchResources$new(
-    `exclude_resource_rules` = if (is.null(x[["excludeResourceRules"]])) NULL else lapply(x[["excludeResourceRules"]], V1beta1NamedRuleWithOperations$from_list),
-    `match_policy` = x[["matchPolicy"]],
-    `namespace_selector` = if (is.null(x[["namespaceSelector"]])) NULL else V1LabelSelector$from_list(x[["namespaceSelector"]]),
-    `object_selector` = if (is.null(x[["objectSelector"]])) NULL else V1LabelSelector$from_list(x[["objectSelector"]]),
-    `resource_rules` = if (is.null(x[["resourceRules"]])) NULL else lapply(x[["resourceRules"]], V1beta1NamedRuleWithOperations$from_list)
-  )
-}
+V1beta1MatchResources <- NULL
 

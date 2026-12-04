@@ -3,49 +3,28 @@
 #' V1DaemonSetSpec
 #'
 #' DaemonSetSpec is the specification of a daemon set.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1DaemonSetSpec$new(min_ready_seconds = NULL,
+#'   revision_history_limit = NULL, selector = NULL, template = NULL,
+#'   update_strategy = NULL)
+#' x <- V1DaemonSetSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{min_ready_seconds}}{Integer.}
+#'   \item{\code{revision_history_limit}}{Integer.}
+#'   \item{\code{selector}}{\link{V1LabelSelector}. Required.}
+#'   \item{\code{template}}{\link{V1PodTemplateSpec}. Required.}
+#'   \item{\code{update_strategy}}{\link{V1DaemonSetUpdateStrategy}.}
+#' }
 #' @name V1DaemonSetSpec
 #' @noMd
-#' @export
-V1DaemonSetSpec <- R6::R6Class(
-  "V1DaemonSetSpec",
-  public = list(
-    `min_ready_seconds` = NULL,
-    `revision_history_limit` = NULL,
-    `selector` = NULL,
-    `template` = NULL,
-    `update_strategy` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`min_ready_seconds` = NULL, `revision_history_limit` = NULL, `selector` = NULL, `template` = NULL, `update_strategy` = NULL) {
-      self$`min_ready_seconds` <- `min_ready_seconds`
-      self$`revision_history_limit` <- `revision_history_limit`
-      self$`selector` <- `selector`
-      self$`template` <- `template`
-      self$`update_strategy` <- `update_strategy`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["minReadySeconds"]] <- self$`min_ready_seconds`
-      out[["revisionHistoryLimit"]] <- self$`revision_history_limit`
-      out[["selector"]] <- if (!is.null(self$`selector`)) self$`selector`$to_list() else NULL
-      out[["template"]] <- if (!is.null(self$`template`)) self$`template`$to_list() else NULL
-      out[["updateStrategy"]] <- if (!is.null(self$`update_strategy`)) self$`update_strategy`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1DaemonSetSpec$from_list <- function(x) {
-  V1DaemonSetSpec$new(
-    `min_ready_seconds` = x[["minReadySeconds"]],
-    `revision_history_limit` = x[["revisionHistoryLimit"]],
-    `selector` = if (is.null(x[["selector"]])) NULL else V1LabelSelector$from_list(x[["selector"]]),
-    `template` = if (is.null(x[["template"]])) NULL else V1PodTemplateSpec$from_list(x[["template"]]),
-    `update_strategy` = if (is.null(x[["updateStrategy"]])) NULL else V1DaemonSetUpdateStrategy$from_list(x[["updateStrategy"]])
-  )
-}
-
-V1DaemonSetSpec$required_fields <- c("selector", "template")
+V1DaemonSetSpec <- NULL
 

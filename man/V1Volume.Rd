@@ -4,88 +4,61 @@
 \alias{V1Volume}
 \title{V1Volume}
 \description{
-V1Volume
-
-V1Volume
-}
-\details{
 Volume represents a named volume in a pod that may be accessed by any container in the pod.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1Volume-new}{\code{V1Volume$new()}}
-\item \href{#method-V1Volume-to_list}{\code{V1Volume$to_list()}}
-\item \href{#method-V1Volume-clone}{\code{V1Volume$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1Volume$new(aws_elastic_block_store = NULL, azure_disk = NULL,
+  azure_file = NULL, cephfs = NULL, cinder = NULL, config_map = NULL,
+  csi = NULL, downward_api = NULL, empty_dir = NULL, ephemeral = NULL,
+  fc = NULL, flex_volume = NULL, flocker = NULL,
+  gce_persistent_disk = NULL, git_repo = NULL, glusterfs = NULL,
+  host_path = NULL, image = NULL, iscsi = NULL, name = NULL, nfs = NULL,
+  persistent_volume_claim = NULL, photon_persistent_disk = NULL,
+  portworx_volume = NULL, projected = NULL, quobyte = NULL, rbd = NULL,
+  scale_io = NULL, secret = NULL, storageos = NULL,
+  vsphere_volume = NULL)
+x <- V1Volume$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Volume-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Volume-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Volume$new(
-  aws_elastic_block_store = NULL,
-  azure_disk = NULL,
-  azure_file = NULL,
-  cephfs = NULL,
-  cinder = NULL,
-  config_map = NULL,
-  csi = NULL,
-  downward_api = NULL,
-  empty_dir = NULL,
-  ephemeral = NULL,
-  fc = NULL,
-  flex_volume = NULL,
-  flocker = NULL,
-  gce_persistent_disk = NULL,
-  git_repo = NULL,
-  glusterfs = NULL,
-  host_path = NULL,
-  image = NULL,
-  iscsi = NULL,
-  name = NULL,
-  nfs = NULL,
-  persistent_volume_claim = NULL,
-  photon_persistent_disk = NULL,
-  portworx_volume = NULL,
-  projected = NULL,
-  quobyte = NULL,
-  rbd = NULL,
-  scale_io = NULL,
-  secret = NULL,
-  storageos = NULL,
-  vsphere_volume = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Volume-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Volume-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Volume$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1Volume-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1Volume-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1Volume$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{aws_elastic_block_store}}{\link{V1AWSElasticBlockStoreVolumeSource}.}
+  \item{\code{azure_disk}}{\link{V1AzureDiskVolumeSource}.}
+  \item{\code{azure_file}}{\link{V1AzureFileVolumeSource}.}
+  \item{\code{cephfs}}{\link{V1CephFSVolumeSource}.}
+  \item{\code{cinder}}{\link{V1CinderVolumeSource}.}
+  \item{\code{config_map}}{\link{V1ConfigMapVolumeSource}.}
+  \item{\code{csi}}{\link{V1CSIVolumeSource}.}
+  \item{\code{downward_api}}{\link{V1DownwardAPIVolumeSource}.}
+  \item{\code{empty_dir}}{\link{V1EmptyDirVolumeSource}.}
+  \item{\code{ephemeral}}{\link{V1EphemeralVolumeSource}.}
+  \item{\code{fc}}{\link{V1FCVolumeSource}.}
+  \item{\code{flex_volume}}{\link{V1FlexVolumeSource}.}
+  \item{\code{flocker}}{\link{V1FlockerVolumeSource}.}
+  \item{\code{gce_persistent_disk}}{\link{V1GCEPersistentDiskVolumeSource}.}
+  \item{\code{git_repo}}{\link{V1GitRepoVolumeSource}.}
+  \item{\code{glusterfs}}{\link{V1GlusterfsVolumeSource}.}
+  \item{\code{host_path}}{\link{V1HostPathVolumeSource}.}
+  \item{\code{image}}{\link{V1ImageVolumeSource}.}
+  \item{\code{iscsi}}{\link{V1ISCSIVolumeSource}.}
+  \item{\code{name}}{String. Required.}
+  \item{\code{nfs}}{\link{V1NFSVolumeSource}.}
+  \item{\code{persistent_volume_claim}}{\link{V1PersistentVolumeClaimVolumeSource}.}
+  \item{\code{photon_persistent_disk}}{\link{V1PhotonPersistentDiskVolumeSource}.}
+  \item{\code{portworx_volume}}{\link{V1PortworxVolumeSource}.}
+  \item{\code{projected}}{\link{V1ProjectedVolumeSource}.}
+  \item{\code{quobyte}}{\link{V1QuobyteVolumeSource}.}
+  \item{\code{rbd}}{\link{V1RBDVolumeSource}.}
+  \item{\code{scale_io}}{\link{V1ScaleIOVolumeSource}.}
+  \item{\code{secret}}{\link{V1SecretVolumeSource}.}
+  \item{\code{storageos}}{\link{V1StorageOSVolumeSource}.}
+  \item{\code{vsphere_volume}}{\link{V1VsphereVirtualDiskVolumeSource}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

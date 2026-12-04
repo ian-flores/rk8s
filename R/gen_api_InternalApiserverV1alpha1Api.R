@@ -2,320 +2,124 @@
 
 #' InternalApiserverV1alpha1Api
 #'
-#' Typed Kubernetes API client for the `InternalApiserverV1alpha1` surface. See generated methods for available operations.
+#' Typed client for the \code{InternalApiserverV1alpha1} operations of the Kubernetes API.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' api <- InternalApiserverV1alpha1Api$new(api_client = ApiClient$new())
+#' }
+#' See \link{rk8s_api_classes} for the arguments the methods share.
+#'
+#' @section Methods:
+#' \subsection{get_api_resources()}{
+#' Get available resources
+#' \preformatted{
+#' api$get_api_resources()
+#' }
+#' }
+#' \subsection{list_storage_version()}{
+#' List or watch objects of kind StorageVersion
+#' \preformatted{
+#' api$list_storage_version(pretty = NULL, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, resource_version = NULL, resource_version_match = NULL,
+#'   send_initial_events = NULL, shard_selector = NULL,
+#'   timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{create_storage_version()}{
+#' Create a StorageVersion
+#' \preformatted{
+#' api$create_storage_version(body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{delete_collection_storage_version()}{
+#' Delete collection of StorageVersion
+#' \preformatted{
+#' api$delete_collection_storage_version(pretty = NULL, continue = NULL,
+#'   dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+#'   propagation_policy = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_storage_version()}{
+#' Read the specified StorageVersion
+#' \preformatted{
+#' api$read_storage_version(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_storage_version()}{
+#' Replace the specified StorageVersion
+#' \preformatted{
+#' api$replace_storage_version(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_storage_version()}{
+#' Partially update the specified StorageVersion
+#' \preformatted{
+#' api$patch_storage_version(name, body, pretty = NULL, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, force = NULL,
+#'   content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{delete_storage_version()}{
+#' Delete a StorageVersion
+#' \preformatted{
+#' api$delete_storage_version(name, pretty = NULL, dry_run = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+#' }
+#' }
+#' \subsection{read_storage_version_status()}{
+#' Read status of the specified StorageVersion
+#' \preformatted{
+#' api$read_storage_version_status(name, pretty = NULL)
+#' }
+#' }
+#' \subsection{replace_storage_version_status()}{
+#' Replace status of the specified StorageVersion
+#' \preformatted{
+#' api$replace_storage_version_status(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL)
+#' }
+#' }
+#' \subsection{patch_storage_version_status()}{
+#' Partially update status of the specified StorageVersion
+#' \preformatted{
+#' api$patch_storage_version_status(name, body, pretty = NULL,
+#'   dry_run = NULL, field_manager = NULL, field_validation = NULL,
+#'   force = NULL, content_type = "application/json-patch+json")
+#' }
+#' }
+#' \subsection{watch_storage_version_list()}{
+#' Watch individual changes to a list of StorageVersion. deprecated: use the 'watch' parameter with a list operation instead
+#' \preformatted{
+#' api$watch_storage_version_list(allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
+#' \subsection{watch_storage_version()}{
+#' Watch changes to an object of kind StorageVersion. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+#' \preformatted{
+#' api$watch_storage_version(name, allow_watch_bookmarks = NULL,
+#'   continue = NULL, field_selector = NULL, label_selector = NULL,
+#'   limit = NULL, pretty = NULL, resource_version = NULL,
+#'   resource_version_match = NULL, send_initial_events = NULL,
+#'   shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+#' }
+#' }
 #' @name InternalApiserverV1alpha1Api
 #' @noMd
-#' @export
-InternalApiserverV1alpha1Api <- R6::R6Class(
-  "InternalApiserverV1alpha1Api",
-  public = list(
-    #' @field api_client The backing [ApiClient].
-    api_client = NULL,
-    #' @description
-    #' @param api_client An [ApiClient].
-    initialize = function(api_client = ApiClient$new()) {
-      self$api_client <- api_client
-    }
-    ,
-    #' getInternalApiserverV1alpha1APIResources
-    #' get available resources
-    get_api_resources = function() {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/",
-        method = "GET",
-        path_params = list(),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1APIResourceList",
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' listInternalApiserverV1alpha1StorageVersion
-    #' list or watch objects of kind StorageVersion
-    #' @param pretty = NULL
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    list_storage_version = function(pretty = NULL, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha1StorageVersionList",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createInternalApiserverV1alpha1StorageVersion
-    #' create a StorageVersion
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    create_storage_version = function(body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions",
-        method = "POST",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha1StorageVersion",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteInternalApiserverV1alpha1CollectionStorageVersion
-    #' delete collection of StorageVersion
-    #' @param pretty = NULL
-    #' @param continue = NULL
-    #' @param dry_run = NULL
-    #' @param field_selector = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param body = NULL
-    delete_collection_storage_version = function(pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL, label_selector = NULL, limit = NULL, orphan_dependents = NULL, propagation_policy = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions",
-        method = "DELETE",
-        path_params = list(),
-        query_params = list(`pretty` = pretty, `continue` = continue, `dryRun` = dry_run, `fieldSelector` = field_selector, `gracePeriodSeconds` = grace_period_seconds, `labelSelector` = label_selector, `limit` = limit, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readInternalApiserverV1alpha1StorageVersion
-    #' read the specified StorageVersion
-    #' @param name
-    #' @param pretty = NULL
-    read_storage_version = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha1StorageVersion",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceInternalApiserverV1alpha1StorageVersion
-    #' replace the specified StorageVersion
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_storage_version = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha1StorageVersion",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchInternalApiserverV1alpha1StorageVersion
-    #' partially update the specified StorageVersion
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_storage_version = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha1StorageVersion",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' deleteInternalApiserverV1alpha1StorageVersion
-    #' delete a StorageVersion
-    #' @param name
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param grace_period_seconds = NULL
-    #' @param orphan_dependents = NULL
-    #' @param propagation_policy = NULL
-    #' @param body = NULL
-    delete_storage_version = function(name, pretty = NULL, dry_run = NULL, grace_period_seconds = NULL, orphan_dependents = NULL, propagation_policy = NULL, body = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}",
-        method = "DELETE",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `gracePeriodSeconds` = grace_period_seconds, `orphanDependents` = orphan_dependents, `propagationPolicy` = propagation_policy),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1Status",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' readInternalApiserverV1alpha1StorageVersionStatus
-    #' read status of the specified StorageVersion
-    #' @param name
-    #' @param pretty = NULL
-    read_storage_version_status = function(name, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}/status",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1alpha1StorageVersion",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' replaceInternalApiserverV1alpha1StorageVersionStatus
-    #' replace status of the specified StorageVersion
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    replace_storage_version_status = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}/status",
-        method = "PUT",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha1StorageVersion",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' patchInternalApiserverV1alpha1StorageVersionStatus
-    #' partially update status of the specified StorageVersion
-    #' @param name
-    #' @param body
-    #' @param pretty = NULL
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param force = NULL
-    #' @param content_type = "application/json-patch+json"
-    patch_storage_version_status = function(name, body, pretty = NULL, dry_run = NULL, field_manager = NULL, field_validation = NULL, force = NULL, content_type = "application/json-patch+json") {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}/status",
-        method = "PATCH",
-        path_params = list(`name` = name),
-        query_params = list(`pretty` = pretty, `dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `force` = force),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1alpha1StorageVersion",
-        content_type = content_type,
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchInternalApiserverV1alpha1StorageVersionList
-    #' watch individual changes to a list of StorageVersion. deprecated: use the 'watch' parameter with a list operation instead.
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_storage_version_list = function(allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/watch/storageversions",
-        method = "GET",
-        path_params = list(),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' watchInternalApiserverV1alpha1StorageVersion
-    #' watch changes to an object of kind StorageVersion. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
-    #' @param name
-    #' @param allow_watch_bookmarks = NULL
-    #' @param continue = NULL
-    #' @param field_selector = NULL
-    #' @param label_selector = NULL
-    #' @param limit = NULL
-    #' @param pretty = NULL
-    #' @param resource_version = NULL
-    #' @param resource_version_match = NULL
-    #' @param send_initial_events = NULL
-    #' @param timeout_seconds = NULL
-    #' @param watch = NULL
-    watch_storage_version = function(name, allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL, label_selector = NULL, limit = NULL, pretty = NULL, resource_version = NULL, resource_version_match = NULL, send_initial_events = NULL, timeout_seconds = NULL, watch = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/internal.apiserver.k8s.io/v1alpha1/watch/storageversions/{name}",
-        method = "GET",
-        path_params = list(`name` = name),
-        query_params = list(`allowWatchBookmarks` = allow_watch_bookmarks, `continue` = continue, `fieldSelector` = field_selector, `labelSelector` = label_selector, `limit` = limit, `pretty` = pretty, `resourceVersion` = resource_version, `resourceVersionMatch` = resource_version_match, `sendInitialEvents` = send_initial_events, `timeoutSeconds` = timeout_seconds, `watch` = watch),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1WatchEvent",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-  )
-)
+NULL
+
+InternalApiserverV1alpha1Api <- NULL
 

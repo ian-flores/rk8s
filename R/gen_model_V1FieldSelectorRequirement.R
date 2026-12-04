@@ -3,41 +3,27 @@
 #' V1FieldSelectorRequirement
 #'
 #' FieldSelectorRequirement is a selector that contains values, a key, and an operator that relates the key and values.
+#'
+#' Added in Kubernetes 1.31; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1FieldSelectorRequirement$new(key = NULL, operator = NULL,
+#'   values = NULL)
+#' x <- V1FieldSelectorRequirement$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{key}}{String. Required.}
+#'   \item{\code{operator}}{String. Required.}
+#'   \item{\code{values}}{List of strings.}
+#' }
 #' @name V1FieldSelectorRequirement
 #' @noMd
-#' @export
-V1FieldSelectorRequirement <- R6::R6Class(
-  "V1FieldSelectorRequirement",
-  public = list(
-    `key` = NULL,
-    `operator` = NULL,
-    `values` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`key` = NULL, `operator` = NULL, `values` = NULL) {
-      self$`key` <- `key`
-      self$`operator` <- `operator`
-      self$`values` <- `values`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["key"]] <- self$`key`
-      out[["operator"]] <- self$`operator`
-      out[["values"]] <- self$`values`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1FieldSelectorRequirement$from_list <- function(x) {
-  V1FieldSelectorRequirement$new(
-    `key` = x[["key"]],
-    `operator` = x[["operator"]],
-    `values` = x[["values"]]
-  )
-}
-
-V1FieldSelectorRequirement$required_fields <- c("key", "operator")
+V1FieldSelectorRequirement <- NULL
 

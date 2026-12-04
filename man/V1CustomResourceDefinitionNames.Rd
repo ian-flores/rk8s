@@ -4,63 +4,28 @@
 \alias{V1CustomResourceDefinitionNames}
 \title{V1CustomResourceDefinitionNames}
 \description{
-V1CustomResourceDefinitionNames
-
-V1CustomResourceDefinitionNames
-}
-\details{
 CustomResourceDefinitionNames indicates the names to serve this CustomResourceDefinition
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1CustomResourceDefinitionNames-new}{\code{V1CustomResourceDefinitionNames$new()}}
-\item \href{#method-V1CustomResourceDefinitionNames-to_list}{\code{V1CustomResourceDefinitionNames$to_list()}}
-\item \href{#method-V1CustomResourceDefinitionNames-clone}{\code{V1CustomResourceDefinitionNames$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1CustomResourceDefinitionNames$new(categories = NULL, kind = NULL,
+  list_kind = NULL, plural = NULL, short_names = NULL, singular = NULL)
+x <- V1CustomResourceDefinitionNames$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceDefinitionNames-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceDefinitionNames-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceDefinitionNames$new(
-  categories = NULL,
-  kind = NULL,
-  list_kind = NULL,
-  plural = NULL,
-  short_names = NULL,
-  singular = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceDefinitionNames-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceDefinitionNames-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceDefinitionNames$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceDefinitionNames-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceDefinitionNames-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceDefinitionNames$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{categories}}{List of strings.}
+  \item{\code{kind}}{String. Required.}
+  \item{\code{list_kind}}{String.}
+  \item{\code{plural}}{String. Required.}
+  \item{\code{short_names}}{List of strings.}
+  \item{\code{singular}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

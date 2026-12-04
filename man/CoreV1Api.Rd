@@ -4,9192 +4,2109 @@
 \alias{CoreV1Api}
 \title{CoreV1Api}
 \description{
-CoreV1Api
+Typed client for the \code{CoreV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-CoreV1Api
+\preformatted{
+api <- CoreV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `CoreV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-CoreV1Api-new}{\code{CoreV1Api$new()}}
-\item \href{#method-CoreV1Api-get_api_resources}{\code{CoreV1Api$get_api_resources()}}
-\item \href{#method-CoreV1Api-list_component_status}{\code{CoreV1Api$list_component_status()}}
-\item \href{#method-CoreV1Api-read_component_status}{\code{CoreV1Api$read_component_status()}}
-\item \href{#method-CoreV1Api-list_config_map_for_all_namespaces}{\code{CoreV1Api$list_config_map_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_endpoints_for_all_namespaces}{\code{CoreV1Api$list_endpoints_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_event_for_all_namespaces}{\code{CoreV1Api$list_event_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_limit_range_for_all_namespaces}{\code{CoreV1Api$list_limit_range_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_namespace}{\code{CoreV1Api$list_namespace()}}
-\item \href{#method-CoreV1Api-create_namespace}{\code{CoreV1Api$create_namespace()}}
-\item \href{#method-CoreV1Api-create_namespaced_binding}{\code{CoreV1Api$create_namespaced_binding()}}
-\item \href{#method-CoreV1Api-list_namespaced_config_map}{\code{CoreV1Api$list_namespaced_config_map()}}
-\item \href{#method-CoreV1Api-create_namespaced_config_map}{\code{CoreV1Api$create_namespaced_config_map()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_config_map}{\code{CoreV1Api$delete_collection_namespaced_config_map()}}
-\item \href{#method-CoreV1Api-read_namespaced_config_map}{\code{CoreV1Api$read_namespaced_config_map()}}
-\item \href{#method-CoreV1Api-replace_namespaced_config_map}{\code{CoreV1Api$replace_namespaced_config_map()}}
-\item \href{#method-CoreV1Api-patch_namespaced_config_map}{\code{CoreV1Api$patch_namespaced_config_map()}}
-\item \href{#method-CoreV1Api-delete_namespaced_config_map}{\code{CoreV1Api$delete_namespaced_config_map()}}
-\item \href{#method-CoreV1Api-list_namespaced_endpoints}{\code{CoreV1Api$list_namespaced_endpoints()}}
-\item \href{#method-CoreV1Api-create_namespaced_endpoints}{\code{CoreV1Api$create_namespaced_endpoints()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_endpoints}{\code{CoreV1Api$delete_collection_namespaced_endpoints()}}
-\item \href{#method-CoreV1Api-read_namespaced_endpoints}{\code{CoreV1Api$read_namespaced_endpoints()}}
-\item \href{#method-CoreV1Api-replace_namespaced_endpoints}{\code{CoreV1Api$replace_namespaced_endpoints()}}
-\item \href{#method-CoreV1Api-patch_namespaced_endpoints}{\code{CoreV1Api$patch_namespaced_endpoints()}}
-\item \href{#method-CoreV1Api-delete_namespaced_endpoints}{\code{CoreV1Api$delete_namespaced_endpoints()}}
-\item \href{#method-CoreV1Api-list_namespaced_event}{\code{CoreV1Api$list_namespaced_event()}}
-\item \href{#method-CoreV1Api-create_namespaced_event}{\code{CoreV1Api$create_namespaced_event()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_event}{\code{CoreV1Api$delete_collection_namespaced_event()}}
-\item \href{#method-CoreV1Api-read_namespaced_event}{\code{CoreV1Api$read_namespaced_event()}}
-\item \href{#method-CoreV1Api-replace_namespaced_event}{\code{CoreV1Api$replace_namespaced_event()}}
-\item \href{#method-CoreV1Api-patch_namespaced_event}{\code{CoreV1Api$patch_namespaced_event()}}
-\item \href{#method-CoreV1Api-delete_namespaced_event}{\code{CoreV1Api$delete_namespaced_event()}}
-\item \href{#method-CoreV1Api-list_namespaced_limit_range}{\code{CoreV1Api$list_namespaced_limit_range()}}
-\item \href{#method-CoreV1Api-create_namespaced_limit_range}{\code{CoreV1Api$create_namespaced_limit_range()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_limit_range}{\code{CoreV1Api$delete_collection_namespaced_limit_range()}}
-\item \href{#method-CoreV1Api-read_namespaced_limit_range}{\code{CoreV1Api$read_namespaced_limit_range()}}
-\item \href{#method-CoreV1Api-replace_namespaced_limit_range}{\code{CoreV1Api$replace_namespaced_limit_range()}}
-\item \href{#method-CoreV1Api-patch_namespaced_limit_range}{\code{CoreV1Api$patch_namespaced_limit_range()}}
-\item \href{#method-CoreV1Api-delete_namespaced_limit_range}{\code{CoreV1Api$delete_namespaced_limit_range()}}
-\item \href{#method-CoreV1Api-list_namespaced_persistent_volume_claim}{\code{CoreV1Api$list_namespaced_persistent_volume_claim()}}
-\item \href{#method-CoreV1Api-create_namespaced_persistent_volume_claim}{\code{CoreV1Api$create_namespaced_persistent_volume_claim()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_persistent_volume_claim}{\code{CoreV1Api$delete_collection_namespaced_persistent_volume_claim()}}
-\item \href{#method-CoreV1Api-read_namespaced_persistent_volume_claim}{\code{CoreV1Api$read_namespaced_persistent_volume_claim()}}
-\item \href{#method-CoreV1Api-replace_namespaced_persistent_volume_claim}{\code{CoreV1Api$replace_namespaced_persistent_volume_claim()}}
-\item \href{#method-CoreV1Api-patch_namespaced_persistent_volume_claim}{\code{CoreV1Api$patch_namespaced_persistent_volume_claim()}}
-\item \href{#method-CoreV1Api-delete_namespaced_persistent_volume_claim}{\code{CoreV1Api$delete_namespaced_persistent_volume_claim()}}
-\item \href{#method-CoreV1Api-read_namespaced_persistent_volume_claim_status}{\code{CoreV1Api$read_namespaced_persistent_volume_claim_status()}}
-\item \href{#method-CoreV1Api-replace_namespaced_persistent_volume_claim_status}{\code{CoreV1Api$replace_namespaced_persistent_volume_claim_status()}}
-\item \href{#method-CoreV1Api-patch_namespaced_persistent_volume_claim_status}{\code{CoreV1Api$patch_namespaced_persistent_volume_claim_status()}}
-\item \href{#method-CoreV1Api-list_namespaced_pod}{\code{CoreV1Api$list_namespaced_pod()}}
-\item \href{#method-CoreV1Api-create_namespaced_pod}{\code{CoreV1Api$create_namespaced_pod()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_pod}{\code{CoreV1Api$delete_collection_namespaced_pod()}}
-\item \href{#method-CoreV1Api-read_namespaced_pod}{\code{CoreV1Api$read_namespaced_pod()}}
-\item \href{#method-CoreV1Api-replace_namespaced_pod}{\code{CoreV1Api$replace_namespaced_pod()}}
-\item \href{#method-CoreV1Api-patch_namespaced_pod}{\code{CoreV1Api$patch_namespaced_pod()}}
-\item \href{#method-CoreV1Api-delete_namespaced_pod}{\code{CoreV1Api$delete_namespaced_pod()}}
-\item \href{#method-CoreV1Api-connect_get_namespaced_pod_attach}{\code{CoreV1Api$connect_get_namespaced_pod_attach()}}
-\item \href{#method-CoreV1Api-connect_post_namespaced_pod_attach}{\code{CoreV1Api$connect_post_namespaced_pod_attach()}}
-\item \href{#method-CoreV1Api-create_namespaced_pod_binding}{\code{CoreV1Api$create_namespaced_pod_binding()}}
-\item \href{#method-CoreV1Api-read_namespaced_pod_ephemeralcontainers}{\code{CoreV1Api$read_namespaced_pod_ephemeralcontainers()}}
-\item \href{#method-CoreV1Api-replace_namespaced_pod_ephemeralcontainers}{\code{CoreV1Api$replace_namespaced_pod_ephemeralcontainers()}}
-\item \href{#method-CoreV1Api-patch_namespaced_pod_ephemeralcontainers}{\code{CoreV1Api$patch_namespaced_pod_ephemeralcontainers()}}
-\item \href{#method-CoreV1Api-create_namespaced_pod_eviction}{\code{CoreV1Api$create_namespaced_pod_eviction()}}
-\item \href{#method-CoreV1Api-connect_get_namespaced_pod_exec}{\code{CoreV1Api$connect_get_namespaced_pod_exec()}}
-\item \href{#method-CoreV1Api-connect_post_namespaced_pod_exec}{\code{CoreV1Api$connect_post_namespaced_pod_exec()}}
-\item \href{#method-CoreV1Api-read_namespaced_pod_log}{\code{CoreV1Api$read_namespaced_pod_log()}}
-\item \href{#method-CoreV1Api-connect_get_namespaced_pod_portforward}{\code{CoreV1Api$connect_get_namespaced_pod_portforward()}}
-\item \href{#method-CoreV1Api-connect_post_namespaced_pod_portforward}{\code{CoreV1Api$connect_post_namespaced_pod_portforward()}}
-\item \href{#method-CoreV1Api-connect_get_namespaced_pod_proxy}{\code{CoreV1Api$connect_get_namespaced_pod_proxy()}}
-\item \href{#method-CoreV1Api-connect_post_namespaced_pod_proxy}{\code{CoreV1Api$connect_post_namespaced_pod_proxy()}}
-\item \href{#method-CoreV1Api-connect_put_namespaced_pod_proxy}{\code{CoreV1Api$connect_put_namespaced_pod_proxy()}}
-\item \href{#method-CoreV1Api-connect_patch_namespaced_pod_proxy}{\code{CoreV1Api$connect_patch_namespaced_pod_proxy()}}
-\item \href{#method-CoreV1Api-connect_delete_namespaced_pod_proxy}{\code{CoreV1Api$connect_delete_namespaced_pod_proxy()}}
-\item \href{#method-CoreV1Api-connect_options_namespaced_pod_proxy}{\code{CoreV1Api$connect_options_namespaced_pod_proxy()}}
-\item \href{#method-CoreV1Api-connect_head_namespaced_pod_proxy}{\code{CoreV1Api$connect_head_namespaced_pod_proxy()}}
-\item \href{#method-CoreV1Api-connect_get_namespaced_pod_proxy_with_path}{\code{CoreV1Api$connect_get_namespaced_pod_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_post_namespaced_pod_proxy_with_path}{\code{CoreV1Api$connect_post_namespaced_pod_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_put_namespaced_pod_proxy_with_path}{\code{CoreV1Api$connect_put_namespaced_pod_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_patch_namespaced_pod_proxy_with_path}{\code{CoreV1Api$connect_patch_namespaced_pod_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_delete_namespaced_pod_proxy_with_path}{\code{CoreV1Api$connect_delete_namespaced_pod_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_options_namespaced_pod_proxy_with_path}{\code{CoreV1Api$connect_options_namespaced_pod_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_head_namespaced_pod_proxy_with_path}{\code{CoreV1Api$connect_head_namespaced_pod_proxy_with_path()}}
-\item \href{#method-CoreV1Api-read_namespaced_pod_status}{\code{CoreV1Api$read_namespaced_pod_status()}}
-\item \href{#method-CoreV1Api-replace_namespaced_pod_status}{\code{CoreV1Api$replace_namespaced_pod_status()}}
-\item \href{#method-CoreV1Api-patch_namespaced_pod_status}{\code{CoreV1Api$patch_namespaced_pod_status()}}
-\item \href{#method-CoreV1Api-list_namespaced_pod_template}{\code{CoreV1Api$list_namespaced_pod_template()}}
-\item \href{#method-CoreV1Api-create_namespaced_pod_template}{\code{CoreV1Api$create_namespaced_pod_template()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_pod_template}{\code{CoreV1Api$delete_collection_namespaced_pod_template()}}
-\item \href{#method-CoreV1Api-read_namespaced_pod_template}{\code{CoreV1Api$read_namespaced_pod_template()}}
-\item \href{#method-CoreV1Api-replace_namespaced_pod_template}{\code{CoreV1Api$replace_namespaced_pod_template()}}
-\item \href{#method-CoreV1Api-patch_namespaced_pod_template}{\code{CoreV1Api$patch_namespaced_pod_template()}}
-\item \href{#method-CoreV1Api-delete_namespaced_pod_template}{\code{CoreV1Api$delete_namespaced_pod_template()}}
-\item \href{#method-CoreV1Api-list_namespaced_replication_controller}{\code{CoreV1Api$list_namespaced_replication_controller()}}
-\item \href{#method-CoreV1Api-create_namespaced_replication_controller}{\code{CoreV1Api$create_namespaced_replication_controller()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_replication_controller}{\code{CoreV1Api$delete_collection_namespaced_replication_controller()}}
-\item \href{#method-CoreV1Api-read_namespaced_replication_controller}{\code{CoreV1Api$read_namespaced_replication_controller()}}
-\item \href{#method-CoreV1Api-replace_namespaced_replication_controller}{\code{CoreV1Api$replace_namespaced_replication_controller()}}
-\item \href{#method-CoreV1Api-patch_namespaced_replication_controller}{\code{CoreV1Api$patch_namespaced_replication_controller()}}
-\item \href{#method-CoreV1Api-delete_namespaced_replication_controller}{\code{CoreV1Api$delete_namespaced_replication_controller()}}
-\item \href{#method-CoreV1Api-read_namespaced_replication_controller_scale}{\code{CoreV1Api$read_namespaced_replication_controller_scale()}}
-\item \href{#method-CoreV1Api-replace_namespaced_replication_controller_scale}{\code{CoreV1Api$replace_namespaced_replication_controller_scale()}}
-\item \href{#method-CoreV1Api-patch_namespaced_replication_controller_scale}{\code{CoreV1Api$patch_namespaced_replication_controller_scale()}}
-\item \href{#method-CoreV1Api-read_namespaced_replication_controller_status}{\code{CoreV1Api$read_namespaced_replication_controller_status()}}
-\item \href{#method-CoreV1Api-replace_namespaced_replication_controller_status}{\code{CoreV1Api$replace_namespaced_replication_controller_status()}}
-\item \href{#method-CoreV1Api-patch_namespaced_replication_controller_status}{\code{CoreV1Api$patch_namespaced_replication_controller_status()}}
-\item \href{#method-CoreV1Api-list_namespaced_resource_quota}{\code{CoreV1Api$list_namespaced_resource_quota()}}
-\item \href{#method-CoreV1Api-create_namespaced_resource_quota}{\code{CoreV1Api$create_namespaced_resource_quota()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_resource_quota}{\code{CoreV1Api$delete_collection_namespaced_resource_quota()}}
-\item \href{#method-CoreV1Api-read_namespaced_resource_quota}{\code{CoreV1Api$read_namespaced_resource_quota()}}
-\item \href{#method-CoreV1Api-replace_namespaced_resource_quota}{\code{CoreV1Api$replace_namespaced_resource_quota()}}
-\item \href{#method-CoreV1Api-patch_namespaced_resource_quota}{\code{CoreV1Api$patch_namespaced_resource_quota()}}
-\item \href{#method-CoreV1Api-delete_namespaced_resource_quota}{\code{CoreV1Api$delete_namespaced_resource_quota()}}
-\item \href{#method-CoreV1Api-read_namespaced_resource_quota_status}{\code{CoreV1Api$read_namespaced_resource_quota_status()}}
-\item \href{#method-CoreV1Api-replace_namespaced_resource_quota_status}{\code{CoreV1Api$replace_namespaced_resource_quota_status()}}
-\item \href{#method-CoreV1Api-patch_namespaced_resource_quota_status}{\code{CoreV1Api$patch_namespaced_resource_quota_status()}}
-\item \href{#method-CoreV1Api-list_namespaced_secret}{\code{CoreV1Api$list_namespaced_secret()}}
-\item \href{#method-CoreV1Api-create_namespaced_secret}{\code{CoreV1Api$create_namespaced_secret()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_secret}{\code{CoreV1Api$delete_collection_namespaced_secret()}}
-\item \href{#method-CoreV1Api-read_namespaced_secret}{\code{CoreV1Api$read_namespaced_secret()}}
-\item \href{#method-CoreV1Api-replace_namespaced_secret}{\code{CoreV1Api$replace_namespaced_secret()}}
-\item \href{#method-CoreV1Api-patch_namespaced_secret}{\code{CoreV1Api$patch_namespaced_secret()}}
-\item \href{#method-CoreV1Api-delete_namespaced_secret}{\code{CoreV1Api$delete_namespaced_secret()}}
-\item \href{#method-CoreV1Api-list_namespaced_service_account}{\code{CoreV1Api$list_namespaced_service_account()}}
-\item \href{#method-CoreV1Api-create_namespaced_service_account}{\code{CoreV1Api$create_namespaced_service_account()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_service_account}{\code{CoreV1Api$delete_collection_namespaced_service_account()}}
-\item \href{#method-CoreV1Api-read_namespaced_service_account}{\code{CoreV1Api$read_namespaced_service_account()}}
-\item \href{#method-CoreV1Api-replace_namespaced_service_account}{\code{CoreV1Api$replace_namespaced_service_account()}}
-\item \href{#method-CoreV1Api-patch_namespaced_service_account}{\code{CoreV1Api$patch_namespaced_service_account()}}
-\item \href{#method-CoreV1Api-delete_namespaced_service_account}{\code{CoreV1Api$delete_namespaced_service_account()}}
-\item \href{#method-CoreV1Api-create_namespaced_service_account_token}{\code{CoreV1Api$create_namespaced_service_account_token()}}
-\item \href{#method-CoreV1Api-list_namespaced_service}{\code{CoreV1Api$list_namespaced_service()}}
-\item \href{#method-CoreV1Api-create_namespaced_service}{\code{CoreV1Api$create_namespaced_service()}}
-\item \href{#method-CoreV1Api-delete_collection_namespaced_service}{\code{CoreV1Api$delete_collection_namespaced_service()}}
-\item \href{#method-CoreV1Api-read_namespaced_service}{\code{CoreV1Api$read_namespaced_service()}}
-\item \href{#method-CoreV1Api-replace_namespaced_service}{\code{CoreV1Api$replace_namespaced_service()}}
-\item \href{#method-CoreV1Api-patch_namespaced_service}{\code{CoreV1Api$patch_namespaced_service()}}
-\item \href{#method-CoreV1Api-delete_namespaced_service}{\code{CoreV1Api$delete_namespaced_service()}}
-\item \href{#method-CoreV1Api-connect_get_namespaced_service_proxy}{\code{CoreV1Api$connect_get_namespaced_service_proxy()}}
-\item \href{#method-CoreV1Api-connect_post_namespaced_service_proxy}{\code{CoreV1Api$connect_post_namespaced_service_proxy()}}
-\item \href{#method-CoreV1Api-connect_put_namespaced_service_proxy}{\code{CoreV1Api$connect_put_namespaced_service_proxy()}}
-\item \href{#method-CoreV1Api-connect_patch_namespaced_service_proxy}{\code{CoreV1Api$connect_patch_namespaced_service_proxy()}}
-\item \href{#method-CoreV1Api-connect_delete_namespaced_service_proxy}{\code{CoreV1Api$connect_delete_namespaced_service_proxy()}}
-\item \href{#method-CoreV1Api-connect_options_namespaced_service_proxy}{\code{CoreV1Api$connect_options_namespaced_service_proxy()}}
-\item \href{#method-CoreV1Api-connect_head_namespaced_service_proxy}{\code{CoreV1Api$connect_head_namespaced_service_proxy()}}
-\item \href{#method-CoreV1Api-connect_get_namespaced_service_proxy_with_path}{\code{CoreV1Api$connect_get_namespaced_service_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_post_namespaced_service_proxy_with_path}{\code{CoreV1Api$connect_post_namespaced_service_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_put_namespaced_service_proxy_with_path}{\code{CoreV1Api$connect_put_namespaced_service_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_patch_namespaced_service_proxy_with_path}{\code{CoreV1Api$connect_patch_namespaced_service_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_delete_namespaced_service_proxy_with_path}{\code{CoreV1Api$connect_delete_namespaced_service_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_options_namespaced_service_proxy_with_path}{\code{CoreV1Api$connect_options_namespaced_service_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_head_namespaced_service_proxy_with_path}{\code{CoreV1Api$connect_head_namespaced_service_proxy_with_path()}}
-\item \href{#method-CoreV1Api-read_namespaced_service_status}{\code{CoreV1Api$read_namespaced_service_status()}}
-\item \href{#method-CoreV1Api-replace_namespaced_service_status}{\code{CoreV1Api$replace_namespaced_service_status()}}
-\item \href{#method-CoreV1Api-patch_namespaced_service_status}{\code{CoreV1Api$patch_namespaced_service_status()}}
-\item \href{#method-CoreV1Api-read_namespace}{\code{CoreV1Api$read_namespace()}}
-\item \href{#method-CoreV1Api-replace_namespace}{\code{CoreV1Api$replace_namespace()}}
-\item \href{#method-CoreV1Api-patch_namespace}{\code{CoreV1Api$patch_namespace()}}
-\item \href{#method-CoreV1Api-delete_namespace}{\code{CoreV1Api$delete_namespace()}}
-\item \href{#method-CoreV1Api-replace_namespace_finalize}{\code{CoreV1Api$replace_namespace_finalize()}}
-\item \href{#method-CoreV1Api-read_namespace_status}{\code{CoreV1Api$read_namespace_status()}}
-\item \href{#method-CoreV1Api-replace_namespace_status}{\code{CoreV1Api$replace_namespace_status()}}
-\item \href{#method-CoreV1Api-patch_namespace_status}{\code{CoreV1Api$patch_namespace_status()}}
-\item \href{#method-CoreV1Api-list_node}{\code{CoreV1Api$list_node()}}
-\item \href{#method-CoreV1Api-create_node}{\code{CoreV1Api$create_node()}}
-\item \href{#method-CoreV1Api-delete_collection_node}{\code{CoreV1Api$delete_collection_node()}}
-\item \href{#method-CoreV1Api-read_node}{\code{CoreV1Api$read_node()}}
-\item \href{#method-CoreV1Api-replace_node}{\code{CoreV1Api$replace_node()}}
-\item \href{#method-CoreV1Api-patch_node}{\code{CoreV1Api$patch_node()}}
-\item \href{#method-CoreV1Api-delete_node}{\code{CoreV1Api$delete_node()}}
-\item \href{#method-CoreV1Api-connect_get_node_proxy}{\code{CoreV1Api$connect_get_node_proxy()}}
-\item \href{#method-CoreV1Api-connect_post_node_proxy}{\code{CoreV1Api$connect_post_node_proxy()}}
-\item \href{#method-CoreV1Api-connect_put_node_proxy}{\code{CoreV1Api$connect_put_node_proxy()}}
-\item \href{#method-CoreV1Api-connect_patch_node_proxy}{\code{CoreV1Api$connect_patch_node_proxy()}}
-\item \href{#method-CoreV1Api-connect_delete_node_proxy}{\code{CoreV1Api$connect_delete_node_proxy()}}
-\item \href{#method-CoreV1Api-connect_options_node_proxy}{\code{CoreV1Api$connect_options_node_proxy()}}
-\item \href{#method-CoreV1Api-connect_head_node_proxy}{\code{CoreV1Api$connect_head_node_proxy()}}
-\item \href{#method-CoreV1Api-connect_get_node_proxy_with_path}{\code{CoreV1Api$connect_get_node_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_post_node_proxy_with_path}{\code{CoreV1Api$connect_post_node_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_put_node_proxy_with_path}{\code{CoreV1Api$connect_put_node_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_patch_node_proxy_with_path}{\code{CoreV1Api$connect_patch_node_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_delete_node_proxy_with_path}{\code{CoreV1Api$connect_delete_node_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_options_node_proxy_with_path}{\code{CoreV1Api$connect_options_node_proxy_with_path()}}
-\item \href{#method-CoreV1Api-connect_head_node_proxy_with_path}{\code{CoreV1Api$connect_head_node_proxy_with_path()}}
-\item \href{#method-CoreV1Api-read_node_status}{\code{CoreV1Api$read_node_status()}}
-\item \href{#method-CoreV1Api-replace_node_status}{\code{CoreV1Api$replace_node_status()}}
-\item \href{#method-CoreV1Api-patch_node_status}{\code{CoreV1Api$patch_node_status()}}
-\item \href{#method-CoreV1Api-list_persistent_volume_claim_for_all_namespaces}{\code{CoreV1Api$list_persistent_volume_claim_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_persistent_volume}{\code{CoreV1Api$list_persistent_volume()}}
-\item \href{#method-CoreV1Api-create_persistent_volume}{\code{CoreV1Api$create_persistent_volume()}}
-\item \href{#method-CoreV1Api-delete_collection_persistent_volume}{\code{CoreV1Api$delete_collection_persistent_volume()}}
-\item \href{#method-CoreV1Api-read_persistent_volume}{\code{CoreV1Api$read_persistent_volume()}}
-\item \href{#method-CoreV1Api-replace_persistent_volume}{\code{CoreV1Api$replace_persistent_volume()}}
-\item \href{#method-CoreV1Api-patch_persistent_volume}{\code{CoreV1Api$patch_persistent_volume()}}
-\item \href{#method-CoreV1Api-delete_persistent_volume}{\code{CoreV1Api$delete_persistent_volume()}}
-\item \href{#method-CoreV1Api-read_persistent_volume_status}{\code{CoreV1Api$read_persistent_volume_status()}}
-\item \href{#method-CoreV1Api-replace_persistent_volume_status}{\code{CoreV1Api$replace_persistent_volume_status()}}
-\item \href{#method-CoreV1Api-patch_persistent_volume_status}{\code{CoreV1Api$patch_persistent_volume_status()}}
-\item \href{#method-CoreV1Api-list_pod_for_all_namespaces}{\code{CoreV1Api$list_pod_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_pod_template_for_all_namespaces}{\code{CoreV1Api$list_pod_template_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_replication_controller_for_all_namespaces}{\code{CoreV1Api$list_replication_controller_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_resource_quota_for_all_namespaces}{\code{CoreV1Api$list_resource_quota_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_secret_for_all_namespaces}{\code{CoreV1Api$list_secret_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_service_account_for_all_namespaces}{\code{CoreV1Api$list_service_account_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-list_service_for_all_namespaces}{\code{CoreV1Api$list_service_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_config_map_list_for_all_namespaces}{\code{CoreV1Api$watch_config_map_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_endpoints_list_for_all_namespaces}{\code{CoreV1Api$watch_endpoints_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_event_list_for_all_namespaces}{\code{CoreV1Api$watch_event_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_limit_range_list_for_all_namespaces}{\code{CoreV1Api$watch_limit_range_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_namespace_list}{\code{CoreV1Api$watch_namespace_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_config_map_list}{\code{CoreV1Api$watch_namespaced_config_map_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_config_map}{\code{CoreV1Api$watch_namespaced_config_map()}}
-\item \href{#method-CoreV1Api-watch_namespaced_endpoints_list}{\code{CoreV1Api$watch_namespaced_endpoints_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_endpoints}{\code{CoreV1Api$watch_namespaced_endpoints()}}
-\item \href{#method-CoreV1Api-watch_namespaced_event_list}{\code{CoreV1Api$watch_namespaced_event_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_event}{\code{CoreV1Api$watch_namespaced_event()}}
-\item \href{#method-CoreV1Api-watch_namespaced_limit_range_list}{\code{CoreV1Api$watch_namespaced_limit_range_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_limit_range}{\code{CoreV1Api$watch_namespaced_limit_range()}}
-\item \href{#method-CoreV1Api-watch_namespaced_persistent_volume_claim_list}{\code{CoreV1Api$watch_namespaced_persistent_volume_claim_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_persistent_volume_claim}{\code{CoreV1Api$watch_namespaced_persistent_volume_claim()}}
-\item \href{#method-CoreV1Api-watch_namespaced_pod_list}{\code{CoreV1Api$watch_namespaced_pod_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_pod}{\code{CoreV1Api$watch_namespaced_pod()}}
-\item \href{#method-CoreV1Api-watch_namespaced_pod_template_list}{\code{CoreV1Api$watch_namespaced_pod_template_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_pod_template}{\code{CoreV1Api$watch_namespaced_pod_template()}}
-\item \href{#method-CoreV1Api-watch_namespaced_replication_controller_list}{\code{CoreV1Api$watch_namespaced_replication_controller_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_replication_controller}{\code{CoreV1Api$watch_namespaced_replication_controller()}}
-\item \href{#method-CoreV1Api-watch_namespaced_resource_quota_list}{\code{CoreV1Api$watch_namespaced_resource_quota_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_resource_quota}{\code{CoreV1Api$watch_namespaced_resource_quota()}}
-\item \href{#method-CoreV1Api-watch_namespaced_secret_list}{\code{CoreV1Api$watch_namespaced_secret_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_secret}{\code{CoreV1Api$watch_namespaced_secret()}}
-\item \href{#method-CoreV1Api-watch_namespaced_service_account_list}{\code{CoreV1Api$watch_namespaced_service_account_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_service_account}{\code{CoreV1Api$watch_namespaced_service_account()}}
-\item \href{#method-CoreV1Api-watch_namespaced_service_list}{\code{CoreV1Api$watch_namespaced_service_list()}}
-\item \href{#method-CoreV1Api-watch_namespaced_service}{\code{CoreV1Api$watch_namespaced_service()}}
-\item \href{#method-CoreV1Api-watch_namespace}{\code{CoreV1Api$watch_namespace()}}
-\item \href{#method-CoreV1Api-watch_node_list}{\code{CoreV1Api$watch_node_list()}}
-\item \href{#method-CoreV1Api-watch_node}{\code{CoreV1Api$watch_node()}}
-\item \href{#method-CoreV1Api-watch_persistent_volume_claim_list_for_all_namespaces}{\code{CoreV1Api$watch_persistent_volume_claim_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_persistent_volume_list}{\code{CoreV1Api$watch_persistent_volume_list()}}
-\item \href{#method-CoreV1Api-watch_persistent_volume}{\code{CoreV1Api$watch_persistent_volume()}}
-\item \href{#method-CoreV1Api-watch_pod_list_for_all_namespaces}{\code{CoreV1Api$watch_pod_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_pod_template_list_for_all_namespaces}{\code{CoreV1Api$watch_pod_template_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_replication_controller_list_for_all_namespaces}{\code{CoreV1Api$watch_replication_controller_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_resource_quota_list_for_all_namespaces}{\code{CoreV1Api$watch_resource_quota_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_secret_list_for_all_namespaces}{\code{CoreV1Api$watch_secret_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_service_account_list_for_all_namespaces}{\code{CoreV1Api$watch_service_account_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-watch_service_list_for_all_namespaces}{\code{CoreV1Api$watch_service_list_for_all_namespaces()}}
-\item \href{#method-CoreV1Api-clone}{\code{CoreV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getCoreV1APIResources
-get available resources
-listCoreV1ComponentStatus
-list objects of kind ComponentStatus}
-}
-\if{html}{\out{</div>}}
+\subsection{list_component_status()}{
+List objects of kind ComponentStatus
+\preformatted{
+api$list_component_status(allow_watch_bookmarks = NULL, continue = NULL,
+  field_selector = NULL, label_selector = NULL, limit = NULL,
+  pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_component_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_component_status}{}}}
-\subsection{Method \code{list_component_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_component_status(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-readCoreV1ComponentStatus
-read the specified ComponentStatus}
-}
-\if{html}{\out{</div>}}
+\subsection{read_component_status()}{
+Read the specified ComponentStatus
+\preformatted{
+api$read_component_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_component_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_component_status}{}}}
-\subsection{Method \code{read_component_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_component_status(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-listCoreV1ConfigMapForAllNamespaces
-list or watch objects of kind ConfigMap}
-}
-\if{html}{\out{</div>}}
+\subsection{list_config_map_for_all_namespaces()}{
+List or watch objects of kind ConfigMap
+\preformatted{
+api$list_config_map_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_config_map_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_config_map_for_all_namespaces}{}}}
-\subsection{Method \code{list_config_map_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_config_map_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1EndpointsForAllNamespaces
-list or watch objects of kind Endpoints}
-}
-\if{html}{\out{</div>}}
+\subsection{list_endpoints_for_all_namespaces()}{
+List or watch objects of kind Endpoints
+\preformatted{
+api$list_endpoints_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_endpoints_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_endpoints_for_all_namespaces}{}}}
-\subsection{Method \code{list_endpoints_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_endpoints_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1EventForAllNamespaces
-list or watch objects of kind Event}
-}
-\if{html}{\out{</div>}}
+\subsection{list_event_for_all_namespaces()}{
+List or watch objects of kind Event
+\preformatted{
+api$list_event_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_event_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_event_for_all_namespaces}{}}}
-\subsection{Method \code{list_event_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_event_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1LimitRangeForAllNamespaces
-list or watch objects of kind LimitRange}
-}
-\if{html}{\out{</div>}}
+\subsection{list_limit_range_for_all_namespaces()}{
+List or watch objects of kind LimitRange
+\preformatted{
+api$list_limit_range_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_limit_range_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_limit_range_for_all_namespaces}{}}}
-\subsection{Method \code{list_limit_range_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_limit_range_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1Namespace
-list or watch objects of kind Namespace}
-}
-\if{html}{\out{</div>}}
+\subsection{list_namespace()}{
+List or watch objects of kind Namespace
+\preformatted{
+api$list_namespace(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespace"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespace}{}}}
-\subsection{Method \code{list_namespace()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespace(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1Namespace
-create a Namespace}
-}
-\if{html}{\out{</div>}}
+\subsection{create_namespace()}{
+Create a Namespace
+\preformatted{
+api$create_namespace(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespace"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespace}{}}}
-\subsection{Method \code{create_namespace()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespace(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-createCoreV1NamespacedBinding
-create a Binding}
-}
-\if{html}{\out{</div>}}
+\subsection{create_namespaced_binding()}{
+Create a Binding
+\preformatted{
+api$create_namespaced_binding(namespace, body, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_binding"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_binding}{}}}
-\subsection{Method \code{create_namespaced_binding()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_binding(
-  namespace,
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL
-listCoreV1NamespacedConfigMap
-list or watch objects of kind ConfigMap}
-}
-\if{html}{\out{</div>}}
+\subsection{list_namespaced_config_map()}{
+List or watch objects of kind ConfigMap
+\preformatted{
+api$list_namespaced_config_map(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_config_map"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_config_map}{}}}
-\subsection{Method \code{list_namespaced_config_map()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_config_map(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedConfigMap
-create a ConfigMap}
-}
-\if{html}{\out{</div>}}
+\subsection{create_namespaced_config_map()}{
+Create a ConfigMap
+\preformatted{
+api$create_namespaced_config_map(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_config_map"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_config_map}{}}}
-\subsection{Method \code{create_namespaced_config_map()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_config_map(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedConfigMap
-delete collection of ConfigMap}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_config_map"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_config_map}{}}}
-\subsection{Method \code{delete_collection_namespaced_config_map()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_config_map(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{delete_collection_namespaced_config_map()}{
+Delete collection of ConfigMap
+\preformatted{
+api$delete_collection_namespaced_config_map(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedConfigMap
-read the specified ConfigMap}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_config_map"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_config_map}{}}}
-\subsection{Method \code{read_namespaced_config_map()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_config_map(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedConfigMap
-replace the specified ConfigMap}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_config_map()}{
+Read the specified ConfigMap
+\preformatted{
+api$read_namespaced_config_map(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_config_map"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_config_map}{}}}
-\subsection{Method \code{replace_namespaced_config_map()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_config_map(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedConfigMap
-partially update the specified ConfigMap}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_config_map()}{
+Replace the specified ConfigMap
+\preformatted{
+api$replace_namespaced_config_map(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_config_map"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_config_map}{}}}
-\subsection{Method \code{patch_namespaced_config_map()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_config_map(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedConfigMap
-delete a ConfigMap}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_config_map()}{
+Partially update the specified ConfigMap
+\preformatted{
+api$patch_namespaced_config_map(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_config_map"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_config_map}{}}}
-\subsection{Method \code{delete_namespaced_config_map()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_config_map(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_namespaced_config_map()}{
+Delete a ConfigMap
+\preformatted{
+api$delete_namespaced_config_map(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{list_namespaced_endpoints()}{
+List or watch objects of kind Endpoints
+\preformatted{
+api$list_namespaced_endpoints(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_endpoints()}{
+Create Endpoints
+\preformatted{
+api$create_namespaced_endpoints(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_endpoints()}{
+Delete collection of Endpoints
+\preformatted{
+api$delete_collection_namespaced_endpoints(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listCoreV1NamespacedEndpoints
-list or watch objects of kind Endpoints}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_endpoints"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_endpoints}{}}}
-\subsection{Method \code{list_namespaced_endpoints()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_endpoints(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedEndpoints
-create Endpoints}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_endpoints()}{
+Read the specified Endpoints
+\preformatted{
+api$read_namespaced_endpoints(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_endpoints"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_endpoints}{}}}
-\subsection{Method \code{create_namespaced_endpoints()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_endpoints(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedEndpoints
-delete collection of Endpoints}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_endpoints()}{
+Replace the specified Endpoints
+\preformatted{
+api$replace_namespaced_endpoints(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_endpoints"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_endpoints}{}}}
-\subsection{Method \code{delete_collection_namespaced_endpoints()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_endpoints(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{patch_namespaced_endpoints()}{
+Partially update the specified Endpoints
+\preformatted{
+api$patch_namespaced_endpoints(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_namespaced_endpoints()}{
+Delete Endpoints
+\preformatted{
+api$delete_namespaced_endpoints(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{list_namespaced_event()}{
+List or watch objects of kind Event
+\preformatted{
+api$list_namespaced_event(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_event()}{
+Create an Event
+\preformatted{
+api$create_namespaced_event(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_event()}{
+Delete collection of Event
+\preformatted{
+api$delete_collection_namespaced_event(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedEndpoints
-read the specified Endpoints}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_endpoints"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_endpoints}{}}}
-\subsection{Method \code{read_namespaced_endpoints()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_endpoints(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedEndpoints
-replace the specified Endpoints}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_event()}{
+Read the specified Event
+\preformatted{
+api$read_namespaced_event(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_endpoints"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_endpoints}{}}}
-\subsection{Method \code{replace_namespaced_endpoints()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_endpoints(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedEndpoints
-partially update the specified Endpoints}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_event()}{
+Replace the specified Event
+\preformatted{
+api$replace_namespaced_event(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_endpoints"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_endpoints}{}}}
-\subsection{Method \code{patch_namespaced_endpoints()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_endpoints(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedEndpoints
-delete Endpoints}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_event()}{
+Partially update the specified Event
+\preformatted{
+api$patch_namespaced_event(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_endpoints"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_endpoints}{}}}
-\subsection{Method \code{delete_namespaced_endpoints()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_endpoints(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_namespaced_event()}{
+Delete an Event
+\preformatted{
+api$delete_namespaced_event(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{list_namespaced_limit_range()}{
+List or watch objects of kind LimitRange
+\preformatted{
+api$list_namespaced_limit_range(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_limit_range()}{
+Create a LimitRange
+\preformatted{
+api$create_namespaced_limit_range(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_limit_range()}{
+Delete collection of LimitRange
+\preformatted{
+api$delete_collection_namespaced_limit_range(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listCoreV1NamespacedEvent
-list or watch objects of kind Event}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_event}{}}}
-\subsection{Method \code{list_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_event(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedEvent
-create an Event}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_limit_range()}{
+Read the specified LimitRange
+\preformatted{
+api$read_namespaced_limit_range(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_event}{}}}
-\subsection{Method \code{create_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_event(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedEvent
-delete collection of Event}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_limit_range()}{
+Replace the specified LimitRange
+\preformatted{
+api$replace_namespaced_limit_range(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_event}{}}}
-\subsection{Method \code{delete_collection_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_event(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{patch_namespaced_limit_range()}{
+Partially update the specified LimitRange
+\preformatted{
+api$patch_namespaced_limit_range(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_namespaced_limit_range()}{
+Delete a LimitRange
+\preformatted{
+api$delete_namespaced_limit_range(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{list_namespaced_persistent_volume_claim()}{
+List or watch objects of kind PersistentVolumeClaim
+\preformatted{
+api$list_namespaced_persistent_volume_claim(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_persistent_volume_claim()}{
+Create a PersistentVolumeClaim
+\preformatted{
+api$create_namespaced_persistent_volume_claim(namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_persistent_volume_claim()}{
+Delete collection of PersistentVolumeClaim
+\preformatted{
+api$delete_collection_namespaced_persistent_volume_claim(namespace,
+  pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedEvent
-read the specified Event}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_event}{}}}
-\subsection{Method \code{read_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_event(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedEvent
-replace the specified Event}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_persistent_volume_claim()}{
+Read the specified PersistentVolumeClaim
+\preformatted{
+api$read_namespaced_persistent_volume_claim(name, namespace,
+  pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_event}{}}}
-\subsection{Method \code{replace_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_event(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedEvent
-partially update the specified Event}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_persistent_volume_claim()}{
+Replace the specified PersistentVolumeClaim
+\preformatted{
+api$replace_namespaced_persistent_volume_claim(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_event}{}}}
-\subsection{Method \code{patch_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_event(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedEvent
-delete an Event}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_persistent_volume_claim()}{
+Partially update the specified PersistentVolumeClaim
+\preformatted{
+api$patch_namespaced_persistent_volume_claim(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_event}{}}}
-\subsection{Method \code{delete_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_event(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_namespaced_persistent_volume_claim()}{
+Delete a PersistentVolumeClaim
+\preformatted{
+api$delete_namespaced_persistent_volume_claim(name, namespace,
+  pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{read_namespaced_persistent_volume_claim_status()}{
+Read status of the specified PersistentVolumeClaim
+\preformatted{
+api$read_namespaced_persistent_volume_claim_status(name, namespace,
+  pretty = NULL)
+}
+}
+\subsection{replace_namespaced_persistent_volume_claim_status()}{
+Replace status of the specified PersistentVolumeClaim
+\preformatted{
+api$replace_namespaced_persistent_volume_claim_status(name, namespace,
+  body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_persistent_volume_claim_status()}{
+Partially update status of the specified PersistentVolumeClaim
+\preformatted{
+api$patch_namespaced_persistent_volume_claim_status(name, namespace,
+  body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{list_namespaced_pod()}{
+List or watch objects of kind Pod
+\preformatted{
+api$list_namespaced_pod(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_pod()}{
+Create a Pod
+\preformatted{
+api$create_namespaced_pod(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_pod()}{
+Delete collection of Pod
+\preformatted{
+api$delete_collection_namespaced_pod(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listCoreV1NamespacedLimitRange
-list or watch objects of kind LimitRange}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_limit_range"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_limit_range}{}}}
-\subsection{Method \code{list_namespaced_limit_range()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_limit_range(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedLimitRange
-create a LimitRange}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_pod()}{
+Read the specified Pod
+\preformatted{
+api$read_namespaced_pod(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_limit_range"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_limit_range}{}}}
-\subsection{Method \code{create_namespaced_limit_range()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_limit_range(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedLimitRange
-delete collection of LimitRange}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_pod()}{
+Replace the specified Pod
+\preformatted{
+api$replace_namespaced_pod(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_limit_range"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_limit_range}{}}}
-\subsection{Method \code{delete_collection_namespaced_limit_range()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_limit_range(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{patch_namespaced_pod()}{
+Partially update the specified Pod
+\preformatted{
+api$patch_namespaced_pod(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_namespaced_pod()}{
+Delete a Pod
+\preformatted{
+api$delete_namespaced_pod(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{connect_get_namespaced_pod_attach()}{
+Connect GET requests to attach of Pod
+\preformatted{
+api$connect_get_namespaced_pod_attach(name, namespace, container = NULL,
+  stderr = NULL, stdin = NULL, stdout = NULL, tty = NULL)
+}
+}
+\subsection{connect_post_namespaced_pod_attach()}{
+Connect POST requests to attach of Pod
+\preformatted{
+api$connect_post_namespaced_pod_attach(name, namespace,
+  container = NULL, stderr = NULL, stdin = NULL, stdout = NULL,
+  tty = NULL)
+}
+}
+\subsection{create_namespaced_pod_binding()}{
+Create binding of a Pod
+\preformatted{
+api$create_namespaced_pod_binding(name, namespace, body, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, pretty = NULL)
+}
+}
+\subsection{read_namespaced_pod_ephemeralcontainers()}{
+Read ephemeralcontainers of the specified Pod
+\preformatted{
+api$read_namespaced_pod_ephemeralcontainers(name, namespace,
+  pretty = NULL)
+}
+}
+\subsection{replace_namespaced_pod_ephemeralcontainers()}{
+Replace ephemeralcontainers of the specified Pod
+\preformatted{
+api$replace_namespaced_pod_ephemeralcontainers(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_pod_ephemeralcontainers()}{
+Partially update ephemeralcontainers of the specified Pod
+\preformatted{
+api$patch_namespaced_pod_ephemeralcontainers(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{create_namespaced_pod_eviction()}{
+Create eviction of a Pod
+\preformatted{
+api$create_namespaced_pod_eviction(name, namespace, body,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  pretty = NULL)
+}
+}
+\subsection{connect_get_namespaced_pod_exec()}{
+Connect GET requests to exec of Pod
+\preformatted{
+api$connect_get_namespaced_pod_exec(name, namespace, command = NULL,
+  container = NULL, stderr = NULL, stdin = NULL, stdout = NULL,
+  tty = NULL)
+}
+}
+\subsection{connect_post_namespaced_pod_exec()}{
+Connect POST requests to exec of Pod
+\preformatted{
+api$connect_post_namespaced_pod_exec(name, namespace, command = NULL,
+  container = NULL, stderr = NULL, stdin = NULL, stdout = NULL,
+  tty = NULL)
+}
+}
+\subsection{read_namespaced_pod_log()}{
+Read log of the specified Pod
+\preformatted{
+api$read_namespaced_pod_log(name, namespace, container = NULL,
+  follow = NULL, insecure_skip_tls_verify_backend = NULL,
+  limit_bytes = NULL, pretty = NULL, previous = NULL,
+  since_seconds = NULL, stream = NULL, tail_lines = NULL,
+  timestamps = NULL)
+}
+}
+\subsection{connect_get_namespaced_pod_portforward()}{
+Connect GET requests to portforward of Pod
+\preformatted{
+api$connect_get_namespaced_pod_portforward(name, namespace,
+  ports = NULL)
+}
+}
+\subsection{connect_post_namespaced_pod_portforward()}{
+Connect POST requests to portforward of Pod
+\preformatted{
+api$connect_post_namespaced_pod_portforward(name, namespace,
+  ports = NULL)
+}
+}
+\subsection{connect_get_namespaced_pod_proxy()}{
+Connect GET requests to proxy of Pod
+\preformatted{
+api$connect_get_namespaced_pod_proxy(name, namespace, path = NULL)
+}
+}
+\subsection{connect_post_namespaced_pod_proxy()}{
+Connect POST requests to proxy of Pod
+\preformatted{
+api$connect_post_namespaced_pod_proxy(name, namespace, path = NULL)
+}
+}
+\subsection{connect_put_namespaced_pod_proxy()}{
+Connect PUT requests to proxy of Pod
+\preformatted{
+api$connect_put_namespaced_pod_proxy(name, namespace, path = NULL)
+}
+}
+\subsection{connect_patch_namespaced_pod_proxy()}{
+Connect PATCH requests to proxy of Pod
+\preformatted{
+api$connect_patch_namespaced_pod_proxy(name, namespace, path = NULL,
+  content_type = "*/*")
+}
+}
+\subsection{connect_delete_namespaced_pod_proxy()}{
+Connect DELETE requests to proxy of Pod
+\preformatted{
+api$connect_delete_namespaced_pod_proxy(name, namespace, path = NULL)
+}
+}
+\subsection{connect_options_namespaced_pod_proxy()}{
+Connect OPTIONS requests to proxy of Pod
+\preformatted{
+api$connect_options_namespaced_pod_proxy(name, namespace, path = NULL)
+}
+}
+\subsection{connect_head_namespaced_pod_proxy()}{
+Connect HEAD requests to proxy of Pod
+\preformatted{
+api$connect_head_namespaced_pod_proxy(name, namespace, path = NULL)
+}
+}
+\subsection{connect_get_namespaced_pod_proxy_with_path()}{
+Connect GET requests to proxy of Pod
+\preformatted{
+api$connect_get_namespaced_pod_proxy_with_path(name, namespace, path,
+  path_query = NULL)
+}
+}
+\subsection{connect_post_namespaced_pod_proxy_with_path()}{
+Connect POST requests to proxy of Pod
+\preformatted{
+api$connect_post_namespaced_pod_proxy_with_path(name, namespace, path,
+  path_query = NULL)
+}
+}
+\subsection{connect_put_namespaced_pod_proxy_with_path()}{
+Connect PUT requests to proxy of Pod
+\preformatted{
+api$connect_put_namespaced_pod_proxy_with_path(name, namespace, path,
+  path_query = NULL)
+}
+}
+\subsection{connect_patch_namespaced_pod_proxy_with_path()}{
+Connect PATCH requests to proxy of Pod
+\preformatted{
+api$connect_patch_namespaced_pod_proxy_with_path(name, namespace, path,
+  path_query = NULL, content_type = "*/*")
+}
+}
+\subsection{connect_delete_namespaced_pod_proxy_with_path()}{
+Connect DELETE requests to proxy of Pod
+\preformatted{
+api$connect_delete_namespaced_pod_proxy_with_path(name, namespace, path,
+  path_query = NULL)
+}
+}
+\subsection{connect_options_namespaced_pod_proxy_with_path()}{
+Connect OPTIONS requests to proxy of Pod
+\preformatted{
+api$connect_options_namespaced_pod_proxy_with_path(name, namespace,
+  path, path_query = NULL)
+}
+}
+\subsection{connect_head_namespaced_pod_proxy_with_path()}{
+Connect HEAD requests to proxy of Pod
+\preformatted{
+api$connect_head_namespaced_pod_proxy_with_path(name, namespace, path,
+  path_query = NULL)
+}
+}
+\subsection{read_namespaced_pod_resize()}{
+Read resize of the specified Pod. Added in Kubernetes 1.32.
+\preformatted{
+api$read_namespaced_pod_resize(name, namespace, pretty = NULL)
+}
+}
+\subsection{replace_namespaced_pod_resize()}{
+Replace resize of the specified Pod. Added in Kubernetes 1.32.
+\preformatted{
+api$replace_namespaced_pod_resize(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_pod_resize()}{
+Partially update resize of the specified Pod. Added in Kubernetes 1.32.
+\preformatted{
+api$patch_namespaced_pod_resize(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{read_namespaced_pod_status()}{
+Read status of the specified Pod
+\preformatted{
+api$read_namespaced_pod_status(name, namespace, pretty = NULL)
+}
+}
+\subsection{replace_namespaced_pod_status()}{
+Replace status of the specified Pod
+\preformatted{
+api$replace_namespaced_pod_status(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_pod_status()}{
+Partially update status of the specified Pod
+\preformatted{
+api$patch_namespaced_pod_status(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{list_namespaced_pod_template()}{
+List or watch objects of kind PodTemplate
+\preformatted{
+api$list_namespaced_pod_template(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_pod_template()}{
+Create a PodTemplate
+\preformatted{
+api$create_namespaced_pod_template(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_pod_template()}{
+Delete collection of PodTemplate
+\preformatted{
+api$delete_collection_namespaced_pod_template(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedLimitRange
-read the specified LimitRange}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_limit_range"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_limit_range}{}}}
-\subsection{Method \code{read_namespaced_limit_range()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_limit_range(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedLimitRange
-replace the specified LimitRange}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_pod_template()}{
+Read the specified PodTemplate
+\preformatted{
+api$read_namespaced_pod_template(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_limit_range"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_limit_range}{}}}
-\subsection{Method \code{replace_namespaced_limit_range()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_limit_range(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedLimitRange
-partially update the specified LimitRange}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_pod_template()}{
+Replace the specified PodTemplate
+\preformatted{
+api$replace_namespaced_pod_template(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_limit_range"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_limit_range}{}}}
-\subsection{Method \code{patch_namespaced_limit_range()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_limit_range(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedLimitRange
-delete a LimitRange}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_pod_template()}{
+Partially update the specified PodTemplate
+\preformatted{
+api$patch_namespaced_pod_template(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_limit_range"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_limit_range}{}}}
-\subsection{Method \code{delete_namespaced_limit_range()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_limit_range(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_namespaced_pod_template()}{
+Delete a PodTemplate
+\preformatted{
+api$delete_namespaced_pod_template(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{list_namespaced_replication_controller()}{
+List or watch objects of kind ReplicationController
+\preformatted{
+api$list_namespaced_replication_controller(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_replication_controller()}{
+Create a ReplicationController
+\preformatted{
+api$create_namespaced_replication_controller(namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_replication_controller()}{
+Delete collection of ReplicationController
+\preformatted{
+api$delete_collection_namespaced_replication_controller(namespace,
+  pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listCoreV1NamespacedPersistentVolumeClaim
-list or watch objects of kind PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_persistent_volume_claim"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_persistent_volume_claim}{}}}
-\subsection{Method \code{list_namespaced_persistent_volume_claim()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_persistent_volume_claim(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedPersistentVolumeClaim
-create a PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_replication_controller()}{
+Read the specified ReplicationController
+\preformatted{
+api$read_namespaced_replication_controller(name, namespace,
+  pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_persistent_volume_claim"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_persistent_volume_claim}{}}}
-\subsection{Method \code{create_namespaced_persistent_volume_claim()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_persistent_volume_claim(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedPersistentVolumeClaim
-delete collection of PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_replication_controller()}{
+Replace the specified ReplicationController
+\preformatted{
+api$replace_namespaced_replication_controller(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_persistent_volume_claim"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_persistent_volume_claim}{}}}
-\subsection{Method \code{delete_collection_namespaced_persistent_volume_claim()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_persistent_volume_claim(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{patch_namespaced_replication_controller()}{
+Partially update the specified ReplicationController
+\preformatted{
+api$patch_namespaced_replication_controller(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_namespaced_replication_controller()}{
+Delete a ReplicationController
+\preformatted{
+api$delete_namespaced_replication_controller(name, namespace,
+  pretty = NULL, dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{read_namespaced_replication_controller_scale()}{
+Read scale of the specified ReplicationController
+\preformatted{
+api$read_namespaced_replication_controller_scale(name, namespace,
+  pretty = NULL)
+}
+}
+\subsection{replace_namespaced_replication_controller_scale()}{
+Replace scale of the specified ReplicationController
+\preformatted{
+api$replace_namespaced_replication_controller_scale(name, namespace,
+  body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_replication_controller_scale()}{
+Partially update scale of the specified ReplicationController
+\preformatted{
+api$patch_namespaced_replication_controller_scale(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{read_namespaced_replication_controller_status()}{
+Read status of the specified ReplicationController
+\preformatted{
+api$read_namespaced_replication_controller_status(name, namespace,
+  pretty = NULL)
+}
+}
+\subsection{replace_namespaced_replication_controller_status()}{
+Replace status of the specified ReplicationController
+\preformatted{
+api$replace_namespaced_replication_controller_status(name, namespace,
+  body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_replication_controller_status()}{
+Partially update status of the specified ReplicationController
+\preformatted{
+api$patch_namespaced_replication_controller_status(name, namespace,
+  body, pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{list_namespaced_resource_quota()}{
+List or watch objects of kind ResourceQuota
+\preformatted{
+api$list_namespaced_resource_quota(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_resource_quota()}{
+Create a ResourceQuota
+\preformatted{
+api$create_namespaced_resource_quota(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_resource_quota()}{
+Delete collection of ResourceQuota
+\preformatted{
+api$delete_collection_namespaced_resource_quota(namespace,
+  pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedPersistentVolumeClaim
-read the specified PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_persistent_volume_claim"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_persistent_volume_claim}{}}}
-\subsection{Method \code{read_namespaced_persistent_volume_claim()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_persistent_volume_claim(
-  name,
-  namespace,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedPersistentVolumeClaim
-replace the specified PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_resource_quota()}{
+Read the specified ResourceQuota
+\preformatted{
+api$read_namespaced_resource_quota(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_persistent_volume_claim"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_persistent_volume_claim}{}}}
-\subsection{Method \code{replace_namespaced_persistent_volume_claim()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_persistent_volume_claim(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedPersistentVolumeClaim
-partially update the specified PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_resource_quota()}{
+Replace the specified ResourceQuota
+\preformatted{
+api$replace_namespaced_resource_quota(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_persistent_volume_claim"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_persistent_volume_claim}{}}}
-\subsection{Method \code{patch_namespaced_persistent_volume_claim()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_persistent_volume_claim(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedPersistentVolumeClaim
-delete a PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_resource_quota()}{
+Partially update the specified ResourceQuota
+\preformatted{
+api$patch_namespaced_resource_quota(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_persistent_volume_claim"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_persistent_volume_claim}{}}}
-\subsection{Method \code{delete_namespaced_persistent_volume_claim()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_persistent_volume_claim(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_namespaced_resource_quota()}{
+Delete a ResourceQuota
+\preformatted{
+api$delete_namespaced_resource_quota(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{read_namespaced_resource_quota_status()}{
+Read status of the specified ResourceQuota
+\preformatted{
+api$read_namespaced_resource_quota_status(name, namespace,
+  pretty = NULL)
+}
+}
+\subsection{replace_namespaced_resource_quota_status()}{
+Replace status of the specified ResourceQuota
+\preformatted{
+api$replace_namespaced_resource_quota_status(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_resource_quota_status()}{
+Partially update status of the specified ResourceQuota
+\preformatted{
+api$patch_namespaced_resource_quota_status(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{list_namespaced_secret()}{
+List or watch objects of kind Secret
+\preformatted{
+api$list_namespaced_secret(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_secret()}{
+Create a Secret
+\preformatted{
+api$create_namespaced_secret(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_secret()}{
+Delete collection of Secret
+\preformatted{
+api$delete_collection_namespaced_secret(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedPersistentVolumeClaimStatus
-read status of the specified PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_persistent_volume_claim_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_persistent_volume_claim_status}{}}}
-\subsection{Method \code{read_namespaced_persistent_volume_claim_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_persistent_volume_claim_status(
-  name,
-  namespace,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedPersistentVolumeClaimStatus
-replace status of the specified PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_secret()}{
+Read the specified Secret
+\preformatted{
+api$read_namespaced_secret(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_persistent_volume_claim_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_persistent_volume_claim_status}{}}}
-\subsection{Method \code{replace_namespaced_persistent_volume_claim_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_persistent_volume_claim_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedPersistentVolumeClaimStatus
-partially update status of the specified PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_secret()}{
+Replace the specified Secret
+\preformatted{
+api$replace_namespaced_secret(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_persistent_volume_claim_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_persistent_volume_claim_status}{}}}
-\subsection{Method \code{patch_namespaced_persistent_volume_claim_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_persistent_volume_claim_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listCoreV1NamespacedPod
-list or watch objects of kind Pod}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_secret()}{
+Partially update the specified Secret
+\preformatted{
+api$patch_namespaced_secret(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_pod"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_pod}{}}}
-\subsection{Method \code{list_namespaced_pod()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_pod(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedPod
-create a Pod}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_namespaced_secret()}{
+Delete a Secret
+\preformatted{
+api$delete_namespaced_secret(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_pod"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_pod}{}}}
-\subsection{Method \code{create_namespaced_pod()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_pod(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedPod
-delete collection of Pod}
-}
-\if{html}{\out{</div>}}
+\subsection{list_namespaced_service_account()}{
+List or watch objects of kind ServiceAccount
+\preformatted{
+api$list_namespaced_service_account(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_pod"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_pod}{}}}
-\subsection{Method \code{delete_collection_namespaced_pod()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_pod(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{create_namespaced_service_account()}{
+Create a ServiceAccount
+\preformatted{
+api$create_namespaced_service_account(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_service_account()}{
+Delete collection of ServiceAccount
+\preformatted{
+api$delete_collection_namespaced_service_account(namespace,
+  pretty = NULL, continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedPod
-read the specified Pod}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_pod"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_pod}{}}}
-\subsection{Method \code{read_namespaced_pod()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_pod(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedPod
-replace the specified Pod}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_service_account()}{
+Read the specified ServiceAccount
+\preformatted{
+api$read_namespaced_service_account(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_pod"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_pod}{}}}
-\subsection{Method \code{replace_namespaced_pod()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_pod(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedPod
-partially update the specified Pod}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_service_account()}{
+Replace the specified ServiceAccount
+\preformatted{
+api$replace_namespaced_service_account(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_pod"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_pod}{}}}
-\subsection{Method \code{patch_namespaced_pod()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_pod(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedPod
-delete a Pod}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_service_account()}{
+Partially update the specified ServiceAccount
+\preformatted{
+api$patch_namespaced_service_account(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_pod"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_pod}{}}}
-\subsection{Method \code{delete_namespaced_pod()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_pod(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_namespaced_service_account()}{
+Delete a ServiceAccount
+\preformatted{
+api$delete_namespaced_service_account(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{create_namespaced_service_account_token()}{
+Create token of a ServiceAccount
+\preformatted{
+api$create_namespaced_service_account_token(name, namespace, body,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  pretty = NULL)
+}
+}
+\subsection{list_namespaced_service()}{
+List or watch objects of kind Service
+\preformatted{
+api$list_namespaced_service(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_service()}{
+Create a Service
+\preformatted{
+api$create_namespaced_service(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_service()}{
+Delete collection of Service
+\preformatted{
+api$delete_collection_namespaced_service(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-connectCoreV1GetNamespacedPodAttach
-connect GET requests to attach of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_get_namespaced_pod_attach"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_get_namespaced_pod_attach}{}}}
-\subsection{Method \code{connect_get_namespaced_pod_attach()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_get_namespaced_pod_attach(
-  name,
-  namespace,
-  container = NULL,
-  stderr = NULL,
-  stdin = NULL,
-  stdout = NULL,
-  tty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{container}}{= NULL}
-
-\item{\code{stderr}}{= NULL}
-
-\item{\code{stdin}}{= NULL}
-
-\item{\code{stdout}}{= NULL}
-
-\item{\code{tty}}{= NULL
-connectCoreV1PostNamespacedPodAttach
-connect POST requests to attach of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_post_namespaced_pod_attach"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_post_namespaced_pod_attach}{}}}
-\subsection{Method \code{connect_post_namespaced_pod_attach()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_post_namespaced_pod_attach(
-  name,
-  namespace,
-  container = NULL,
-  stderr = NULL,
-  stdin = NULL,
-  stdout = NULL,
-  tty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{container}}{= NULL}
-
-\item{\code{stderr}}{= NULL}
-
-\item{\code{stdin}}{= NULL}
-
-\item{\code{stdout}}{= NULL}
-
-\item{\code{tty}}{= NULL
-createCoreV1NamespacedPodBinding
-create binding of a Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_pod_binding"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_pod_binding}{}}}
-\subsection{Method \code{create_namespaced_pod_binding()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_pod_binding(
-  name,
-  namespace,
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL
-readCoreV1NamespacedPodEphemeralcontainers
-read ephemeralcontainers of the specified Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_pod_ephemeralcontainers"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_pod_ephemeralcontainers}{}}}
-\subsection{Method \code{read_namespaced_pod_ephemeralcontainers()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_pod_ephemeralcontainers(
-  name,
-  namespace,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedPodEphemeralcontainers
-replace ephemeralcontainers of the specified Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_pod_ephemeralcontainers"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_pod_ephemeralcontainers}{}}}
-\subsection{Method \code{replace_namespaced_pod_ephemeralcontainers()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_pod_ephemeralcontainers(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedPodEphemeralcontainers
-partially update ephemeralcontainers of the specified Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_pod_ephemeralcontainers"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_pod_ephemeralcontainers}{}}}
-\subsection{Method \code{patch_namespaced_pod_ephemeralcontainers()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_pod_ephemeralcontainers(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-createCoreV1NamespacedPodEviction
-create eviction of a Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_pod_eviction"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_pod_eviction}{}}}
-\subsection{Method \code{create_namespaced_pod_eviction()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_pod_eviction(
-  name,
-  namespace,
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL
-connectCoreV1GetNamespacedPodExec
-connect GET requests to exec of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_get_namespaced_pod_exec"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_get_namespaced_pod_exec}{}}}
-\subsection{Method \code{connect_get_namespaced_pod_exec()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_get_namespaced_pod_exec(
-  name,
-  namespace,
-  command = NULL,
-  container = NULL,
-  stderr = NULL,
-  stdin = NULL,
-  stdout = NULL,
-  tty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{command}}{= NULL}
-
-\item{\code{container}}{= NULL}
-
-\item{\code{stderr}}{= NULL}
-
-\item{\code{stdin}}{= NULL}
-
-\item{\code{stdout}}{= NULL}
-
-\item{\code{tty}}{= NULL
-connectCoreV1PostNamespacedPodExec
-connect POST requests to exec of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_post_namespaced_pod_exec"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_post_namespaced_pod_exec}{}}}
-\subsection{Method \code{connect_post_namespaced_pod_exec()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_post_namespaced_pod_exec(
-  name,
-  namespace,
-  command = NULL,
-  container = NULL,
-  stderr = NULL,
-  stdin = NULL,
-  stdout = NULL,
-  tty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{command}}{= NULL}
-
-\item{\code{container}}{= NULL}
-
-\item{\code{stderr}}{= NULL}
-
-\item{\code{stdin}}{= NULL}
-
-\item{\code{stdout}}{= NULL}
-
-\item{\code{tty}}{= NULL
-readCoreV1NamespacedPodLog
-read log of the specified Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_pod_log"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_pod_log}{}}}
-\subsection{Method \code{read_namespaced_pod_log()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_pod_log(
-  name,
-  namespace,
-  container = NULL,
-  follow = NULL,
-  insecure_skip_tls_verify_backend = NULL,
-  limit_bytes = NULL,
-  pretty = NULL,
-  previous = NULL,
-  since_seconds = NULL,
-  tail_lines = NULL,
-  timestamps = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{container}}{= NULL}
-
-\item{\code{follow}}{= NULL}
-
-\item{\code{insecure_skip_tls_verify_backend}}{= NULL}
-
-\item{\code{limit_bytes}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{previous}}{= NULL}
-
-\item{\code{since_seconds}}{= NULL}
-
-\item{\code{tail_lines}}{= NULL}
-
-\item{\code{timestamps}}{= NULL
-connectCoreV1GetNamespacedPodPortforward
-connect GET requests to portforward of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_get_namespaced_pod_portforward"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_get_namespaced_pod_portforward}{}}}
-\subsection{Method \code{connect_get_namespaced_pod_portforward()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_get_namespaced_pod_portforward(name, namespace, ports = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{ports}}{= NULL
-connectCoreV1PostNamespacedPodPortforward
-connect POST requests to portforward of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_post_namespaced_pod_portforward"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_post_namespaced_pod_portforward}{}}}
-\subsection{Method \code{connect_post_namespaced_pod_portforward()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_post_namespaced_pod_portforward(
-  name,
-  namespace,
-  ports = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{ports}}{= NULL
-connectCoreV1GetNamespacedPodProxy
-connect GET requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_get_namespaced_pod_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_get_namespaced_pod_proxy}{}}}
-\subsection{Method \code{connect_get_namespaced_pod_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_get_namespaced_pod_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1PostNamespacedPodProxy
-connect POST requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_post_namespaced_pod_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_post_namespaced_pod_proxy}{}}}
-\subsection{Method \code{connect_post_namespaced_pod_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_post_namespaced_pod_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1PutNamespacedPodProxy
-connect PUT requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_put_namespaced_pod_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_put_namespaced_pod_proxy}{}}}
-\subsection{Method \code{connect_put_namespaced_pod_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_put_namespaced_pod_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1PatchNamespacedPodProxy
-connect PATCH requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_patch_namespaced_pod_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_patch_namespaced_pod_proxy}{}}}
-\subsection{Method \code{connect_patch_namespaced_pod_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_patch_namespaced_pod_proxy(
-  name,
-  namespace,
-  path = NULL,
-  content_type = "*/*"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL}
-
-\item{\code{content_type}}{= "*/*"
-connectCoreV1DeleteNamespacedPodProxy
-connect DELETE requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_delete_namespaced_pod_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_delete_namespaced_pod_proxy}{}}}
-\subsection{Method \code{connect_delete_namespaced_pod_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_delete_namespaced_pod_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1OptionsNamespacedPodProxy
-connect OPTIONS requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_options_namespaced_pod_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_options_namespaced_pod_proxy}{}}}
-\subsection{Method \code{connect_options_namespaced_pod_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_options_namespaced_pod_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1HeadNamespacedPodProxy
-connect HEAD requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_head_namespaced_pod_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_head_namespaced_pod_proxy}{}}}
-\subsection{Method \code{connect_head_namespaced_pod_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_head_namespaced_pod_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1GetNamespacedPodProxyWithPath
-connect GET requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_get_namespaced_pod_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_get_namespaced_pod_proxy_with_path}{}}}
-\subsection{Method \code{connect_get_namespaced_pod_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_get_namespaced_pod_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1PostNamespacedPodProxyWithPath
-connect POST requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_post_namespaced_pod_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_post_namespaced_pod_proxy_with_path}{}}}
-\subsection{Method \code{connect_post_namespaced_pod_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_post_namespaced_pod_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1PutNamespacedPodProxyWithPath
-connect PUT requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_put_namespaced_pod_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_put_namespaced_pod_proxy_with_path}{}}}
-\subsection{Method \code{connect_put_namespaced_pod_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_put_namespaced_pod_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1PatchNamespacedPodProxyWithPath
-connect PATCH requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_patch_namespaced_pod_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_patch_namespaced_pod_proxy_with_path}{}}}
-\subsection{Method \code{connect_patch_namespaced_pod_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_patch_namespaced_pod_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL,
-  content_type = "*/*"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL}
-
-\item{\code{content_type}}{= "*/*"
-connectCoreV1DeleteNamespacedPodProxyWithPath
-connect DELETE requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_delete_namespaced_pod_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_delete_namespaced_pod_proxy_with_path}{}}}
-\subsection{Method \code{connect_delete_namespaced_pod_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_delete_namespaced_pod_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1OptionsNamespacedPodProxyWithPath
-connect OPTIONS requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_options_namespaced_pod_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_options_namespaced_pod_proxy_with_path}{}}}
-\subsection{Method \code{connect_options_namespaced_pod_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_options_namespaced_pod_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1HeadNamespacedPodProxyWithPath
-connect HEAD requests to proxy of Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_head_namespaced_pod_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_head_namespaced_pod_proxy_with_path}{}}}
-\subsection{Method \code{connect_head_namespaced_pod_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_head_namespaced_pod_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-readCoreV1NamespacedPodStatus
-read status of the specified Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_pod_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_pod_status}{}}}
-\subsection{Method \code{read_namespaced_pod_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_pod_status(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedPodStatus
-replace status of the specified Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_pod_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_pod_status}{}}}
-\subsection{Method \code{replace_namespaced_pod_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_pod_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedPodStatus
-partially update status of the specified Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_pod_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_pod_status}{}}}
-\subsection{Method \code{patch_namespaced_pod_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_pod_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listCoreV1NamespacedPodTemplate
-list or watch objects of kind PodTemplate}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_pod_template"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_pod_template}{}}}
-\subsection{Method \code{list_namespaced_pod_template()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_pod_template(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedPodTemplate
-create a PodTemplate}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_pod_template"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_pod_template}{}}}
-\subsection{Method \code{create_namespaced_pod_template()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_pod_template(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedPodTemplate
-delete collection of PodTemplate}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_pod_template"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_pod_template}{}}}
-\subsection{Method \code{delete_collection_namespaced_pod_template()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_pod_template(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+}
+}
+\subsection{read_namespaced_service()}{
+Read the specified Service
+\preformatted{
+api$read_namespaced_service(name, namespace, pretty = NULL)
+}
+}
+\subsection{replace_namespaced_service()}{
+Replace the specified Service
+\preformatted{
+api$replace_namespaced_service(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_service()}{
+Partially update the specified Service
+\preformatted{
+api$patch_namespaced_service(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_namespaced_service()}{
+Delete a Service
+\preformatted{
+api$delete_namespaced_service(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{connect_get_namespaced_service_proxy()}{
+Connect GET requests to proxy of Service
+\preformatted{
+api$connect_get_namespaced_service_proxy(name, namespace, path = NULL)
+}
+}
+\subsection{connect_post_namespaced_service_proxy()}{
+Connect POST requests to proxy of Service
+\preformatted{
+api$connect_post_namespaced_service_proxy(name, namespace, path = NULL)
+}
+}
+\subsection{connect_put_namespaced_service_proxy()}{
+Connect PUT requests to proxy of Service
+\preformatted{
+api$connect_put_namespaced_service_proxy(name, namespace, path = NULL)
+}
+}
+\subsection{connect_patch_namespaced_service_proxy()}{
+Connect PATCH requests to proxy of Service
+\preformatted{
+api$connect_patch_namespaced_service_proxy(name, namespace, path = NULL,
+  content_type = "*/*")
+}
+}
+\subsection{connect_delete_namespaced_service_proxy()}{
+Connect DELETE requests to proxy of Service
+\preformatted{
+api$connect_delete_namespaced_service_proxy(name, namespace,
+  path = NULL)
+}
+}
+\subsection{connect_options_namespaced_service_proxy()}{
+Connect OPTIONS requests to proxy of Service
+\preformatted{
+api$connect_options_namespaced_service_proxy(name, namespace,
+  path = NULL)
+}
+}
+\subsection{connect_head_namespaced_service_proxy()}{
+Connect HEAD requests to proxy of Service
+\preformatted{
+api$connect_head_namespaced_service_proxy(name, namespace, path = NULL)
+}
+}
+\subsection{connect_get_namespaced_service_proxy_with_path()}{
+Connect GET requests to proxy of Service
+\preformatted{
+api$connect_get_namespaced_service_proxy_with_path(name, namespace,
+  path, path_query = NULL)
+}
+}
+\subsection{connect_post_namespaced_service_proxy_with_path()}{
+Connect POST requests to proxy of Service
+\preformatted{
+api$connect_post_namespaced_service_proxy_with_path(name, namespace,
+  path, path_query = NULL)
+}
+}
+\subsection{connect_put_namespaced_service_proxy_with_path()}{
+Connect PUT requests to proxy of Service
+\preformatted{
+api$connect_put_namespaced_service_proxy_with_path(name, namespace,
+  path, path_query = NULL)
+}
+}
+\subsection{connect_patch_namespaced_service_proxy_with_path()}{
+Connect PATCH requests to proxy of Service
+\preformatted{
+api$connect_patch_namespaced_service_proxy_with_path(name, namespace,
+  path, path_query = NULL, content_type = "*/*")
+}
+}
+\subsection{connect_delete_namespaced_service_proxy_with_path()}{
+Connect DELETE requests to proxy of Service
+\preformatted{
+api$connect_delete_namespaced_service_proxy_with_path(name, namespace,
+  path, path_query = NULL)
+}
+}
+\subsection{connect_options_namespaced_service_proxy_with_path()}{
+Connect OPTIONS requests to proxy of Service
+\preformatted{
+api$connect_options_namespaced_service_proxy_with_path(name, namespace,
+  path, path_query = NULL)
+}
+}
+\subsection{connect_head_namespaced_service_proxy_with_path()}{
+Connect HEAD requests to proxy of Service
+\preformatted{
+api$connect_head_namespaced_service_proxy_with_path(name, namespace,
+  path, path_query = NULL)
+}
+}
+\subsection{read_namespaced_service_status()}{
+Read status of the specified Service
+\preformatted{
+api$read_namespaced_service_status(name, namespace, pretty = NULL)
+}
+}
+\subsection{replace_namespaced_service_status()}{
+Replace status of the specified Service
+\preformatted{
+api$replace_namespaced_service_status(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_service_status()}{
+Partially update status of the specified Service
+\preformatted{
+api$patch_namespaced_service_status(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{read_namespace()}{
+Read the specified Namespace
+\preformatted{
+api$read_namespace(name, pretty = NULL)
+}
+}
+\subsection{replace_namespace()}{
+Replace the specified Namespace
+\preformatted{
+api$replace_namespace(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_namespace()}{
+Partially update the specified Namespace
+\preformatted{
+api$patch_namespace(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_namespace()}{
+Delete a Namespace
+\preformatted{
+api$delete_namespace(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedPodTemplate
-read the specified PodTemplate}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_pod_template"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_pod_template}{}}}
-\subsection{Method \code{read_namespaced_pod_template()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_pod_template(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedPodTemplate
-replace the specified PodTemplate}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespace_finalize()}{
+Replace finalize of the specified Namespace
+\preformatted{
+api$replace_namespace_finalize(name, body, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_pod_template"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_pod_template}{}}}
-\subsection{Method \code{replace_namespaced_pod_template()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_pod_template(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedPodTemplate
-partially update the specified PodTemplate}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespace_status()}{
+Read status of the specified Namespace
+\preformatted{
+api$read_namespace_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_pod_template"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_pod_template}{}}}
-\subsection{Method \code{patch_namespaced_pod_template()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_pod_template(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedPodTemplate
-delete a PodTemplate}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespace_status()}{
+Replace status of the specified Namespace
+\preformatted{
+api$replace_namespace_status(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_pod_template"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_pod_template}{}}}
-\subsection{Method \code{delete_namespaced_pod_template()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_pod_template(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{patch_namespace_status()}{
+Partially update status of the specified Namespace
+\preformatted{
+api$patch_namespace_status(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{list_node()}{
+List or watch objects of kind Node
+\preformatted{
+api$list_node(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_node()}{
+Create a Node
+\preformatted{
+api$create_node(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_node()}{
+Delete collection of Node
+\preformatted{
+api$delete_collection_node(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+}
+}
+\subsection{read_node()}{
+Read the specified Node
+\preformatted{
+api$read_node(name, pretty = NULL)
+}
+}
+\subsection{replace_node()}{
+Replace the specified Node
+\preformatted{
+api$replace_node(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_node()}{
+Partially update the specified Node
+\preformatted{
+api$patch_node(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_node()}{
+Delete a Node
+\preformatted{
+api$delete_node(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listCoreV1NamespacedReplicationController
-list or watch objects of kind ReplicationController}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_replication_controller"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_replication_controller}{}}}
-\subsection{Method \code{list_namespaced_replication_controller()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_replication_controller(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedReplicationController
-create a ReplicationController}
-}
-\if{html}{\out{</div>}}
+\subsection{connect_get_node_proxy()}{
+Connect GET requests to proxy of Node
+\preformatted{
+api$connect_get_node_proxy(name, path = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_replication_controller"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_replication_controller}{}}}
-\subsection{Method \code{create_namespaced_replication_controller()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_replication_controller(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedReplicationController
-delete collection of ReplicationController}
-}
-\if{html}{\out{</div>}}
+\subsection{connect_post_node_proxy()}{
+Connect POST requests to proxy of Node
+\preformatted{
+api$connect_post_node_proxy(name, path = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_replication_controller"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_replication_controller}{}}}
-\subsection{Method \code{delete_collection_namespaced_replication_controller()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_replication_controller(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{connect_put_node_proxy()}{
+Connect PUT requests to proxy of Node
+\preformatted{
+api$connect_put_node_proxy(name, path = NULL)
+}
+}
+\subsection{connect_patch_node_proxy()}{
+Connect PATCH requests to proxy of Node
+\preformatted{
+api$connect_patch_node_proxy(name, path = NULL, content_type = "*/*")
+}
+}
+\subsection{connect_delete_node_proxy()}{
+Connect DELETE requests to proxy of Node
+\preformatted{
+api$connect_delete_node_proxy(name, path = NULL)
+}
+}
+\subsection{connect_options_node_proxy()}{
+Connect OPTIONS requests to proxy of Node
+\preformatted{
+api$connect_options_node_proxy(name, path = NULL)
+}
+}
+\subsection{connect_head_node_proxy()}{
+Connect HEAD requests to proxy of Node
+\preformatted{
+api$connect_head_node_proxy(name, path = NULL)
+}
+}
+\subsection{connect_get_node_proxy_with_path()}{
+Connect GET requests to proxy of Node
+\preformatted{
+api$connect_get_node_proxy_with_path(name, path, path_query = NULL)
+}
+}
+\subsection{connect_post_node_proxy_with_path()}{
+Connect POST requests to proxy of Node
+\preformatted{
+api$connect_post_node_proxy_with_path(name, path, path_query = NULL)
+}
+}
+\subsection{connect_put_node_proxy_with_path()}{
+Connect PUT requests to proxy of Node
+\preformatted{
+api$connect_put_node_proxy_with_path(name, path, path_query = NULL)
+}
+}
+\subsection{connect_patch_node_proxy_with_path()}{
+Connect PATCH requests to proxy of Node
+\preformatted{
+api$connect_patch_node_proxy_with_path(name, path, path_query = NULL,
+  content_type = "*/*")
+}
+}
+\subsection{connect_delete_node_proxy_with_path()}{
+Connect DELETE requests to proxy of Node
+\preformatted{
+api$connect_delete_node_proxy_with_path(name, path, path_query = NULL)
+}
+}
+\subsection{connect_options_node_proxy_with_path()}{
+Connect OPTIONS requests to proxy of Node
+\preformatted{
+api$connect_options_node_proxy_with_path(name, path, path_query = NULL)
+}
+}
+\subsection{connect_head_node_proxy_with_path()}{
+Connect HEAD requests to proxy of Node
+\preformatted{
+api$connect_head_node_proxy_with_path(name, path, path_query = NULL)
+}
+}
+\subsection{read_node_status()}{
+Read status of the specified Node
+\preformatted{
+api$read_node_status(name, pretty = NULL)
+}
+}
+\subsection{replace_node_status()}{
+Replace status of the specified Node
+\preformatted{
+api$replace_node_status(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_node_status()}{
+Partially update status of the specified Node
+\preformatted{
+api$patch_node_status(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{list_persistent_volume_claim_for_all_namespaces()}{
+List or watch objects of kind PersistentVolumeClaim
+\preformatted{
+api$list_persistent_volume_claim_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{list_persistent_volume()}{
+List or watch objects of kind PersistentVolume
+\preformatted{
+api$list_persistent_volume(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_persistent_volume()}{
+Create a PersistentVolume
+\preformatted{
+api$create_persistent_volume(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_persistent_volume()}{
+Delete collection of PersistentVolume
+\preformatted{
+api$delete_collection_persistent_volume(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+}
+}
+\subsection{read_persistent_volume()}{
+Read the specified PersistentVolume
+\preformatted{
+api$read_persistent_volume(name, pretty = NULL)
+}
+}
+\subsection{replace_persistent_volume()}{
+Replace the specified PersistentVolume
+\preformatted{
+api$replace_persistent_volume(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_persistent_volume()}{
+Partially update the specified PersistentVolume
+\preformatted{
+api$patch_persistent_volume(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_persistent_volume()}{
+Delete a PersistentVolume
+\preformatted{
+api$delete_persistent_volume(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{read_persistent_volume_status()}{
+Read status of the specified PersistentVolume
+\preformatted{
+api$read_persistent_volume_status(name, pretty = NULL)
+}
+}
+\subsection{replace_persistent_volume_status()}{
+Replace status of the specified PersistentVolume
+\preformatted{
+api$replace_persistent_volume_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_persistent_volume_status()}{
+Partially update status of the specified PersistentVolume
+\preformatted{
+api$patch_persistent_volume_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{list_pod_for_all_namespaces()}{
+List or watch objects of kind Pod
+\preformatted{
+api$list_pod_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{list_pod_template_for_all_namespaces()}{
+List or watch objects of kind PodTemplate
+\preformatted{
+api$list_pod_template_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{list_replication_controller_for_all_namespaces()}{
+List or watch objects of kind ReplicationController
+\preformatted{
+api$list_replication_controller_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{list_resource_quota_for_all_namespaces()}{
+List or watch objects of kind ResourceQuota
+\preformatted{
+api$list_resource_quota_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{list_secret_for_all_namespaces()}{
+List or watch objects of kind Secret
+\preformatted{
+api$list_secret_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{list_service_account_for_all_namespaces()}{
+List or watch objects of kind ServiceAccount
+\preformatted{
+api$list_service_account_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{list_service_for_all_namespaces()}{
+List or watch objects of kind Service
+\preformatted{
+api$list_service_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_config_map_list_for_all_namespaces()}{
+Watch individual changes to a list of ConfigMap. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_config_map_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_endpoints_list_for_all_namespaces()}{
+Watch individual changes to a list of Endpoints. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_endpoints_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_event_list_for_all_namespaces()}{
+Watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_event_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_limit_range_list_for_all_namespaces()}{
+Watch individual changes to a list of LimitRange. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_limit_range_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespace_list()}{
+Watch individual changes to a list of Namespace. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespace_list(allow_watch_bookmarks = NULL, continue = NULL,
+  field_selector = NULL, label_selector = NULL, limit = NULL,
+  pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_config_map_list()}{
+Watch individual changes to a list of ConfigMap. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_config_map_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_config_map()}{
+Watch changes to an object of kind ConfigMap. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_config_map(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_endpoints_list()}{
+Watch individual changes to a list of Endpoints. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_endpoints_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_endpoints()}{
+Watch changes to an object of kind Endpoints. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_endpoints(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_event_list()}{
+Watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_event_list(namespace, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_event()}{
+Watch changes to an object of kind Event. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_event(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_limit_range_list()}{
+Watch individual changes to a list of LimitRange. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_limit_range_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_limit_range()}{
+Watch changes to an object of kind LimitRange. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_limit_range(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_persistent_volume_claim_list()}{
+Watch individual changes to a list of PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_persistent_volume_claim_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_persistent_volume_claim()}{
+Watch changes to an object of kind PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_persistent_volume_claim(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_pod_list()}{
+Watch individual changes to a list of Pod. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_pod_list(namespace, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_pod()}{
+Watch changes to an object of kind Pod. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_pod(name, namespace, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_pod_template_list()}{
+Watch individual changes to a list of PodTemplate. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_pod_template_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_pod_template()}{
+Watch changes to an object of kind PodTemplate. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_pod_template(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_replication_controller_list()}{
+Watch individual changes to a list of ReplicationController. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_replication_controller_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_replication_controller()}{
+Watch changes to an object of kind ReplicationController. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_replication_controller(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_resource_quota_list()}{
+Watch individual changes to a list of ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_resource_quota_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_resource_quota()}{
+Watch changes to an object of kind ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_resource_quota(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_secret_list()}{
+Watch individual changes to a list of Secret. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_secret_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_secret()}{
+Watch changes to an object of kind Secret. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_secret(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_service_account_list()}{
+Watch individual changes to a list of ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_service_account_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_service_account()}{
+Watch changes to an object of kind ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_service_account(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_service_list()}{
+Watch individual changes to a list of Service. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_service_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_service()}{
+Watch changes to an object of kind Service. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_service(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespace()}{
+Watch changes to an object of kind Namespace. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespace(name, allow_watch_bookmarks = NULL, continue = NULL,
+  field_selector = NULL, label_selector = NULL, limit = NULL,
+  pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_node_list()}{
+Watch individual changes to a list of Node. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_node_list(allow_watch_bookmarks = NULL, continue = NULL,
+  field_selector = NULL, label_selector = NULL, limit = NULL,
+  pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_node()}{
+Watch changes to an object of kind Node. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_node(name, allow_watch_bookmarks = NULL, continue = NULL,
+  field_selector = NULL, label_selector = NULL, limit = NULL,
+  pretty = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_persistent_volume_claim_list_for_all_namespaces()}{
+Watch individual changes to a list of PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_persistent_volume_claim_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_persistent_volume_list()}{
+Watch individual changes to a list of PersistentVolume. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_persistent_volume_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_persistent_volume()}{
+Watch changes to an object of kind PersistentVolume. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_persistent_volume(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_pod_list_for_all_namespaces()}{
+Watch individual changes to a list of Pod. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_pod_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_pod_template_list_for_all_namespaces()}{
+Watch individual changes to a list of PodTemplate. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_pod_template_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_replication_controller_list_for_all_namespaces()}{
+Watch individual changes to a list of ReplicationController. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_replication_controller_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_resource_quota_list_for_all_namespaces()}{
+Watch individual changes to a list of ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_resource_quota_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_secret_list_for_all_namespaces()}{
+Watch individual changes to a list of Secret. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_secret_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_service_account_list_for_all_namespaces()}{
+Watch individual changes to a list of ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_service_account_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_service_list_for_all_namespaces()}{
+Watch individual changes to a list of Service. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_service_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedReplicationController
-read the specified ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_replication_controller"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_replication_controller}{}}}
-\subsection{Method \code{read_namespaced_replication_controller()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_replication_controller(
-  name,
-  namespace,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedReplicationController
-replace the specified ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_replication_controller"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_replication_controller}{}}}
-\subsection{Method \code{replace_namespaced_replication_controller()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_replication_controller(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedReplicationController
-partially update the specified ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_replication_controller"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_replication_controller}{}}}
-\subsection{Method \code{patch_namespaced_replication_controller()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_replication_controller(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedReplicationController
-delete a ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_replication_controller"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_replication_controller}{}}}
-\subsection{Method \code{delete_namespaced_replication_controller()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_replication_controller(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedReplicationControllerScale
-read scale of the specified ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_replication_controller_scale"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_replication_controller_scale}{}}}
-\subsection{Method \code{read_namespaced_replication_controller_scale()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_replication_controller_scale(
-  name,
-  namespace,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedReplicationControllerScale
-replace scale of the specified ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_replication_controller_scale"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_replication_controller_scale}{}}}
-\subsection{Method \code{replace_namespaced_replication_controller_scale()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_replication_controller_scale(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedReplicationControllerScale
-partially update scale of the specified ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_replication_controller_scale"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_replication_controller_scale}{}}}
-\subsection{Method \code{patch_namespaced_replication_controller_scale()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_replication_controller_scale(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-readCoreV1NamespacedReplicationControllerStatus
-read status of the specified ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_replication_controller_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_replication_controller_status}{}}}
-\subsection{Method \code{read_namespaced_replication_controller_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_replication_controller_status(
-  name,
-  namespace,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedReplicationControllerStatus
-replace status of the specified ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_replication_controller_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_replication_controller_status}{}}}
-\subsection{Method \code{replace_namespaced_replication_controller_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_replication_controller_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedReplicationControllerStatus
-partially update status of the specified ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_replication_controller_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_replication_controller_status}{}}}
-\subsection{Method \code{patch_namespaced_replication_controller_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_replication_controller_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listCoreV1NamespacedResourceQuota
-list or watch objects of kind ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_resource_quota"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_resource_quota}{}}}
-\subsection{Method \code{list_namespaced_resource_quota()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_resource_quota(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedResourceQuota
-create a ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_resource_quota"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_resource_quota}{}}}
-\subsection{Method \code{create_namespaced_resource_quota()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_resource_quota(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedResourceQuota
-delete collection of ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_resource_quota"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_resource_quota}{}}}
-\subsection{Method \code{delete_collection_namespaced_resource_quota()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_resource_quota(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
-  grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedResourceQuota
-read the specified ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_resource_quota"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_resource_quota}{}}}
-\subsection{Method \code{read_namespaced_resource_quota()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_resource_quota(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedResourceQuota
-replace the specified ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_resource_quota"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_resource_quota}{}}}
-\subsection{Method \code{replace_namespaced_resource_quota()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_resource_quota(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedResourceQuota
-partially update the specified ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_resource_quota"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_resource_quota}{}}}
-\subsection{Method \code{patch_namespaced_resource_quota()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_resource_quota(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedResourceQuota
-delete a ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_resource_quota"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_resource_quota}{}}}
-\subsection{Method \code{delete_namespaced_resource_quota()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_resource_quota(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedResourceQuotaStatus
-read status of the specified ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_resource_quota_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_resource_quota_status}{}}}
-\subsection{Method \code{read_namespaced_resource_quota_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_resource_quota_status(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedResourceQuotaStatus
-replace status of the specified ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_resource_quota_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_resource_quota_status}{}}}
-\subsection{Method \code{replace_namespaced_resource_quota_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_resource_quota_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedResourceQuotaStatus
-partially update status of the specified ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_resource_quota_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_resource_quota_status}{}}}
-\subsection{Method \code{patch_namespaced_resource_quota_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_resource_quota_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listCoreV1NamespacedSecret
-list or watch objects of kind Secret}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_secret"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_secret}{}}}
-\subsection{Method \code{list_namespaced_secret()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_secret(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedSecret
-create a Secret}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_secret"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_secret}{}}}
-\subsection{Method \code{create_namespaced_secret()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_secret(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedSecret
-delete collection of Secret}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_secret"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_secret}{}}}
-\subsection{Method \code{delete_collection_namespaced_secret()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_secret(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
-  grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedSecret
-read the specified Secret}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_secret"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_secret}{}}}
-\subsection{Method \code{read_namespaced_secret()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_secret(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedSecret
-replace the specified Secret}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_secret"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_secret}{}}}
-\subsection{Method \code{replace_namespaced_secret()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_secret(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedSecret
-partially update the specified Secret}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_secret"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_secret}{}}}
-\subsection{Method \code{patch_namespaced_secret()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_secret(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedSecret
-delete a Secret}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_secret"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_secret}{}}}
-\subsection{Method \code{delete_namespaced_secret()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_secret(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listCoreV1NamespacedServiceAccount
-list or watch objects of kind ServiceAccount}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_service_account"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_service_account}{}}}
-\subsection{Method \code{list_namespaced_service_account()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_service_account(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedServiceAccount
-create a ServiceAccount}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_service_account"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_service_account}{}}}
-\subsection{Method \code{create_namespaced_service_account()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_service_account(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedServiceAccount
-delete collection of ServiceAccount}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_service_account"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_service_account}{}}}
-\subsection{Method \code{delete_collection_namespaced_service_account()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_service_account(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
-  grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedServiceAccount
-read the specified ServiceAccount}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_service_account"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_service_account}{}}}
-\subsection{Method \code{read_namespaced_service_account()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_service_account(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedServiceAccount
-replace the specified ServiceAccount}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_service_account"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_service_account}{}}}
-\subsection{Method \code{replace_namespaced_service_account()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_service_account(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedServiceAccount
-partially update the specified ServiceAccount}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_service_account"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_service_account}{}}}
-\subsection{Method \code{patch_namespaced_service_account()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_service_account(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedServiceAccount
-delete a ServiceAccount}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_service_account"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_service_account}{}}}
-\subsection{Method \code{delete_namespaced_service_account()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_service_account(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-createCoreV1NamespacedServiceAccountToken
-create token of a ServiceAccount}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_service_account_token"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_service_account_token}{}}}
-\subsection{Method \code{create_namespaced_service_account_token()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_service_account_token(
-  name,
-  namespace,
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL
-listCoreV1NamespacedService
-list or watch objects of kind Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_namespaced_service"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_namespaced_service}{}}}
-\subsection{Method \code{list_namespaced_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_namespaced_service(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1NamespacedService
-create a Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_namespaced_service"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_namespaced_service}{}}}
-\subsection{Method \code{create_namespaced_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_namespaced_service(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNamespacedService
-delete collection of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_namespaced_service"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_namespaced_service}{}}}
-\subsection{Method \code{delete_collection_namespaced_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_namespaced_service(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
-  grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1NamespacedService
-read the specified Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_service"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_service}{}}}
-\subsection{Method \code{read_namespaced_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_service(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedService
-replace the specified Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_service"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_service}{}}}
-\subsection{Method \code{replace_namespaced_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_service(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedService
-partially update the specified Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_service"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_service}{}}}
-\subsection{Method \code{patch_namespaced_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_service(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1NamespacedService
-delete a Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespaced_service"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespaced_service}{}}}
-\subsection{Method \code{delete_namespaced_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespaced_service(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-connectCoreV1GetNamespacedServiceProxy
-connect GET requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_get_namespaced_service_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_get_namespaced_service_proxy}{}}}
-\subsection{Method \code{connect_get_namespaced_service_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_get_namespaced_service_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1PostNamespacedServiceProxy
-connect POST requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_post_namespaced_service_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_post_namespaced_service_proxy}{}}}
-\subsection{Method \code{connect_post_namespaced_service_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_post_namespaced_service_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1PutNamespacedServiceProxy
-connect PUT requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_put_namespaced_service_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_put_namespaced_service_proxy}{}}}
-\subsection{Method \code{connect_put_namespaced_service_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_put_namespaced_service_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1PatchNamespacedServiceProxy
-connect PATCH requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_patch_namespaced_service_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_patch_namespaced_service_proxy}{}}}
-\subsection{Method \code{connect_patch_namespaced_service_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_patch_namespaced_service_proxy(
-  name,
-  namespace,
-  path = NULL,
-  content_type = "*/*"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL}
-
-\item{\code{content_type}}{= "*/*"
-connectCoreV1DeleteNamespacedServiceProxy
-connect DELETE requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_delete_namespaced_service_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_delete_namespaced_service_proxy}{}}}
-\subsection{Method \code{connect_delete_namespaced_service_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_delete_namespaced_service_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1OptionsNamespacedServiceProxy
-connect OPTIONS requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_options_namespaced_service_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_options_namespaced_service_proxy}{}}}
-\subsection{Method \code{connect_options_namespaced_service_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_options_namespaced_service_proxy(
-  name,
-  namespace,
-  path = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1HeadNamespacedServiceProxy
-connect HEAD requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_head_namespaced_service_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_head_namespaced_service_proxy}{}}}
-\subsection{Method \code{connect_head_namespaced_service_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_head_namespaced_service_proxy(name, namespace, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1GetNamespacedServiceProxyWithPath
-connect GET requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_get_namespaced_service_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_get_namespaced_service_proxy_with_path}{}}}
-\subsection{Method \code{connect_get_namespaced_service_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_get_namespaced_service_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1PostNamespacedServiceProxyWithPath
-connect POST requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_post_namespaced_service_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_post_namespaced_service_proxy_with_path}{}}}
-\subsection{Method \code{connect_post_namespaced_service_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_post_namespaced_service_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1PutNamespacedServiceProxyWithPath
-connect PUT requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_put_namespaced_service_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_put_namespaced_service_proxy_with_path}{}}}
-\subsection{Method \code{connect_put_namespaced_service_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_put_namespaced_service_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1PatchNamespacedServiceProxyWithPath
-connect PATCH requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_patch_namespaced_service_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_patch_namespaced_service_proxy_with_path}{}}}
-\subsection{Method \code{connect_patch_namespaced_service_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_patch_namespaced_service_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL,
-  content_type = "*/*"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL}
-
-\item{\code{content_type}}{= "*/*"
-connectCoreV1DeleteNamespacedServiceProxyWithPath
-connect DELETE requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_delete_namespaced_service_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_delete_namespaced_service_proxy_with_path}{}}}
-\subsection{Method \code{connect_delete_namespaced_service_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_delete_namespaced_service_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1OptionsNamespacedServiceProxyWithPath
-connect OPTIONS requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_options_namespaced_service_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_options_namespaced_service_proxy_with_path}{}}}
-\subsection{Method \code{connect_options_namespaced_service_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_options_namespaced_service_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1HeadNamespacedServiceProxyWithPath
-connect HEAD requests to proxy of Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_head_namespaced_service_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_head_namespaced_service_proxy_with_path}{}}}
-\subsection{Method \code{connect_head_namespaced_service_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_head_namespaced_service_proxy_with_path(
-  name,
-  namespace,
-  path,
-  path_query = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-readCoreV1NamespacedServiceStatus
-read status of the specified Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespaced_service_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespaced_service_status}{}}}
-\subsection{Method \code{read_namespaced_service_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespaced_service_status(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespacedServiceStatus
-replace status of the specified Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespaced_service_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespaced_service_status}{}}}
-\subsection{Method \code{replace_namespaced_service_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespaced_service_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespacedServiceStatus
-partially update status of the specified Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespaced_service_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespaced_service_status}{}}}
-\subsection{Method \code{patch_namespaced_service_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespaced_service_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-readCoreV1Namespace
-read the specified Namespace}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespace"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespace}{}}}
-\subsection{Method \code{read_namespace()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespace(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1Namespace
-replace the specified Namespace}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespace"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespace}{}}}
-\subsection{Method \code{replace_namespace()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespace(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1Namespace
-partially update the specified Namespace}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespace"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespace}{}}}
-\subsection{Method \code{patch_namespace()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespace(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1Namespace
-delete a Namespace}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_namespace"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_namespace}{}}}
-\subsection{Method \code{delete_namespace()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_namespace(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-replaceCoreV1NamespaceFinalize
-replace finalize of the specified Namespace}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespace_finalize"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespace_finalize}{}}}
-\subsection{Method \code{replace_namespace_finalize()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespace_finalize(
-  name,
-  body,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{pretty}}{= NULL
-readCoreV1NamespaceStatus
-read status of the specified Namespace}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_namespace_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_namespace_status}{}}}
-\subsection{Method \code{read_namespace_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_namespace_status(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NamespaceStatus
-replace status of the specified Namespace}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_namespace_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_namespace_status}{}}}
-\subsection{Method \code{replace_namespace_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_namespace_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NamespaceStatus
-partially update status of the specified Namespace}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_namespace_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_namespace_status}{}}}
-\subsection{Method \code{patch_namespace_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_namespace_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listCoreV1Node
-list or watch objects of kind Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_node"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_node}{}}}
-\subsection{Method \code{list_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_node(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1Node
-create a Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_node"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_node}{}}}
-\subsection{Method \code{create_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_node(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionNode
-delete collection of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_node"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_node}{}}}
-\subsection{Method \code{delete_collection_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_node(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
-  grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1Node
-read the specified Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_node"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_node}{}}}
-\subsection{Method \code{read_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_node(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1Node
-replace the specified Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_node"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_node}{}}}
-\subsection{Method \code{replace_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_node(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1Node
-partially update the specified Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_node"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_node}{}}}
-\subsection{Method \code{patch_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_node(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1Node
-delete a Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_node"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_node}{}}}
-\subsection{Method \code{delete_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_node(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-connectCoreV1GetNodeProxy
-connect GET requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_get_node_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_get_node_proxy}{}}}
-\subsection{Method \code{connect_get_node_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_get_node_proxy(name, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1PostNodeProxy
-connect POST requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_post_node_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_post_node_proxy}{}}}
-\subsection{Method \code{connect_post_node_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_post_node_proxy(name, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1PutNodeProxy
-connect PUT requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_put_node_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_put_node_proxy}{}}}
-\subsection{Method \code{connect_put_node_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_put_node_proxy(name, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1PatchNodeProxy
-connect PATCH requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_patch_node_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_patch_node_proxy}{}}}
-\subsection{Method \code{connect_patch_node_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_patch_node_proxy(name, path = NULL, content_type = "*/*")}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL}
-
-\item{\code{content_type}}{= "*/*"
-connectCoreV1DeleteNodeProxy
-connect DELETE requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_delete_node_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_delete_node_proxy}{}}}
-\subsection{Method \code{connect_delete_node_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_delete_node_proxy(name, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1OptionsNodeProxy
-connect OPTIONS requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_options_node_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_options_node_proxy}{}}}
-\subsection{Method \code{connect_options_node_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_options_node_proxy(name, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1HeadNodeProxy
-connect HEAD requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_head_node_proxy"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_head_node_proxy}{}}}
-\subsection{Method \code{connect_head_node_proxy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_head_node_proxy(name, path = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path}}{= NULL
-connectCoreV1GetNodeProxyWithPath
-connect GET requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_get_node_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_get_node_proxy_with_path}{}}}
-\subsection{Method \code{connect_get_node_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_get_node_proxy_with_path(name, path, path_query = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1PostNodeProxyWithPath
-connect POST requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_post_node_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_post_node_proxy_with_path}{}}}
-\subsection{Method \code{connect_post_node_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_post_node_proxy_with_path(name, path, path_query = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1PutNodeProxyWithPath
-connect PUT requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_put_node_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_put_node_proxy_with_path}{}}}
-\subsection{Method \code{connect_put_node_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_put_node_proxy_with_path(name, path, path_query = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1PatchNodeProxyWithPath
-connect PATCH requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_patch_node_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_patch_node_proxy_with_path}{}}}
-\subsection{Method \code{connect_patch_node_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_patch_node_proxy_with_path(
-  name,
-  path,
-  path_query = NULL,
-  content_type = "*/*"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL}
-
-\item{\code{content_type}}{= "*/*"
-connectCoreV1DeleteNodeProxyWithPath
-connect DELETE requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_delete_node_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_delete_node_proxy_with_path}{}}}
-\subsection{Method \code{connect_delete_node_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_delete_node_proxy_with_path(name, path, path_query = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1OptionsNodeProxyWithPath
-connect OPTIONS requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_options_node_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_options_node_proxy_with_path}{}}}
-\subsection{Method \code{connect_options_node_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_options_node_proxy_with_path(name, path, path_query = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-connectCoreV1HeadNodeProxyWithPath
-connect HEAD requests to proxy of Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-connect_head_node_proxy_with_path"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-connect_head_node_proxy_with_path}{}}}
-\subsection{Method \code{connect_head_node_proxy_with_path()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$connect_head_node_proxy_with_path(name, path, path_query = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{path_query}}{= NULL
-readCoreV1NodeStatus
-read status of the specified Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_node_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_node_status}{}}}
-\subsection{Method \code{read_node_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_node_status(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1NodeStatus
-replace status of the specified Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_node_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_node_status}{}}}
-\subsection{Method \code{replace_node_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_node_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1NodeStatus
-partially update status of the specified Node}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_node_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_node_status}{}}}
-\subsection{Method \code{patch_node_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_node_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listCoreV1PersistentVolumeClaimForAllNamespaces
-list or watch objects of kind PersistentVolumeClaim}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_persistent_volume_claim_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_persistent_volume_claim_for_all_namespaces}{}}}
-\subsection{Method \code{list_persistent_volume_claim_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_persistent_volume_claim_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1PersistentVolume
-list or watch objects of kind PersistentVolume}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_persistent_volume"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_persistent_volume}{}}}
-\subsection{Method \code{list_persistent_volume()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_persistent_volume(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createCoreV1PersistentVolume
-create a PersistentVolume}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-create_persistent_volume"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-create_persistent_volume}{}}}
-\subsection{Method \code{create_persistent_volume()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$create_persistent_volume(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteCoreV1CollectionPersistentVolume
-delete collection of PersistentVolume}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_collection_persistent_volume"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_collection_persistent_volume}{}}}
-\subsection{Method \code{delete_collection_persistent_volume()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_collection_persistent_volume(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
-  grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1PersistentVolume
-read the specified PersistentVolume}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_persistent_volume"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_persistent_volume}{}}}
-\subsection{Method \code{read_persistent_volume()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_persistent_volume(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1PersistentVolume
-replace the specified PersistentVolume}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_persistent_volume"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_persistent_volume}{}}}
-\subsection{Method \code{replace_persistent_volume()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_persistent_volume(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1PersistentVolume
-partially update the specified PersistentVolume}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_persistent_volume"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_persistent_volume}{}}}
-\subsection{Method \code{patch_persistent_volume()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_persistent_volume(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteCoreV1PersistentVolume
-delete a PersistentVolume}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-delete_persistent_volume"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-delete_persistent_volume}{}}}
-\subsection{Method \code{delete_persistent_volume()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$delete_persistent_volume(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readCoreV1PersistentVolumeStatus
-read status of the specified PersistentVolume}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-read_persistent_volume_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-read_persistent_volume_status}{}}}
-\subsection{Method \code{read_persistent_volume_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$read_persistent_volume_status(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceCoreV1PersistentVolumeStatus
-replace status of the specified PersistentVolume}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-replace_persistent_volume_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-replace_persistent_volume_status}{}}}
-\subsection{Method \code{replace_persistent_volume_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$replace_persistent_volume_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchCoreV1PersistentVolumeStatus
-partially update status of the specified PersistentVolume}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-patch_persistent_volume_status"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-patch_persistent_volume_status}{}}}
-\subsection{Method \code{patch_persistent_volume_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$patch_persistent_volume_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listCoreV1PodForAllNamespaces
-list or watch objects of kind Pod}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_pod_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_pod_for_all_namespaces}{}}}
-\subsection{Method \code{list_pod_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_pod_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1PodTemplateForAllNamespaces
-list or watch objects of kind PodTemplate}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_pod_template_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_pod_template_for_all_namespaces}{}}}
-\subsection{Method \code{list_pod_template_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_pod_template_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1ReplicationControllerForAllNamespaces
-list or watch objects of kind ReplicationController}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_replication_controller_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_replication_controller_for_all_namespaces}{}}}
-\subsection{Method \code{list_replication_controller_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_replication_controller_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1ResourceQuotaForAllNamespaces
-list or watch objects of kind ResourceQuota}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_resource_quota_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_resource_quota_for_all_namespaces}{}}}
-\subsection{Method \code{list_resource_quota_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_resource_quota_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1SecretForAllNamespaces
-list or watch objects of kind Secret}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_secret_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_secret_for_all_namespaces}{}}}
-\subsection{Method \code{list_secret_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_secret_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1ServiceAccountForAllNamespaces
-list or watch objects of kind ServiceAccount}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_service_account_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_service_account_for_all_namespaces}{}}}
-\subsection{Method \code{list_service_account_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_service_account_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listCoreV1ServiceForAllNamespaces
-list or watch objects of kind Service}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-list_service_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-list_service_for_all_namespaces}{}}}
-\subsection{Method \code{list_service_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$list_service_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1ConfigMapListForAllNamespaces
-watch individual changes to a list of ConfigMap. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_config_map_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_config_map_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_config_map_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_config_map_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1EndpointsListForAllNamespaces
-watch individual changes to a list of Endpoints. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_endpoints_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_endpoints_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_endpoints_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_endpoints_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1EventListForAllNamespaces
-watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_event_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_event_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_event_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_event_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1LimitRangeListForAllNamespaces
-watch individual changes to a list of LimitRange. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_limit_range_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_limit_range_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_limit_range_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_limit_range_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespaceList
-watch individual changes to a list of Namespace. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespace_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespace_list}{}}}
-\subsection{Method \code{watch_namespace_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespace_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedConfigMapList
-watch individual changes to a list of ConfigMap. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_config_map_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_config_map_list}{}}}
-\subsection{Method \code{watch_namespaced_config_map_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_config_map_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedConfigMap
-watch changes to an object of kind ConfigMap. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_config_map"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_config_map}{}}}
-\subsection{Method \code{watch_namespaced_config_map()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_config_map(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedEndpointsList
-watch individual changes to a list of Endpoints. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_endpoints_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_endpoints_list}{}}}
-\subsection{Method \code{watch_namespaced_endpoints_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_endpoints_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedEndpoints
-watch changes to an object of kind Endpoints. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_endpoints"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_endpoints}{}}}
-\subsection{Method \code{watch_namespaced_endpoints()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_endpoints(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedEventList
-watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_event_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_event_list}{}}}
-\subsection{Method \code{watch_namespaced_event_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_event_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedEvent
-watch changes to an object of kind Event. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_event}{}}}
-\subsection{Method \code{watch_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_event(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedLimitRangeList
-watch individual changes to a list of LimitRange. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_limit_range_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_limit_range_list}{}}}
-\subsection{Method \code{watch_namespaced_limit_range_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_limit_range_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedLimitRange
-watch changes to an object of kind LimitRange. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_limit_range"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_limit_range}{}}}
-\subsection{Method \code{watch_namespaced_limit_range()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_limit_range(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedPersistentVolumeClaimList
-watch individual changes to a list of PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_persistent_volume_claim_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_persistent_volume_claim_list}{}}}
-\subsection{Method \code{watch_namespaced_persistent_volume_claim_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_persistent_volume_claim_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedPersistentVolumeClaim
-watch changes to an object of kind PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_persistent_volume_claim"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_persistent_volume_claim}{}}}
-\subsection{Method \code{watch_namespaced_persistent_volume_claim()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_persistent_volume_claim(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedPodList
-watch individual changes to a list of Pod. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_pod_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_pod_list}{}}}
-\subsection{Method \code{watch_namespaced_pod_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_pod_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedPod
-watch changes to an object of kind Pod. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_pod"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_pod}{}}}
-\subsection{Method \code{watch_namespaced_pod()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_pod(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedPodTemplateList
-watch individual changes to a list of PodTemplate. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_pod_template_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_pod_template_list}{}}}
-\subsection{Method \code{watch_namespaced_pod_template_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_pod_template_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedPodTemplate
-watch changes to an object of kind PodTemplate. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_pod_template"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_pod_template}{}}}
-\subsection{Method \code{watch_namespaced_pod_template()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_pod_template(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedReplicationControllerList
-watch individual changes to a list of ReplicationController. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_replication_controller_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_replication_controller_list}{}}}
-\subsection{Method \code{watch_namespaced_replication_controller_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_replication_controller_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedReplicationController
-watch changes to an object of kind ReplicationController. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_replication_controller"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_replication_controller}{}}}
-\subsection{Method \code{watch_namespaced_replication_controller()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_replication_controller(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedResourceQuotaList
-watch individual changes to a list of ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_resource_quota_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_resource_quota_list}{}}}
-\subsection{Method \code{watch_namespaced_resource_quota_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_resource_quota_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedResourceQuota
-watch changes to an object of kind ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_resource_quota"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_resource_quota}{}}}
-\subsection{Method \code{watch_namespaced_resource_quota()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_resource_quota(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedSecretList
-watch individual changes to a list of Secret. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_secret_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_secret_list}{}}}
-\subsection{Method \code{watch_namespaced_secret_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_secret_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedSecret
-watch changes to an object of kind Secret. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_secret"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_secret}{}}}
-\subsection{Method \code{watch_namespaced_secret()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_secret(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedServiceAccountList
-watch individual changes to a list of ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_service_account_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_service_account_list}{}}}
-\subsection{Method \code{watch_namespaced_service_account_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_service_account_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedServiceAccount
-watch changes to an object of kind ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_service_account"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_service_account}{}}}
-\subsection{Method \code{watch_namespaced_service_account()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_service_account(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedServiceList
-watch individual changes to a list of Service. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_service_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_service_list}{}}}
-\subsection{Method \code{watch_namespaced_service_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_service_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NamespacedService
-watch changes to an object of kind Service. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespaced_service"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespaced_service}{}}}
-\subsection{Method \code{watch_namespaced_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespaced_service(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1Namespace
-watch changes to an object of kind Namespace. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_namespace"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_namespace}{}}}
-\subsection{Method \code{watch_namespace()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_namespace(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1NodeList
-watch individual changes to a list of Node. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_node_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_node_list}{}}}
-\subsection{Method \code{watch_node_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_node_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1Node
-watch changes to an object of kind Node. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_node"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_node}{}}}
-\subsection{Method \code{watch_node()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_node(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1PersistentVolumeClaimListForAllNamespaces
-watch individual changes to a list of PersistentVolumeClaim. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_persistent_volume_claim_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_persistent_volume_claim_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_persistent_volume_claim_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_persistent_volume_claim_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1PersistentVolumeList
-watch individual changes to a list of PersistentVolume. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_persistent_volume_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_persistent_volume_list}{}}}
-\subsection{Method \code{watch_persistent_volume_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_persistent_volume_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1PersistentVolume
-watch changes to an object of kind PersistentVolume. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_persistent_volume"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_persistent_volume}{}}}
-\subsection{Method \code{watch_persistent_volume()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_persistent_volume(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1PodListForAllNamespaces
-watch individual changes to a list of Pod. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_pod_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_pod_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_pod_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_pod_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1PodTemplateListForAllNamespaces
-watch individual changes to a list of PodTemplate. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_pod_template_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_pod_template_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_pod_template_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_pod_template_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1ReplicationControllerListForAllNamespaces
-watch individual changes to a list of ReplicationController. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_replication_controller_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_replication_controller_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_replication_controller_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_replication_controller_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1ResourceQuotaListForAllNamespaces
-watch individual changes to a list of ResourceQuota. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_resource_quota_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_resource_quota_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_resource_quota_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_resource_quota_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1SecretListForAllNamespaces
-watch individual changes to a list of Secret. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_secret_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_secret_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_secret_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_secret_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1ServiceAccountListForAllNamespaces
-watch individual changes to a list of ServiceAccount. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_service_account_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_service_account_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_service_account_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_service_account_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchCoreV1ServiceListForAllNamespaces
-watch individual changes to a list of Service. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-watch_service_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-watch_service_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_service_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$watch_service_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
-}
-\if{html}{\out{</div>}}
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

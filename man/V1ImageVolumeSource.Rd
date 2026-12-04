@@ -4,56 +4,26 @@
 \alias{V1ImageVolumeSource}
 \title{V1ImageVolumeSource}
 \description{
-V1ImageVolumeSource
-
-V1ImageVolumeSource
-}
-\details{
 ImageVolumeSource represents a image volume resource.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ImageVolumeSource-new}{\code{V1ImageVolumeSource$new()}}
-\item \href{#method-V1ImageVolumeSource-to_list}{\code{V1ImageVolumeSource$to_list()}}
-\item \href{#method-V1ImageVolumeSource-clone}{\code{V1ImageVolumeSource$clone()}}
+\details{
+Added in Kubernetes 1.31; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1ImageVolumeSource$new(pull_policy = NULL, reference = NULL)
+x <- V1ImageVolumeSource$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ImageVolumeSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ImageVolumeSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ImageVolumeSource$new(pull_policy = NULL, reference = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ImageVolumeSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ImageVolumeSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ImageVolumeSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ImageVolumeSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ImageVolumeSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ImageVolumeSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{pull_policy}}{String.}
+  \item{\code{reference}}{String.}
 }
 }
+

@@ -241,3 +241,23 @@ test_that("in-cluster config picks up the service account namespace", {
   expect_equal(back$namespace, "ns1")
   expect_equal(back$tls_server_name, "t")
 })
+
+test_that("a hanging OIDC issuer times out with rk8s_connection_error", {
+  skip_if_not_installed("webfakes")
+  app <- webfakes::new_app()
+  app$get("/.well-known/openid-configuration", function(req, res) {
+    Sys.sleep(8)
+    res$send_json(list(token_endpoint = "http://127.0.0.1:9/token"), auto_unbox = TRUE)
+  })
+  web <- webfakes::local_app_process(
+    app, opts = webfakes::server_opts(num_threads = 2, enable_keep_alive = FALSE))
+  d <- withr::local_tempdir()
+  cfg <- load_kube_config(oidc_kubeconfig(d, make_jwt(1),
+                                          issuer = sub("/$", "", web$url())))
+  cfg$timeout <- 1
+  t0 <- Sys.time()
+  e <- tryCatch(cfg$bearer_token(), error = function(e) e)
+  expect_lt(as.numeric(difftime(Sys.time(), t0, units = "secs")), 4)
+  expect_s3_class(e, "rk8s_connection_error")
+  expect_match(conditionMessage(e), "OIDC token refresh")
+})

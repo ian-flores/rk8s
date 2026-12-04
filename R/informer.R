@@ -18,6 +18,12 @@
 #'   the same work without blocking, so one process can drive several
 #'   informers (and other work) from a single loop. `poll()` handles events
 #'   that have arrived, firing handlers, and returns.
+#' * Transient failures (the API server unreachable or restarting: connection
+#'   errors, HTTP 429 and 5xx) are retried with jittered backoff capped at
+#'   30 seconds, by default forever (`max_retries`), as client-go does.
+#'   Each watch connection asks the server to end it after a random 5 to 10
+#'   minutes and has a client-side limit shortly after, so a connection that
+#'   went silently dead is replaced.
 #' * On 410 Gone (the watch fell too far behind), the informer re-lists and
 #'   reconciles the cache against the fresh list: objects that disappeared
 #'   fire `on_delete`, new ones `on_add`, and changed ones (different
@@ -82,15 +88,19 @@ Informer <- R6::R6Class(
     #' @param on_error What to do when an event handler signals an error:
     #'   `"stop"` (default) propagates it; `"warn"` turns it into a warning
     #'   and carries on.
+    #' @param max_retries How many consecutive transient failures of the
+    #'   watch, or of a re-list after 410 Gone, to retry before raising the
+    #'   error (`rk8s_connection_error` or the HTTP error). Default `Inf`.
     initialize = function(client, resource_path, query_params = list(),
                           object_from_list = NULL, page_size = 500L,
-                          on_error = c("stop", "warn")) {
+                          on_error = c("stop", "warn"), max_retries = Inf) {
       if (inherits(client, "Kube")) client <- client$client
       if (!inherits(client, "ApiClient")) {
         stop("`client` must be an ApiClient or a Kube session from kube()",
              call. = FALSE)
       }
       private$on_error <- match.arg(on_error)
+      private$max_retries <- max_retries
       self$client <- client
       private$page_size <- page_size
       private$versions <- new.env(parent = emptyenv())
@@ -135,20 +145,38 @@ Informer <- R6::R6Class(
     #' @param max_wait Seconds to wait when nothing is pending (default 0).
     #' @return The number of watch events handled, invisibly.
     poll = function(max_wait = 0) {
+      if (!is.null(private$relist_at)) {
+        # A re-list after 410 Gone failed; try again once its backoff is up.
+        wait <- private$relist_at - as.numeric(Sys.time())
+        if (wait > 0) {
+          Sys.sleep(min(max_wait, wait))
+          return(invisible(0L))
+        }
+        private$relist_at <- NULL
+        if (!private$try_relist()) return(invisible(0L))
+        private$open_watch()
+      }
       if (is.null(private$watch) || !private$watch$is_open()) self$start()
-      events <- private$watch$poll(max_wait)
-      for (e in events) {
+      # Events left over from a batch whose handler failed come first.
+      events <- c(private$pending,
+                  private$watch$poll(if (length(private$pending)) 0 else max_wait))
+      private$pending <- list()
+      for (i in seq_along(events)) {
+        e <- events[[i]]
+        # If a handler errors, the rest of the batch is handled on the next
+        # poll() instead of being lost (the watch has already moved past it).
+        private$pending <- events[-seq_len(i)]
         private$handle_event(e$type, e$object)
         if (!is.null(e$resource_version)) {
           self$resource_version <- e$resource_version
         }
       }
+      private$pending <- list()
       if (identical(private$watch$end_reason, "gone")) {
         # Our resourceVersion is too old; anything could have happened
         # while we were away. Re-list, reconcile, and watch again.
         self$resource_version <- NULL
-        private$relist()
-        private$open_watch()
+        if (private$try_relist()) private$open_watch()
       }
       invisible(length(events))
     },
@@ -218,6 +246,32 @@ Informer <- R6::R6Class(
     page_size = NULL,
     versions = NULL,   # env: key -> resourceVersion of the cached object
     stopping = FALSE,
+    pending = list(),  # watch events not yet handled (a handler failed)
+    max_retries = Inf,
+    relist_attempt = 0L,
+    relist_at = NULL,  # when to retry a failed re-list (epoch seconds)
+
+    # Re-list, treating an unreachable or overloaded server as transient:
+    # schedule another try with backoff and return FALSE, or raise once
+    # `max_retries` consecutive tries have failed.
+    try_relist = function() {
+      transient <- function(e) {
+        private$relist_attempt <- private$relist_attempt + 1L
+        if (private$relist_attempt > private$max_retries) stop(e)
+        delay <- watch_backoff(private$relist_attempt)
+        message(sprintf("informer on %s: re-list failed (%s); retrying in %.1fs (attempt %d)",
+                        self$resource_path, conditionMessage(e), delay,
+                        private$relist_attempt))
+        private$relist_at <- as.numeric(Sys.time()) + delay
+        FALSE
+      }
+      ok <- tryCatch({ private$relist(); TRUE },
+                     rk8s_connection_error = transient,
+                     rk8s_server_error = transient,
+                     rk8s_too_many_requests = transient)
+      if (ok) private$relist_attempt <- 0L
+      ok
+    },
 
     rv_of = function(raw) raw$metadata$resourceVersion %||% NA_character_,
 
@@ -313,7 +367,11 @@ Informer <- R6::R6Class(
              query_params = c(private$query_params,
                               list(allowWatchBookmarks = "true")),
              resource_version = self$resource_version,
-             return_on_gone = TRUE)
+             return_on_gone = TRUE,
+             # Like client-go: the server ends each watch after 5-10
+             # minutes (spread out so informers don't reconnect in step).
+             server_timeout = stats::runif(1, 300, 600),
+             max_retries = private$max_retries)
       private$watch <- w
     },
 
@@ -344,7 +402,8 @@ Informer <- R6::R6Class(
 #'   `"example.com/v1:Site"`.
 #' @param namespace Namespace to watch. `NULL` (the default) watches all
 #'   namespaces; it is ignored for cluster-scoped resources.
-#' @param label_selector Optional label selector, e.g. `"app=web"`.
+#' @param label_selector Optional label selector: a string (`"app=web"`), a
+#'   named character vector or a named list (`list(app = "web")`).
 #' @param ... Passed to `Informer$new()` (`object_from_list`, `page_size`,
 #'   `on_error`).
 #' @return An [Informer] (not started).
@@ -362,7 +421,8 @@ kube_informer <- function(k, ref, namespace = NULL, label_selector = NULL, ...) 
   }
   info <- k$resource_and_name(ref)$resource$info
   Informer$new(k$client, collection_path(info, namespace),
-               query_params = drop_nulls(list(labelSelector = label_selector)),
+               query_params = drop_nulls(list(
+                 labelSelector = selector_string(label_selector))),
                ...)
 }
 

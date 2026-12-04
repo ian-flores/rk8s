@@ -3,43 +3,26 @@
 #' V1NodeConfigStatus
 #'
 #' NodeConfigStatus describes the status of the config assigned by Node.Spec.ConfigSource.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NodeConfigStatus$new(active = NULL, assigned = NULL, error = NULL,
+#'   last_known_good = NULL)
+#' x <- V1NodeConfigStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{active}}{\link{V1NodeConfigSource}.}
+#'   \item{\code{assigned}}{\link{V1NodeConfigSource}.}
+#'   \item{\code{error}}{String.}
+#'   \item{\code{last_known_good}}{\link{V1NodeConfigSource}.}
+#' }
 #' @name V1NodeConfigStatus
 #' @noMd
-#' @export
-V1NodeConfigStatus <- R6::R6Class(
-  "V1NodeConfigStatus",
-  public = list(
-    `active` = NULL,
-    `assigned` = NULL,
-    `error` = NULL,
-    `last_known_good` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`active` = NULL, `assigned` = NULL, `error` = NULL, `last_known_good` = NULL) {
-      self$`active` <- `active`
-      self$`assigned` <- `assigned`
-      self$`error` <- `error`
-      self$`last_known_good` <- `last_known_good`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["active"]] <- if (!is.null(self$`active`)) self$`active`$to_list() else NULL
-      out[["assigned"]] <- if (!is.null(self$`assigned`)) self$`assigned`$to_list() else NULL
-      out[["error"]] <- self$`error`
-      out[["lastKnownGood"]] <- if (!is.null(self$`last_known_good`)) self$`last_known_good`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NodeConfigStatus$from_list <- function(x) {
-  V1NodeConfigStatus$new(
-    `active` = if (is.null(x[["active"]])) NULL else V1NodeConfigSource$from_list(x[["active"]]),
-    `assigned` = if (is.null(x[["assigned"]])) NULL else V1NodeConfigSource$from_list(x[["assigned"]]),
-    `error` = x[["error"]],
-    `last_known_good` = if (is.null(x[["lastKnownGood"]])) NULL else V1NodeConfigSource$from_list(x[["lastKnownGood"]])
-  )
-}
+V1NodeConfigStatus <- NULL
 

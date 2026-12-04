@@ -3,37 +3,23 @@
 #' V2PodsMetricStatus
 #'
 #' PodsMetricStatus indicates the current value of a metric describing each pod in the current scale target (for example, transactions-processed-per-second).
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2PodsMetricStatus$new(current = NULL, metric = NULL)
+#' x <- V2PodsMetricStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{current}}{\link{V2MetricValueStatus}. Required.}
+#'   \item{\code{metric}}{\link{V2MetricIdentifier}. Required.}
+#' }
 #' @name V2PodsMetricStatus
 #' @noMd
-#' @export
-V2PodsMetricStatus <- R6::R6Class(
-  "V2PodsMetricStatus",
-  public = list(
-    `current` = NULL,
-    `metric` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`current` = NULL, `metric` = NULL) {
-      self$`current` <- `current`
-      self$`metric` <- `metric`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["current"]] <- if (!is.null(self$`current`)) self$`current`$to_list() else NULL
-      out[["metric"]] <- if (!is.null(self$`metric`)) self$`metric`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2PodsMetricStatus$from_list <- function(x) {
-  V2PodsMetricStatus$new(
-    `current` = if (is.null(x[["current"]])) NULL else V2MetricValueStatus$from_list(x[["current"]]),
-    `metric` = if (is.null(x[["metric"]])) NULL else V2MetricIdentifier$from_list(x[["metric"]])
-  )
-}
-
-V2PodsMetricStatus$required_fields <- c("metric", "current")
+V2PodsMetricStatus <- NULL
 

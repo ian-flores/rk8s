@@ -4,61 +4,26 @@
 \alias{V1EndpointAddress}
 \title{V1EndpointAddress}
 \description{
-V1EndpointAddress
+EndpointAddress is a tuple that describes single IP address. Deprecated: This API is deprecated in v1.33+.
+}
+\section{Constructor}{
 
-V1EndpointAddress
+\preformatted{
+V1EndpointAddress$new(hostname = NULL, ip = NULL, node_name = NULL,
+  target_ref = NULL)
+x <- V1EndpointAddress$from_list(list(...))
+x$to_list()
 }
-\details{
-EndpointAddress is a tuple that describes single IP address.
-}
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1EndpointAddress-new}{\code{V1EndpointAddress$new()}}
-\item \href{#method-V1EndpointAddress-to_list}{\code{V1EndpointAddress$to_list()}}
-\item \href{#method-V1EndpointAddress-clone}{\code{V1EndpointAddress$clone()}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EndpointAddress-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EndpointAddress-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EndpointAddress$new(
-  hostname = NULL,
-  ip = NULL,
-  node_name = NULL,
-  target_ref = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EndpointAddress-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EndpointAddress-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EndpointAddress$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EndpointAddress-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EndpointAddress-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EndpointAddress$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{hostname}}{String.}
+  \item{\code{ip}}{String. Required.}
+  \item{\code{node_name}}{String.}
+  \item{\code{target_ref}}{\link{V1ObjectReference}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

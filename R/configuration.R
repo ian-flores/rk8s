@@ -155,9 +155,58 @@ Configuration <- R6::R6Class(
     refresh_credentials = function() {
       if (!is.null(self$exec)) exec_cache_clear(self$exec, self$exec_cluster)
       invisible(self)
+    },
+
+    #' @description One line per setting. Secrets (tokens, passwords, OIDC
+    #'   tokens and client secrets, exec plugin environment values) are
+    #'   never shown.
+    #' @param ... Ignored.
+    format = function(...) {
+      show <- function(x) if (is.null(x)) "-" else paste(format(x), collapse = " ")
+      auth <- character()
+      if (length(self$api_key)) auth <- c(auth, "bearer token <redacted>")
+      if (!is.null(self$token_file)) auth <- c(auth, paste("token file", self$token_file))
+      if (!is.null(self$username)) {
+        auth <- c(auth, paste0("basic auth as ", self$username,
+                               if (!is.null(self$password)) ", password <redacted>"))
+      }
+      if (!is.null(self$cert_file)) auth <- c(auth, paste("client certificate", self$cert_file))
+      if (!is.null(self$exec)) {
+        auth <- c(auth, paste("exec plugin", self$exec$command %||% "?"))
+      }
+      if (!is.null(self$auth_provider)) {
+        auth <- c(auth, paste(self$auth_provider$name %||% "?",
+                              "auth-provider <tokens redacted>"))
+      }
+      c("<Configuration>",
+        paste0("  host:            ", show(self$host)),
+        paste0("  context:         ", show(self$context_name)),
+        paste0("  namespace:       ", show(self$namespace)),
+        paste0("  auth:            ", if (length(auth)) paste(auth, collapse = "; ") else "-"),
+        paste0("  verify_ssl:      ", show(self$verify_ssl)),
+        paste0("  ssl_ca_cert:     ", show(self$ssl_ca_cert)),
+        paste0("  tls_server_name: ", show(self$tls_server_name)),
+        paste0("  proxy:           ", show(redact_url(self$proxy))),
+        paste0("  timeout:         ", show(self$timeout),
+               " (connect ", show(self$connect_timeout), ")"),
+        paste0("  max_retries:     ", show(self$max_retries)),
+        paste0("  user_agent:      ", show(self$user_agent)))
+    },
+
+    #' @description Print the summary from `$format()`.
+    #' @param ... Ignored.
+    print = function(...) {
+      cat(self$format(), sep = "\n")
+      invisible(self)
     }
   )
 )
+
+# A URL with any user:password@ part replaced.
+redact_url <- function(url) {
+  if (is.null(url)) return(NULL)
+  sub("^([a-zA-Z][a-zA-Z0-9+.-]*://)[^/@]*@", "\\1<redacted>@", url)
+}
 
 `%||%` <- function(x, y) if (is.null(x)) y else x
 

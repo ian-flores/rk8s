@@ -77,7 +77,8 @@ kube_token <- function(k, service_account, namespace = k$namespace,
     proxy = old$proxy,
     user_agent = old$user_agent,
     context_name = old$context_name,
-    timeout = old$timeout
+    timeout = old$timeout,
+    connect_timeout = old$connect_timeout
   )
   cfg$namespace <- old$namespace
   cfg$tls_server_name <- old$tls_server_name

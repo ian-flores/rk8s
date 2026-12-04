@@ -3,35 +3,24 @@
 #' V1Lifecycle
 #'
 #' Lifecycle describes actions that the management system should take in response to container lifecycle events. For the PostStart and PreStop lifecycle handlers, management of the container blocks until the action is complete, unless the container process fails, in which case the handler is aborted.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Lifecycle$new(post_start = NULL, pre_stop = NULL, stop_signal = NULL)
+#' x <- V1Lifecycle$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{post_start}}{\link{V1LifecycleHandler}.}
+#'   \item{\code{pre_stop}}{\link{V1LifecycleHandler}.}
+#'   \item{\code{stop_signal}}{String.}
+#' }
 #' @name V1Lifecycle
 #' @noMd
-#' @export
-V1Lifecycle <- R6::R6Class(
-  "V1Lifecycle",
-  public = list(
-    `post_start` = NULL,
-    `pre_stop` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`post_start` = NULL, `pre_stop` = NULL) {
-      self$`post_start` <- `post_start`
-      self$`pre_stop` <- `pre_stop`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["postStart"]] <- if (!is.null(self$`post_start`)) self$`post_start`$to_list() else NULL
-      out[["preStop"]] <- if (!is.null(self$`pre_stop`)) self$`pre_stop`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Lifecycle$from_list <- function(x) {
-  V1Lifecycle$new(
-    `post_start` = if (is.null(x[["postStart"]])) NULL else V1LifecycleHandler$from_list(x[["postStart"]]),
-    `pre_stop` = if (is.null(x[["preStop"]])) NULL else V1LifecycleHandler$from_list(x[["preStop"]])
-  )
-}
+V1Lifecycle <- NULL
 

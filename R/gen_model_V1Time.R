@@ -3,21 +3,22 @@
 #' V1Time
 #'
 #' Time is a wrapper around time.Time which supports correct marshaling to YAML and JSON.  Wrappers are provided for many of the factory methods that the time package offers.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Time$new(value = NULL)
+#' x <- V1Time$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{value}}{The value as sent on the wire (a string, number or list).}
+#' }
 #' @name V1Time
 #' @noMd
-#' @export
-V1Time <- R6::R6Class(
-  "V1Time",
-  public = list(
-    #' @field value Underlying scalar / unstructured value.
-    value = NULL,
-    #' @description Construct.
-    #' @param value The underlying value.
-    initialize = function(value = NULL) { self$value <- value },
-    #' @description Return the underlying value (no key wrapping).
-    to_list = function() self$value
-  )
-)
+NULL
 
-V1Time$from_list <- function(x) V1Time$new(value = x)
+V1Time <- NULL
 

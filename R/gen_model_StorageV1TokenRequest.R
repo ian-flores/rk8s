@@ -3,37 +3,23 @@
 #' StorageV1TokenRequest
 #'
 #' TokenRequest contains parameters of a service account token.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' StorageV1TokenRequest$new(audience = NULL, expiration_seconds = NULL)
+#' x <- StorageV1TokenRequest$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{audience}}{String. Required.}
+#'   \item{\code{expiration_seconds}}{Integer.}
+#' }
 #' @name StorageV1TokenRequest
 #' @noMd
-#' @export
-StorageV1TokenRequest <- R6::R6Class(
-  "StorageV1TokenRequest",
-  public = list(
-    `audience` = NULL,
-    `expiration_seconds` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`audience` = NULL, `expiration_seconds` = NULL) {
-      self$`audience` <- `audience`
-      self$`expiration_seconds` <- `expiration_seconds`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["audience"]] <- self$`audience`
-      out[["expirationSeconds"]] <- self$`expiration_seconds`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-StorageV1TokenRequest$from_list <- function(x) {
-  StorageV1TokenRequest$new(
-    `audience` = x[["audience"]],
-    `expiration_seconds` = x[["expirationSeconds"]]
-  )
-}
-
-StorageV1TokenRequest$required_fields <- c("audience")
+StorageV1TokenRequest <- NULL
 

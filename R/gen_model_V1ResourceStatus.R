@@ -2,38 +2,26 @@
 
 #' V1ResourceStatus
 #'
-#' (no description)
+#' ResourceStatus represents the status of a single resource allocated to a Pod.
+#'
+#' Added in Kubernetes 1.31; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ResourceStatus$new(name = NULL, resources = NULL)
+#' x <- V1ResourceStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{resources}}{List of \link{V1ResourceHealth}.}
+#' }
 #' @name V1ResourceStatus
 #' @noMd
-#' @export
-V1ResourceStatus <- R6::R6Class(
-  "V1ResourceStatus",
-  public = list(
-    `name` = NULL,
-    `resources` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `resources` = NULL) {
-      self$`name` <- `name`
-      self$`resources` <- `resources`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["resources"]] <- if (!is.null(self$`resources`)) lapply(self$`resources`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ResourceStatus$from_list <- function(x) {
-  V1ResourceStatus$new(
-    `name` = x[["name"]],
-    `resources` = if (is.null(x[["resources"]])) NULL else lapply(x[["resources"]], V1ResourceHealth$from_list)
-  )
-}
-
-V1ResourceStatus$required_fields <- c("name")
+V1ResourceStatus <- NULL
 

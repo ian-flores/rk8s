@@ -3,41 +3,27 @@
 #' V1LinuxContainerUser
 #'
 #' LinuxContainerUser represents user identity information in Linux containers
+#'
+#' Added in Kubernetes 1.31; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1LinuxContainerUser$new(gid = NULL, supplemental_groups = NULL,
+#'   uid = NULL)
+#' x <- V1LinuxContainerUser$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{gid}}{Integer. Required.}
+#'   \item{\code{supplemental_groups}}{List of integers.}
+#'   \item{\code{uid}}{Integer. Required.}
+#' }
 #' @name V1LinuxContainerUser
 #' @noMd
-#' @export
-V1LinuxContainerUser <- R6::R6Class(
-  "V1LinuxContainerUser",
-  public = list(
-    `gid` = NULL,
-    `supplemental_groups` = NULL,
-    `uid` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`gid` = NULL, `supplemental_groups` = NULL, `uid` = NULL) {
-      self$`gid` <- `gid`
-      self$`supplemental_groups` <- `supplemental_groups`
-      self$`uid` <- `uid`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["gid"]] <- self$`gid`
-      out[["supplementalGroups"]] <- self$`supplemental_groups`
-      out[["uid"]] <- self$`uid`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1LinuxContainerUser$from_list <- function(x) {
-  V1LinuxContainerUser$new(
-    `gid` = x[["gid"]],
-    `supplemental_groups` = x[["supplementalGroups"]],
-    `uid` = x[["uid"]]
-  )
-}
-
-V1LinuxContainerUser$required_fields <- c("uid", "gid")
+V1LinuxContainerUser <- NULL
 

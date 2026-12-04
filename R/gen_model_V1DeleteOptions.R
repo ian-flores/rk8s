@@ -3,55 +3,33 @@
 #' V1DeleteOptions
 #'
 #' DeleteOptions may be provided when deleting an API object.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1DeleteOptions$new(api_version = NULL, dry_run = NULL,
+#'   grace_period_seconds = NULL,
+#'   ignore_store_read_error_with_cluster_breaking_potential = NULL,
+#'   kind = NULL, orphan_dependents = NULL, preconditions = NULL,
+#'   propagation_policy = NULL)
+#' x <- V1DeleteOptions$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{dry_run}}{List of strings.}
+#'   \item{\code{grace_period_seconds}}{Integer.}
+#'   \item{\code{ignore_store_read_error_with_cluster_breaking_potential}}{Logical.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{orphan_dependents}}{Logical.}
+#'   \item{\code{preconditions}}{\link{V1Preconditions}.}
+#'   \item{\code{propagation_policy}}{String.}
+#' }
 #' @name V1DeleteOptions
 #' @noMd
-#' @export
-V1DeleteOptions <- R6::R6Class(
-  "V1DeleteOptions",
-  public = list(
-    `api_version` = NULL,
-    `dry_run` = NULL,
-    `grace_period_seconds` = NULL,
-    `kind` = NULL,
-    `orphan_dependents` = NULL,
-    `preconditions` = NULL,
-    `propagation_policy` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `dry_run` = NULL, `grace_period_seconds` = NULL, `kind` = NULL, `orphan_dependents` = NULL, `preconditions` = NULL, `propagation_policy` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`dry_run` <- `dry_run`
-      self$`grace_period_seconds` <- `grace_period_seconds`
-      self$`kind` <- `kind`
-      self$`orphan_dependents` <- `orphan_dependents`
-      self$`preconditions` <- `preconditions`
-      self$`propagation_policy` <- `propagation_policy`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["dryRun"]] <- self$`dry_run`
-      out[["gracePeriodSeconds"]] <- self$`grace_period_seconds`
-      out[["kind"]] <- self$`kind`
-      out[["orphanDependents"]] <- self$`orphan_dependents`
-      out[["preconditions"]] <- if (!is.null(self$`preconditions`)) self$`preconditions`$to_list() else NULL
-      out[["propagationPolicy"]] <- self$`propagation_policy`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1DeleteOptions$from_list <- function(x) {
-  V1DeleteOptions$new(
-    `api_version` = x[["apiVersion"]],
-    `dry_run` = x[["dryRun"]],
-    `grace_period_seconds` = x[["gracePeriodSeconds"]],
-    `kind` = x[["kind"]],
-    `orphan_dependents` = x[["orphanDependents"]],
-    `preconditions` = if (is.null(x[["preconditions"]])) NULL else V1Preconditions$from_list(x[["preconditions"]]),
-    `propagation_policy` = x[["propagationPolicy"]]
-  )
-}
+V1DeleteOptions <- NULL
 

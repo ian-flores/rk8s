@@ -3,33 +3,22 @@
 #' V1PodSchedulingGate
 #'
 #' PodSchedulingGate is associated to a Pod to guard its scheduling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodSchedulingGate$new(name = NULL)
+#' x <- V1PodSchedulingGate$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1PodSchedulingGate
 #' @noMd
-#' @export
-V1PodSchedulingGate <- R6::R6Class(
-  "V1PodSchedulingGate",
-  public = list(
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL) {
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodSchedulingGate$from_list <- function(x) {
-  V1PodSchedulingGate$new(
-    `name` = x[["name"]]
-  )
-}
-
-V1PodSchedulingGate$required_fields <- c("name")
+V1PodSchedulingGate <- NULL
 

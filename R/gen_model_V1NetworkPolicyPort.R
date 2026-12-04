@@ -3,39 +3,24 @@
 #' V1NetworkPolicyPort
 #'
 #' NetworkPolicyPort describes a port to allow traffic on
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NetworkPolicyPort$new(end_port = NULL, port = NULL, protocol = NULL)
+#' x <- V1NetworkPolicyPort$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{end_port}}{Integer.}
+#'   \item{\code{port}}{\link{IntOrString}.}
+#'   \item{\code{protocol}}{String.}
+#' }
 #' @name V1NetworkPolicyPort
 #' @noMd
-#' @export
-V1NetworkPolicyPort <- R6::R6Class(
-  "V1NetworkPolicyPort",
-  public = list(
-    `end_port` = NULL,
-    `port` = NULL,
-    `protocol` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`end_port` = NULL, `port` = NULL, `protocol` = NULL) {
-      self$`end_port` <- `end_port`
-      self$`port` <- `port`
-      self$`protocol` <- `protocol`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["endPort"]] <- self$`end_port`
-      out[["port"]] <- if (!is.null(self$`port`)) self$`port`$to_list() else NULL
-      out[["protocol"]] <- self$`protocol`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NetworkPolicyPort$from_list <- function(x) {
-  V1NetworkPolicyPort$new(
-    `end_port` = x[["endPort"]],
-    `port` = if (is.null(x[["port"]])) NULL else IntOrString$from_list(x[["port"]]),
-    `protocol` = x[["protocol"]]
-  )
-}
+V1NetworkPolicyPort <- NULL
 

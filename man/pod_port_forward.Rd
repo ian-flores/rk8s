@@ -23,14 +23,19 @@ A \code{PortForwardBridge} with fields \code{port} (the local port),
 and \verb{$close()} (stops the child; returns invisibly).
 }
 \description{
-Stands up a local TCP server bound to \verb{127.0.0.1} in a \code{callr} child
+Stands up a local TCP listener on the loopback interface (\verb{127.0.0.1}
+only, like kubectl; other hosts cannot connect) in a \code{callr} child
 process and bridges every accepted connection to a port on a pod. Each
 local connection gets its own port-forward WebSocket, so one failed
 upstream connection (pod restarting, remote port closed, token rejected)
 only drops that local connection: the failure is written to the bridge's
-log (\verb{$log()}) and the bridge keeps accepting. Connections are served one
-at a time. Returns once the listener is up; the bridge lives until you
-call \verb{$close()} (or the bridge object is garbage collected, or R exits).
+log (\verb{$log()}) and the bridge keeps accepting. Connections are served
+at the same time (a browser's parallel requests work), and each stays
+open, however long it is idle, until the local client closes it or the
+pod side fails. The listener is a small piece of C code in rk8s, since
+R itself can only listen on every interface. Returns once the listener is up; the bridge lives until
+you call \verb{$close()} (or the bridge object is garbage collected, or R
+exits).
 \code{\link[=kube_port_forward]{kube_port_forward()}} is the same call on a \code{Kube} session.
 }
 \details{

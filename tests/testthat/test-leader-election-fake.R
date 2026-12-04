@@ -1,14 +1,17 @@
 lease_base <- "/apis/coordination.k8s.io/v1/namespaces/default/leases"
 lease_item <- paste0(lease_base, "/ctl")
 
-acquire <- function(f, identity, duration = 6) {
+acquire <- function(f, identity, duration = 6,
+                    observed = rk8s:::new_lease_observer()) {
   rk8s:::try_acquire(f$client, lease_base, lease_item, "ctl", "default",
-                     identity, duration)
+                     identity, duration, observed)
 }
 
 # run_as_leader's renewer runs in a callr child that loads the *installed*
 # rk8s, so these tests need an installed copy that has the new renewer.
 skip_without_installed_renewer <- function() {
+  # A renewer child process and real lease timings: slow, so not on CRAN.
+  skip_on_cran()
   skip_if_not_installed("callr")
   ok <- getOption("rk8s.test.installed_renewer")
   if (is.null(ok)) {
@@ -28,11 +31,33 @@ test_that("try_acquire creates, keeps, refuses and takes over leases", {
   expect_equal(acquire(f, "other")$holder, "me")       # fresh: refused
   expect_equal(f$state()$lease_puts, 1L)
 
-  # Held by someone whose last renewal is older than the lease duration (6s):
-  # expired, so it is taken over.
+})
+
+test_that("a lease is taken over once it stops changing for its duration", {
+  f <- local_fake_api()
+  expect_equal(acquire(f, "me", duration = 1)$holder, "me")
+  obs <- rk8s:::new_lease_observer()
+  # Held by a holder that stopped renewing: the first look only starts the
+  # clock, and the lease is taken once it has not changed for 1s.
   f$ctl(act("steal_lease", identity = "ghost", age = 60))
-  expect_equal(acquire(f, "other")$holder, "other")
+  expect_equal(acquire(f, "other", 1, obs)$holder, "ghost")
+  Sys.sleep(1.3)
+  expect_equal(acquire(f, "other", 1, obs)$holder, "other")
   expect_equal(f$state()$lease$spec$leaseTransitions, 1L)
+})
+
+test_that("a renewTime that looks old (clock skew) does not expire a live lease", {
+  f <- local_fake_api()
+  acquire(f, "me", duration = 15)
+  obs <- rk8s:::new_lease_observer()
+  # The holder's clock is 60s behind ours, but it keeps renewing: each
+  # renewal changes the record, so the lease never counts as expired.
+  for (i in 1:3) {
+    f$ctl(act("steal_lease", identity = "holder", age = 60))
+    expect_equal(acquire(f, "candidate", 15, obs)$holder, "holder")
+    Sys.sleep(0.2)
+  }
+  expect_equal(f$state()$lease$spec$holderIdentity, "holder")
 })
 
 test_that("a released lease (no holder) is taken over immediately", {
@@ -166,4 +191,23 @@ test_that("run_as_leader re-raises callback errors after cleanup", {
     "boom")
   expect_true(stopped)
   expect_null(f$state()$lease$spec$holderIdentity)
+})
+
+test_that("a hanging renew request does not outlast the renew deadline", {
+  app <- webfakes::new_app()
+  app$get(webfakes::new_regexp(".*"), function(req, res) {
+    Sys.sleep(8)
+    res$set_status(500L)$send("slow")
+  })
+  web <- webfakes::new_app_process(
+    app, opts = webfakes::server_opts(num_threads = 4, enable_keep_alive = FALSE))
+  withr::defer(web$stop())
+  cfg <- Configuration$new(host = sub("/$", "", web$url()), timeout = 6)
+  t0 <- Sys.time()
+  res <- rk8s:::leader_renew_loop(rk8s:::config_to_list(cfg), lease_item, "me",
+                                  renew_deadline = 1, retry_period = 0.3,
+                                  status_file = tempfile())
+  expect_equal(res$reason, "deadline")
+  # Each try is cut off after max(1, retry_period) seconds.
+  expect_lt(as.numeric(difftime(Sys.time(), t0, units = "secs")), 4)
 })

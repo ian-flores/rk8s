@@ -3,31 +3,22 @@
 #' V1Overhead
 #'
 #' Overhead structure represents the resource overhead associated with running a pod.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Overhead$new(pod_fixed = NULL)
+#' x <- V1Overhead$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{pod_fixed}}{Named list of \link{Quantity}.}
+#' }
 #' @name V1Overhead
 #' @noMd
-#' @export
-V1Overhead <- R6::R6Class(
-  "V1Overhead",
-  public = list(
-    `pod_fixed` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`pod_fixed` = NULL) {
-      self$`pod_fixed` <- `pod_fixed`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["podFixed"]] <- if (!is.null(self$`pod_fixed`)) lapply(self$`pod_fixed`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Overhead$from_list <- function(x) {
-  V1Overhead$new(
-    `pod_fixed` = if (is.null(x[["podFixed"]])) NULL else lapply(x[["podFixed"]], Quantity$from_list)
-  )
-}
+V1Overhead <- NULL
 

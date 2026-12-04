@@ -4,73 +4,51 @@
 \alias{V1PodStatus}
 \title{V1PodStatus}
 \description{
-V1PodStatus
-
-V1PodStatus
-}
-\details{
 PodStatus represents information about the status of a pod. Status may trail the actual state of a system, especially if the node that hosts the pod cannot contact the control plane.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1PodStatus-new}{\code{V1PodStatus$new()}}
-\item \href{#method-V1PodStatus-to_list}{\code{V1PodStatus$to_list()}}
-\item \href{#method-V1PodStatus-clone}{\code{V1PodStatus$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1PodStatus$new(allocated_resources = NULL, conditions = NULL,
+  container_statuses = NULL, ephemeral_container_statuses = NULL,
+  extended_resource_claim_status = NULL, host_ip = NULL,
+  host_i_ps = NULL, init_container_statuses = NULL, message = NULL,
+  node_allocatable_resource_claim_statuses = NULL,
+  nominated_node_name = NULL, observed_generation = NULL, phase = NULL,
+  pod_ip = NULL, pod_i_ps = NULL, qos_class = NULL, reason = NULL,
+  resize = NULL, resource_claim_statuses = NULL, resources = NULL,
+  start_time = NULL, volume_health = NULL)
+x <- V1PodStatus$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodStatus-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodStatus-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodStatus$new(
-  conditions = NULL,
-  container_statuses = NULL,
-  ephemeral_container_statuses = NULL,
-  host_ip = NULL,
-  host_i_ps = NULL,
-  init_container_statuses = NULL,
-  message = NULL,
-  nominated_node_name = NULL,
-  phase = NULL,
-  pod_ip = NULL,
-  pod_i_ps = NULL,
-  qos_class = NULL,
-  reason = NULL,
-  resize = NULL,
-  resource_claim_statuses = NULL,
-  start_time = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodStatus-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodStatus-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodStatus$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PodStatus-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PodStatus-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PodStatus$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{allocated_resources}}{Named list of \link{Quantity}.}
+  \item{\code{conditions}}{List of \link{V1PodCondition}.}
+  \item{\code{container_statuses}}{List of \link{V1ContainerStatus}.}
+  \item{\code{ephemeral_container_statuses}}{List of \link{V1ContainerStatus}.}
+  \item{\code{extended_resource_claim_status}}{\link{V1PodExtendedResourceClaimStatus}.}
+  \item{\code{host_ip}}{String.}
+  \item{\code{host_i_ps}}{List of \link{V1HostIP}.}
+  \item{\code{init_container_statuses}}{List of \link{V1ContainerStatus}.}
+  \item{\code{message}}{String.}
+  \item{\code{node_allocatable_resource_claim_statuses}}{List of \link{V1NodeAllocatableResourceClaimStatus}.}
+  \item{\code{nominated_node_name}}{String.}
+  \item{\code{observed_generation}}{Integer.}
+  \item{\code{phase}}{String.}
+  \item{\code{pod_ip}}{String.}
+  \item{\code{pod_i_ps}}{List of \link{V1PodIP}.}
+  \item{\code{qos_class}}{String.}
+  \item{\code{reason}}{String.}
+  \item{\code{resize}}{String.}
+  \item{\code{resource_claim_statuses}}{List of \link{V1PodResourceClaimStatus}.}
+  \item{\code{resources}}{\link{V1ResourceRequirements}.}
+  \item{\code{start_time}}{\link{V1Time}.}
+  \item{\code{volume_health}}{List of \link{V1PodVolumeHealth}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

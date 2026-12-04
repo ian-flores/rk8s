@@ -3,43 +3,26 @@
 #' V1SELinuxOptions
 #'
 #' SELinuxOptions are the labels to be applied to the container
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SELinuxOptions$new(level = NULL, role = NULL, type = NULL,
+#'   user = NULL)
+#' x <- V1SELinuxOptions$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{level}}{String.}
+#'   \item{\code{role}}{String.}
+#'   \item{\code{type}}{String.}
+#'   \item{\code{user}}{String.}
+#' }
 #' @name V1SELinuxOptions
 #' @noMd
-#' @export
-V1SELinuxOptions <- R6::R6Class(
-  "V1SELinuxOptions",
-  public = list(
-    `level` = NULL,
-    `role` = NULL,
-    `type` = NULL,
-    `user` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`level` = NULL, `role` = NULL, `type` = NULL, `user` = NULL) {
-      self$`level` <- `level`
-      self$`role` <- `role`
-      self$`type` <- `type`
-      self$`user` <- `user`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["level"]] <- self$`level`
-      out[["role"]] <- self$`role`
-      out[["type"]] <- self$`type`
-      out[["user"]] <- self$`user`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SELinuxOptions$from_list <- function(x) {
-  V1SELinuxOptions$new(
-    `level` = x[["level"]],
-    `role` = x[["role"]],
-    `type` = x[["type"]],
-    `user` = x[["user"]]
-  )
-}
+V1SELinuxOptions <- NULL
 

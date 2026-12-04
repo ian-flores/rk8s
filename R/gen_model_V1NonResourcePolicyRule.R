@@ -3,37 +3,25 @@
 #' V1NonResourcePolicyRule
 #'
 #' NonResourcePolicyRule is a predicate that matches non-resource requests according to their verb and the target non-resource URL. A NonResourcePolicyRule matches a request if and only if both (a) at least one member of verbs matches the request and (b) at least one member of nonResourceURLs matches the request.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NonResourcePolicyRule$new(non_resource_ur_ls = NULL, verbs = NULL)
+#' x <- V1NonResourcePolicyRule$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{non_resource_ur_ls}}{List of strings. Required.}
+#'   \item{\code{verbs}}{List of strings. Required.}
+#' }
 #' @name V1NonResourcePolicyRule
 #' @noMd
-#' @export
-V1NonResourcePolicyRule <- R6::R6Class(
-  "V1NonResourcePolicyRule",
-  public = list(
-    `non_resource_ur_ls` = NULL,
-    `verbs` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`non_resource_ur_ls` = NULL, `verbs` = NULL) {
-      self$`non_resource_ur_ls` <- `non_resource_ur_ls`
-      self$`verbs` <- `verbs`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["nonResourceURLs"]] <- self$`non_resource_ur_ls`
-      out[["verbs"]] <- self$`verbs`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NonResourcePolicyRule$from_list <- function(x) {
-  V1NonResourcePolicyRule$new(
-    `non_resource_ur_ls` = x[["nonResourceURLs"]],
-    `verbs` = x[["verbs"]]
-  )
-}
-
-V1NonResourcePolicyRule$required_fields <- c("verbs", "nonResourceURLs")
+V1NonResourcePolicyRule <- NULL
 

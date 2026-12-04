@@ -3,47 +3,27 @@
 #' V1FCVolumeSource
 #'
 #' Represents a Fibre Channel volume. Fibre Channel volumes can only be mounted as read/write once. Fibre Channel volumes support ownership management and SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1FCVolumeSource$new(fs_type = NULL, lun = NULL, read_only = NULL,
+#'   target_ww_ns = NULL, wwids = NULL)
+#' x <- V1FCVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{lun}}{Integer.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{target_ww_ns}}{List of strings.}
+#'   \item{\code{wwids}}{List of strings.}
+#' }
 #' @name V1FCVolumeSource
 #' @noMd
-#' @export
-V1FCVolumeSource <- R6::R6Class(
-  "V1FCVolumeSource",
-  public = list(
-    `fs_type` = NULL,
-    `lun` = NULL,
-    `read_only` = NULL,
-    `target_ww_ns` = NULL,
-    `wwids` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`fs_type` = NULL, `lun` = NULL, `read_only` = NULL, `target_ww_ns` = NULL, `wwids` = NULL) {
-      self$`fs_type` <- `fs_type`
-      self$`lun` <- `lun`
-      self$`read_only` <- `read_only`
-      self$`target_ww_ns` <- `target_ww_ns`
-      self$`wwids` <- `wwids`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["fsType"]] <- self$`fs_type`
-      out[["lun"]] <- self$`lun`
-      out[["readOnly"]] <- self$`read_only`
-      out[["targetWWNs"]] <- self$`target_ww_ns`
-      out[["wwids"]] <- self$`wwids`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1FCVolumeSource$from_list <- function(x) {
-  V1FCVolumeSource$new(
-    `fs_type` = x[["fsType"]],
-    `lun` = x[["lun"]],
-    `read_only` = x[["readOnly"]],
-    `target_ww_ns` = x[["targetWWNs"]],
-    `wwids` = x[["wwids"]]
-  )
-}
+V1FCVolumeSource <- NULL
 

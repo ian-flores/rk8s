@@ -3,49 +3,30 @@
 #' V1ClusterTrustBundleProjection
 #'
 #' ClusterTrustBundleProjection describes how to select a set of ClusterTrustBundle objects and project their contents into the pod filesystem.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ClusterTrustBundleProjection$new(label_selector = NULL, name = NULL,
+#'   optional = NULL, path = NULL, signer_name = NULL, user = NULL)
+#' x <- V1ClusterTrustBundleProjection$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{label_selector}}{\link{V1LabelSelector}.}
+#'   \item{\code{name}}{String.}
+#'   \item{\code{optional}}{Logical.}
+#'   \item{\code{path}}{String. Required.}
+#'   \item{\code{signer_name}}{String.}
+#'   \item{\code{user}}{Integer.}
+#' }
 #' @name V1ClusterTrustBundleProjection
 #' @noMd
-#' @export
-V1ClusterTrustBundleProjection <- R6::R6Class(
-  "V1ClusterTrustBundleProjection",
-  public = list(
-    `label_selector` = NULL,
-    `name` = NULL,
-    `optional` = NULL,
-    `path` = NULL,
-    `signer_name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`label_selector` = NULL, `name` = NULL, `optional` = NULL, `path` = NULL, `signer_name` = NULL) {
-      self$`label_selector` <- `label_selector`
-      self$`name` <- `name`
-      self$`optional` <- `optional`
-      self$`path` <- `path`
-      self$`signer_name` <- `signer_name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["labelSelector"]] <- if (!is.null(self$`label_selector`)) self$`label_selector`$to_list() else NULL
-      out[["name"]] <- self$`name`
-      out[["optional"]] <- self$`optional`
-      out[["path"]] <- self$`path`
-      out[["signerName"]] <- self$`signer_name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ClusterTrustBundleProjection$from_list <- function(x) {
-  V1ClusterTrustBundleProjection$new(
-    `label_selector` = if (is.null(x[["labelSelector"]])) NULL else V1LabelSelector$from_list(x[["labelSelector"]]),
-    `name` = x[["name"]],
-    `optional` = x[["optional"]],
-    `path` = x[["path"]],
-    `signer_name` = x[["signerName"]]
-  )
-}
-
-V1ClusterTrustBundleProjection$required_fields <- c("path")
+V1ClusterTrustBundleProjection <- NULL
 

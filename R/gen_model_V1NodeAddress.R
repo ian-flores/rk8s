@@ -3,37 +3,23 @@
 #' V1NodeAddress
 #'
 #' NodeAddress contains information for the node's address.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NodeAddress$new(address = NULL, type = NULL)
+#' x <- V1NodeAddress$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{address}}{String. Required.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1NodeAddress
 #' @noMd
-#' @export
-V1NodeAddress <- R6::R6Class(
-  "V1NodeAddress",
-  public = list(
-    `address` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`address` = NULL, `type` = NULL) {
-      self$`address` <- `address`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["address"]] <- self$`address`
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NodeAddress$from_list <- function(x) {
-  V1NodeAddress$new(
-    `address` = x[["address"]],
-    `type` = x[["type"]]
-  )
-}
-
-V1NodeAddress$required_fields <- c("type", "address")
+V1NodeAddress <- NULL
 

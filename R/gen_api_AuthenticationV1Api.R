@@ -2,78 +2,38 @@
 
 #' AuthenticationV1Api
 #'
-#' Typed Kubernetes API client for the `AuthenticationV1` surface. See generated methods for available operations.
+#' Typed client for the \code{AuthenticationV1} operations of the Kubernetes API.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' api <- AuthenticationV1Api$new(api_client = ApiClient$new())
+#' }
+#' See \link{rk8s_api_classes} for the arguments the methods share.
+#'
+#' @section Methods:
+#' \subsection{get_api_resources()}{
+#' Get available resources
+#' \preformatted{
+#' api$get_api_resources()
+#' }
+#' }
+#' \subsection{create_self_subject_review()}{
+#' Create a SelfSubjectReview. Added in Kubernetes 1.28.
+#' \preformatted{
+#' api$create_self_subject_review(body, dry_run = NULL,
+#'   field_manager = NULL, field_validation = NULL, pretty = NULL)
+#' }
+#' }
+#' \subsection{create_token_review()}{
+#' Create a TokenReview
+#' \preformatted{
+#' api$create_token_review(body, dry_run = NULL, field_manager = NULL,
+#'   field_validation = NULL, pretty = NULL)
+#' }
+#' }
 #' @name AuthenticationV1Api
 #' @noMd
-#' @export
-AuthenticationV1Api <- R6::R6Class(
-  "AuthenticationV1Api",
-  public = list(
-    #' @field api_client The backing [ApiClient].
-    api_client = NULL,
-    #' @description
-    #' @param api_client An [ApiClient].
-    initialize = function(api_client = ApiClient$new()) {
-      self$api_client <- api_client
-    }
-    ,
-    #' getAuthenticationV1APIResources
-    #' get available resources
-    get_api_resources = function() {
-      self$api_client$call_api(
-        resource_path = "/apis/authentication.k8s.io/v1/",
-        method = "GET",
-        path_params = list(),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1APIResourceList",
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createAuthenticationV1SelfSubjectReview
-    #' create a SelfSubjectReview
-    #' @param body
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param pretty = NULL
-    create_self_subject_review = function(body, dry_run = NULL, field_manager = NULL, field_validation = NULL, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/authentication.k8s.io/v1/selfsubjectreviews",
-        method = "POST",
-        path_params = list(),
-        query_params = list(`dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `pretty` = pretty),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1SelfSubjectReview",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' createAuthenticationV1TokenReview
-    #' create a TokenReview
-    #' @param body
-    #' @param dry_run = NULL
-    #' @param field_manager = NULL
-    #' @param field_validation = NULL
-    #' @param pretty = NULL
-    create_token_review = function(body, dry_run = NULL, field_manager = NULL, field_validation = NULL, pretty = NULL) {
-      self$api_client$call_api(
-        resource_path = "/apis/authentication.k8s.io/v1/tokenreviews",
-        method = "POST",
-        path_params = list(),
-        query_params = list(`dryRun` = dry_run, `fieldManager` = field_manager, `fieldValidation` = field_validation, `pretty` = pretty),
-        header_params = list(),
-        body = if (inherits(body, "R6")) body$to_list() else body,
-        response_type = "V1TokenReview",
-        content_type = "*/*",
-        accept = "application/json"
-      )
-    }
-  )
-)
+NULL
+
+AuthenticationV1Api <- NULL
 

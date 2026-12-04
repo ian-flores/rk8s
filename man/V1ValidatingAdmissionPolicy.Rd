@@ -4,62 +4,30 @@
 \alias{V1ValidatingAdmissionPolicy}
 \title{V1ValidatingAdmissionPolicy}
 \description{
-V1ValidatingAdmissionPolicy
-
-V1ValidatingAdmissionPolicy
-}
-\details{
 ValidatingAdmissionPolicy describes the definition of an admission validation policy that accepts or rejects an object without changing it.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ValidatingAdmissionPolicy-new}{\code{V1ValidatingAdmissionPolicy$new()}}
-\item \href{#method-V1ValidatingAdmissionPolicy-to_list}{\code{V1ValidatingAdmissionPolicy$to_list()}}
-\item \href{#method-V1ValidatingAdmissionPolicy-clone}{\code{V1ValidatingAdmissionPolicy$clone()}}
+\details{
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1ValidatingAdmissionPolicy$new(api_version = NULL, kind = NULL,
+  metadata = NULL, spec = NULL, status = NULL)
+x <- V1ValidatingAdmissionPolicy$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicy-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicy-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicy$new(
-  api_version = NULL,
-  kind = NULL,
-  metadata = NULL,
-  spec = NULL,
-  status = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicy-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicy-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicy$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicy-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicy-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicy$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_version}}{String.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ObjectMeta}.}
+  \item{\code{spec}}{\link{V1ValidatingAdmissionPolicySpec}.}
+  \item{\code{status}}{\link{V1ValidatingAdmissionPolicyStatus}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

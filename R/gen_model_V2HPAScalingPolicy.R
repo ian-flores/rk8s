@@ -3,41 +3,24 @@
 #' V2HPAScalingPolicy
 #'
 #' HPAScalingPolicy is a single policy which must hold true for a specified past interval.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2HPAScalingPolicy$new(period_seconds = NULL, type = NULL, value = NULL)
+#' x <- V2HPAScalingPolicy$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{period_seconds}}{Integer. Required.}
+#'   \item{\code{type}}{String. Required.}
+#'   \item{\code{value}}{Integer. Required.}
+#' }
 #' @name V2HPAScalingPolicy
 #' @noMd
-#' @export
-V2HPAScalingPolicy <- R6::R6Class(
-  "V2HPAScalingPolicy",
-  public = list(
-    `period_seconds` = NULL,
-    `type` = NULL,
-    `value` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`period_seconds` = NULL, `type` = NULL, `value` = NULL) {
-      self$`period_seconds` <- `period_seconds`
-      self$`type` <- `type`
-      self$`value` <- `value`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["periodSeconds"]] <- self$`period_seconds`
-      out[["type"]] <- self$`type`
-      out[["value"]] <- self$`value`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2HPAScalingPolicy$from_list <- function(x) {
-  V2HPAScalingPolicy$new(
-    `period_seconds` = x[["periodSeconds"]],
-    `type` = x[["type"]],
-    `value` = x[["value"]]
-  )
-}
-
-V2HPAScalingPolicy$required_fields <- c("type", "value", "periodSeconds")
+V2HPAScalingPolicy <- NULL
 

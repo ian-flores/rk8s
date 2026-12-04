@@ -3,49 +3,27 @@
 #' V1ConfigMapNodeConfigSource
 #'
 #' ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ConfigMapNodeConfigSource$new(kubelet_config_key = NULL, name = NULL,
+#'   namespace = NULL, resource_version = NULL, uid = NULL)
+#' x <- V1ConfigMapNodeConfigSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{kubelet_config_key}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{namespace}}{String. Required.}
+#'   \item{\code{resource_version}}{String.}
+#'   \item{\code{uid}}{String.}
+#' }
 #' @name V1ConfigMapNodeConfigSource
 #' @noMd
-#' @export
-V1ConfigMapNodeConfigSource <- R6::R6Class(
-  "V1ConfigMapNodeConfigSource",
-  public = list(
-    `kubelet_config_key` = NULL,
-    `name` = NULL,
-    `namespace` = NULL,
-    `resource_version` = NULL,
-    `uid` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`kubelet_config_key` = NULL, `name` = NULL, `namespace` = NULL, `resource_version` = NULL, `uid` = NULL) {
-      self$`kubelet_config_key` <- `kubelet_config_key`
-      self$`name` <- `name`
-      self$`namespace` <- `namespace`
-      self$`resource_version` <- `resource_version`
-      self$`uid` <- `uid`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["kubeletConfigKey"]] <- self$`kubelet_config_key`
-      out[["name"]] <- self$`name`
-      out[["namespace"]] <- self$`namespace`
-      out[["resourceVersion"]] <- self$`resource_version`
-      out[["uid"]] <- self$`uid`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ConfigMapNodeConfigSource$from_list <- function(x) {
-  V1ConfigMapNodeConfigSource$new(
-    `kubelet_config_key` = x[["kubeletConfigKey"]],
-    `name` = x[["name"]],
-    `namespace` = x[["namespace"]],
-    `resource_version` = x[["resourceVersion"]],
-    `uid` = x[["uid"]]
-  )
-}
-
-V1ConfigMapNodeConfigSource$required_fields <- c("namespace", "name", "kubeletConfigKey")
+V1ConfigMapNodeConfigSource <- NULL
 

@@ -2,42 +2,25 @@
 
 #' V1PortStatus
 #'
-#' (no description)
+#' PortStatus represents the error condition of a service port
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PortStatus$new(error = NULL, port = NULL, protocol = NULL)
+#' x <- V1PortStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{error}}{String.}
+#'   \item{\code{port}}{Integer. Required.}
+#'   \item{\code{protocol}}{String. Required.}
+#' }
 #' @name V1PortStatus
 #' @noMd
-#' @export
-V1PortStatus <- R6::R6Class(
-  "V1PortStatus",
-  public = list(
-    `error` = NULL,
-    `port` = NULL,
-    `protocol` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`error` = NULL, `port` = NULL, `protocol` = NULL) {
-      self$`error` <- `error`
-      self$`port` <- `port`
-      self$`protocol` <- `protocol`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["error"]] <- self$`error`
-      out[["port"]] <- self$`port`
-      out[["protocol"]] <- self$`protocol`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PortStatus$from_list <- function(x) {
-  V1PortStatus$new(
-    `error` = x[["error"]],
-    `port` = x[["port"]],
-    `protocol` = x[["protocol"]]
-  )
-}
-
-V1PortStatus$required_fields <- c("port", "protocol")
+V1PortStatus <- NULL
 

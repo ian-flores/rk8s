@@ -3,35 +3,25 @@
 #' V1ProjectedVolumeSource
 #'
 #' Represents a projected volume source
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ProjectedVolumeSource$new(default_mode = NULL, default_user = NULL,
+#'   sources = NULL)
+#' x <- V1ProjectedVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{default_mode}}{Integer.}
+#'   \item{\code{default_user}}{Integer.}
+#'   \item{\code{sources}}{List of \link{V1VolumeProjection}.}
+#' }
 #' @name V1ProjectedVolumeSource
 #' @noMd
-#' @export
-V1ProjectedVolumeSource <- R6::R6Class(
-  "V1ProjectedVolumeSource",
-  public = list(
-    `default_mode` = NULL,
-    `sources` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`default_mode` = NULL, `sources` = NULL) {
-      self$`default_mode` <- `default_mode`
-      self$`sources` <- `sources`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["defaultMode"]] <- self$`default_mode`
-      out[["sources"]] <- if (!is.null(self$`sources`)) lapply(self$`sources`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ProjectedVolumeSource$from_list <- function(x) {
-  V1ProjectedVolumeSource$new(
-    `default_mode` = x[["defaultMode"]],
-    `sources` = if (is.null(x[["sources"]])) NULL else lapply(x[["sources"]], V1VolumeProjection$from_list)
-  )
-}
+V1ProjectedVolumeSource <- NULL
 

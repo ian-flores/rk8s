@@ -3,45 +3,26 @@
 #' V2HorizontalPodAutoscalerList
 #'
 #' HorizontalPodAutoscalerList is a list of horizontal pod autoscaler objects.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2HorizontalPodAutoscalerList$new(api_version = NULL, items = NULL,
+#'   kind = NULL, metadata = NULL)
+#' x <- V2HorizontalPodAutoscalerList$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{items}}{List of \link{V2HorizontalPodAutoscaler}. Required.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{metadata}}{\link{V1ListMeta}.}
+#' }
 #' @name V2HorizontalPodAutoscalerList
 #' @noMd
-#' @export
-V2HorizontalPodAutoscalerList <- R6::R6Class(
-  "V2HorizontalPodAutoscalerList",
-  public = list(
-    `api_version` = NULL,
-    `items` = NULL,
-    `kind` = NULL,
-    `metadata` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `items` = NULL, `kind` = NULL, `metadata` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`items` <- `items`
-      self$`kind` <- `kind`
-      self$`metadata` <- `metadata`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["items"]] <- if (!is.null(self$`items`)) lapply(self$`items`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["kind"]] <- self$`kind`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2HorizontalPodAutoscalerList$from_list <- function(x) {
-  V2HorizontalPodAutoscalerList$new(
-    `api_version` = x[["apiVersion"]],
-    `items` = if (is.null(x[["items"]])) NULL else lapply(x[["items"]], V2HorizontalPodAutoscaler$from_list),
-    `kind` = x[["kind"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ListMeta$from_list(x[["metadata"]])
-  )
-}
-
-V2HorizontalPodAutoscalerList$required_fields <- c("items")
+V2HorizontalPodAutoscalerList <- NULL
 

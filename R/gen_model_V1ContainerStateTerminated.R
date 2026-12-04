@@ -3,57 +3,30 @@
 #' V1ContainerStateTerminated
 #'
 #' ContainerStateTerminated is a terminated state of a container.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ContainerStateTerminated$new(container_id = NULL, exit_code = NULL,
+#'   finished_at = NULL, message = NULL, reason = NULL, signal = NULL,
+#'   started_at = NULL)
+#' x <- V1ContainerStateTerminated$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{container_id}}{String.}
+#'   \item{\code{exit_code}}{Integer. Required.}
+#'   \item{\code{finished_at}}{\link{V1Time}.}
+#'   \item{\code{message}}{String.}
+#'   \item{\code{reason}}{String.}
+#'   \item{\code{signal}}{Integer.}
+#'   \item{\code{started_at}}{\link{V1Time}.}
+#' }
 #' @name V1ContainerStateTerminated
 #' @noMd
-#' @export
-V1ContainerStateTerminated <- R6::R6Class(
-  "V1ContainerStateTerminated",
-  public = list(
-    `container_id` = NULL,
-    `exit_code` = NULL,
-    `finished_at` = NULL,
-    `message` = NULL,
-    `reason` = NULL,
-    `signal` = NULL,
-    `started_at` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`container_id` = NULL, `exit_code` = NULL, `finished_at` = NULL, `message` = NULL, `reason` = NULL, `signal` = NULL, `started_at` = NULL) {
-      self$`container_id` <- `container_id`
-      self$`exit_code` <- `exit_code`
-      self$`finished_at` <- `finished_at`
-      self$`message` <- `message`
-      self$`reason` <- `reason`
-      self$`signal` <- `signal`
-      self$`started_at` <- `started_at`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["containerID"]] <- self$`container_id`
-      out[["exitCode"]] <- self$`exit_code`
-      out[["finishedAt"]] <- if (!is.null(self$`finished_at`)) self$`finished_at`$to_list() else NULL
-      out[["message"]] <- self$`message`
-      out[["reason"]] <- self$`reason`
-      out[["signal"]] <- self$`signal`
-      out[["startedAt"]] <- if (!is.null(self$`started_at`)) self$`started_at`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ContainerStateTerminated$from_list <- function(x) {
-  V1ContainerStateTerminated$new(
-    `container_id` = x[["containerID"]],
-    `exit_code` = x[["exitCode"]],
-    `finished_at` = if (is.null(x[["finishedAt"]])) NULL else V1Time$from_list(x[["finishedAt"]]),
-    `message` = x[["message"]],
-    `reason` = x[["reason"]],
-    `signal` = x[["signal"]],
-    `started_at` = if (is.null(x[["startedAt"]])) NULL else V1Time$from_list(x[["startedAt"]])
-  )
-}
-
-V1ContainerStateTerminated$required_fields <- c("exitCode")
+V1ContainerStateTerminated <- NULL
 

@@ -3,33 +3,24 @@
 #' V1SleepAction
 #'
 #' SleepAction describes a "sleep" action.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SleepAction$new(seconds = NULL)
+#' x <- V1SleepAction$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{seconds}}{Integer. Required.}
+#' }
 #' @name V1SleepAction
 #' @noMd
-#' @export
-V1SleepAction <- R6::R6Class(
-  "V1SleepAction",
-  public = list(
-    `seconds` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`seconds` = NULL) {
-      self$`seconds` <- `seconds`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["seconds"]] <- self$`seconds`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SleepAction$from_list <- function(x) {
-  V1SleepAction$new(
-    `seconds` = x[["seconds"]]
-  )
-}
-
-V1SleepAction$required_fields <- c("seconds")
+V1SleepAction <- NULL
 

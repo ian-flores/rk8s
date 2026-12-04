@@ -3,35 +3,23 @@
 #' V1Scheduling
 #'
 #' Scheduling specifies the scheduling constraints for nodes supporting a RuntimeClass.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Scheduling$new(node_selector = NULL, tolerations = NULL)
+#' x <- V1Scheduling$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{node_selector}}{Named list of strings.}
+#'   \item{\code{tolerations}}{List of \link{V1Toleration}.}
+#' }
 #' @name V1Scheduling
 #' @noMd
-#' @export
-V1Scheduling <- R6::R6Class(
-  "V1Scheduling",
-  public = list(
-    `node_selector` = NULL,
-    `tolerations` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`node_selector` = NULL, `tolerations` = NULL) {
-      self$`node_selector` <- `node_selector`
-      self$`tolerations` <- `tolerations`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["nodeSelector"]] <- self$`node_selector`
-      out[["tolerations"]] <- if (!is.null(self$`tolerations`)) lapply(self$`tolerations`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Scheduling$from_list <- function(x) {
-  V1Scheduling$new(
-    `node_selector` = x[["nodeSelector"]],
-    `tolerations` = if (is.null(x[["tolerations"]])) NULL else lapply(x[["tolerations"]], V1Toleration$from_list)
-  )
-}
+V1Scheduling <- NULL
 

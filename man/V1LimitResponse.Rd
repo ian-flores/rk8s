@@ -4,56 +4,26 @@
 \alias{V1LimitResponse}
 \title{V1LimitResponse}
 \description{
-V1LimitResponse
-
-V1LimitResponse
-}
-\details{
 LimitResponse defines how to handle requests that can not be executed right now.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1LimitResponse-new}{\code{V1LimitResponse$new()}}
-\item \href{#method-V1LimitResponse-to_list}{\code{V1LimitResponse$to_list()}}
-\item \href{#method-V1LimitResponse-clone}{\code{V1LimitResponse$clone()}}
+\details{
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1LimitResponse$new(queuing = NULL, type = NULL)
+x <- V1LimitResponse$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LimitResponse-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LimitResponse-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LimitResponse$new(queuing = NULL, type = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LimitResponse-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LimitResponse-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LimitResponse$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LimitResponse-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LimitResponse-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LimitResponse$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{queuing}}{\link{V1QueuingConfiguration}.}
+  \item{\code{type}}{String. Required.}
 }
 }
+

@@ -3,35 +3,23 @@
 #' V1PodTemplateSpec
 #'
 #' PodTemplateSpec describes the data a pod should have when created from a template
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodTemplateSpec$new(metadata = NULL, spec = NULL)
+#' x <- V1PodTemplateSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#'   \item{\code{spec}}{\link{V1PodSpec}.}
+#' }
 #' @name V1PodTemplateSpec
 #' @noMd
-#' @export
-V1PodTemplateSpec <- R6::R6Class(
-  "V1PodTemplateSpec",
-  public = list(
-    `metadata` = NULL,
-    `spec` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`metadata` = NULL, `spec` = NULL) {
-      self$`metadata` <- `metadata`
-      self$`spec` <- `spec`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["spec"]] <- if (!is.null(self$`spec`)) self$`spec`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodTemplateSpec$from_list <- function(x) {
-  V1PodTemplateSpec$new(
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]]),
-    `spec` = if (is.null(x[["spec"]])) NULL else V1PodSpec$from_list(x[["spec"]])
-  )
-}
+V1PodTemplateSpec <- NULL
 

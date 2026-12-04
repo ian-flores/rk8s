@@ -3,37 +3,23 @@
 #' V1HostPathVolumeSource
 #'
 #' Represents a host path mapped into a pod. Host path volumes do not support ownership management or SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1HostPathVolumeSource$new(path = NULL, type = NULL)
+#' x <- V1HostPathVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{path}}{String. Required.}
+#'   \item{\code{type}}{String.}
+#' }
 #' @name V1HostPathVolumeSource
 #' @noMd
-#' @export
-V1HostPathVolumeSource <- R6::R6Class(
-  "V1HostPathVolumeSource",
-  public = list(
-    `path` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`path` = NULL, `type` = NULL) {
-      self$`path` <- `path`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["path"]] <- self$`path`
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1HostPathVolumeSource$from_list <- function(x) {
-  V1HostPathVolumeSource$new(
-    `path` = x[["path"]],
-    `type` = x[["type"]]
-  )
-}
-
-V1HostPathVolumeSource$required_fields <- c("path")
+V1HostPathVolumeSource <- NULL
 

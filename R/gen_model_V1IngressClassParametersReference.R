@@ -3,49 +3,27 @@
 #' V1IngressClassParametersReference
 #'
 #' IngressClassParametersReference identifies an API object. This can be used to specify a cluster or namespace-scoped resource.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1IngressClassParametersReference$new(api_group = NULL, kind = NULL,
+#'   name = NULL, namespace = NULL, scope = NULL)
+#' x <- V1IngressClassParametersReference$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_group}}{String.}
+#'   \item{\code{kind}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{namespace}}{String.}
+#'   \item{\code{scope}}{String.}
+#' }
 #' @name V1IngressClassParametersReference
 #' @noMd
-#' @export
-V1IngressClassParametersReference <- R6::R6Class(
-  "V1IngressClassParametersReference",
-  public = list(
-    `api_group` = NULL,
-    `kind` = NULL,
-    `name` = NULL,
-    `namespace` = NULL,
-    `scope` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_group` = NULL, `kind` = NULL, `name` = NULL, `namespace` = NULL, `scope` = NULL) {
-      self$`api_group` <- `api_group`
-      self$`kind` <- `kind`
-      self$`name` <- `name`
-      self$`namespace` <- `namespace`
-      self$`scope` <- `scope`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiGroup"]] <- self$`api_group`
-      out[["kind"]] <- self$`kind`
-      out[["name"]] <- self$`name`
-      out[["namespace"]] <- self$`namespace`
-      out[["scope"]] <- self$`scope`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1IngressClassParametersReference$from_list <- function(x) {
-  V1IngressClassParametersReference$new(
-    `api_group` = x[["apiGroup"]],
-    `kind` = x[["kind"]],
-    `name` = x[["name"]],
-    `namespace` = x[["namespace"]],
-    `scope` = x[["scope"]]
-  )
-}
-
-V1IngressClassParametersReference$required_fields <- c("kind", "name")
+V1IngressClassParametersReference <- NULL
 

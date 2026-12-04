@@ -3,37 +3,23 @@
 #' V1TCPSocketAction
 #'
 #' TCPSocketAction describes an action based on opening a socket
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1TCPSocketAction$new(host = NULL, port = NULL)
+#' x <- V1TCPSocketAction$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{host}}{String.}
+#'   \item{\code{port}}{\link{IntOrString}. Required.}
+#' }
 #' @name V1TCPSocketAction
 #' @noMd
-#' @export
-V1TCPSocketAction <- R6::R6Class(
-  "V1TCPSocketAction",
-  public = list(
-    `host` = NULL,
-    `port` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`host` = NULL, `port` = NULL) {
-      self$`host` <- `host`
-      self$`port` <- `port`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["host"]] <- self$`host`
-      out[["port"]] <- if (!is.null(self$`port`)) self$`port`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1TCPSocketAction$from_list <- function(x) {
-  V1TCPSocketAction$new(
-    `host` = x[["host"]],
-    `port` = if (is.null(x[["port"]])) NULL else IntOrString$from_list(x[["port"]])
-  )
-}
-
-V1TCPSocketAction$required_fields <- c("port")
+V1TCPSocketAction <- NULL
 

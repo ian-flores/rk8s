@@ -3,35 +3,24 @@
 #' V1RollingUpdateStatefulSetStrategy
 #'
 #' RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1RollingUpdateStatefulSetStrategy$new(max_unavailable = NULL,
+#'   partition = NULL)
+#' x <- V1RollingUpdateStatefulSetStrategy$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{max_unavailable}}{\link{IntOrString}.}
+#'   \item{\code{partition}}{Integer.}
+#' }
 #' @name V1RollingUpdateStatefulSetStrategy
 #' @noMd
-#' @export
-V1RollingUpdateStatefulSetStrategy <- R6::R6Class(
-  "V1RollingUpdateStatefulSetStrategy",
-  public = list(
-    `max_unavailable` = NULL,
-    `partition` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`max_unavailable` = NULL, `partition` = NULL) {
-      self$`max_unavailable` <- `max_unavailable`
-      self$`partition` <- `partition`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["maxUnavailable"]] <- if (!is.null(self$`max_unavailable`)) self$`max_unavailable`$to_list() else NULL
-      out[["partition"]] <- self$`partition`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1RollingUpdateStatefulSetStrategy$from_list <- function(x) {
-  V1RollingUpdateStatefulSetStrategy$new(
-    `max_unavailable` = if (is.null(x[["maxUnavailable"]])) NULL else IntOrString$from_list(x[["maxUnavailable"]]),
-    `partition` = x[["partition"]]
-  )
-}
+V1RollingUpdateStatefulSetStrategy <- NULL
 

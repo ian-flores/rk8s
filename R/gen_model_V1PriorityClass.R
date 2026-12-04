@@ -3,57 +3,30 @@
 #' V1PriorityClass
 #'
 #' PriorityClass defines mapping from a priority class name to the priority integer value. The value can be any valid integer.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PriorityClass$new(api_version = NULL, description = NULL,
+#'   global_default = NULL, kind = NULL, metadata = NULL,
+#'   preemption_policy = NULL, value = NULL)
+#' x <- V1PriorityClass$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{description}}{String.}
+#'   \item{\code{global_default}}{Logical.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#'   \item{\code{preemption_policy}}{String.}
+#'   \item{\code{value}}{Integer.}
+#' }
 #' @name V1PriorityClass
 #' @noMd
-#' @export
-V1PriorityClass <- R6::R6Class(
-  "V1PriorityClass",
-  public = list(
-    `api_version` = NULL,
-    `description` = NULL,
-    `global_default` = NULL,
-    `kind` = NULL,
-    `metadata` = NULL,
-    `preemption_policy` = NULL,
-    `value` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `description` = NULL, `global_default` = NULL, `kind` = NULL, `metadata` = NULL, `preemption_policy` = NULL, `value` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`description` <- `description`
-      self$`global_default` <- `global_default`
-      self$`kind` <- `kind`
-      self$`metadata` <- `metadata`
-      self$`preemption_policy` <- `preemption_policy`
-      self$`value` <- `value`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["description"]] <- self$`description`
-      out[["globalDefault"]] <- self$`global_default`
-      out[["kind"]] <- self$`kind`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["preemptionPolicy"]] <- self$`preemption_policy`
-      out[["value"]] <- self$`value`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PriorityClass$from_list <- function(x) {
-  V1PriorityClass$new(
-    `api_version` = x[["apiVersion"]],
-    `description` = x[["description"]],
-    `global_default` = x[["globalDefault"]],
-    `kind` = x[["kind"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]]),
-    `preemption_policy` = x[["preemptionPolicy"]],
-    `value` = x[["value"]]
-  )
-}
-
-V1PriorityClass$required_fields <- c("value")
+V1PriorityClass <- NULL
 

@@ -3,37 +3,23 @@
 #' V1AttachedVolume
 #'
 #' AttachedVolume describes a volume attached to a node
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1AttachedVolume$new(device_path = NULL, name = NULL)
+#' x <- V1AttachedVolume$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{device_path}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1AttachedVolume
 #' @noMd
-#' @export
-V1AttachedVolume <- R6::R6Class(
-  "V1AttachedVolume",
-  public = list(
-    `device_path` = NULL,
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`device_path` = NULL, `name` = NULL) {
-      self$`device_path` <- `device_path`
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["devicePath"]] <- self$`device_path`
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1AttachedVolume$from_list <- function(x) {
-  V1AttachedVolume$new(
-    `device_path` = x[["devicePath"]],
-    `name` = x[["name"]]
-  )
-}
-
-V1AttachedVolume$required_fields <- c("name", "devicePath")
+V1AttachedVolume <- NULL
 

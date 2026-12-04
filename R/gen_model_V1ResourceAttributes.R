@@ -3,63 +3,32 @@
 #' V1ResourceAttributes
 #'
 #' ResourceAttributes includes the authorization attributes available for resource requests to the Authorizer interface
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ResourceAttributes$new(field_selector = NULL, group = NULL,
+#'   label_selector = NULL, name = NULL, namespace = NULL, resource = NULL,
+#'   subresource = NULL, verb = NULL, version = NULL)
+#' x <- V1ResourceAttributes$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{field_selector}}{\link{V1FieldSelectorAttributes}.}
+#'   \item{\code{group}}{String.}
+#'   \item{\code{label_selector}}{\link{V1LabelSelectorAttributes}.}
+#'   \item{\code{name}}{String.}
+#'   \item{\code{namespace}}{String.}
+#'   \item{\code{resource}}{String.}
+#'   \item{\code{subresource}}{String.}
+#'   \item{\code{verb}}{String.}
+#'   \item{\code{version}}{String.}
+#' }
 #' @name V1ResourceAttributes
 #' @noMd
-#' @export
-V1ResourceAttributes <- R6::R6Class(
-  "V1ResourceAttributes",
-  public = list(
-    `field_selector` = NULL,
-    `group` = NULL,
-    `label_selector` = NULL,
-    `name` = NULL,
-    `namespace` = NULL,
-    `resource` = NULL,
-    `subresource` = NULL,
-    `verb` = NULL,
-    `version` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`field_selector` = NULL, `group` = NULL, `label_selector` = NULL, `name` = NULL, `namespace` = NULL, `resource` = NULL, `subresource` = NULL, `verb` = NULL, `version` = NULL) {
-      self$`field_selector` <- `field_selector`
-      self$`group` <- `group`
-      self$`label_selector` <- `label_selector`
-      self$`name` <- `name`
-      self$`namespace` <- `namespace`
-      self$`resource` <- `resource`
-      self$`subresource` <- `subresource`
-      self$`verb` <- `verb`
-      self$`version` <- `version`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["fieldSelector"]] <- if (!is.null(self$`field_selector`)) self$`field_selector`$to_list() else NULL
-      out[["group"]] <- self$`group`
-      out[["labelSelector"]] <- if (!is.null(self$`label_selector`)) self$`label_selector`$to_list() else NULL
-      out[["name"]] <- self$`name`
-      out[["namespace"]] <- self$`namespace`
-      out[["resource"]] <- self$`resource`
-      out[["subresource"]] <- self$`subresource`
-      out[["verb"]] <- self$`verb`
-      out[["version"]] <- self$`version`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ResourceAttributes$from_list <- function(x) {
-  V1ResourceAttributes$new(
-    `field_selector` = if (is.null(x[["fieldSelector"]])) NULL else V1FieldSelectorAttributes$from_list(x[["fieldSelector"]]),
-    `group` = x[["group"]],
-    `label_selector` = if (is.null(x[["labelSelector"]])) NULL else V1LabelSelectorAttributes$from_list(x[["labelSelector"]]),
-    `name` = x[["name"]],
-    `namespace` = x[["namespace"]],
-    `resource` = x[["resource"]],
-    `subresource` = x[["subresource"]],
-    `verb` = x[["verb"]],
-    `version` = x[["version"]]
-  )
-}
+V1ResourceAttributes <- NULL
 

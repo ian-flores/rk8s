@@ -3,21 +3,22 @@
 #' V1MicroTime
 #'
 #' MicroTime is version of Time with microsecond level precision.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1MicroTime$new(value = NULL)
+#' x <- V1MicroTime$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{value}}{The value as sent on the wire (a string, number or list).}
+#' }
 #' @name V1MicroTime
 #' @noMd
-#' @export
-V1MicroTime <- R6::R6Class(
-  "V1MicroTime",
-  public = list(
-    #' @field value Underlying scalar / unstructured value.
-    value = NULL,
-    #' @description Construct.
-    #' @param value The underlying value.
-    initialize = function(value = NULL) { self$value <- value },
-    #' @description Return the underlying value (no key wrapping).
-    to_list = function() self$value
-  )
-)
+NULL
 
-V1MicroTime$from_list <- function(x) V1MicroTime$new(value = x)
+V1MicroTime <- NULL
 

@@ -3,31 +3,22 @@
 #' V1LocalObjectReference
 #'
 #' LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1LocalObjectReference$new(name = NULL)
+#' x <- V1LocalObjectReference$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String.}
+#' }
 #' @name V1LocalObjectReference
 #' @noMd
-#' @export
-V1LocalObjectReference <- R6::R6Class(
-  "V1LocalObjectReference",
-  public = list(
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL) {
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1LocalObjectReference$from_list <- function(x) {
-  V1LocalObjectReference$new(
-    `name` = x[["name"]]
-  )
-}
+V1LocalObjectReference <- NULL
 

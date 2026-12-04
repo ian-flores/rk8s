@@ -3,35 +3,23 @@
 #' V1NamespaceStatus
 #'
 #' NamespaceStatus is information about the current status of a Namespace.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NamespaceStatus$new(conditions = NULL, phase = NULL)
+#' x <- V1NamespaceStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{conditions}}{List of \link{V1NamespaceCondition}.}
+#'   \item{\code{phase}}{String.}
+#' }
 #' @name V1NamespaceStatus
 #' @noMd
-#' @export
-V1NamespaceStatus <- R6::R6Class(
-  "V1NamespaceStatus",
-  public = list(
-    `conditions` = NULL,
-    `phase` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`conditions` = NULL, `phase` = NULL) {
-      self$`conditions` <- `conditions`
-      self$`phase` <- `phase`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["phase"]] <- self$`phase`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NamespaceStatus$from_list <- function(x) {
-  V1NamespaceStatus$new(
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1NamespaceCondition$from_list),
-    `phase` = x[["phase"]]
-  )
-}
+V1NamespaceStatus <- NULL
 

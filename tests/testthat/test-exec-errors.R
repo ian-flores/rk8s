@@ -140,6 +140,21 @@ test_that("kube_token makes exec work from a client-certificate session", {
   expect_equal(kube_exec(kt, "pod", "ls")$exit_code, 0L)
 })
 
+test_that("kube_token() keeps the session's transport settings", {
+  f <- local_fake_kubelet()
+  cfg <- fake_client(f)$configuration
+  cfg$timeout <- 12
+  cfg$connect_timeout <- 2.5
+  cfg$max_retries <- 1L
+  k <- kube(client = ApiClient$new(cfg), namespace = "ns")
+  kt <- kube_token(k, "debugger")
+  new <- kt$client$configuration
+  expect_equal(new$timeout, 12)
+  expect_equal(new$connect_timeout, 2.5)
+  expect_equal(new$max_retries, 1L)
+  expect_equal(new$verify_ssl, cfg$verify_ssl)
+})
+
 # ---- m14: PodPortForwardSession errors --------------------------------------
 
 test_that("port-forward errors reach on_error, write() and wait()", {
@@ -174,6 +189,8 @@ test_that("pod_port_forward_open checks the pod first", {
 # ---- the kubectl-style bridge ----------------------------------------------
 
 skip_if_no_bridge <- function() {
+  # A bridge child process and local listeners; not on CRAN.
+  skip_on_cran()
   skip_if_not_installed("callr")
   # The bridge runs in a child process that loads the *installed* rk8s.
   skip_if_not(callr::r(function() {
@@ -282,4 +299,84 @@ test_that("a garbage-collected bridge stops its child", {
   deadline <- Sys.time() + 5
   while (proc$is_alive() && Sys.time() < deadline) Sys.sleep(0.1)
   expect_false(proc$is_alive())
+})
+
+test_that("the bridge listens on 127.0.0.1 only", {
+  skip_if_no_bridge()
+  f <- local_fake_kubelet()
+  fwd <- pod_port_forward(fake_client(f), "ns", "pod", 8080)
+  withr::defer(fwd$close())
+  addrs <- listen_addresses(fwd$port)
+  skip_if(is.null(addrs), "neither lsof nor ss is available")
+  expect_equal(unique(addrs), "127.0.0.1")
+  expect_equal(roundtrip(fwd$port, "still works"), "STILL WORKS")
+  # a second connection right after the first one
+  expect_equal(roundtrip(fwd$port, "again"), "AGAIN")
+})
+
+test_that("an idle bridged connection stays open until the client closes it", {
+  skip_if_no_bridge()
+  f <- local_fake_kubelet()
+  fwd <- pod_port_forward(fake_client(f), "ns", "pod", 8080)
+  withr::defer(fwd$close())
+  con <- socketConnection("127.0.0.1", fwd$port, blocking = TRUE,
+                          open = "r+b", timeout = 5)
+  withr::defer(try(close(con), silent = TRUE))
+  exchange <- function(msg) {
+    writeBin(charToRaw(msg), con)
+    got <- raw(0)
+    deadline <- Sys.time() + 5
+    while (length(got) < nchar(msg) && Sys.time() < deadline) {
+      chunk <- tryCatch(readBin(con, raw(), 64), error = function(e) NULL)
+      if (is.null(chunk)) break
+      if (!length(chunk)) Sys.sleep(0.05)
+      got <- c(got, chunk)
+    }
+    rawToChar(got)
+  }
+  expect_equal(exchange("first"), "FIRST")
+  Sys.sleep(3)   # longer than the old 1.5s idle cut-off
+  expect_equal(exchange("after a pause"), "AFTER A PAUSE")
+  close(con)
+  # The client closed: the bridge notices and serves the next connection.
+  expect_equal(roundtrip(fwd$port, "next"), "NEXT")
+})
+
+test_that("back-to-back connections are all served, with no pause between", {
+  skip_if_no_bridge()
+  f <- local_fake_kubelet()
+  fwd <- pod_port_forward(fake_client(f), "ns", "pod", 8080)
+  withr::defer(fwd$close())
+  got <- vapply(1:6, function(i) roundtrip(fwd$port, paste0("msg", i)), "")
+  expect_equal(got, toupper(paste0("msg", 1:6)))
+})
+
+test_that("two connections open at the same time are both served", {
+  skip_if_no_bridge()
+  f <- local_fake_kubelet()
+  fwd <- pod_port_forward(fake_client(f), "ns", "pod", 8080)
+  withr::defer(fwd$close())
+  open_con <- function() socketConnection("127.0.0.1", fwd$port, blocking = TRUE,
+                                          open = "r+b", timeout = 5)
+  a <- open_con()
+  withr::defer(try(close(a), silent = TRUE))
+  b <- open_con()
+  withr::defer(try(close(b), silent = TRUE))
+  read_n <- function(con, n) {
+    got <- raw(0)
+    deadline <- Sys.time() + 5
+    while (length(got) < n && Sys.time() < deadline) {
+      chunk <- tryCatch(readBin(con, raw(), n - length(got)), error = function(e) NULL)
+      if (is.null(chunk)) break
+      if (!length(chunk)) Sys.sleep(0.02)
+      got <- c(got, chunk)
+    }
+    rawToChar(got)
+  }
+  # b is answered while a is still open and waiting, then a.
+  writeBin(charToRaw("from b"), b)
+  expect_equal(read_n(b, 6), "FROM B")
+  writeBin(charToRaw("from a"), a)
+  expect_equal(read_n(a, 6), "FROM A")
+  expect_equal(sum(grepl("^REQUEST .*/portforward", f$log())), 2L)
 })

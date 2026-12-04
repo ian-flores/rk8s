@@ -3,45 +3,28 @@
 #' V1Validation
 #'
 #' Validation specifies the CEL expression which is used to apply the validation.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Validation$new(expression = NULL, message = NULL,
+#'   message_expression = NULL, reason = NULL)
+#' x <- V1Validation$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{expression}}{String. Required.}
+#'   \item{\code{message}}{String.}
+#'   \item{\code{message_expression}}{String.}
+#'   \item{\code{reason}}{String.}
+#' }
 #' @name V1Validation
 #' @noMd
-#' @export
-V1Validation <- R6::R6Class(
-  "V1Validation",
-  public = list(
-    `expression` = NULL,
-    `message` = NULL,
-    `message_expression` = NULL,
-    `reason` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`expression` = NULL, `message` = NULL, `message_expression` = NULL, `reason` = NULL) {
-      self$`expression` <- `expression`
-      self$`message` <- `message`
-      self$`message_expression` <- `message_expression`
-      self$`reason` <- `reason`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["expression"]] <- self$`expression`
-      out[["message"]] <- self$`message`
-      out[["messageExpression"]] <- self$`message_expression`
-      out[["reason"]] <- self$`reason`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Validation$from_list <- function(x) {
-  V1Validation$new(
-    `expression` = x[["expression"]],
-    `message` = x[["message"]],
-    `message_expression` = x[["messageExpression"]],
-    `reason` = x[["reason"]]
-  )
-}
-
-V1Validation$required_fields <- c("expression")
+V1Validation <- NULL
 

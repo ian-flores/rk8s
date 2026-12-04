@@ -2,51 +2,30 @@
 
 #' LogsApi
 #'
-#' Typed Kubernetes API client for the `Logs` surface. See generated methods for available operations.
+#' Typed client for the \code{Logs} operations of the Kubernetes API.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' api <- LogsApi$new(api_client = ApiClient$new())
+#' }
+#' See \link{rk8s_api_classes} for the arguments the methods share.
+#'
+#' @section Methods:
+#' \subsection{log_file_list_handler()}{
+#' LogFileListHandler
+#' \preformatted{
+#' api$log_file_list_handler()
+#' }
+#' }
+#' \subsection{log_file_handler()}{
+#' LogFileHandler
+#' \preformatted{
+#' api$log_file_handler(logpath)
+#' }
+#' }
 #' @name LogsApi
 #' @noMd
-#' @export
-LogsApi <- R6::R6Class(
-  "LogsApi",
-  public = list(
-    #' @field api_client The backing [ApiClient].
-    api_client = NULL,
-    #' @description
-    #' @param api_client An [ApiClient].
-    initialize = function(api_client = ApiClient$new()) {
-      self$api_client <- api_client
-    }
-    ,
-    #' logFileListHandler
-    log_file_list_handler = function() {
-      self$api_client$call_api(
-        resource_path = "/logs/",
-        method = "GET",
-        path_params = list(),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-    ,
-    #' logFileHandler
-    #' @param logpath
-    log_file_handler = function(logpath) {
-      self$api_client$call_api(
-        resource_path = "/logs/{logpath}",
-        method = "GET",
-        path_params = list(`logpath` = logpath),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = NULL,
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-  )
-)
+NULL
+
+LogsApi <- NULL
 

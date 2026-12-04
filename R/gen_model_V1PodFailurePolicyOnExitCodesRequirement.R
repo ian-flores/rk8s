@@ -3,41 +3,25 @@
 #' V1PodFailurePolicyOnExitCodesRequirement
 #'
 #' PodFailurePolicyOnExitCodesRequirement describes the requirement for handling a failed pod based on its container exit codes. In particular, it lookups the .state.terminated.exitCode for each app container and init container status, represented by the .status.containerStatuses and .status.initContainerStatuses fields in the Pod status, respectively. Containers completed with success (exit code 0) are excluded from the requirement check.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodFailurePolicyOnExitCodesRequirement$new(container_name = NULL,
+#'   operator = NULL, values = NULL)
+#' x <- V1PodFailurePolicyOnExitCodesRequirement$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{container_name}}{String.}
+#'   \item{\code{operator}}{String. Required.}
+#'   \item{\code{values}}{List of integers. Required.}
+#' }
 #' @name V1PodFailurePolicyOnExitCodesRequirement
 #' @noMd
-#' @export
-V1PodFailurePolicyOnExitCodesRequirement <- R6::R6Class(
-  "V1PodFailurePolicyOnExitCodesRequirement",
-  public = list(
-    `container_name` = NULL,
-    `operator` = NULL,
-    `values` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`container_name` = NULL, `operator` = NULL, `values` = NULL) {
-      self$`container_name` <- `container_name`
-      self$`operator` <- `operator`
-      self$`values` <- `values`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["containerName"]] <- self$`container_name`
-      out[["operator"]] <- self$`operator`
-      out[["values"]] <- self$`values`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodFailurePolicyOnExitCodesRequirement$from_list <- function(x) {
-  V1PodFailurePolicyOnExitCodesRequirement$new(
-    `container_name` = x[["containerName"]],
-    `operator` = x[["operator"]],
-    `values` = x[["values"]]
-  )
-}
-
-V1PodFailurePolicyOnExitCodesRequirement$required_fields <- c("operator", "values")
+V1PodFailurePolicyOnExitCodesRequirement <- NULL
 

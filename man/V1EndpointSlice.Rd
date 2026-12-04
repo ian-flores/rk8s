@@ -4,63 +4,28 @@
 \alias{V1EndpointSlice}
 \title{V1EndpointSlice}
 \description{
-V1EndpointSlice
+EndpointSlice represents a set of service endpoints. Most EndpointSlices are created by the EndpointSlice controller to represent the Pods selected by Service objects. For a given service there may be multiple EndpointSlice objects which must be joined to produce the full set of endpoints; you can find all of the slices for a given service by listing EndpointSlices in the service's namespace whose `kubernetes.io/service-name` label contains the service's name.
+}
+\section{Constructor}{
 
-V1EndpointSlice
+\preformatted{
+V1EndpointSlice$new(address_type = NULL, api_version = NULL,
+  endpoints = NULL, kind = NULL, metadata = NULL, ports = NULL)
+x <- V1EndpointSlice$from_list(list(...))
+x$to_list()
 }
-\details{
-EndpointSlice represents a subset of the endpoints that implement a service. For a given service there may be multiple EndpointSlice objects, selected by labels, which must be joined to produce the full set of endpoints.
-}
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1EndpointSlice-new}{\code{V1EndpointSlice$new()}}
-\item \href{#method-V1EndpointSlice-to_list}{\code{V1EndpointSlice$to_list()}}
-\item \href{#method-V1EndpointSlice-clone}{\code{V1EndpointSlice$clone()}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EndpointSlice-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EndpointSlice-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EndpointSlice$new(
-  address_type = NULL,
-  api_version = NULL,
-  endpoints = NULL,
-  kind = NULL,
-  metadata = NULL,
-  ports = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EndpointSlice-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EndpointSlice-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EndpointSlice$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EndpointSlice-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EndpointSlice-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EndpointSlice$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{address_type}}{String. Required.}
+  \item{\code{api_version}}{String.}
+  \item{\code{endpoints}}{List of \link{V1Endpoint}.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ObjectMeta}.}
+  \item{\code{ports}}{List of \link{DiscoveryV1EndpointPort}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

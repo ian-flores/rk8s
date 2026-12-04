@@ -67,3 +67,23 @@ users: []
   path <- tempfile(fileext = ".yaml"); writeLines(yml, path)
   expect_error(load_kube_config(path, context = "nope"), "not found")
 })
+
+test_that("inline kubeconfig certificates and keys are written owner-only", {
+  skip_on_os("windows")   # no POSIX file modes
+  d <- withr::local_tempdir()
+  b64 <- function(x) base64enc::base64encode(charToRaw(x))
+  path <- file.path(d, "config")
+  writeLines(sprintf('
+current-context: c
+contexts: [{name: c, context: {cluster: k, user: u}}]
+clusters: [{name: k, cluster: {server: "https://k:6443", certificate-authority-data: "%s"}}]
+users: [{name: u, user: {client-certificate-data: "%s", client-key-data: "%s"}}]
+', b64("CA PEM"), b64("CERT PEM"), b64("KEY PEM")), path)
+  old_umask <- Sys.umask("022")
+  withr::defer(Sys.umask(old_umask))
+  cfg <- load_kube_config(path)
+  for (f in c(cfg$ssl_ca_cert, cfg$cert_file, cfg$key_file)) {
+    expect_equal(format(file.info(f)$mode), "600", info = f)
+  }
+  expect_equal(readLines(cfg$key_file, warn = FALSE), "KEY PEM")
+})

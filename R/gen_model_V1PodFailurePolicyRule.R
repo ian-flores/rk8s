@@ -3,41 +3,25 @@
 #' V1PodFailurePolicyRule
 #'
 #' PodFailurePolicyRule describes how a pod failure is handled when the requirements are met. One of onExitCodes and onPodConditions, but not both, can be used in each rule.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PodFailurePolicyRule$new(action = NULL, on_exit_codes = NULL,
+#'   on_pod_conditions = NULL)
+#' x <- V1PodFailurePolicyRule$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{action}}{String. Required.}
+#'   \item{\code{on_exit_codes}}{\link{V1PodFailurePolicyOnExitCodesRequirement}.}
+#'   \item{\code{on_pod_conditions}}{List of \link{V1PodFailurePolicyOnPodConditionsPattern}.}
+#' }
 #' @name V1PodFailurePolicyRule
 #' @noMd
-#' @export
-V1PodFailurePolicyRule <- R6::R6Class(
-  "V1PodFailurePolicyRule",
-  public = list(
-    `action` = NULL,
-    `on_exit_codes` = NULL,
-    `on_pod_conditions` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`action` = NULL, `on_exit_codes` = NULL, `on_pod_conditions` = NULL) {
-      self$`action` <- `action`
-      self$`on_exit_codes` <- `on_exit_codes`
-      self$`on_pod_conditions` <- `on_pod_conditions`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["action"]] <- self$`action`
-      out[["onExitCodes"]] <- if (!is.null(self$`on_exit_codes`)) self$`on_exit_codes`$to_list() else NULL
-      out[["onPodConditions"]] <- if (!is.null(self$`on_pod_conditions`)) lapply(self$`on_pod_conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PodFailurePolicyRule$from_list <- function(x) {
-  V1PodFailurePolicyRule$new(
-    `action` = x[["action"]],
-    `on_exit_codes` = if (is.null(x[["onExitCodes"]])) NULL else V1PodFailurePolicyOnExitCodesRequirement$from_list(x[["onExitCodes"]]),
-    `on_pod_conditions` = if (is.null(x[["onPodConditions"]])) NULL else lapply(x[["onPodConditions"]], V1PodFailurePolicyOnPodConditionsPattern$from_list)
-  )
-}
-
-V1PodFailurePolicyRule$required_fields <- c("action")
+V1PodFailurePolicyRule <- NULL
 

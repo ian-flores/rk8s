@@ -99,7 +99,8 @@ Manager <- R6::R6Class(
     #'   namespace: operators usually work cluster-wide, and the RBAC that
     #'   [use_operator()] writes is a ClusterRole. Pass `k$namespace` to
     #'   watch only the session's namespace.
-    #' @param label_selector Optional label selector for the primary resource.
+    #' @param label_selector Optional label selector for the primary resource:
+    #'   a string (`"app=web"`), a named character vector or a named list.
     #' @param resync_seconds If set, requeue every primary object this often,
     #'   even without changes.
     #' @param name Controller name used in log messages (default: the kind).
@@ -378,7 +379,7 @@ Controller <- R6::R6Class(
       private$resync_seconds <- resync_seconds
       private$last_resync <- as.numeric(Sys.time())
 
-      q <- drop_nulls(list(labelSelector = label_selector))
+      q <- drop_nulls(list(labelSelector = selector_string(label_selector)))
       private$primary <- Informer$new(k$client, collection_path(info, namespace),
                                       query_params = q)
       enqueue <- function(obj) {
@@ -395,7 +396,10 @@ Controller <- R6::R6Class(
         oinfo <- k$resource_and_name(r)$resource$info
         inf <- Informer$new(k$client, collection_path(oinfo, namespace))
         to_owner <- function(obj) {
-          for (key in owner_keys(obj, self$api_version, self$kind)) self$queue$add(key)
+          for (key in owner_keys(obj, self$api_version, self$kind,
+                                 namespaced = isTRUE(info$namespaced))) {
+            self$queue$add(key)
+          }
         }
         inf$add_event_handler(
           on_add = to_owner,
@@ -848,8 +852,9 @@ object_key <- function(obj) {
 }
 
 # Keys of the owners of `obj` that are controllers of kind `kind` in the
-# API group of `api_version` (any version).
-owner_keys <- function(obj, api_version, kind) {
+# API group of `api_version` (any version). A cluster-scoped owner's key is
+# its bare name, whatever the namespace of `obj`.
+owner_keys <- function(obj, api_version, kind, namespaced = TRUE) {
   group <- function(av) if (grepl("/", av, fixed = TRUE)) sub("/.*$", "", av) else ""
   want <- group(api_version)
   ns <- obj$metadata$namespace
@@ -857,7 +862,8 @@ owner_keys <- function(obj, api_version, kind) {
   for (r in obj$metadata$ownerReferences %||% list()) {
     if (!isTRUE(r$controller) || !identical(r$kind, kind)) next
     if (!identical(group(r$apiVersion %||% ""), want)) next
-    keys <- c(keys, if (is.null(ns) || !nzchar(ns)) r$name else paste0(ns, "/", r$name))
+    keys <- c(keys, if (!namespaced || is.null(ns) || !nzchar(ns)) r$name
+                    else paste0(ns, "/", r$name))
   }
   unique(keys)
 }
@@ -866,7 +872,8 @@ owner_keys <- function(obj, api_version, kind) {
 # `namespace` is NULL.
 collection_path <- function(info, namespace = NULL) {
   if (isTRUE(info$namespaced) && !is.null(namespace)) {
-    sprintf("%s/namespaces/%s/%s", info$base_path, namespace, info$name)
+    sprintf("%s/namespaces/%s/%s", info$base_path,
+            path_segment(namespace, "namespace"), info$name)
   } else {
     sprintf("%s/%s", info$base_path, info$name)
   }

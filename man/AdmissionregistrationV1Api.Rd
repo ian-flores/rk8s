@@ -4,1658 +4,531 @@
 \alias{AdmissionregistrationV1Api}
 \title{AdmissionregistrationV1Api}
 \description{
-AdmissionregistrationV1Api
+Typed client for the \code{AdmissionregistrationV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-AdmissionregistrationV1Api
+\preformatted{
+api <- AdmissionregistrationV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `AdmissionregistrationV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-AdmissionregistrationV1Api-new}{\code{AdmissionregistrationV1Api$new()}}
-\item \href{#method-AdmissionregistrationV1Api-get_api_resources}{\code{AdmissionregistrationV1Api$get_api_resources()}}
-\item \href{#method-AdmissionregistrationV1Api-list_mutating_webhook_configuration}{\code{AdmissionregistrationV1Api$list_mutating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-create_mutating_webhook_configuration}{\code{AdmissionregistrationV1Api$create_mutating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-delete_collection_mutating_webhook_configuration}{\code{AdmissionregistrationV1Api$delete_collection_mutating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-read_mutating_webhook_configuration}{\code{AdmissionregistrationV1Api$read_mutating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-replace_mutating_webhook_configuration}{\code{AdmissionregistrationV1Api$replace_mutating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-patch_mutating_webhook_configuration}{\code{AdmissionregistrationV1Api$patch_mutating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-delete_mutating_webhook_configuration}{\code{AdmissionregistrationV1Api$delete_mutating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-list_validating_admission_policy}{\code{AdmissionregistrationV1Api$list_validating_admission_policy()}}
-\item \href{#method-AdmissionregistrationV1Api-create_validating_admission_policy}{\code{AdmissionregistrationV1Api$create_validating_admission_policy()}}
-\item \href{#method-AdmissionregistrationV1Api-delete_collection_validating_admission_policy}{\code{AdmissionregistrationV1Api$delete_collection_validating_admission_policy()}}
-\item \href{#method-AdmissionregistrationV1Api-read_validating_admission_policy}{\code{AdmissionregistrationV1Api$read_validating_admission_policy()}}
-\item \href{#method-AdmissionregistrationV1Api-replace_validating_admission_policy}{\code{AdmissionregistrationV1Api$replace_validating_admission_policy()}}
-\item \href{#method-AdmissionregistrationV1Api-patch_validating_admission_policy}{\code{AdmissionregistrationV1Api$patch_validating_admission_policy()}}
-\item \href{#method-AdmissionregistrationV1Api-delete_validating_admission_policy}{\code{AdmissionregistrationV1Api$delete_validating_admission_policy()}}
-\item \href{#method-AdmissionregistrationV1Api-read_validating_admission_policy_status}{\code{AdmissionregistrationV1Api$read_validating_admission_policy_status()}}
-\item \href{#method-AdmissionregistrationV1Api-replace_validating_admission_policy_status}{\code{AdmissionregistrationV1Api$replace_validating_admission_policy_status()}}
-\item \href{#method-AdmissionregistrationV1Api-patch_validating_admission_policy_status}{\code{AdmissionregistrationV1Api$patch_validating_admission_policy_status()}}
-\item \href{#method-AdmissionregistrationV1Api-list_validating_admission_policy_binding}{\code{AdmissionregistrationV1Api$list_validating_admission_policy_binding()}}
-\item \href{#method-AdmissionregistrationV1Api-create_validating_admission_policy_binding}{\code{AdmissionregistrationV1Api$create_validating_admission_policy_binding()}}
-\item \href{#method-AdmissionregistrationV1Api-delete_collection_validating_admission_policy_binding}{\code{AdmissionregistrationV1Api$delete_collection_validating_admission_policy_binding()}}
-\item \href{#method-AdmissionregistrationV1Api-read_validating_admission_policy_binding}{\code{AdmissionregistrationV1Api$read_validating_admission_policy_binding()}}
-\item \href{#method-AdmissionregistrationV1Api-replace_validating_admission_policy_binding}{\code{AdmissionregistrationV1Api$replace_validating_admission_policy_binding()}}
-\item \href{#method-AdmissionregistrationV1Api-patch_validating_admission_policy_binding}{\code{AdmissionregistrationV1Api$patch_validating_admission_policy_binding()}}
-\item \href{#method-AdmissionregistrationV1Api-delete_validating_admission_policy_binding}{\code{AdmissionregistrationV1Api$delete_validating_admission_policy_binding()}}
-\item \href{#method-AdmissionregistrationV1Api-list_validating_webhook_configuration}{\code{AdmissionregistrationV1Api$list_validating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-create_validating_webhook_configuration}{\code{AdmissionregistrationV1Api$create_validating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-delete_collection_validating_webhook_configuration}{\code{AdmissionregistrationV1Api$delete_collection_validating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-read_validating_webhook_configuration}{\code{AdmissionregistrationV1Api$read_validating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-replace_validating_webhook_configuration}{\code{AdmissionregistrationV1Api$replace_validating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-patch_validating_webhook_configuration}{\code{AdmissionregistrationV1Api$patch_validating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-delete_validating_webhook_configuration}{\code{AdmissionregistrationV1Api$delete_validating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-watch_mutating_webhook_configuration_list}{\code{AdmissionregistrationV1Api$watch_mutating_webhook_configuration_list()}}
-\item \href{#method-AdmissionregistrationV1Api-watch_mutating_webhook_configuration}{\code{AdmissionregistrationV1Api$watch_mutating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-watch_validating_admission_policy_list}{\code{AdmissionregistrationV1Api$watch_validating_admission_policy_list()}}
-\item \href{#method-AdmissionregistrationV1Api-watch_validating_admission_policy}{\code{AdmissionregistrationV1Api$watch_validating_admission_policy()}}
-\item \href{#method-AdmissionregistrationV1Api-watch_validating_admission_policy_binding_list}{\code{AdmissionregistrationV1Api$watch_validating_admission_policy_binding_list()}}
-\item \href{#method-AdmissionregistrationV1Api-watch_validating_admission_policy_binding}{\code{AdmissionregistrationV1Api$watch_validating_admission_policy_binding()}}
-\item \href{#method-AdmissionregistrationV1Api-watch_validating_webhook_configuration_list}{\code{AdmissionregistrationV1Api$watch_validating_webhook_configuration_list()}}
-\item \href{#method-AdmissionregistrationV1Api-watch_validating_webhook_configuration}{\code{AdmissionregistrationV1Api$watch_validating_webhook_configuration()}}
-\item \href{#method-AdmissionregistrationV1Api-clone}{\code{AdmissionregistrationV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getAdmissionregistrationV1APIResources
-get available resources
-listAdmissionregistrationV1MutatingWebhookConfiguration
-list or watch objects of kind MutatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
+\subsection{list_mutating_admission_policy()}{
+List or watch objects of kind MutatingAdmissionPolicy. Added in Kubernetes 1.36.
+\preformatted{
+api$list_mutating_admission_policy(pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-list_mutating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-list_mutating_webhook_configuration}{}}}
-\subsection{Method \code{list_mutating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$list_mutating_webhook_configuration(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createAdmissionregistrationV1MutatingWebhookConfiguration
-create a MutatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
+\subsection{create_mutating_admission_policy()}{
+Create a MutatingAdmissionPolicy. Added in Kubernetes 1.36.
+\preformatted{
+api$create_mutating_admission_policy(body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-create_mutating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-create_mutating_webhook_configuration}{}}}
-\subsection{Method \code{create_mutating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$create_mutating_webhook_configuration(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteAdmissionregistrationV1CollectionMutatingWebhookConfiguration
-delete collection of MutatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-delete_collection_mutating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-delete_collection_mutating_webhook_configuration}{}}}
-\subsection{Method \code{delete_collection_mutating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$delete_collection_mutating_webhook_configuration(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{delete_collection_mutating_admission_policy()}{
+Delete collection of MutatingAdmissionPolicy. Added in Kubernetes 1.36.
+\preformatted{
+api$delete_collection_mutating_admission_policy(pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readAdmissionregistrationV1MutatingWebhookConfiguration
-read the specified MutatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-read_mutating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-read_mutating_webhook_configuration}{}}}
-\subsection{Method \code{read_mutating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$read_mutating_webhook_configuration(
-  name,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceAdmissionregistrationV1MutatingWebhookConfiguration
-replace the specified MutatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
+\subsection{read_mutating_admission_policy()}{
+Read the specified MutatingAdmissionPolicy. Added in Kubernetes 1.36.
+\preformatted{
+api$read_mutating_admission_policy(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-replace_mutating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-replace_mutating_webhook_configuration}{}}}
-\subsection{Method \code{replace_mutating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$replace_mutating_webhook_configuration(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchAdmissionregistrationV1MutatingWebhookConfiguration
-partially update the specified MutatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_mutating_admission_policy()}{
+Replace the specified MutatingAdmissionPolicy. Added in Kubernetes 1.36.
+\preformatted{
+api$replace_mutating_admission_policy(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-patch_mutating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-patch_mutating_webhook_configuration}{}}}
-\subsection{Method \code{patch_mutating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$patch_mutating_webhook_configuration(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteAdmissionregistrationV1MutatingWebhookConfiguration
-delete a MutatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_mutating_admission_policy()}{
+Partially update the specified MutatingAdmissionPolicy. Added in Kubernetes 1.36.
+\preformatted{
+api$patch_mutating_admission_policy(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-delete_mutating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-delete_mutating_webhook_configuration}{}}}
-\subsection{Method \code{delete_mutating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$delete_mutating_webhook_configuration(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_mutating_admission_policy()}{
+Delete a MutatingAdmissionPolicy. Added in Kubernetes 1.36.
+\preformatted{
+api$delete_mutating_admission_policy(name, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{list_mutating_admission_policy_binding()}{
+List or watch objects of kind MutatingAdmissionPolicyBinding. Added in Kubernetes 1.36.
+\preformatted{
+api$list_mutating_admission_policy_binding(pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_mutating_admission_policy_binding()}{
+Create a MutatingAdmissionPolicyBinding. Added in Kubernetes 1.36.
+\preformatted{
+api$create_mutating_admission_policy_binding(body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_mutating_admission_policy_binding()}{
+Delete collection of MutatingAdmissionPolicyBinding. Added in Kubernetes 1.36.
+\preformatted{
+api$delete_collection_mutating_admission_policy_binding(pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listAdmissionregistrationV1ValidatingAdmissionPolicy
-list or watch objects of kind ValidatingAdmissionPolicy}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-list_validating_admission_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-list_validating_admission_policy}{}}}
-\subsection{Method \code{list_validating_admission_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$list_validating_admission_policy(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createAdmissionregistrationV1ValidatingAdmissionPolicy
-create a ValidatingAdmissionPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{read_mutating_admission_policy_binding()}{
+Read the specified MutatingAdmissionPolicyBinding. Added in Kubernetes 1.36.
+\preformatted{
+api$read_mutating_admission_policy_binding(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-create_validating_admission_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-create_validating_admission_policy}{}}}
-\subsection{Method \code{create_validating_admission_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$create_validating_admission_policy(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteAdmissionregistrationV1CollectionValidatingAdmissionPolicy
-delete collection of ValidatingAdmissionPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_mutating_admission_policy_binding()}{
+Replace the specified MutatingAdmissionPolicyBinding. Added in Kubernetes 1.36.
+\preformatted{
+api$replace_mutating_admission_policy_binding(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-delete_collection_validating_admission_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-delete_collection_validating_admission_policy}{}}}
-\subsection{Method \code{delete_collection_validating_admission_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$delete_collection_validating_admission_policy(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{patch_mutating_admission_policy_binding()}{
+Partially update the specified MutatingAdmissionPolicyBinding. Added in Kubernetes 1.36.
+\preformatted{
+api$patch_mutating_admission_policy_binding(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_mutating_admission_policy_binding()}{
+Delete a MutatingAdmissionPolicyBinding. Added in Kubernetes 1.36.
+\preformatted{
+api$delete_mutating_admission_policy_binding(name, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{list_mutating_webhook_configuration()}{
+List or watch objects of kind MutatingWebhookConfiguration
+\preformatted{
+api$list_mutating_webhook_configuration(pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_mutating_webhook_configuration()}{
+Create a MutatingWebhookConfiguration
+\preformatted{
+api$create_mutating_webhook_configuration(body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_mutating_webhook_configuration()}{
+Delete collection of MutatingWebhookConfiguration
+\preformatted{
+api$delete_collection_mutating_webhook_configuration(pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readAdmissionregistrationV1ValidatingAdmissionPolicy
-read the specified ValidatingAdmissionPolicy}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-read_validating_admission_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-read_validating_admission_policy}{}}}
-\subsection{Method \code{read_validating_admission_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$read_validating_admission_policy(
-  name,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceAdmissionregistrationV1ValidatingAdmissionPolicy
-replace the specified ValidatingAdmissionPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{read_mutating_webhook_configuration()}{
+Read the specified MutatingWebhookConfiguration
+\preformatted{
+api$read_mutating_webhook_configuration(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-replace_validating_admission_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-replace_validating_admission_policy}{}}}
-\subsection{Method \code{replace_validating_admission_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$replace_validating_admission_policy(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchAdmissionregistrationV1ValidatingAdmissionPolicy
-partially update the specified ValidatingAdmissionPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_mutating_webhook_configuration()}{
+Replace the specified MutatingWebhookConfiguration
+\preformatted{
+api$replace_mutating_webhook_configuration(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-patch_validating_admission_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-patch_validating_admission_policy}{}}}
-\subsection{Method \code{patch_validating_admission_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$patch_validating_admission_policy(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteAdmissionregistrationV1ValidatingAdmissionPolicy
-delete a ValidatingAdmissionPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_mutating_webhook_configuration()}{
+Partially update the specified MutatingWebhookConfiguration
+\preformatted{
+api$patch_mutating_webhook_configuration(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-delete_validating_admission_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-delete_validating_admission_policy}{}}}
-\subsection{Method \code{delete_validating_admission_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$delete_validating_admission_policy(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_mutating_webhook_configuration()}{
+Delete a MutatingWebhookConfiguration
+\preformatted{
+api$delete_mutating_webhook_configuration(name, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{list_validating_admission_policy()}{
+List or watch objects of kind ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
+\preformatted{
+api$list_validating_admission_policy(pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_validating_admission_policy()}{
+Create a ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
+\preformatted{
+api$create_validating_admission_policy(body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_validating_admission_policy()}{
+Delete collection of ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
+\preformatted{
+api$delete_collection_validating_admission_policy(pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readAdmissionregistrationV1ValidatingAdmissionPolicyStatus
-read status of the specified ValidatingAdmissionPolicy}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-read_validating_admission_policy_status"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-read_validating_admission_policy_status}{}}}
-\subsection{Method \code{read_validating_admission_policy_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$read_validating_admission_policy_status(
-  name,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceAdmissionregistrationV1ValidatingAdmissionPolicyStatus
-replace status of the specified ValidatingAdmissionPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{read_validating_admission_policy()}{
+Read the specified ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
+\preformatted{
+api$read_validating_admission_policy(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-replace_validating_admission_policy_status"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-replace_validating_admission_policy_status}{}}}
-\subsection{Method \code{replace_validating_admission_policy_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$replace_validating_admission_policy_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchAdmissionregistrationV1ValidatingAdmissionPolicyStatus
-partially update status of the specified ValidatingAdmissionPolicy}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_validating_admission_policy()}{
+Replace the specified ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
+\preformatted{
+api$replace_validating_admission_policy(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-patch_validating_admission_policy_status"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-patch_validating_admission_policy_status}{}}}
-\subsection{Method \code{patch_validating_admission_policy_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$patch_validating_admission_policy_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-list or watch objects of kind ValidatingAdmissionPolicyBinding}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_validating_admission_policy()}{
+Partially update the specified ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
+\preformatted{
+api$patch_validating_admission_policy(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-list_validating_admission_policy_binding"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-list_validating_admission_policy_binding}{}}}
-\subsection{Method \code{list_validating_admission_policy_binding()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$list_validating_admission_policy_binding(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-create a ValidatingAdmissionPolicyBinding}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_validating_admission_policy()}{
+Delete a ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
+\preformatted{
+api$delete_validating_admission_policy(name, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-create_validating_admission_policy_binding"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-create_validating_admission_policy_binding}{}}}
-\subsection{Method \code{create_validating_admission_policy_binding()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$create_validating_admission_policy_binding(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteAdmissionregistrationV1CollectionValidatingAdmissionPolicyBinding
-delete collection of ValidatingAdmissionPolicyBinding}
-}
-\if{html}{\out{</div>}}
+\subsection{read_validating_admission_policy_status()}{
+Read status of the specified ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
+\preformatted{
+api$read_validating_admission_policy_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-delete_collection_validating_admission_policy_binding"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-delete_collection_validating_admission_policy_binding}{}}}
-\subsection{Method \code{delete_collection_validating_admission_policy_binding()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$delete_collection_validating_admission_policy_binding(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{replace_validating_admission_policy_status()}{
+Replace status of the specified ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
+\preformatted{
+api$replace_validating_admission_policy_status(name, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{patch_validating_admission_policy_status()}{
+Partially update status of the specified ValidatingAdmissionPolicy. Added in Kubernetes 1.30.
+\preformatted{
+api$patch_validating_admission_policy_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{list_validating_admission_policy_binding()}{
+List or watch objects of kind ValidatingAdmissionPolicyBinding. Added in Kubernetes 1.30.
+\preformatted{
+api$list_validating_admission_policy_binding(pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_validating_admission_policy_binding()}{
+Create a ValidatingAdmissionPolicyBinding. Added in Kubernetes 1.30.
+\preformatted{
+api$create_validating_admission_policy_binding(body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_validating_admission_policy_binding()}{
+Delete collection of ValidatingAdmissionPolicyBinding. Added in Kubernetes 1.30.
+\preformatted{
+api$delete_collection_validating_admission_policy_binding(pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-read the specified ValidatingAdmissionPolicyBinding}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-read_validating_admission_policy_binding"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-read_validating_admission_policy_binding}{}}}
-\subsection{Method \code{read_validating_admission_policy_binding()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$read_validating_admission_policy_binding(
-  name,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-replace the specified ValidatingAdmissionPolicyBinding}
-}
-\if{html}{\out{</div>}}
+\subsection{read_validating_admission_policy_binding()}{
+Read the specified ValidatingAdmissionPolicyBinding. Added in Kubernetes 1.30.
+\preformatted{
+api$read_validating_admission_policy_binding(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-replace_validating_admission_policy_binding"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-replace_validating_admission_policy_binding}{}}}
-\subsection{Method \code{replace_validating_admission_policy_binding()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$replace_validating_admission_policy_binding(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-partially update the specified ValidatingAdmissionPolicyBinding}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_validating_admission_policy_binding()}{
+Replace the specified ValidatingAdmissionPolicyBinding. Added in Kubernetes 1.30.
+\preformatted{
+api$replace_validating_admission_policy_binding(name, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-patch_validating_admission_policy_binding"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-patch_validating_admission_policy_binding}{}}}
-\subsection{Method \code{patch_validating_admission_policy_binding()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$patch_validating_admission_policy_binding(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-delete a ValidatingAdmissionPolicyBinding}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_validating_admission_policy_binding()}{
+Partially update the specified ValidatingAdmissionPolicyBinding. Added in Kubernetes 1.30.
+\preformatted{
+api$patch_validating_admission_policy_binding(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-delete_validating_admission_policy_binding"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-delete_validating_admission_policy_binding}{}}}
-\subsection{Method \code{delete_validating_admission_policy_binding()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$delete_validating_admission_policy_binding(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_validating_admission_policy_binding()}{
+Delete a ValidatingAdmissionPolicyBinding. Added in Kubernetes 1.30.
+\preformatted{
+api$delete_validating_admission_policy_binding(name, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{list_validating_webhook_configuration()}{
+List or watch objects of kind ValidatingWebhookConfiguration
+\preformatted{
+api$list_validating_webhook_configuration(pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_validating_webhook_configuration()}{
+Create a ValidatingWebhookConfiguration
+\preformatted{
+api$create_validating_webhook_configuration(body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_validating_webhook_configuration()}{
+Delete collection of ValidatingWebhookConfiguration
+\preformatted{
+api$delete_collection_validating_webhook_configuration(pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+}
+}
+\subsection{read_validating_webhook_configuration()}{
+Read the specified ValidatingWebhookConfiguration
+\preformatted{
+api$read_validating_webhook_configuration(name, pretty = NULL)
+}
+}
+\subsection{replace_validating_webhook_configuration()}{
+Replace the specified ValidatingWebhookConfiguration
+\preformatted{
+api$replace_validating_webhook_configuration(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_validating_webhook_configuration()}{
+Partially update the specified ValidatingWebhookConfiguration
+\preformatted{
+api$patch_validating_webhook_configuration(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_validating_webhook_configuration()}{
+Delete a ValidatingWebhookConfiguration
+\preformatted{
+api$delete_validating_webhook_configuration(name, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{watch_mutating_admission_policy_list()}{
+Watch individual changes to a list of MutatingAdmissionPolicy. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.36.
+\preformatted{
+api$watch_mutating_admission_policy_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_mutating_admission_policy()}{
+Watch changes to an object of kind MutatingAdmissionPolicy. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.36.
+\preformatted{
+api$watch_mutating_admission_policy(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_mutating_admission_policy_binding_list()}{
+Watch individual changes to a list of MutatingAdmissionPolicyBinding. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.36.
+\preformatted{
+api$watch_mutating_admission_policy_binding_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_mutating_admission_policy_binding()}{
+Watch changes to an object of kind MutatingAdmissionPolicyBinding. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.36.
+\preformatted{
+api$watch_mutating_admission_policy_binding(name,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_mutating_webhook_configuration_list()}{
+Watch individual changes to a list of MutatingWebhookConfiguration. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_mutating_webhook_configuration_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_mutating_webhook_configuration()}{
+Watch changes to an object of kind MutatingWebhookConfiguration. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_mutating_webhook_configuration(name,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_validating_admission_policy_list()}{
+Watch individual changes to a list of ValidatingAdmissionPolicy. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.30.
+\preformatted{
+api$watch_validating_admission_policy_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_validating_admission_policy()}{
+Watch changes to an object of kind ValidatingAdmissionPolicy. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.30.
+\preformatted{
+api$watch_validating_admission_policy(name,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_validating_admission_policy_binding_list()}{
+Watch individual changes to a list of ValidatingAdmissionPolicyBinding. deprecated: use the 'watch' parameter with a list operation instead. Added in Kubernetes 1.30.
+\preformatted{
+api$watch_validating_admission_policy_binding_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_validating_admission_policy_binding()}{
+Watch changes to an object of kind ValidatingAdmissionPolicyBinding. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter. Added in Kubernetes 1.30.
+\preformatted{
+api$watch_validating_admission_policy_binding(name,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_validating_webhook_configuration_list()}{
+Watch individual changes to a list of ValidatingWebhookConfiguration. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_validating_webhook_configuration_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_validating_webhook_configuration()}{
+Watch changes to an object of kind ValidatingWebhookConfiguration. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_validating_webhook_configuration(name,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-listAdmissionregistrationV1ValidatingWebhookConfiguration
-list or watch objects of kind ValidatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-list_validating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-list_validating_webhook_configuration}{}}}
-\subsection{Method \code{list_validating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$list_validating_webhook_configuration(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createAdmissionregistrationV1ValidatingWebhookConfiguration
-create a ValidatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-create_validating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-create_validating_webhook_configuration}{}}}
-\subsection{Method \code{create_validating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$create_validating_webhook_configuration(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteAdmissionregistrationV1CollectionValidatingWebhookConfiguration
-delete collection of ValidatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-delete_collection_validating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-delete_collection_validating_webhook_configuration}{}}}
-\subsection{Method \code{delete_collection_validating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$delete_collection_validating_webhook_configuration(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
-  grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readAdmissionregistrationV1ValidatingWebhookConfiguration
-read the specified ValidatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-read_validating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-read_validating_webhook_configuration}{}}}
-\subsection{Method \code{read_validating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$read_validating_webhook_configuration(
-  name,
-  pretty = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceAdmissionregistrationV1ValidatingWebhookConfiguration
-replace the specified ValidatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-replace_validating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-replace_validating_webhook_configuration}{}}}
-\subsection{Method \code{replace_validating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$replace_validating_webhook_configuration(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchAdmissionregistrationV1ValidatingWebhookConfiguration
-partially update the specified ValidatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-patch_validating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-patch_validating_webhook_configuration}{}}}
-\subsection{Method \code{patch_validating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$patch_validating_webhook_configuration(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteAdmissionregistrationV1ValidatingWebhookConfiguration
-delete a ValidatingWebhookConfiguration}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-delete_validating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-delete_validating_webhook_configuration}{}}}
-\subsection{Method \code{delete_validating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$delete_validating_webhook_configuration(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-watchAdmissionregistrationV1MutatingWebhookConfigurationList
-watch individual changes to a list of MutatingWebhookConfiguration. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-watch_mutating_webhook_configuration_list"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-watch_mutating_webhook_configuration_list}{}}}
-\subsection{Method \code{watch_mutating_webhook_configuration_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$watch_mutating_webhook_configuration_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchAdmissionregistrationV1MutatingWebhookConfiguration
-watch changes to an object of kind MutatingWebhookConfiguration. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-watch_mutating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-watch_mutating_webhook_configuration}{}}}
-\subsection{Method \code{watch_mutating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$watch_mutating_webhook_configuration(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchAdmissionregistrationV1ValidatingAdmissionPolicyList
-watch individual changes to a list of ValidatingAdmissionPolicy. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-watch_validating_admission_policy_list"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-watch_validating_admission_policy_list}{}}}
-\subsection{Method \code{watch_validating_admission_policy_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$watch_validating_admission_policy_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchAdmissionregistrationV1ValidatingAdmissionPolicy
-watch changes to an object of kind ValidatingAdmissionPolicy. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-watch_validating_admission_policy"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-watch_validating_admission_policy}{}}}
-\subsection{Method \code{watch_validating_admission_policy()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$watch_validating_admission_policy(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchAdmissionregistrationV1ValidatingAdmissionPolicyBindingList
-watch individual changes to a list of ValidatingAdmissionPolicyBinding. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-watch_validating_admission_policy_binding_list"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-watch_validating_admission_policy_binding_list}{}}}
-\subsection{Method \code{watch_validating_admission_policy_binding_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$watch_validating_admission_policy_binding_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchAdmissionregistrationV1ValidatingAdmissionPolicyBinding
-watch changes to an object of kind ValidatingAdmissionPolicyBinding. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-watch_validating_admission_policy_binding"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-watch_validating_admission_policy_binding}{}}}
-\subsection{Method \code{watch_validating_admission_policy_binding()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$watch_validating_admission_policy_binding(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchAdmissionregistrationV1ValidatingWebhookConfigurationList
-watch individual changes to a list of ValidatingWebhookConfiguration. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-watch_validating_webhook_configuration_list"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-watch_validating_webhook_configuration_list}{}}}
-\subsection{Method \code{watch_validating_webhook_configuration_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$watch_validating_webhook_configuration_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchAdmissionregistrationV1ValidatingWebhookConfiguration
-watch changes to an object of kind ValidatingWebhookConfiguration. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-watch_validating_webhook_configuration"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-watch_validating_webhook_configuration}{}}}
-\subsection{Method \code{watch_validating_webhook_configuration()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$watch_validating_webhook_configuration(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
 }
-\if{html}{\out{</div>}}
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AdmissionregistrationV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-AdmissionregistrationV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AdmissionregistrationV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

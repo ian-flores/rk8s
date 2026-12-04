@@ -4,64 +4,30 @@
 \alias{V1PriorityClass}
 \title{V1PriorityClass}
 \description{
-V1PriorityClass
-
-V1PriorityClass
-}
-\details{
 PriorityClass defines mapping from a priority class name to the priority integer value. The value can be any valid integer.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1PriorityClass-new}{\code{V1PriorityClass$new()}}
-\item \href{#method-V1PriorityClass-to_list}{\code{V1PriorityClass$to_list()}}
-\item \href{#method-V1PriorityClass-clone}{\code{V1PriorityClass$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1PriorityClass$new(api_version = NULL, description = NULL,
+  global_default = NULL, kind = NULL, metadata = NULL,
+  preemption_policy = NULL, value = NULL)
+x <- V1PriorityClass$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PriorityClass-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PriorityClass-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PriorityClass$new(
-  api_version = NULL,
-  description = NULL,
-  global_default = NULL,
-  kind = NULL,
-  metadata = NULL,
-  preemption_policy = NULL,
-  value = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PriorityClass-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PriorityClass-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PriorityClass$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PriorityClass-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PriorityClass-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PriorityClass$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_version}}{String.}
+  \item{\code{description}}{String.}
+  \item{\code{global_default}}{Logical.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ObjectMeta}.}
+  \item{\code{preemption_policy}}{String.}
+  \item{\code{value}}{Integer.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

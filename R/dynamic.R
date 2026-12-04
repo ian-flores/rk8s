@@ -295,7 +295,8 @@ DynamicResource <- R6::R6Class(
     # NULL namespace = every namespace (cluster-wide collection path).
     collection_path = function(namespace) {
       if (isTRUE(self$info$namespaced) && !is.null(namespace)) {
-        sprintf("%s/namespaces/%s/%s", self$info$base_path, namespace, self$info$name)
+        sprintf("%s/namespaces/%s/%s", self$info$base_path,
+                path_segment(namespace, "namespace"), self$info$name)
       } else {
         sprintf("%s/%s", self$info$base_path, self$info$name)
       }
@@ -314,7 +315,8 @@ DynamicResource <- R6::R6Class(
       if (is.null(name) || !nzchar(name)) {
         rk8s_stop("A resource name is required.")
       }
-      paste0(private$collection_path(private$ns_for(namespace)), "/", name)
+      paste0(private$collection_path(private$ns_for(namespace)), "/",
+             path_segment(name))
     },
     # The API server leaves apiVersion and kind off list items; put them back
     # so items can be passed to kube_patch_status(), set_owner(), etc.

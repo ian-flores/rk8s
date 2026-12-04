@@ -3,37 +3,23 @@
 #' V2MetricIdentifier
 #'
 #' MetricIdentifier defines the name and optionally selector for a metric
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2MetricIdentifier$new(name = NULL, selector = NULL)
+#' x <- V2MetricIdentifier$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{selector}}{\link{V1LabelSelector}.}
+#' }
 #' @name V2MetricIdentifier
 #' @noMd
-#' @export
-V2MetricIdentifier <- R6::R6Class(
-  "V2MetricIdentifier",
-  public = list(
-    `name` = NULL,
-    `selector` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `selector` = NULL) {
-      self$`name` <- `name`
-      self$`selector` <- `selector`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["selector"]] <- if (!is.null(self$`selector`)) self$`selector`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2MetricIdentifier$from_list <- function(x) {
-  V2MetricIdentifier$new(
-    `name` = x[["name"]],
-    `selector` = if (is.null(x[["selector"]])) NULL else V1LabelSelector$from_list(x[["selector"]])
-  )
-}
-
-V2MetricIdentifier$required_fields <- c("name")
+V2MetricIdentifier <- NULL
 

@@ -3,41 +3,27 @@
 #' V1PriorityLevelConfigurationSpec
 #'
 #' PriorityLevelConfigurationSpec specifies the configuration of a priority level.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PriorityLevelConfigurationSpec$new(exempt = NULL, limited = NULL,
+#'   type = NULL)
+#' x <- V1PriorityLevelConfigurationSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{exempt}}{\link{V1ExemptPriorityLevelConfiguration}.}
+#'   \item{\code{limited}}{\link{V1LimitedPriorityLevelConfiguration}.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1PriorityLevelConfigurationSpec
 #' @noMd
-#' @export
-V1PriorityLevelConfigurationSpec <- R6::R6Class(
-  "V1PriorityLevelConfigurationSpec",
-  public = list(
-    `exempt` = NULL,
-    `limited` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`exempt` = NULL, `limited` = NULL, `type` = NULL) {
-      self$`exempt` <- `exempt`
-      self$`limited` <- `limited`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["exempt"]] <- if (!is.null(self$`exempt`)) self$`exempt`$to_list() else NULL
-      out[["limited"]] <- if (!is.null(self$`limited`)) self$`limited`$to_list() else NULL
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PriorityLevelConfigurationSpec$from_list <- function(x) {
-  V1PriorityLevelConfigurationSpec$new(
-    `exempt` = if (is.null(x[["exempt"]])) NULL else V1ExemptPriorityLevelConfiguration$from_list(x[["exempt"]]),
-    `limited` = if (is.null(x[["limited"]])) NULL else V1LimitedPriorityLevelConfiguration$from_list(x[["limited"]]),
-    `type` = x[["type"]]
-  )
-}
-
-V1PriorityLevelConfigurationSpec$required_fields <- c("type")
+V1PriorityLevelConfigurationSpec <- NULL
 

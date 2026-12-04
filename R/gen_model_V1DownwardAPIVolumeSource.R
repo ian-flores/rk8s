@@ -3,35 +3,25 @@
 #' V1DownwardAPIVolumeSource
 #'
 #' DownwardAPIVolumeSource represents a volume containing downward API info. Downward API volumes support ownership management and SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1DownwardAPIVolumeSource$new(default_mode = NULL, default_user = NULL,
+#'   items = NULL)
+#' x <- V1DownwardAPIVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{default_mode}}{Integer.}
+#'   \item{\code{default_user}}{Integer.}
+#'   \item{\code{items}}{List of \link{V1DownwardAPIVolumeFile}.}
+#' }
 #' @name V1DownwardAPIVolumeSource
 #' @noMd
-#' @export
-V1DownwardAPIVolumeSource <- R6::R6Class(
-  "V1DownwardAPIVolumeSource",
-  public = list(
-    `default_mode` = NULL,
-    `items` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`default_mode` = NULL, `items` = NULL) {
-      self$`default_mode` <- `default_mode`
-      self$`items` <- `items`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["defaultMode"]] <- self$`default_mode`
-      out[["items"]] <- if (!is.null(self$`items`)) lapply(self$`items`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1DownwardAPIVolumeSource$from_list <- function(x) {
-  V1DownwardAPIVolumeSource$new(
-    `default_mode` = x[["defaultMode"]],
-    `items` = if (is.null(x[["items"]])) NULL else lapply(x[["items"]], V1DownwardAPIVolumeFile$from_list)
-  )
-}
+V1DownwardAPIVolumeSource <- NULL
 

@@ -4,56 +4,23 @@
 \alias{V1ResourceClaim}
 \title{V1ResourceClaim}
 \description{
-V1ResourceClaim
-
-V1ResourceClaim
-}
-\details{
 ResourceClaim references one entry in PodSpec.ResourceClaims.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ResourceClaim-new}{\code{V1ResourceClaim$new()}}
-\item \href{#method-V1ResourceClaim-to_list}{\code{V1ResourceClaim$to_list()}}
-\item \href{#method-V1ResourceClaim-clone}{\code{V1ResourceClaim$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ResourceClaim$new(name = NULL, request = NULL)
+x <- V1ResourceClaim$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ResourceClaim-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ResourceClaim-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ResourceClaim$new(name = NULL, request = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ResourceClaim-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ResourceClaim-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ResourceClaim$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ResourceClaim-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ResourceClaim-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ResourceClaim$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
+  \item{\code{name}}{String. Required.}
+  \item{\code{request}}{String.}
 }
 }
+

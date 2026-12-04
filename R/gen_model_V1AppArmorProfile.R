@@ -3,37 +3,25 @@
 #' V1AppArmorProfile
 #'
 #' AppArmorProfile defines a pod or container's AppArmor settings.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1AppArmorProfile$new(localhost_profile = NULL, type = NULL)
+#' x <- V1AppArmorProfile$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{localhost_profile}}{String.}
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1AppArmorProfile
 #' @noMd
-#' @export
-V1AppArmorProfile <- R6::R6Class(
-  "V1AppArmorProfile",
-  public = list(
-    `localhost_profile` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`localhost_profile` = NULL, `type` = NULL) {
-      self$`localhost_profile` <- `localhost_profile`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["localhostProfile"]] <- self$`localhost_profile`
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1AppArmorProfile$from_list <- function(x) {
-  V1AppArmorProfile$new(
-    `localhost_profile` = x[["localhostProfile"]],
-    `type` = x[["type"]]
-  )
-}
-
-V1AppArmorProfile$required_fields <- c("type")
+V1AppArmorProfile <- NULL
 

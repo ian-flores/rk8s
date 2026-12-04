@@ -3,41 +3,25 @@
 #' V1NodeSelectorRequirement
 #'
 #' A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NodeSelectorRequirement$new(key = NULL, operator = NULL,
+#'   values = NULL)
+#' x <- V1NodeSelectorRequirement$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{key}}{String. Required.}
+#'   \item{\code{operator}}{String. Required.}
+#'   \item{\code{values}}{List of strings.}
+#' }
 #' @name V1NodeSelectorRequirement
 #' @noMd
-#' @export
-V1NodeSelectorRequirement <- R6::R6Class(
-  "V1NodeSelectorRequirement",
-  public = list(
-    `key` = NULL,
-    `operator` = NULL,
-    `values` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`key` = NULL, `operator` = NULL, `values` = NULL) {
-      self$`key` <- `key`
-      self$`operator` <- `operator`
-      self$`values` <- `values`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["key"]] <- self$`key`
-      out[["operator"]] <- self$`operator`
-      out[["values"]] <- self$`values`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NodeSelectorRequirement$from_list <- function(x) {
-  V1NodeSelectorRequirement$new(
-    `key` = x[["key"]],
-    `operator` = x[["operator"]],
-    `values` = x[["values"]]
-  )
-}
-
-V1NodeSelectorRequirement$required_fields <- c("key", "operator")
+V1NodeSelectorRequirement <- NULL
 

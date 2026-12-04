@@ -4,62 +4,30 @@
 \alias{V1FlowSchemaCondition}
 \title{V1FlowSchemaCondition}
 \description{
-V1FlowSchemaCondition
-
-V1FlowSchemaCondition
-}
-\details{
 FlowSchemaCondition describes conditions for a FlowSchema.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1FlowSchemaCondition-new}{\code{V1FlowSchemaCondition$new()}}
-\item \href{#method-V1FlowSchemaCondition-to_list}{\code{V1FlowSchemaCondition$to_list()}}
-\item \href{#method-V1FlowSchemaCondition-clone}{\code{V1FlowSchemaCondition$clone()}}
+\details{
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1FlowSchemaCondition$new(last_transition_time = NULL, message = NULL,
+  reason = NULL, status = NULL, type = NULL)
+x <- V1FlowSchemaCondition$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1FlowSchemaCondition-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1FlowSchemaCondition-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1FlowSchemaCondition$new(
-  last_transition_time = NULL,
-  message = NULL,
-  reason = NULL,
-  status = NULL,
-  type = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1FlowSchemaCondition-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1FlowSchemaCondition-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1FlowSchemaCondition$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1FlowSchemaCondition-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1FlowSchemaCondition-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1FlowSchemaCondition$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{last_transition_time}}{\link{V1Time}.}
+  \item{\code{message}}{String.}
+  \item{\code{reason}}{String.}
+  \item{\code{status}}{String.}
+  \item{\code{type}}{String. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

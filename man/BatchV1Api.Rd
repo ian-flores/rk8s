@@ -4,1214 +4,269 @@
 \alias{BatchV1Api}
 \title{BatchV1Api}
 \description{
-BatchV1Api
+Typed client for the \code{BatchV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-BatchV1Api
+\preformatted{
+api <- BatchV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `BatchV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-BatchV1Api-new}{\code{BatchV1Api$new()}}
-\item \href{#method-BatchV1Api-get_api_resources}{\code{BatchV1Api$get_api_resources()}}
-\item \href{#method-BatchV1Api-list_cron_job_for_all_namespaces}{\code{BatchV1Api$list_cron_job_for_all_namespaces()}}
-\item \href{#method-BatchV1Api-list_job_for_all_namespaces}{\code{BatchV1Api$list_job_for_all_namespaces()}}
-\item \href{#method-BatchV1Api-list_namespaced_cron_job}{\code{BatchV1Api$list_namespaced_cron_job()}}
-\item \href{#method-BatchV1Api-create_namespaced_cron_job}{\code{BatchV1Api$create_namespaced_cron_job()}}
-\item \href{#method-BatchV1Api-delete_collection_namespaced_cron_job}{\code{BatchV1Api$delete_collection_namespaced_cron_job()}}
-\item \href{#method-BatchV1Api-read_namespaced_cron_job}{\code{BatchV1Api$read_namespaced_cron_job()}}
-\item \href{#method-BatchV1Api-replace_namespaced_cron_job}{\code{BatchV1Api$replace_namespaced_cron_job()}}
-\item \href{#method-BatchV1Api-patch_namespaced_cron_job}{\code{BatchV1Api$patch_namespaced_cron_job()}}
-\item \href{#method-BatchV1Api-delete_namespaced_cron_job}{\code{BatchV1Api$delete_namespaced_cron_job()}}
-\item \href{#method-BatchV1Api-read_namespaced_cron_job_status}{\code{BatchV1Api$read_namespaced_cron_job_status()}}
-\item \href{#method-BatchV1Api-replace_namespaced_cron_job_status}{\code{BatchV1Api$replace_namespaced_cron_job_status()}}
-\item \href{#method-BatchV1Api-patch_namespaced_cron_job_status}{\code{BatchV1Api$patch_namespaced_cron_job_status()}}
-\item \href{#method-BatchV1Api-list_namespaced_job}{\code{BatchV1Api$list_namespaced_job()}}
-\item \href{#method-BatchV1Api-create_namespaced_job}{\code{BatchV1Api$create_namespaced_job()}}
-\item \href{#method-BatchV1Api-delete_collection_namespaced_job}{\code{BatchV1Api$delete_collection_namespaced_job()}}
-\item \href{#method-BatchV1Api-read_namespaced_job}{\code{BatchV1Api$read_namespaced_job()}}
-\item \href{#method-BatchV1Api-replace_namespaced_job}{\code{BatchV1Api$replace_namespaced_job()}}
-\item \href{#method-BatchV1Api-patch_namespaced_job}{\code{BatchV1Api$patch_namespaced_job()}}
-\item \href{#method-BatchV1Api-delete_namespaced_job}{\code{BatchV1Api$delete_namespaced_job()}}
-\item \href{#method-BatchV1Api-read_namespaced_job_status}{\code{BatchV1Api$read_namespaced_job_status()}}
-\item \href{#method-BatchV1Api-replace_namespaced_job_status}{\code{BatchV1Api$replace_namespaced_job_status()}}
-\item \href{#method-BatchV1Api-patch_namespaced_job_status}{\code{BatchV1Api$patch_namespaced_job_status()}}
-\item \href{#method-BatchV1Api-watch_cron_job_list_for_all_namespaces}{\code{BatchV1Api$watch_cron_job_list_for_all_namespaces()}}
-\item \href{#method-BatchV1Api-watch_job_list_for_all_namespaces}{\code{BatchV1Api$watch_job_list_for_all_namespaces()}}
-\item \href{#method-BatchV1Api-watch_namespaced_cron_job_list}{\code{BatchV1Api$watch_namespaced_cron_job_list()}}
-\item \href{#method-BatchV1Api-watch_namespaced_cron_job}{\code{BatchV1Api$watch_namespaced_cron_job()}}
-\item \href{#method-BatchV1Api-watch_namespaced_job_list}{\code{BatchV1Api$watch_namespaced_job_list()}}
-\item \href{#method-BatchV1Api-watch_namespaced_job}{\code{BatchV1Api$watch_namespaced_job()}}
-\item \href{#method-BatchV1Api-clone}{\code{BatchV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getBatchV1APIResources
-get available resources
-listBatchV1CronJobForAllNamespaces
-list or watch objects of kind CronJob}
-}
-\if{html}{\out{</div>}}
+\subsection{list_cron_job_for_all_namespaces()}{
+List or watch objects of kind CronJob
+\preformatted{
+api$list_cron_job_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-list_cron_job_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-list_cron_job_for_all_namespaces}{}}}
-\subsection{Method \code{list_cron_job_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$list_cron_job_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listBatchV1JobForAllNamespaces
-list or watch objects of kind Job}
-}
-\if{html}{\out{</div>}}
+\subsection{list_job_for_all_namespaces()}{
+List or watch objects of kind Job
+\preformatted{
+api$list_job_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-list_job_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-list_job_for_all_namespaces}{}}}
-\subsection{Method \code{list_job_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$list_job_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listBatchV1NamespacedCronJob
-list or watch objects of kind CronJob}
-}
-\if{html}{\out{</div>}}
+\subsection{list_namespaced_cron_job()}{
+List or watch objects of kind CronJob
+\preformatted{
+api$list_namespaced_cron_job(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-list_namespaced_cron_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-list_namespaced_cron_job}{}}}
-\subsection{Method \code{list_namespaced_cron_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$list_namespaced_cron_job(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createBatchV1NamespacedCronJob
-create a CronJob}
-}
-\if{html}{\out{</div>}}
+\subsection{create_namespaced_cron_job()}{
+Create a CronJob
+\preformatted{
+api$create_namespaced_cron_job(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-create_namespaced_cron_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-create_namespaced_cron_job}{}}}
-\subsection{Method \code{create_namespaced_cron_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$create_namespaced_cron_job(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteBatchV1CollectionNamespacedCronJob
-delete collection of CronJob}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-delete_collection_namespaced_cron_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-delete_collection_namespaced_cron_job}{}}}
-\subsection{Method \code{delete_collection_namespaced_cron_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$delete_collection_namespaced_cron_job(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{delete_collection_namespaced_cron_job()}{
+Delete collection of CronJob
+\preformatted{
+api$delete_collection_namespaced_cron_job(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readBatchV1NamespacedCronJob
-read the specified CronJob}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-read_namespaced_cron_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-read_namespaced_cron_job}{}}}
-\subsection{Method \code{read_namespaced_cron_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$read_namespaced_cron_job(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceBatchV1NamespacedCronJob
-replace the specified CronJob}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_cron_job()}{
+Read the specified CronJob
+\preformatted{
+api$read_namespaced_cron_job(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-replace_namespaced_cron_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-replace_namespaced_cron_job}{}}}
-\subsection{Method \code{replace_namespaced_cron_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$replace_namespaced_cron_job(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchBatchV1NamespacedCronJob
-partially update the specified CronJob}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_cron_job()}{
+Replace the specified CronJob
+\preformatted{
+api$replace_namespaced_cron_job(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-patch_namespaced_cron_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-patch_namespaced_cron_job}{}}}
-\subsection{Method \code{patch_namespaced_cron_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$patch_namespaced_cron_job(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteBatchV1NamespacedCronJob
-delete a CronJob}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_cron_job()}{
+Partially update the specified CronJob
+\preformatted{
+api$patch_namespaced_cron_job(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-delete_namespaced_cron_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-delete_namespaced_cron_job}{}}}
-\subsection{Method \code{delete_namespaced_cron_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$delete_namespaced_cron_job(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
+\subsection{delete_namespaced_cron_job()}{
+Delete a CronJob
+\preformatted{
+api$delete_namespaced_cron_job(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{read_namespaced_cron_job_status()}{
+Read status of the specified CronJob
+\preformatted{
+api$read_namespaced_cron_job_status(name, namespace, pretty = NULL)
+}
+}
+\subsection{replace_namespaced_cron_job_status()}{
+Replace status of the specified CronJob
+\preformatted{
+api$replace_namespaced_cron_job_status(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_cron_job_status()}{
+Partially update status of the specified CronJob
+\preformatted{
+api$patch_namespaced_cron_job_status(name, namespace, body,
+  pretty = NULL, dry_run = NULL, field_manager = NULL,
+  field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{list_namespaced_job()}{
+List or watch objects of kind Job
+\preformatted{
+api$list_namespaced_job(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{create_namespaced_job()}{
+Create a Job
+\preformatted{
+api$create_namespaced_job(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{delete_collection_namespaced_job()}{
+Delete collection of Job
+\preformatted{
+api$delete_collection_namespaced_job(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
+}
+}
+\subsection{read_namespaced_job()}{
+Read the specified Job
+\preformatted{
+api$read_namespaced_job(name, namespace, pretty = NULL)
+}
+}
+\subsection{replace_namespaced_job()}{
+Replace the specified Job
+\preformatted{
+api$replace_namespaced_job(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_job()}{
+Partially update the specified Job
+\preformatted{
+api$patch_namespaced_job(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_namespaced_job()}{
+Delete a Job
+\preformatted{
+api$delete_namespaced_job(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
+}
+}
+\subsection{read_namespaced_job_status()}{
+Read status of the specified Job
+\preformatted{
+api$read_namespaced_job_status(name, namespace, pretty = NULL)
+}
+}
+\subsection{replace_namespaced_job_status()}{
+Replace status of the specified Job
+\preformatted{
+api$replace_namespaced_job_status(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_namespaced_job_status()}{
+Partially update status of the specified Job
+\preformatted{
+api$patch_namespaced_job_status(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
+}
+}
+\subsection{watch_cron_job_list_for_all_namespaces()}{
+Watch individual changes to a list of CronJob. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_cron_job_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_job_list_for_all_namespaces()}{
+Watch individual changes to a list of Job. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_job_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_cron_job_list()}{
+Watch individual changes to a list of CronJob. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_cron_job_list(namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_cron_job()}{
+Watch changes to an object of kind CronJob. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_cron_job(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
+}
+}
+\subsection{watch_namespaced_job_list()}{
+Watch individual changes to a list of Job. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_job_list(namespace, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readBatchV1NamespacedCronJobStatus
-read status of the specified CronJob}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-read_namespaced_cron_job_status"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-read_namespaced_cron_job_status}{}}}
-\subsection{Method \code{read_namespaced_cron_job_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$read_namespaced_cron_job_status(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceBatchV1NamespacedCronJobStatus
-replace status of the specified CronJob}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-replace_namespaced_cron_job_status"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-replace_namespaced_cron_job_status}{}}}
-\subsection{Method \code{replace_namespaced_cron_job_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$replace_namespaced_cron_job_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchBatchV1NamespacedCronJobStatus
-partially update status of the specified CronJob}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-patch_namespaced_cron_job_status"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-patch_namespaced_cron_job_status}{}}}
-\subsection{Method \code{patch_namespaced_cron_job_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$patch_namespaced_cron_job_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-listBatchV1NamespacedJob
-list or watch objects of kind Job}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-list_namespaced_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-list_namespaced_job}{}}}
-\subsection{Method \code{list_namespaced_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$list_namespaced_job(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createBatchV1NamespacedJob
-create a Job}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-create_namespaced_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-create_namespaced_job}{}}}
-\subsection{Method \code{create_namespaced_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$create_namespaced_job(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteBatchV1CollectionNamespacedJob
-delete collection of Job}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-delete_collection_namespaced_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-delete_collection_namespaced_job}{}}}
-\subsection{Method \code{delete_collection_namespaced_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$delete_collection_namespaced_job(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
-  grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readBatchV1NamespacedJob
-read the specified Job}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-read_namespaced_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-read_namespaced_job}{}}}
-\subsection{Method \code{read_namespaced_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$read_namespaced_job(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceBatchV1NamespacedJob
-replace the specified Job}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-replace_namespaced_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-replace_namespaced_job}{}}}
-\subsection{Method \code{replace_namespaced_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$replace_namespaced_job(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchBatchV1NamespacedJob
-partially update the specified Job}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-patch_namespaced_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-patch_namespaced_job}{}}}
-\subsection{Method \code{patch_namespaced_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$patch_namespaced_job(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteBatchV1NamespacedJob
-delete a Job}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-delete_namespaced_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-delete_namespaced_job}{}}}
-\subsection{Method \code{delete_namespaced_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$delete_namespaced_job(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readBatchV1NamespacedJobStatus
-read status of the specified Job}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-read_namespaced_job_status"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-read_namespaced_job_status}{}}}
-\subsection{Method \code{read_namespaced_job_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$read_namespaced_job_status(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceBatchV1NamespacedJobStatus
-replace status of the specified Job}
-}
-\if{html}{\out{</div>}}
-}
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-replace_namespaced_job_status"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-replace_namespaced_job_status}{}}}
-\subsection{Method \code{replace_namespaced_job_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$replace_namespaced_job_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
+\subsection{watch_namespaced_job()}{
+Watch changes to an object of kind Job. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_job(name, namespace, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchBatchV1NamespacedJobStatus
-partially update status of the specified Job}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-patch_namespaced_job_status"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-patch_namespaced_job_status}{}}}
-\subsection{Method \code{patch_namespaced_job_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$patch_namespaced_job_status(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-watchBatchV1CronJobListForAllNamespaces
-watch individual changes to a list of CronJob. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-watch_cron_job_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-watch_cron_job_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_cron_job_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$watch_cron_job_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchBatchV1JobListForAllNamespaces
-watch individual changes to a list of Job. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-watch_job_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-watch_job_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_job_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$watch_job_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchBatchV1NamespacedCronJobList
-watch individual changes to a list of CronJob. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-watch_namespaced_cron_job_list"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-watch_namespaced_cron_job_list}{}}}
-\subsection{Method \code{watch_namespaced_cron_job_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$watch_namespaced_cron_job_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchBatchV1NamespacedCronJob
-watch changes to an object of kind CronJob. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-watch_namespaced_cron_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-watch_namespaced_cron_job}{}}}
-\subsection{Method \code{watch_namespaced_cron_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$watch_namespaced_cron_job(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchBatchV1NamespacedJobList
-watch individual changes to a list of Job. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-watch_namespaced_job_list"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-watch_namespaced_job_list}{}}}
-\subsection{Method \code{watch_namespaced_job_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$watch_namespaced_job_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchBatchV1NamespacedJob
-watch changes to an object of kind Job. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-watch_namespaced_job"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-watch_namespaced_job}{}}}
-\subsection{Method \code{watch_namespaced_job()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$watch_namespaced_job(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
-}
-\if{html}{\out{</div>}}
-}
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BatchV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-BatchV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{BatchV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

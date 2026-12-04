@@ -4,63 +4,28 @@
 \alias{V1LimitRangeItem}
 \title{V1LimitRangeItem}
 \description{
-V1LimitRangeItem
-
-V1LimitRangeItem
-}
-\details{
 LimitRangeItem defines a min/max usage limit for any resource that matches on kind.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1LimitRangeItem-new}{\code{V1LimitRangeItem$new()}}
-\item \href{#method-V1LimitRangeItem-to_list}{\code{V1LimitRangeItem$to_list()}}
-\item \href{#method-V1LimitRangeItem-clone}{\code{V1LimitRangeItem$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1LimitRangeItem$new(default = NULL, default_request = NULL, max = NULL,
+  max_limit_request_ratio = NULL, min = NULL, type = NULL)
+x <- V1LimitRangeItem$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LimitRangeItem-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LimitRangeItem-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LimitRangeItem$new(
-  default = NULL,
-  default_request = NULL,
-  max = NULL,
-  max_limit_request_ratio = NULL,
-  min = NULL,
-  type = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LimitRangeItem-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LimitRangeItem-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LimitRangeItem$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1LimitRangeItem-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1LimitRangeItem-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1LimitRangeItem$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{default}}{Named list of \link{Quantity}.}
+  \item{\code{default_request}}{Named list of \link{Quantity}.}
+  \item{\code{max}}{Named list of \link{Quantity}.}
+  \item{\code{max_limit_request_ratio}}{Named list of \link{Quantity}.}
+  \item{\code{min}}{Named list of \link{Quantity}.}
+  \item{\code{type}}{String. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

@@ -3,39 +3,25 @@
 #' V2MetricValueStatus
 #'
 #' MetricValueStatus holds the current value for a metric
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2MetricValueStatus$new(average_utilization = NULL,
+#'   average_value = NULL, value = NULL)
+#' x <- V2MetricValueStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{average_utilization}}{Integer.}
+#'   \item{\code{average_value}}{\link{Quantity}.}
+#'   \item{\code{value}}{\link{Quantity}.}
+#' }
 #' @name V2MetricValueStatus
 #' @noMd
-#' @export
-V2MetricValueStatus <- R6::R6Class(
-  "V2MetricValueStatus",
-  public = list(
-    `average_utilization` = NULL,
-    `average_value` = NULL,
-    `value` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`average_utilization` = NULL, `average_value` = NULL, `value` = NULL) {
-      self$`average_utilization` <- `average_utilization`
-      self$`average_value` <- `average_value`
-      self$`value` <- `value`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["averageUtilization"]] <- self$`average_utilization`
-      out[["averageValue"]] <- if (!is.null(self$`average_value`)) self$`average_value`$to_list() else NULL
-      out[["value"]] <- if (!is.null(self$`value`)) self$`value`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2MetricValueStatus$from_list <- function(x) {
-  V2MetricValueStatus$new(
-    `average_utilization` = x[["averageUtilization"]],
-    `average_value` = if (is.null(x[["averageValue"]])) NULL else Quantity$from_list(x[["averageValue"]]),
-    `value` = if (is.null(x[["value"]])) NULL else Quantity$from_list(x[["value"]])
-  )
-}
+V2MetricValueStatus <- NULL
 

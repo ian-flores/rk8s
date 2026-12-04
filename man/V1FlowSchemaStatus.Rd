@@ -4,56 +4,25 @@
 \alias{V1FlowSchemaStatus}
 \title{V1FlowSchemaStatus}
 \description{
-V1FlowSchemaStatus
-
-V1FlowSchemaStatus
-}
-\details{
 FlowSchemaStatus represents the current state of a FlowSchema.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1FlowSchemaStatus-new}{\code{V1FlowSchemaStatus$new()}}
-\item \href{#method-V1FlowSchemaStatus-to_list}{\code{V1FlowSchemaStatus$to_list()}}
-\item \href{#method-V1FlowSchemaStatus-clone}{\code{V1FlowSchemaStatus$clone()}}
+\details{
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1FlowSchemaStatus$new(conditions = NULL)
+x <- V1FlowSchemaStatus$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1FlowSchemaStatus-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1FlowSchemaStatus-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1FlowSchemaStatus$new(conditions = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1FlowSchemaStatus-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1FlowSchemaStatus-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1FlowSchemaStatus$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1FlowSchemaStatus-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1FlowSchemaStatus-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1FlowSchemaStatus$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+  \item{\code{conditions}}{List of \link{V1FlowSchemaCondition}.}
 }
 }
-}
+

@@ -3,59 +3,33 @@
 #' V1DeploymentStatus
 #'
 #' DeploymentStatus is the most recently observed status of the Deployment.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1DeploymentStatus$new(available_replicas = NULL,
+#'   collision_count = NULL, conditions = NULL, observed_generation = NULL,
+#'   ready_replicas = NULL, replicas = NULL, terminating_replicas = NULL,
+#'   unavailable_replicas = NULL, updated_replicas = NULL)
+#' x <- V1DeploymentStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{available_replicas}}{Integer.}
+#'   \item{\code{collision_count}}{Integer.}
+#'   \item{\code{conditions}}{List of \link{V1DeploymentCondition}.}
+#'   \item{\code{observed_generation}}{Integer.}
+#'   \item{\code{ready_replicas}}{Integer.}
+#'   \item{\code{replicas}}{Integer.}
+#'   \item{\code{terminating_replicas}}{Integer.}
+#'   \item{\code{unavailable_replicas}}{Integer.}
+#'   \item{\code{updated_replicas}}{Integer.}
+#' }
 #' @name V1DeploymentStatus
 #' @noMd
-#' @export
-V1DeploymentStatus <- R6::R6Class(
-  "V1DeploymentStatus",
-  public = list(
-    `available_replicas` = NULL,
-    `collision_count` = NULL,
-    `conditions` = NULL,
-    `observed_generation` = NULL,
-    `ready_replicas` = NULL,
-    `replicas` = NULL,
-    `unavailable_replicas` = NULL,
-    `updated_replicas` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`available_replicas` = NULL, `collision_count` = NULL, `conditions` = NULL, `observed_generation` = NULL, `ready_replicas` = NULL, `replicas` = NULL, `unavailable_replicas` = NULL, `updated_replicas` = NULL) {
-      self$`available_replicas` <- `available_replicas`
-      self$`collision_count` <- `collision_count`
-      self$`conditions` <- `conditions`
-      self$`observed_generation` <- `observed_generation`
-      self$`ready_replicas` <- `ready_replicas`
-      self$`replicas` <- `replicas`
-      self$`unavailable_replicas` <- `unavailable_replicas`
-      self$`updated_replicas` <- `updated_replicas`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["availableReplicas"]] <- self$`available_replicas`
-      out[["collisionCount"]] <- self$`collision_count`
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["observedGeneration"]] <- self$`observed_generation`
-      out[["readyReplicas"]] <- self$`ready_replicas`
-      out[["replicas"]] <- self$`replicas`
-      out[["unavailableReplicas"]] <- self$`unavailable_replicas`
-      out[["updatedReplicas"]] <- self$`updated_replicas`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1DeploymentStatus$from_list <- function(x) {
-  V1DeploymentStatus$new(
-    `available_replicas` = x[["availableReplicas"]],
-    `collision_count` = x[["collisionCount"]],
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1DeploymentCondition$from_list),
-    `observed_generation` = x[["observedGeneration"]],
-    `ready_replicas` = x[["readyReplicas"]],
-    `replicas` = x[["replicas"]],
-    `unavailable_replicas` = x[["unavailableReplicas"]],
-    `updated_replicas` = x[["updatedReplicas"]]
-  )
-}
+V1DeploymentStatus <- NULL
 

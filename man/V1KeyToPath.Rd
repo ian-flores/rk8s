@@ -4,56 +4,25 @@
 \alias{V1KeyToPath}
 \title{V1KeyToPath}
 \description{
-V1KeyToPath
-
-V1KeyToPath
-}
-\details{
 Maps a string key to a path within a volume.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1KeyToPath-new}{\code{V1KeyToPath$new()}}
-\item \href{#method-V1KeyToPath-to_list}{\code{V1KeyToPath$to_list()}}
-\item \href{#method-V1KeyToPath-clone}{\code{V1KeyToPath$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1KeyToPath$new(key = NULL, mode = NULL, path = NULL, user = NULL)
+x <- V1KeyToPath$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1KeyToPath-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1KeyToPath-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1KeyToPath$new(key = NULL, mode = NULL, path = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1KeyToPath-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1KeyToPath-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1KeyToPath$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1KeyToPath-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1KeyToPath-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1KeyToPath$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{key}}{String. Required.}
+  \item{\code{mode}}{Integer.}
+  \item{\code{path}}{String. Required.}
+  \item{\code{user}}{Integer.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

@@ -4,66 +4,38 @@
 \alias{Info}
 \title{Info}
 \description{
-Info
-
-Info
-}
-\details{
 Info contains versioning information. how we'll want to distribute that information.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-Info-new}{\code{Info$new()}}
-\item \href{#method-Info-to_list}{\code{Info$to_list()}}
-\item \href{#method-Info-clone}{\code{Info$clone()}}
+\section{Constructor}{
+
+\preformatted{
+Info$new(build_date = NULL, compiler = NULL, emulation_major = NULL,
+  emulation_minor = NULL, git_commit = NULL, git_tree_state = NULL,
+  git_version = NULL, go_version = NULL, major = NULL,
+  min_compatibility_major = NULL, min_compatibility_minor = NULL,
+  minor = NULL, platform = NULL)
+x <- Info$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Info-new"></a>}}
-\if{latex}{\out{\hypertarget{method-Info-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Info$new(
-  build_date = NULL,
-  compiler = NULL,
-  git_commit = NULL,
-  git_tree_state = NULL,
-  git_version = NULL,
-  go_version = NULL,
-  major = NULL,
-  minor = NULL,
-  platform = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Info-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-Info-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Info$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Info-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-Info-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Info$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{build_date}}{String. Required.}
+  \item{\code{compiler}}{String. Required.}
+  \item{\code{emulation_major}}{String.}
+  \item{\code{emulation_minor}}{String.}
+  \item{\code{git_commit}}{String. Required.}
+  \item{\code{git_tree_state}}{String. Required.}
+  \item{\code{git_version}}{String. Required.}
+  \item{\code{go_version}}{String. Required.}
+  \item{\code{major}}{String. Required.}
+  \item{\code{min_compatibility_major}}{String.}
+  \item{\code{min_compatibility_minor}}{String.}
+  \item{\code{minor}}{String. Required.}
+  \item{\code{platform}}{String. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

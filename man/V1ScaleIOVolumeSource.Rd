@@ -4,67 +4,34 @@
 \alias{V1ScaleIOVolumeSource}
 \title{V1ScaleIOVolumeSource}
 \description{
-V1ScaleIOVolumeSource
-
-V1ScaleIOVolumeSource
-}
-\details{
 ScaleIOVolumeSource represents a persistent ScaleIO volume
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ScaleIOVolumeSource-new}{\code{V1ScaleIOVolumeSource$new()}}
-\item \href{#method-V1ScaleIOVolumeSource-to_list}{\code{V1ScaleIOVolumeSource$to_list()}}
-\item \href{#method-V1ScaleIOVolumeSource-clone}{\code{V1ScaleIOVolumeSource$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ScaleIOVolumeSource$new(fs_type = NULL, gateway = NULL,
+  protection_domain = NULL, read_only = NULL, secret_ref = NULL,
+  ssl_enabled = NULL, storage_mode = NULL, storage_pool = NULL,
+  system = NULL, volume_name = NULL)
+x <- V1ScaleIOVolumeSource$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ScaleIOVolumeSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ScaleIOVolumeSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ScaleIOVolumeSource$new(
-  fs_type = NULL,
-  gateway = NULL,
-  protection_domain = NULL,
-  read_only = NULL,
-  secret_ref = NULL,
-  ssl_enabled = NULL,
-  storage_mode = NULL,
-  storage_pool = NULL,
-  system = NULL,
-  volume_name = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ScaleIOVolumeSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ScaleIOVolumeSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ScaleIOVolumeSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ScaleIOVolumeSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ScaleIOVolumeSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ScaleIOVolumeSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{fs_type}}{String.}
+  \item{\code{gateway}}{String. Required.}
+  \item{\code{protection_domain}}{String.}
+  \item{\code{read_only}}{Logical.}
+  \item{\code{secret_ref}}{\link{V1LocalObjectReference}. Required.}
+  \item{\code{ssl_enabled}}{Logical.}
+  \item{\code{storage_mode}}{String.}
+  \item{\code{storage_pool}}{String.}
+  \item{\code{system}}{String. Required.}
+  \item{\code{volume_name}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

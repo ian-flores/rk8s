@@ -3,59 +3,31 @@
 #' V1Status
 #'
 #' Status is a return value for calls that don't return other objects.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Status$new(api_version = NULL, code = NULL, details = NULL,
+#'   kind = NULL, message = NULL, metadata = NULL, reason = NULL,
+#'   status = NULL)
+#' x <- V1Status$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{code}}{Integer.}
+#'   \item{\code{details}}{\link{V1StatusDetails}.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{message}}{String.}
+#'   \item{\code{metadata}}{\link{V1ListMeta}.}
+#'   \item{\code{reason}}{String.}
+#'   \item{\code{status}}{String.}
+#' }
 #' @name V1Status
 #' @noMd
-#' @export
-V1Status <- R6::R6Class(
-  "V1Status",
-  public = list(
-    `api_version` = NULL,
-    `code` = NULL,
-    `details` = NULL,
-    `kind` = NULL,
-    `message` = NULL,
-    `metadata` = NULL,
-    `reason` = NULL,
-    `status` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `code` = NULL, `details` = NULL, `kind` = NULL, `message` = NULL, `metadata` = NULL, `reason` = NULL, `status` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`code` <- `code`
-      self$`details` <- `details`
-      self$`kind` <- `kind`
-      self$`message` <- `message`
-      self$`metadata` <- `metadata`
-      self$`reason` <- `reason`
-      self$`status` <- `status`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["code"]] <- self$`code`
-      out[["details"]] <- if (!is.null(self$`details`)) self$`details`$to_list() else NULL
-      out[["kind"]] <- self$`kind`
-      out[["message"]] <- self$`message`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      out[["reason"]] <- self$`reason`
-      out[["status"]] <- self$`status`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Status$from_list <- function(x) {
-  V1Status$new(
-    `api_version` = x[["apiVersion"]],
-    `code` = x[["code"]],
-    `details` = if (is.null(x[["details"]])) NULL else V1StatusDetails$from_list(x[["details"]]),
-    `kind` = x[["kind"]],
-    `message` = x[["message"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ListMeta$from_list(x[["metadata"]]),
-    `reason` = x[["reason"]],
-    `status` = x[["status"]]
-  )
-}
+V1Status <- NULL
 

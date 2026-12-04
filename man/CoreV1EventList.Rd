@@ -4,61 +4,26 @@
 \alias{CoreV1EventList}
 \title{CoreV1EventList}
 \description{
-CoreV1EventList
-
-CoreV1EventList
-}
-\details{
 EventList is a list of events.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-CoreV1EventList-new}{\code{CoreV1EventList$new()}}
-\item \href{#method-CoreV1EventList-to_list}{\code{CoreV1EventList$to_list()}}
-\item \href{#method-CoreV1EventList-clone}{\code{CoreV1EventList$clone()}}
+\section{Constructor}{
+
+\preformatted{
+CoreV1EventList$new(api_version = NULL, items = NULL, kind = NULL,
+  metadata = NULL)
+x <- CoreV1EventList$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1EventList-new"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1EventList-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1EventList$new(
-  api_version = NULL,
-  items = NULL,
-  kind = NULL,
-  metadata = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1EventList-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1EventList-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1EventList$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CoreV1EventList-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-CoreV1EventList-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CoreV1EventList$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_version}}{String.}
+  \item{\code{items}}{List of \link{CoreV1Event}. Required.}
+  \item{\code{kind}}{String.}
+  \item{\code{metadata}}{\link{V1ListMeta}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

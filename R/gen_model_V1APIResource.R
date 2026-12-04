@@ -3,69 +3,34 @@
 #' V1APIResource
 #'
 #' APIResource specifies the name of a resource and whether it is namespaced.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1APIResource$new(categories = NULL, group = NULL, kind = NULL,
+#'   name = NULL, namespaced = NULL, short_names = NULL,
+#'   singular_name = NULL, storage_version_hash = NULL, verbs = NULL,
+#'   version = NULL)
+#' x <- V1APIResource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{categories}}{List of strings.}
+#'   \item{\code{group}}{String.}
+#'   \item{\code{kind}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{namespaced}}{Logical. Required.}
+#'   \item{\code{short_names}}{List of strings.}
+#'   \item{\code{singular_name}}{String. Required.}
+#'   \item{\code{storage_version_hash}}{String.}
+#'   \item{\code{verbs}}{List of strings. Required.}
+#'   \item{\code{version}}{String.}
+#' }
 #' @name V1APIResource
 #' @noMd
-#' @export
-V1APIResource <- R6::R6Class(
-  "V1APIResource",
-  public = list(
-    `categories` = NULL,
-    `group` = NULL,
-    `kind` = NULL,
-    `name` = NULL,
-    `namespaced` = NULL,
-    `short_names` = NULL,
-    `singular_name` = NULL,
-    `storage_version_hash` = NULL,
-    `verbs` = NULL,
-    `version` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`categories` = NULL, `group` = NULL, `kind` = NULL, `name` = NULL, `namespaced` = NULL, `short_names` = NULL, `singular_name` = NULL, `storage_version_hash` = NULL, `verbs` = NULL, `version` = NULL) {
-      self$`categories` <- `categories`
-      self$`group` <- `group`
-      self$`kind` <- `kind`
-      self$`name` <- `name`
-      self$`namespaced` <- `namespaced`
-      self$`short_names` <- `short_names`
-      self$`singular_name` <- `singular_name`
-      self$`storage_version_hash` <- `storage_version_hash`
-      self$`verbs` <- `verbs`
-      self$`version` <- `version`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["categories"]] <- self$`categories`
-      out[["group"]] <- self$`group`
-      out[["kind"]] <- self$`kind`
-      out[["name"]] <- self$`name`
-      out[["namespaced"]] <- self$`namespaced`
-      out[["shortNames"]] <- self$`short_names`
-      out[["singularName"]] <- self$`singular_name`
-      out[["storageVersionHash"]] <- self$`storage_version_hash`
-      out[["verbs"]] <- self$`verbs`
-      out[["version"]] <- self$`version`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1APIResource$from_list <- function(x) {
-  V1APIResource$new(
-    `categories` = x[["categories"]],
-    `group` = x[["group"]],
-    `kind` = x[["kind"]],
-    `name` = x[["name"]],
-    `namespaced` = x[["namespaced"]],
-    `short_names` = x[["shortNames"]],
-    `singular_name` = x[["singularName"]],
-    `storage_version_hash` = x[["storageVersionHash"]],
-    `verbs` = x[["verbs"]],
-    `version` = x[["version"]]
-  )
-}
-
-V1APIResource$required_fields <- c("name", "singularName", "namespaced", "kind", "verbs")
+V1APIResource <- NULL
 

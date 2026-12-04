@@ -34,7 +34,8 @@ oidc_id_token <- function(cfg) {
          "Log in again (or use an exec plugin such as kubelogin).",
          call. = FALSE)
   }
-  fresh <- oidc_refresh(conf, base_dir = ap$base_dir %||% getwd())
+  fresh <- oidc_refresh(conf, base_dir = ap$base_dir %||% getwd(),
+                        timeout = cfg$timeout)
   conf[["id-token"]] <- fresh$id_token
   if (!is.null(fresh$refresh_token)) conf[["refresh-token"]] <- fresh$refresh_token
   ap$config <- conf
@@ -48,15 +49,28 @@ oidc_id_token <- function(cfg) {
   fresh$id_token
 }
 
-oidc_refresh <- function(conf, base_dir) {
+# `timeout`: seconds allowed for each request to the identity provider
+# (the session's Configuration$timeout); NULL or Inf for no limit.
+oidc_refresh <- function(conf, base_dir, timeout = 30) {
   ca <- materialize_pem(conf[["idp-certificate-authority"]],
                         conf[["idp-certificate-authority-data"]],
                         base_dir, suffix = "idp-ca.crt")
-  with_ca <- function(req) {
-    if (is.null(ca)) req else httr2::req_options(req, cainfo = ca)
-  }
   issuer <- sub("/$", "", conf[["idp-issuer-url"]])
-  disco <- httr2::resp_body_json(httr2::req_perform(with_ca(
+  with_ca <- function(req) {
+    if (!is.null(ca)) req <- httr2::req_options(req, cainfo = ca)
+    if (!is.null(timeout) && is.finite(timeout)) req <- httr2::req_timeout(req, timeout)
+    req
+  }
+  # An unreachable or hanging issuer is a connection error, like the API
+  # server's own.
+  perform <- function(req) {
+    tryCatch(httr2::req_perform(req), httr2_failure = function(e) {
+      msg <- curl_message(e)
+      connection_stop(issuer, paste("OIDC token refresh:", msg),
+                      timed_out = is_timeout(e, msg))
+    })
+  }
+  disco <- httr2::resp_body_json(perform(with_ca(
     httr2::request(paste0(issuer, "/.well-known/openid-configuration")))))
   if (is.null(disco$token_endpoint)) {
     oidc_stop("OIDC discovery for ", issuer, " returned no token_endpoint",
@@ -71,7 +85,7 @@ oidc_refresh <- function(conf, base_dir) {
   req <- with_ca(httr2::request(disco$token_endpoint))
   req <- do.call(httr2::req_body_form, c(list(req), form))
   req <- httr2::req_error(req, is_error = function(resp) FALSE)
-  resp <- httr2::req_perform(req)
+  resp <- perform(req)
   body <- tryCatch(httr2::resp_body_json(resp), error = function(e) list())
   if (httr2::resp_status(resp) >= 400 || is.null(body$id_token)) {
     oidc_stop("OIDC token refresh failed (HTTP ", httr2::resp_status(resp), "): ",

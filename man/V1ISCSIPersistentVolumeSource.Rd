@@ -4,68 +4,35 @@
 \alias{V1ISCSIPersistentVolumeSource}
 \title{V1ISCSIPersistentVolumeSource}
 \description{
-V1ISCSIPersistentVolumeSource
-
-V1ISCSIPersistentVolumeSource
-}
-\details{
 ISCSIPersistentVolumeSource represents an ISCSI disk. ISCSI volumes can only be mounted as read/write once. ISCSI volumes support ownership management and SELinux relabeling.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ISCSIPersistentVolumeSource-new}{\code{V1ISCSIPersistentVolumeSource$new()}}
-\item \href{#method-V1ISCSIPersistentVolumeSource-to_list}{\code{V1ISCSIPersistentVolumeSource$to_list()}}
-\item \href{#method-V1ISCSIPersistentVolumeSource-clone}{\code{V1ISCSIPersistentVolumeSource$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ISCSIPersistentVolumeSource$new(chap_auth_discovery = NULL,
+  chap_auth_session = NULL, fs_type = NULL, initiator_name = NULL,
+  iqn = NULL, iscsi_interface = NULL, lun = NULL, portals = NULL,
+  read_only = NULL, secret_ref = NULL, target_portal = NULL)
+x <- V1ISCSIPersistentVolumeSource$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ISCSIPersistentVolumeSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ISCSIPersistentVolumeSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ISCSIPersistentVolumeSource$new(
-  chap_auth_discovery = NULL,
-  chap_auth_session = NULL,
-  fs_type = NULL,
-  initiator_name = NULL,
-  iqn = NULL,
-  iscsi_interface = NULL,
-  lun = NULL,
-  portals = NULL,
-  read_only = NULL,
-  secret_ref = NULL,
-  target_portal = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ISCSIPersistentVolumeSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ISCSIPersistentVolumeSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ISCSIPersistentVolumeSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ISCSIPersistentVolumeSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ISCSIPersistentVolumeSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ISCSIPersistentVolumeSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{chap_auth_discovery}}{Logical.}
+  \item{\code{chap_auth_session}}{Logical.}
+  \item{\code{fs_type}}{String.}
+  \item{\code{initiator_name}}{String.}
+  \item{\code{iqn}}{String. Required.}
+  \item{\code{iscsi_interface}}{String.}
+  \item{\code{lun}}{Integer. Required.}
+  \item{\code{portals}}{List of strings.}
+  \item{\code{read_only}}{Logical.}
+  \item{\code{secret_ref}}{\link{V1SecretReference}.}
+  \item{\code{target_portal}}{String. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

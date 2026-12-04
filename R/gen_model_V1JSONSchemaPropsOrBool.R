@@ -3,21 +3,22 @@
 #' V1JSONSchemaPropsOrBool
 #'
 #' JSONSchemaPropsOrBool represents JSONSchemaProps or a boolean value. Defaults to true for the boolean property.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1JSONSchemaPropsOrBool$new(value = NULL)
+#' x <- V1JSONSchemaPropsOrBool$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{value}}{The value as sent on the wire (a string, number or list).}
+#' }
 #' @name V1JSONSchemaPropsOrBool
 #' @noMd
-#' @export
-V1JSONSchemaPropsOrBool <- R6::R6Class(
-  "V1JSONSchemaPropsOrBool",
-  public = list(
-    #' @field value Underlying scalar / unstructured value.
-    value = NULL,
-    #' @description Construct.
-    #' @param value The underlying value.
-    initialize = function(value = NULL) { self$value <- value },
-    #' @description Return the underlying value (no key wrapping).
-    to_list = function() self$value
-  )
-)
+NULL
 
-V1JSONSchemaPropsOrBool$from_list <- function(x) V1JSONSchemaPropsOrBool$new(value = x)
+V1JSONSchemaPropsOrBool <- NULL
 

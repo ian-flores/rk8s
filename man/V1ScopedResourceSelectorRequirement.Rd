@@ -4,60 +4,25 @@
 \alias{V1ScopedResourceSelectorRequirement}
 \title{V1ScopedResourceSelectorRequirement}
 \description{
-V1ScopedResourceSelectorRequirement
-
-V1ScopedResourceSelectorRequirement
-}
-\details{
 A scoped-resource selector requirement is a selector that contains values, a scope name, and an operator that relates the scope name and values.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ScopedResourceSelectorRequirement-new}{\code{V1ScopedResourceSelectorRequirement$new()}}
-\item \href{#method-V1ScopedResourceSelectorRequirement-to_list}{\code{V1ScopedResourceSelectorRequirement$to_list()}}
-\item \href{#method-V1ScopedResourceSelectorRequirement-clone}{\code{V1ScopedResourceSelectorRequirement$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ScopedResourceSelectorRequirement$new(operator = NULL,
+  scope_name = NULL, values = NULL)
+x <- V1ScopedResourceSelectorRequirement$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ScopedResourceSelectorRequirement-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ScopedResourceSelectorRequirement-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ScopedResourceSelectorRequirement$new(
-  operator = NULL,
-  scope_name = NULL,
-  values = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ScopedResourceSelectorRequirement-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ScopedResourceSelectorRequirement-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ScopedResourceSelectorRequirement$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ScopedResourceSelectorRequirement-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ScopedResourceSelectorRequirement-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ScopedResourceSelectorRequirement$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{operator}}{String. Required.}
+  \item{\code{scope_name}}{String. Required.}
+  \item{\code{values}}{List of strings.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

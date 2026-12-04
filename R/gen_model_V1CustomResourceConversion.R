@@ -3,37 +3,23 @@
 #' V1CustomResourceConversion
 #'
 #' CustomResourceConversion describes how to convert different versions of a CR.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CustomResourceConversion$new(strategy = NULL, webhook = NULL)
+#' x <- V1CustomResourceConversion$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{strategy}}{String. Required.}
+#'   \item{\code{webhook}}{\link{V1WebhookConversion}.}
+#' }
 #' @name V1CustomResourceConversion
 #' @noMd
-#' @export
-V1CustomResourceConversion <- R6::R6Class(
-  "V1CustomResourceConversion",
-  public = list(
-    `strategy` = NULL,
-    `webhook` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`strategy` = NULL, `webhook` = NULL) {
-      self$`strategy` <- `strategy`
-      self$`webhook` <- `webhook`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["strategy"]] <- self$`strategy`
-      out[["webhook"]] <- if (!is.null(self$`webhook`)) self$`webhook`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CustomResourceConversion$from_list <- function(x) {
-  V1CustomResourceConversion$new(
-    `strategy` = x[["strategy"]],
-    `webhook` = if (is.null(x[["webhook"]])) NULL else V1WebhookConversion$from_list(x[["webhook"]])
-  )
-}
-
-V1CustomResourceConversion$required_fields <- c("strategy")
+V1CustomResourceConversion <- NULL
 

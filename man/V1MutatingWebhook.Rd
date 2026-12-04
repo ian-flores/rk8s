@@ -4,69 +4,37 @@
 \alias{V1MutatingWebhook}
 \title{V1MutatingWebhook}
 \description{
-V1MutatingWebhook
-
-V1MutatingWebhook
-}
-\details{
 MutatingWebhook describes an admission webhook and the resources and operations it applies to.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1MutatingWebhook-new}{\code{V1MutatingWebhook$new()}}
-\item \href{#method-V1MutatingWebhook-to_list}{\code{V1MutatingWebhook$to_list()}}
-\item \href{#method-V1MutatingWebhook-clone}{\code{V1MutatingWebhook$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1MutatingWebhook$new(admission_review_versions = NULL,
+  client_config = NULL, failure_policy = NULL, match_conditions = NULL,
+  match_policy = NULL, name = NULL, namespace_selector = NULL,
+  object_selector = NULL, reinvocation_policy = NULL, rules = NULL,
+  side_effects = NULL, timeout_seconds = NULL)
+x <- V1MutatingWebhook$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1MutatingWebhook-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1MutatingWebhook-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1MutatingWebhook$new(
-  admission_review_versions = NULL,
-  client_config = NULL,
-  failure_policy = NULL,
-  match_conditions = NULL,
-  match_policy = NULL,
-  name = NULL,
-  namespace_selector = NULL,
-  object_selector = NULL,
-  reinvocation_policy = NULL,
-  rules = NULL,
-  side_effects = NULL,
-  timeout_seconds = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1MutatingWebhook-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1MutatingWebhook-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1MutatingWebhook$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1MutatingWebhook-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1MutatingWebhook-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1MutatingWebhook$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{admission_review_versions}}{List of strings. Required.}
+  \item{\code{client_config}}{\link{AdmissionregistrationV1WebhookClientConfig}. Required.}
+  \item{\code{failure_policy}}{String.}
+  \item{\code{match_conditions}}{List of \link{V1MatchCondition}.}
+  \item{\code{match_policy}}{String.}
+  \item{\code{name}}{String. Required.}
+  \item{\code{namespace_selector}}{\link{V1LabelSelector}.}
+  \item{\code{object_selector}}{\link{V1LabelSelector}.}
+  \item{\code{reinvocation_policy}}{String.}
+  \item{\code{rules}}{List of \link{V1RuleWithOperations}.}
+  \item{\code{side_effects}}{String. Required.}
+  \item{\code{timeout_seconds}}{Integer.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

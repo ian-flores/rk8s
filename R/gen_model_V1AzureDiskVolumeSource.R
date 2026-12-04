@@ -3,53 +3,28 @@
 #' V1AzureDiskVolumeSource
 #'
 #' AzureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1AzureDiskVolumeSource$new(caching_mode = NULL, disk_name = NULL,
+#'   disk_uri = NULL, fs_type = NULL, kind = NULL, read_only = NULL)
+#' x <- V1AzureDiskVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{caching_mode}}{String.}
+#'   \item{\code{disk_name}}{String. Required.}
+#'   \item{\code{disk_uri}}{String. Required.}
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{read_only}}{Logical.}
+#' }
 #' @name V1AzureDiskVolumeSource
 #' @noMd
-#' @export
-V1AzureDiskVolumeSource <- R6::R6Class(
-  "V1AzureDiskVolumeSource",
-  public = list(
-    `caching_mode` = NULL,
-    `disk_name` = NULL,
-    `disk_uri` = NULL,
-    `fs_type` = NULL,
-    `kind` = NULL,
-    `read_only` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`caching_mode` = NULL, `disk_name` = NULL, `disk_uri` = NULL, `fs_type` = NULL, `kind` = NULL, `read_only` = NULL) {
-      self$`caching_mode` <- `caching_mode`
-      self$`disk_name` <- `disk_name`
-      self$`disk_uri` <- `disk_uri`
-      self$`fs_type` <- `fs_type`
-      self$`kind` <- `kind`
-      self$`read_only` <- `read_only`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["cachingMode"]] <- self$`caching_mode`
-      out[["diskName"]] <- self$`disk_name`
-      out[["diskURI"]] <- self$`disk_uri`
-      out[["fsType"]] <- self$`fs_type`
-      out[["kind"]] <- self$`kind`
-      out[["readOnly"]] <- self$`read_only`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1AzureDiskVolumeSource$from_list <- function(x) {
-  V1AzureDiskVolumeSource$new(
-    `caching_mode` = x[["cachingMode"]],
-    `disk_name` = x[["diskName"]],
-    `disk_uri` = x[["diskURI"]],
-    `fs_type` = x[["fsType"]],
-    `kind` = x[["kind"]],
-    `read_only` = x[["readOnly"]]
-  )
-}
-
-V1AzureDiskVolumeSource$required_fields <- c("diskName", "diskURI")
+V1AzureDiskVolumeSource <- NULL
 

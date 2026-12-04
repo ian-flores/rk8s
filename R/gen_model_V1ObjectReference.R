@@ -3,55 +3,30 @@
 #' V1ObjectReference
 #'
 #' ObjectReference contains enough information to let you inspect or modify the referred object.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ObjectReference$new(api_version = NULL, field_path = NULL,
+#'   kind = NULL, name = NULL, namespace = NULL, resource_version = NULL,
+#'   uid = NULL)
+#' x <- V1ObjectReference$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{field_path}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{name}}{String.}
+#'   \item{\code{namespace}}{String.}
+#'   \item{\code{resource_version}}{String.}
+#'   \item{\code{uid}}{String.}
+#' }
 #' @name V1ObjectReference
 #' @noMd
-#' @export
-V1ObjectReference <- R6::R6Class(
-  "V1ObjectReference",
-  public = list(
-    `api_version` = NULL,
-    `field_path` = NULL,
-    `kind` = NULL,
-    `name` = NULL,
-    `namespace` = NULL,
-    `resource_version` = NULL,
-    `uid` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `field_path` = NULL, `kind` = NULL, `name` = NULL, `namespace` = NULL, `resource_version` = NULL, `uid` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`field_path` <- `field_path`
-      self$`kind` <- `kind`
-      self$`name` <- `name`
-      self$`namespace` <- `namespace`
-      self$`resource_version` <- `resource_version`
-      self$`uid` <- `uid`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["fieldPath"]] <- self$`field_path`
-      out[["kind"]] <- self$`kind`
-      out[["name"]] <- self$`name`
-      out[["namespace"]] <- self$`namespace`
-      out[["resourceVersion"]] <- self$`resource_version`
-      out[["uid"]] <- self$`uid`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ObjectReference$from_list <- function(x) {
-  V1ObjectReference$new(
-    `api_version` = x[["apiVersion"]],
-    `field_path` = x[["fieldPath"]],
-    `kind` = x[["kind"]],
-    `name` = x[["name"]],
-    `namespace` = x[["namespace"]],
-    `resource_version` = x[["resourceVersion"]],
-    `uid` = x[["uid"]]
-  )
-}
+V1ObjectReference <- NULL
 

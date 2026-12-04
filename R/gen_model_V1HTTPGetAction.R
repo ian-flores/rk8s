@@ -3,49 +3,28 @@
 #' V1HTTPGetAction
 #'
 #' HTTPGetAction describes an action based on HTTP Get requests.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1HTTPGetAction$new(host = NULL, http_headers = NULL, path = NULL,
+#'   port = NULL, protocol = NULL, scheme = NULL)
+#' x <- V1HTTPGetAction$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{host}}{String.}
+#'   \item{\code{http_headers}}{List of \link{V1HTTPHeader}.}
+#'   \item{\code{path}}{String.}
+#'   \item{\code{port}}{\link{IntOrString}. Required.}
+#'   \item{\code{protocol}}{String.}
+#'   \item{\code{scheme}}{String.}
+#' }
 #' @name V1HTTPGetAction
 #' @noMd
-#' @export
-V1HTTPGetAction <- R6::R6Class(
-  "V1HTTPGetAction",
-  public = list(
-    `host` = NULL,
-    `http_headers` = NULL,
-    `path` = NULL,
-    `port` = NULL,
-    `scheme` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`host` = NULL, `http_headers` = NULL, `path` = NULL, `port` = NULL, `scheme` = NULL) {
-      self$`host` <- `host`
-      self$`http_headers` <- `http_headers`
-      self$`path` <- `path`
-      self$`port` <- `port`
-      self$`scheme` <- `scheme`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["host"]] <- self$`host`
-      out[["httpHeaders"]] <- if (!is.null(self$`http_headers`)) lapply(self$`http_headers`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["path"]] <- self$`path`
-      out[["port"]] <- if (!is.null(self$`port`)) self$`port`$to_list() else NULL
-      out[["scheme"]] <- self$`scheme`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1HTTPGetAction$from_list <- function(x) {
-  V1HTTPGetAction$new(
-    `host` = x[["host"]],
-    `http_headers` = if (is.null(x[["httpHeaders"]])) NULL else lapply(x[["httpHeaders"]], V1HTTPHeader$from_list),
-    `path` = x[["path"]],
-    `port` = if (is.null(x[["port"]])) NULL else IntOrString$from_list(x[["port"]]),
-    `scheme` = x[["scheme"]]
-  )
-}
-
-V1HTTPGetAction$required_fields <- c("port")
+V1HTTPGetAction <- NULL
 

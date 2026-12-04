@@ -3,43 +3,26 @@
 #' V1Eviction
 #'
 #' Eviction evicts a pod from its node subject to certain policies and safety constraints. This is a subresource of Pod.  A request to cause such an eviction is created by POSTing to .../pods/<pod name>/evictions.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Eviction$new(api_version = NULL, delete_options = NULL, kind = NULL,
+#'   metadata = NULL)
+#' x <- V1Eviction$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{delete_options}}{\link{V1DeleteOptions}.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#' }
 #' @name V1Eviction
 #' @noMd
-#' @export
-V1Eviction <- R6::R6Class(
-  "V1Eviction",
-  public = list(
-    `api_version` = NULL,
-    `delete_options` = NULL,
-    `kind` = NULL,
-    `metadata` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `delete_options` = NULL, `kind` = NULL, `metadata` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`delete_options` <- `delete_options`
-      self$`kind` <- `kind`
-      self$`metadata` <- `metadata`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["deleteOptions"]] <- if (!is.null(self$`delete_options`)) self$`delete_options`$to_list() else NULL
-      out[["kind"]] <- self$`kind`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Eviction$from_list <- function(x) {
-  V1Eviction$new(
-    `api_version` = x[["apiVersion"]],
-    `delete_options` = if (is.null(x[["deleteOptions"]])) NULL else V1DeleteOptions$from_list(x[["deleteOptions"]]),
-    `kind` = x[["kind"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]])
-  )
-}
+V1Eviction <- NULL
 

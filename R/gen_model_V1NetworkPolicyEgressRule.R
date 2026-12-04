@@ -3,35 +3,23 @@
 #' V1NetworkPolicyEgressRule
 #'
 #' NetworkPolicyEgressRule describes a particular set of traffic that is allowed out of pods matched by a NetworkPolicySpec's podSelector. The traffic must match both ports and to. This type is beta-level in 1.8
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NetworkPolicyEgressRule$new(ports = NULL, to = NULL)
+#' x <- V1NetworkPolicyEgressRule$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{ports}}{List of \link{V1NetworkPolicyPort}.}
+#'   \item{\code{to}}{List of \link{V1NetworkPolicyPeer}.}
+#' }
 #' @name V1NetworkPolicyEgressRule
 #' @noMd
-#' @export
-V1NetworkPolicyEgressRule <- R6::R6Class(
-  "V1NetworkPolicyEgressRule",
-  public = list(
-    `ports` = NULL,
-    `to` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`ports` = NULL, `to` = NULL) {
-      self$`ports` <- `ports`
-      self$`to` <- `to`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["ports"]] <- if (!is.null(self$`ports`)) lapply(self$`ports`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["to"]] <- if (!is.null(self$`to`)) lapply(self$`to`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NetworkPolicyEgressRule$from_list <- function(x) {
-  V1NetworkPolicyEgressRule$new(
-    `ports` = if (is.null(x[["ports"]])) NULL else lapply(x[["ports"]], V1NetworkPolicyPort$from_list),
-    `to` = if (is.null(x[["to"]])) NULL else lapply(x[["to"]], V1NetworkPolicyPeer$from_list)
-  )
-}
+V1NetworkPolicyEgressRule <- NULL
 

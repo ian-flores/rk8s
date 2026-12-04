@@ -4,66 +4,33 @@
 \alias{V1PersistentVolumeClaimSpec}
 \title{V1PersistentVolumeClaimSpec}
 \description{
-V1PersistentVolumeClaimSpec
-
-V1PersistentVolumeClaimSpec
-}
-\details{
 PersistentVolumeClaimSpec describes the common attributes of storage devices and allows a Source for provider-specific attributes
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1PersistentVolumeClaimSpec-new}{\code{V1PersistentVolumeClaimSpec$new()}}
-\item \href{#method-V1PersistentVolumeClaimSpec-to_list}{\code{V1PersistentVolumeClaimSpec$to_list()}}
-\item \href{#method-V1PersistentVolumeClaimSpec-clone}{\code{V1PersistentVolumeClaimSpec$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1PersistentVolumeClaimSpec$new(access_modes = NULL, data_source = NULL,
+  data_source_ref = NULL, resources = NULL, selector = NULL,
+  storage_class_name = NULL, volume_attributes_class_name = NULL,
+  volume_mode = NULL, volume_name = NULL)
+x <- V1PersistentVolumeClaimSpec$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PersistentVolumeClaimSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PersistentVolumeClaimSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PersistentVolumeClaimSpec$new(
-  access_modes = NULL,
-  data_source = NULL,
-  data_source_ref = NULL,
-  resources = NULL,
-  selector = NULL,
-  storage_class_name = NULL,
-  volume_attributes_class_name = NULL,
-  volume_mode = NULL,
-  volume_name = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PersistentVolumeClaimSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PersistentVolumeClaimSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PersistentVolumeClaimSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PersistentVolumeClaimSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PersistentVolumeClaimSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PersistentVolumeClaimSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{access_modes}}{List of strings.}
+  \item{\code{data_source}}{\link{V1TypedLocalObjectReference}.}
+  \item{\code{data_source_ref}}{\link{V1TypedObjectReference}.}
+  \item{\code{resources}}{\link{V1VolumeResourceRequirements}.}
+  \item{\code{selector}}{\link{V1LabelSelector}.}
+  \item{\code{storage_class_name}}{String.}
+  \item{\code{volume_attributes_class_name}}{String.}
+  \item{\code{volume_mode}}{String.}
+  \item{\code{volume_name}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

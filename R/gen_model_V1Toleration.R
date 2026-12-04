@@ -3,47 +3,27 @@
 #' V1Toleration
 #'
 #' The pod this Toleration is attached to tolerates any taint that matches the triple <key,value,effect> using the matching operator <operator>.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Toleration$new(effect = NULL, key = NULL, operator = NULL,
+#'   toleration_seconds = NULL, value = NULL)
+#' x <- V1Toleration$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{effect}}{String.}
+#'   \item{\code{key}}{String.}
+#'   \item{\code{operator}}{String.}
+#'   \item{\code{toleration_seconds}}{Integer.}
+#'   \item{\code{value}}{String.}
+#' }
 #' @name V1Toleration
 #' @noMd
-#' @export
-V1Toleration <- R6::R6Class(
-  "V1Toleration",
-  public = list(
-    `effect` = NULL,
-    `key` = NULL,
-    `operator` = NULL,
-    `toleration_seconds` = NULL,
-    `value` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`effect` = NULL, `key` = NULL, `operator` = NULL, `toleration_seconds` = NULL, `value` = NULL) {
-      self$`effect` <- `effect`
-      self$`key` <- `key`
-      self$`operator` <- `operator`
-      self$`toleration_seconds` <- `toleration_seconds`
-      self$`value` <- `value`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["effect"]] <- self$`effect`
-      out[["key"]] <- self$`key`
-      out[["operator"]] <- self$`operator`
-      out[["tolerationSeconds"]] <- self$`toleration_seconds`
-      out[["value"]] <- self$`value`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Toleration$from_list <- function(x) {
-  V1Toleration$new(
-    `effect` = x[["effect"]],
-    `key` = x[["key"]],
-    `operator` = x[["operator"]],
-    `toleration_seconds` = x[["tolerationSeconds"]],
-    `value` = x[["value"]]
-  )
-}
+V1Toleration <- NULL
 

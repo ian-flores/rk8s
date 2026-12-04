@@ -4,56 +4,22 @@
 \alias{V1ExecAction}
 \title{V1ExecAction}
 \description{
-V1ExecAction
-
-V1ExecAction
-}
-\details{
 ExecAction describes a "run in container" action.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ExecAction-new}{\code{V1ExecAction$new()}}
-\item \href{#method-V1ExecAction-to_list}{\code{V1ExecAction$to_list()}}
-\item \href{#method-V1ExecAction-clone}{\code{V1ExecAction$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ExecAction$new(command = NULL)
+x <- V1ExecAction$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ExecAction-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ExecAction-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ExecAction$new(command = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ExecAction-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ExecAction-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ExecAction$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ExecAction-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ExecAction-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ExecAction$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+  \item{\code{command}}{List of strings.}
 }
 }
-}
+

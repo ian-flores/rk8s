@@ -4,63 +4,29 @@
 \alias{V1SubjectAccessReviewSpec}
 \title{V1SubjectAccessReviewSpec}
 \description{
-V1SubjectAccessReviewSpec
+SubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
+}
+\section{Constructor}{
 
-V1SubjectAccessReviewSpec
+\preformatted{
+V1SubjectAccessReviewSpec$new(extra = NULL, groups = NULL,
+  non_resource_attributes = NULL, resource_attributes = NULL,
+  uid = NULL, user = NULL)
+x <- V1SubjectAccessReviewSpec$from_list(list(...))
+x$to_list()
 }
-\details{
-SubjectAccessReviewSpec is a description of the access request.  Exactly one of ResourceAuthorizationAttributes and NonResourceAuthorizationAttributes must be set
-}
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1SubjectAccessReviewSpec-new}{\code{V1SubjectAccessReviewSpec$new()}}
-\item \href{#method-V1SubjectAccessReviewSpec-to_list}{\code{V1SubjectAccessReviewSpec$to_list()}}
-\item \href{#method-V1SubjectAccessReviewSpec-clone}{\code{V1SubjectAccessReviewSpec$clone()}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SubjectAccessReviewSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SubjectAccessReviewSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SubjectAccessReviewSpec$new(
-  extra = NULL,
-  groups = NULL,
-  non_resource_attributes = NULL,
-  resource_attributes = NULL,
-  uid = NULL,
-  user = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SubjectAccessReviewSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SubjectAccessReviewSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SubjectAccessReviewSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SubjectAccessReviewSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SubjectAccessReviewSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SubjectAccessReviewSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{extra}}{Named list of list of stringss.}
+  \item{\code{groups}}{List of strings.}
+  \item{\code{non_resource_attributes}}{\link{V1NonResourceAttributes}.}
+  \item{\code{resource_attributes}}{\link{V1ResourceAttributes}.}
+  \item{\code{uid}}{String.}
+  \item{\code{user}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

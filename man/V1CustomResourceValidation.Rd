@@ -4,56 +4,22 @@
 \alias{V1CustomResourceValidation}
 \title{V1CustomResourceValidation}
 \description{
-V1CustomResourceValidation
-
-V1CustomResourceValidation
-}
-\details{
 CustomResourceValidation is a list of validation methods for CustomResources.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1CustomResourceValidation-new}{\code{V1CustomResourceValidation$new()}}
-\item \href{#method-V1CustomResourceValidation-to_list}{\code{V1CustomResourceValidation$to_list()}}
-\item \href{#method-V1CustomResourceValidation-clone}{\code{V1CustomResourceValidation$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1CustomResourceValidation$new(open_apiv3_schema = NULL)
+x <- V1CustomResourceValidation$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceValidation-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceValidation-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceValidation$new(open_apiv3_schema = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceValidation-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceValidation-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceValidation$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceValidation-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceValidation-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceValidation$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+  \item{\code{open_apiv3_schema}}{\link{V1JSONSchemaProps}.}
 }
 }
-}
+

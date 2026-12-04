@@ -3,33 +3,24 @@
 #' V1UserSubject
 #'
 #' UserSubject holds detailed information for user-kind subject.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1UserSubject$new(name = NULL)
+#' x <- V1UserSubject$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1UserSubject
 #' @noMd
-#' @export
-V1UserSubject <- R6::R6Class(
-  "V1UserSubject",
-  public = list(
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL) {
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1UserSubject$from_list <- function(x) {
-  V1UserSubject$new(
-    `name` = x[["name"]]
-  )
-}
-
-V1UserSubject$required_fields <- c("name")
+V1UserSubject <- NULL
 

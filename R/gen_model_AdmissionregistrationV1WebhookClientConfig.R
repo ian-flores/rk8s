@@ -3,39 +3,25 @@
 #' AdmissionregistrationV1WebhookClientConfig
 #'
 #' WebhookClientConfig contains the information to make a TLS connection with the webhook
+#'
+#' @section Constructor:
+#' \preformatted{
+#' AdmissionregistrationV1WebhookClientConfig$new(ca_bundle = NULL,
+#'   service = NULL, url = NULL)
+#' x <- AdmissionregistrationV1WebhookClientConfig$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{ca_bundle}}{String.}
+#'   \item{\code{service}}{\link{AdmissionregistrationV1ServiceReference}.}
+#'   \item{\code{url}}{String.}
+#' }
 #' @name AdmissionregistrationV1WebhookClientConfig
 #' @noMd
-#' @export
-AdmissionregistrationV1WebhookClientConfig <- R6::R6Class(
-  "AdmissionregistrationV1WebhookClientConfig",
-  public = list(
-    `ca_bundle` = NULL,
-    `service` = NULL,
-    `url` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`ca_bundle` = NULL, `service` = NULL, `url` = NULL) {
-      self$`ca_bundle` <- `ca_bundle`
-      self$`service` <- `service`
-      self$`url` <- `url`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["caBundle"]] <- self$`ca_bundle`
-      out[["service"]] <- if (!is.null(self$`service`)) self$`service`$to_list() else NULL
-      out[["url"]] <- self$`url`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-AdmissionregistrationV1WebhookClientConfig$from_list <- function(x) {
-  AdmissionregistrationV1WebhookClientConfig$new(
-    `ca_bundle` = x[["caBundle"]],
-    `service` = if (is.null(x[["service"]])) NULL else AdmissionregistrationV1ServiceReference$from_list(x[["service"]]),
-    `url` = x[["url"]]
-  )
-}
+AdmissionregistrationV1WebhookClientConfig <- NULL
 

@@ -3,31 +3,22 @@
 #' V1ContainerStateRunning
 #'
 #' ContainerStateRunning is a running state of a container.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ContainerStateRunning$new(started_at = NULL)
+#' x <- V1ContainerStateRunning$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{started_at}}{\link{V1Time}.}
+#' }
 #' @name V1ContainerStateRunning
 #' @noMd
-#' @export
-V1ContainerStateRunning <- R6::R6Class(
-  "V1ContainerStateRunning",
-  public = list(
-    `started_at` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`started_at` = NULL) {
-      self$`started_at` <- `started_at`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["startedAt"]] <- if (!is.null(self$`started_at`)) self$`started_at`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ContainerStateRunning$from_list <- function(x) {
-  V1ContainerStateRunning$new(
-    `started_at` = if (is.null(x[["startedAt"]])) NULL else V1Time$from_list(x[["startedAt"]])
-  )
-}
+V1ContainerStateRunning <- NULL
 

@@ -3,31 +3,22 @@
 #' V1NodeConfigSource
 #'
 #' NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil. This API is deprecated since 1.22
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NodeConfigSource$new(config_map = NULL)
+#' x <- V1NodeConfigSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{config_map}}{\link{V1ConfigMapNodeConfigSource}.}
+#' }
 #' @name V1NodeConfigSource
 #' @noMd
-#' @export
-V1NodeConfigSource <- R6::R6Class(
-  "V1NodeConfigSource",
-  public = list(
-    `config_map` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`config_map` = NULL) {
-      self$`config_map` <- `config_map`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["configMap"]] <- if (!is.null(self$`config_map`)) self$`config_map`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NodeConfigSource$from_list <- function(x) {
-  V1NodeConfigSource$new(
-    `config_map` = if (is.null(x[["configMap"]])) NULL else V1ConfigMapNodeConfigSource$from_list(x[["configMap"]])
-  )
-}
+V1NodeConfigSource <- NULL
 

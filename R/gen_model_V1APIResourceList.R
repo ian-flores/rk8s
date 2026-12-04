@@ -3,45 +3,26 @@
 #' V1APIResourceList
 #'
 #' APIResourceList is a list of APIResource, it is used to expose the name of the resources supported in a specific group and version, and if the resource is namespaced.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1APIResourceList$new(api_version = NULL, group_version = NULL,
+#'   kind = NULL, resources = NULL)
+#' x <- V1APIResourceList$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{group_version}}{String. Required.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{resources}}{List of \link{V1APIResource}. Required.}
+#' }
 #' @name V1APIResourceList
 #' @noMd
-#' @export
-V1APIResourceList <- R6::R6Class(
-  "V1APIResourceList",
-  public = list(
-    `api_version` = NULL,
-    `group_version` = NULL,
-    `kind` = NULL,
-    `resources` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `group_version` = NULL, `kind` = NULL, `resources` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`group_version` <- `group_version`
-      self$`kind` <- `kind`
-      self$`resources` <- `resources`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["groupVersion"]] <- self$`group_version`
-      out[["kind"]] <- self$`kind`
-      out[["resources"]] <- if (!is.null(self$`resources`)) lapply(self$`resources`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1APIResourceList$from_list <- function(x) {
-  V1APIResourceList$new(
-    `api_version` = x[["apiVersion"]],
-    `group_version` = x[["groupVersion"]],
-    `kind` = x[["kind"]],
-    `resources` = if (is.null(x[["resources"]])) NULL else lapply(x[["resources"]], V1APIResource$from_list)
-  )
-}
-
-V1APIResourceList$required_fields <- c("groupVersion", "resources")
+V1APIResourceList <- NULL
 

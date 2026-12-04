@@ -3,21 +3,22 @@
 #' V1Patch
 #'
 #' Patch is provided to give a concrete name and type to the Kubernetes PATCH request body.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Patch$new(value = NULL)
+#' x <- V1Patch$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{value}}{The value as sent on the wire (a string, number or list).}
+#' }
 #' @name V1Patch
 #' @noMd
-#' @export
-V1Patch <- R6::R6Class(
-  "V1Patch",
-  public = list(
-    #' @field value Underlying scalar / unstructured value.
-    value = NULL,
-    #' @description Construct.
-    #' @param value The underlying value.
-    initialize = function(value = NULL) { self$value <- value },
-    #' @description Return the underlying value (no key wrapping).
-    to_list = function() self$value
-  )
-)
+NULL
 
-V1Patch$from_list <- function(x) V1Patch$new(value = x)
+V1Patch <- NULL
 

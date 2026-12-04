@@ -3,39 +3,25 @@
 #' V1NetworkPolicyPeer
 #'
 #' NetworkPolicyPeer describes a peer to allow traffic to/from. Only certain combinations of fields are allowed
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NetworkPolicyPeer$new(ip_block = NULL, namespace_selector = NULL,
+#'   pod_selector = NULL)
+#' x <- V1NetworkPolicyPeer$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{ip_block}}{\link{V1IPBlock}.}
+#'   \item{\code{namespace_selector}}{\link{V1LabelSelector}.}
+#'   \item{\code{pod_selector}}{\link{V1LabelSelector}.}
+#' }
 #' @name V1NetworkPolicyPeer
 #' @noMd
-#' @export
-V1NetworkPolicyPeer <- R6::R6Class(
-  "V1NetworkPolicyPeer",
-  public = list(
-    `ip_block` = NULL,
-    `namespace_selector` = NULL,
-    `pod_selector` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`ip_block` = NULL, `namespace_selector` = NULL, `pod_selector` = NULL) {
-      self$`ip_block` <- `ip_block`
-      self$`namespace_selector` <- `namespace_selector`
-      self$`pod_selector` <- `pod_selector`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["ipBlock"]] <- if (!is.null(self$`ip_block`)) self$`ip_block`$to_list() else NULL
-      out[["namespaceSelector"]] <- if (!is.null(self$`namespace_selector`)) self$`namespace_selector`$to_list() else NULL
-      out[["podSelector"]] <- if (!is.null(self$`pod_selector`)) self$`pod_selector`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NetworkPolicyPeer$from_list <- function(x) {
-  V1NetworkPolicyPeer$new(
-    `ip_block` = if (is.null(x[["ipBlock"]])) NULL else V1IPBlock$from_list(x[["ipBlock"]]),
-    `namespace_selector` = if (is.null(x[["namespaceSelector"]])) NULL else V1LabelSelector$from_list(x[["namespaceSelector"]]),
-    `pod_selector` = if (is.null(x[["podSelector"]])) NULL else V1LabelSelector$from_list(x[["podSelector"]])
-  )
-}
+V1NetworkPolicyPeer <- NULL
 

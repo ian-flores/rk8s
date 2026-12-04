@@ -4,56 +4,25 @@
 \alias{V1EnvFromSource}
 \title{V1EnvFromSource}
 \description{
-V1EnvFromSource
+EnvFromSource represents the source of a set of ConfigMaps or Secrets
+}
+\section{Constructor}{
 
-V1EnvFromSource
+\preformatted{
+V1EnvFromSource$new(config_map_ref = NULL, prefix = NULL,
+  secret_ref = NULL)
+x <- V1EnvFromSource$from_list(list(...))
+x$to_list()
 }
-\details{
-EnvFromSource represents the source of a set of ConfigMaps
-}
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1EnvFromSource-new}{\code{V1EnvFromSource$new()}}
-\item \href{#method-V1EnvFromSource-to_list}{\code{V1EnvFromSource$to_list()}}
-\item \href{#method-V1EnvFromSource-clone}{\code{V1EnvFromSource$clone()}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EnvFromSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EnvFromSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EnvFromSource$new(config_map_ref = NULL, prefix = NULL, secret_ref = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EnvFromSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EnvFromSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EnvFromSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1EnvFromSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1EnvFromSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1EnvFromSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{config_map_ref}}{\link{V1ConfigMapEnvSource}.}
+  \item{\code{prefix}}{String.}
+  \item{\code{secret_ref}}{\link{V1SecretEnvSource}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

@@ -3,45 +3,26 @@
 #' V1SubjectAccessReviewStatus
 #'
 #' SubjectAccessReviewStatus
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SubjectAccessReviewStatus$new(allowed = NULL, denied = NULL,
+#'   evaluation_error = NULL, reason = NULL)
+#' x <- V1SubjectAccessReviewStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{allowed}}{Logical. Required.}
+#'   \item{\code{denied}}{Logical.}
+#'   \item{\code{evaluation_error}}{String.}
+#'   \item{\code{reason}}{String.}
+#' }
 #' @name V1SubjectAccessReviewStatus
 #' @noMd
-#' @export
-V1SubjectAccessReviewStatus <- R6::R6Class(
-  "V1SubjectAccessReviewStatus",
-  public = list(
-    `allowed` = NULL,
-    `denied` = NULL,
-    `evaluation_error` = NULL,
-    `reason` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`allowed` = NULL, `denied` = NULL, `evaluation_error` = NULL, `reason` = NULL) {
-      self$`allowed` <- `allowed`
-      self$`denied` <- `denied`
-      self$`evaluation_error` <- `evaluation_error`
-      self$`reason` <- `reason`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["allowed"]] <- self$`allowed`
-      out[["denied"]] <- self$`denied`
-      out[["evaluationError"]] <- self$`evaluation_error`
-      out[["reason"]] <- self$`reason`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SubjectAccessReviewStatus$from_list <- function(x) {
-  V1SubjectAccessReviewStatus$new(
-    `allowed` = x[["allowed"]],
-    `denied` = x[["denied"]],
-    `evaluation_error` = x[["evaluationError"]],
-    `reason` = x[["reason"]]
-  )
-}
-
-V1SubjectAccessReviewStatus$required_fields <- c("allowed")
+V1SubjectAccessReviewStatus <- NULL
 

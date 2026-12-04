@@ -4,56 +4,25 @@
 \alias{V1UserInfo}
 \title{V1UserInfo}
 \description{
-V1UserInfo
-
-V1UserInfo
-}
-\details{
 UserInfo holds the information about the user needed to implement the user.Info interface.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1UserInfo-new}{\code{V1UserInfo$new()}}
-\item \href{#method-V1UserInfo-to_list}{\code{V1UserInfo$to_list()}}
-\item \href{#method-V1UserInfo-clone}{\code{V1UserInfo$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1UserInfo$new(extra = NULL, groups = NULL, uid = NULL, username = NULL)
+x <- V1UserInfo$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1UserInfo-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1UserInfo-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1UserInfo$new(extra = NULL, groups = NULL, uid = NULL, username = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1UserInfo-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1UserInfo-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1UserInfo$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1UserInfo-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1UserInfo-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1UserInfo$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{extra}}{Named list of list of stringss.}
+  \item{\code{groups}}{List of strings.}
+  \item{\code{uid}}{String.}
+  \item{\code{username}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

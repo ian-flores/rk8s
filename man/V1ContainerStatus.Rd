@@ -4,71 +4,40 @@
 \alias{V1ContainerStatus}
 \title{V1ContainerStatus}
 \description{
-V1ContainerStatus
-
-V1ContainerStatus
-}
-\details{
 ContainerStatus contains details for the current status of this container.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ContainerStatus-new}{\code{V1ContainerStatus$new()}}
-\item \href{#method-V1ContainerStatus-to_list}{\code{V1ContainerStatus$to_list()}}
-\item \href{#method-V1ContainerStatus-clone}{\code{V1ContainerStatus$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ContainerStatus$new(allocated_resources = NULL,
+  allocated_resources_status = NULL, container_id = NULL, image = NULL,
+  image_id = NULL, last_state = NULL, name = NULL, ready = NULL,
+  resources = NULL, restart_count = NULL, started = NULL, state = NULL,
+  stop_signal = NULL, user = NULL, volume_mounts = NULL)
+x <- V1ContainerStatus$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ContainerStatus-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ContainerStatus-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ContainerStatus$new(
-  allocated_resources = NULL,
-  allocated_resources_status = NULL,
-  container_id = NULL,
-  image = NULL,
-  image_id = NULL,
-  last_state = NULL,
-  name = NULL,
-  ready = NULL,
-  resources = NULL,
-  restart_count = NULL,
-  started = NULL,
-  state = NULL,
-  user = NULL,
-  volume_mounts = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ContainerStatus-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ContainerStatus-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ContainerStatus$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ContainerStatus-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ContainerStatus-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ContainerStatus$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{allocated_resources}}{Named list of \link{Quantity}.}
+  \item{\code{allocated_resources_status}}{List of \link{V1ResourceStatus}.}
+  \item{\code{container_id}}{String.}
+  \item{\code{image}}{String. Required.}
+  \item{\code{image_id}}{String. Required.}
+  \item{\code{last_state}}{\link{V1ContainerState}.}
+  \item{\code{name}}{String. Required.}
+  \item{\code{ready}}{Logical. Required.}
+  \item{\code{resources}}{\link{V1ResourceRequirements}.}
+  \item{\code{restart_count}}{Integer. Required.}
+  \item{\code{started}}{Logical.}
+  \item{\code{state}}{\link{V1ContainerState}.}
+  \item{\code{stop_signal}}{String.}
+  \item{\code{user}}{\link{V1ContainerUser}.}
+  \item{\code{volume_mounts}}{List of \link{V1VolumeMountStatus}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

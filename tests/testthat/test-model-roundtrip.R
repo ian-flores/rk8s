@@ -37,3 +37,54 @@ test_that("NULL fields are dropped from the serialized output", {
   j <- as.character(jsonlite::toJSON(p$to_list(), auto_unbox = TRUE))
   expect_equal(j, '{"kind":"Pod"}')
 })
+
+test_that("fields from a newer Kubernetes survive from_list() and to_list()", {
+  x <- list(
+    apiVersion = "v1", kind = "Pod", metadata = list(name = "p"),
+    spec = list(
+      containers = list(list(name = "c", image = "i",
+                             futureField = list(a = 1L))),
+      futureSpec = "on"),
+    futureTop = list("x", "y"))
+  p <- V1Pod$from_list(x)
+  out <- p$to_list()
+  expect_identical(out$futureTop, list("x", "y"))
+  expect_identical(out$spec$futureSpec, "on")
+  expect_identical(out$spec$containers[[1]]$futureField, list(a = 1L))
+  # Known fields are unaffected, and editing one keeps the unknown ones.
+  p$spec$containers[[1]]$image <- "j"
+  out <- p$to_list()
+  expect_identical(out$spec$containers[[1]]$image, "j")
+  expect_identical(out$spec$containers[[1]]$futureField, list(a = 1L))
+  json <- as.character(jsonlite::toJSON(out, auto_unbox = TRUE))
+  back <- V1Pod$from_list(jsonlite::fromJSON(json, simplifyVector = FALSE))
+  expect_identical(back$to_list(), out)
+})
+
+test_that("an object with no unknown fields keeps none", {
+  p <- V1Pod$from_list(list(kind = "Pod", metadata = list(name = "p")))
+  expect_null(p$`.unknown`)
+  expect_null(p$metadata$`.unknown`)
+  expect_identical(names(p$to_list()), c("kind", "metadata"))
+})
+
+test_that("empty objects stay objects", {
+  json <- paste0('{"kind":"Pod","metadata":{"labels":{}},"spec":{"securityContext":{},',
+                 '"containers":[{"name":"c","resources":{}}]}}')
+  p <- V1Pod$from_list(jsonlite::fromJSON(json, simplifyVector = FALSE))
+  out <- as.character(jsonlite::toJSON(p$to_list(), auto_unbox = TRUE))
+  expect_match(out, '"securityContext":{}', fixed = TRUE)
+  expect_match(out, '"resources":{}', fixed = TRUE)
+  expect_match(out, '"labels":{}', fixed = TRUE)
+  expect_equal(as.character(jsonlite::toJSON(V1PodSecurityContext$new()$to_list())), "{}")
+})
+
+test_that("unknown fields keep their explicit nulls on a round trip", {
+  x <- jsonlite::fromJSON(
+    '{"metadata":{"name":"p","newField":{"a":null,"b":1}},"futureTop":null,"spec":{"containers":[{"name":"c","image":"x"}]}}',
+    simplifyVector = FALSE)
+  out <- V1Pod$from_list(x)$to_list()
+  json <- as.character(jsonlite::toJSON(out, auto_unbox = TRUE, null = "null"))
+  expect_match(json, '"newField":{"a":null,"b":1}', fixed = TRUE)
+  expect_match(json, '"futureTop":null', fixed = TRUE)
+})

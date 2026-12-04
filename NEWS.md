@@ -53,6 +53,44 @@
   its owner, or is cluster-scoped with a namespaced owner. Kubernetes
   would have garbage-collected such an object.
 
+## Kubernetes versions
+
+* Generated models write back the fields they don't know exactly as read,
+  including explicit `null`s.
+* rk8s supports the Kubernetes releases upstream still maintains (1.35,
+  1.36 and 1.37 today), and the integration tests run on each.
+* The generated classes now come from Kubernetes 1.37 (were 1.31). This
+  adds the classes of APIs added since, such as `resource.k8s.io/v1`
+  (`ResourceV1Api`), and removes 117 classes of nine alpha and beta API
+  versions that Kubernetes itself has dropped, such as
+  `flowcontrol.apiserver.k8s.io/v1beta3` and `networking.k8s.io/v1beta1`.
+  No stable class was removed or renamed.
+* Generated classes are built from compact tables when first used,
+  instead of being stored as ~900 R6 classes, which cuts the installed
+  size from about 25 MB to 3.4 MB. Model help pages now list each field
+  and its type, API help pages list each method with its usage, and
+  `?rk8s_models` and `?rk8s_api_classes` describe how they work.
+* Generated models send arrays and maps of plain values as JSON arrays and
+  objects. Previously a one-element array such as `command = "sleep"` was
+  sent as a string, which the API server rejects, and a named vector such
+  as `labels = c(app = "web")` lost its names.
+* Generated model classes keep fields they don't know: `$from_list()`
+  stores them and `$to_list()` writes them back. Previously, reading an
+  object from a cluster newer than the classes and writing it back
+  dropped every field added since, which `replace` calls then removed on
+  the server.
+* Generated models with nothing set now serialize as `{}` instead of `[]`,
+  so objects with empty fields such as `securityContext: {}` (common in
+  pods read from the API) can be written back.
+* New `kube_version(k)` reports the cluster's Kubernetes version and the
+  release the generated classes come from.
+* Generated class names are locked once released (`tools/gen/names.tsv`),
+  so a new API group with a same-named type no longer renames an existing
+  class.
+* The help pages of generated classes and methods added after Kubernetes
+  1.27 say which release added them, so you can tell what an older
+  cluster serves.
+
 ## Windows
 
 * On Windows, R's curl uses Schannel, which ignores the cluster CA from the
@@ -94,6 +132,22 @@
 
 ## Verbs
 
+* An object read with `kube_get()` can be changed and passed to
+  `kube_apply()` or `kube_create()`: its `metadata$managedFields`, which
+  server-side apply refuses, are dropped (and for `kube_create()` also its
+  `resourceVersion` and `uid`). `kube_apply()` keeps the `resourceVersion`,
+  so it fails with a conflict if the object changed since it was read.
+* In ConfigMap and Secret YAML, `data` and `stringData` values that look
+  like numbers keep their text: `version: 1.10` is sent as `"1.10"` and
+  `mode: 0755` as `"0755"`. They were read as numbers and sent as `"1.1"`
+  and `"493"`.
+* A `DELETE` whose connection dropped after the request was sent and whose
+  retry then gets 404 is reported as done (a `Status` of `"Success"`),
+  since the first attempt deleted the object, instead of raising
+  `rk8s_not_found`.
+* Resource references keep colons in object names, so
+  `kube_get(k, "clusterrole/system:node")` works. Only a prefix that looks
+  like a group/version (`"apps/v1:Deployment"`) is read as one.
 * New `kube_create()` (POST; fails if the object exists) and
   `kube_patch()` with `type = "merge"` (default), `"strategic"` or
   `"json"`.
@@ -125,6 +179,21 @@
 
 ## Exec and port-forward
 
+* Port-forward serves its local connections at the same time, each over
+  its own WebSocket, so a browser's parallel requests and clients that
+  reconnect at once work. Before, connections were served one at a time.
+  A connection stays open until the local client closes it (or the pod
+  side fails), however long it is idle; it was closed after 1.5 seconds
+  without traffic, which cut database sessions and slow responses.
+* `kube_token()` sessions keep the original `connect_timeout`.
+* Exec credential plugins follow `interactiveMode`: a plugin is told it is
+  interactive (and gets R's stdin) when R runs interactively on a
+  terminal, unless it says `Never`; `Always` without a terminal is a clear
+  error. With processx installed, a plugin's stderr (sign-in prompts,
+  device codes) is shown while it runs instead of only after a failure.
+* An OIDC token refresh is limited by `Configuration$timeout`, and an
+  unreachable issuer raises `rk8s_connection_error` instead of waiting
+  indefinitely.
 * New `kube_exec(k, pod, command)` and `kube_port_forward(k, pod, ports)`,
   session forms of `pod_exec()` and `pod_port_forward()` with the
   namespace defaulting to the session's. `kube_port_forward()` takes
@@ -149,6 +218,46 @@
 
 ## Controllers
 
+* The lease renewer bounds each renewal by the retry period and does its
+  own retrying, so a renewal request that hangs no longer outlasts the
+  renew deadline and gives up leadership although the server was only
+  briefly slow.
+* The health server no longer blocks the manager loop on a client that
+  connects and sends nothing (it used to stall for about 4 seconds per
+  such connection): requests are read without blocking, and a request
+  whose head has not arrived within 2 seconds is dropped. It now uses the
+  package's own socket code, because base R's `socketSelect()` waits at
+  least 0.2 seconds on Windows even with `timeout = 0`, which slowed every
+  turn of the loop there.
+* Watches, informers and `Manager` survive an API server that restarts or
+  is briefly unreachable: connection errors, and HTTP 429 and 5xx when a
+  watch (re)connects, are retried with jittered backoff capped at 30
+  seconds. Before, one such failure ended `kube_watch()`, `Informer$run()`
+  and `Manager$run()` with an error. `Watch$open()` gains `max_retries`
+  (default 10); `Informer$new()` gains `max_retries` (default `Inf`, as in
+  client-go), which also covers re-listing after 410 Gone. Once retries
+  run out, a failed watch connection raises `rk8s_connection_error`
+  instead of a plain error.
+* Informer watches ask the server to end each connection after a random 5
+  to 10 minutes and give up a few seconds after that on their own, and
+  watches enable TCP keepalive, so a connection that died silently (a
+  dropped NAT or load balancer flow) is replaced instead of leaving the
+  cache stale with no error.
+* An error in an `Informer` handler no longer loses the rest of the events
+  that arrived with the failing one: they are handled on the next `poll()`.
+  `Watch$stream()` likewise resumes from the last event its callback
+  finished, not from the end of the batch.
+* `kube_informer()` and `Manager$controller()` accept a named list or named
+  character vector as `label_selector`, like the verbs. A named vector was
+  sent as a malformed selector, and a list was an error.
+* Controllers for a cluster-scoped kind queue the right key for changes to
+  the namespaced objects they own (`"name"`, not `"namespace/name"`), so the
+  same object is not queued twice or reconciled twice at once.
+* `run_as_leader()` (and `Manager$run(leader_election =)`) times lease
+  expiry from when it saw the lease record change, with its own clock, as
+  client-go does. Comparing the holder's `renewTime` with the local clock
+  let a machine whose clock ran ahead take a lease that was still being
+  renewed.
 * Stopping a worker pool no longer hangs when it happens while the workers
   are still starting (for example after a startup timeout). mirai's
   `daemons(0)` can deadlock in that window, so the manager now lets the
@@ -242,6 +351,32 @@
 
 ## Security
 
+* The typed API classes (`CoreV1Api` and the rest) refuse a path parameter
+  that is empty, `"."` or `".."` or contains `"/"`, as the verbs do, instead
+  of percent-encoding it: the API server decodes `%2F` before routing, so
+  such a name could reach a different endpoint or subresource. The `path`
+  of proxy operations and the `logpath` of node logs may contain `"/"`, but
+  none of their segments may be `"."` or `".."`; their slashes are no
+  longer encoded.
+* Client certificates, keys and CAs written from inline kubeconfig data
+  (`*-data` fields, and the OIDC issuer CA) are now readable by the owner
+  only (mode 0600), like exec plugin credentials already were.
+* `pod_port_forward()` and `kube_port_forward()` now listen on 127.0.0.1
+  only, as kubectl does. They listened on every network interface, so other
+  hosts could reach the pod through your credentials, although the docs and
+  log said 127.0.0.1. R can only listen on every interface, so rk8s now
+  contains compiled code: a small C listener (`src/loopback.c`) bound to
+  127.0.0.1, which builds on Linux, macOS and Windows with no system
+  libraries beyond the C library (and `ws2_32` on Windows).
+* Names and namespaces are percent-encoded into request paths everywhere,
+  and a name or namespace that is empty, `"."`, `".."` or contains `"/"` is
+  an error. Before, verbs such as `kube_get()`, `kube_delete()` and
+  `kube_logs()` pasted them in as they were, so a name taken from user
+  input such as `"../../kube-system/secrets/x"` reached a different
+  endpoint, and a `?` in a name added query parameters.
+* Printing a `Configuration` shows a summary that hides passwords, tokens,
+  OIDC secrets and proxy credentials; it used to print the basic-auth
+  password.
 * `pod_exec()`, `pod_exec_open()`, `pod_port_forward()` and
   `pod_port_forward_open()` now verify the API server's TLS certificate.
   They previously used the `websocket` package, which accepts any

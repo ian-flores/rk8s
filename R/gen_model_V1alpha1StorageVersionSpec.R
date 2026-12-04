@@ -3,21 +3,22 @@
 #' V1alpha1StorageVersionSpec
 #'
 #' StorageVersionSpec is an empty spec.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1alpha1StorageVersionSpec$new(value = NULL)
+#' x <- V1alpha1StorageVersionSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{value}}{The value as sent on the wire (a string, number or list).}
+#' }
 #' @name V1alpha1StorageVersionSpec
 #' @noMd
-#' @export
-V1alpha1StorageVersionSpec <- R6::R6Class(
-  "V1alpha1StorageVersionSpec",
-  public = list(
-    #' @field value Underlying scalar / unstructured value.
-    value = NULL,
-    #' @description Construct.
-    #' @param value The underlying value.
-    initialize = function(value = NULL) { self$value <- value },
-    #' @description Return the underlying value (no key wrapping).
-    to_list = function() self$value
-  )
-)
+NULL
 
-V1alpha1StorageVersionSpec$from_list <- function(x) V1alpha1StorageVersionSpec$new(value = x)
+V1alpha1StorageVersionSpec <- NULL
 

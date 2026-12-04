@@ -4,63 +4,30 @@
 \alias{V1ConfigMapVolumeSource}
 \title{V1ConfigMapVolumeSource}
 \description{
-V1ConfigMapVolumeSource
-
-V1ConfigMapVolumeSource
+Adapts a ConfigMap into a volume.
 }
 \details{
-Adapts a ConfigMap into a volume.
-
 The contents of the target ConfigMap's Data field will be presented in a volume as files using the keys in the Data field as the file names, unless the items element is populated with specific mappings of keys to paths. ConfigMap volumes support ownership management and SELinux relabeling.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ConfigMapVolumeSource-new}{\code{V1ConfigMapVolumeSource$new()}}
-\item \href{#method-V1ConfigMapVolumeSource-to_list}{\code{V1ConfigMapVolumeSource$to_list()}}
-\item \href{#method-V1ConfigMapVolumeSource-clone}{\code{V1ConfigMapVolumeSource$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ConfigMapVolumeSource$new(default_mode = NULL, default_user = NULL,
+  items = NULL, name = NULL, optional = NULL)
+x <- V1ConfigMapVolumeSource$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ConfigMapVolumeSource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ConfigMapVolumeSource-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ConfigMapVolumeSource$new(
-  default_mode = NULL,
-  items = NULL,
-  name = NULL,
-  optional = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ConfigMapVolumeSource-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ConfigMapVolumeSource-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ConfigMapVolumeSource$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ConfigMapVolumeSource-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ConfigMapVolumeSource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ConfigMapVolumeSource$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{default_mode}}{Integer.}
+  \item{\code{default_user}}{Integer.}
+  \item{\code{items}}{List of \link{V1KeyToPath}.}
+  \item{\code{name}}{String.}
+  \item{\code{optional}}{Logical.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

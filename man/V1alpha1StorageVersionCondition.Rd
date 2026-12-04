@@ -4,63 +4,29 @@
 \alias{V1alpha1StorageVersionCondition}
 \title{V1alpha1StorageVersionCondition}
 \description{
-V1alpha1StorageVersionCondition
-
-V1alpha1StorageVersionCondition
-}
-\details{
 Describes the state of the storageVersion at a certain point.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1alpha1StorageVersionCondition-new}{\code{V1alpha1StorageVersionCondition$new()}}
-\item \href{#method-V1alpha1StorageVersionCondition-to_list}{\code{V1alpha1StorageVersionCondition$to_list()}}
-\item \href{#method-V1alpha1StorageVersionCondition-clone}{\code{V1alpha1StorageVersionCondition$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1alpha1StorageVersionCondition$new(last_transition_time = NULL,
+  message = NULL, observed_generation = NULL, reason = NULL,
+  status = NULL, type = NULL)
+x <- V1alpha1StorageVersionCondition$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1alpha1StorageVersionCondition-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1alpha1StorageVersionCondition-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1alpha1StorageVersionCondition$new(
-  last_transition_time = NULL,
-  message = NULL,
-  observed_generation = NULL,
-  reason = NULL,
-  status = NULL,
-  type = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1alpha1StorageVersionCondition-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1alpha1StorageVersionCondition-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1alpha1StorageVersionCondition$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1alpha1StorageVersionCondition-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1alpha1StorageVersionCondition-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1alpha1StorageVersionCondition$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{last_transition_time}}{\link{V1Time}.}
+  \item{\code{message}}{String. Required.}
+  \item{\code{observed_generation}}{Integer.}
+  \item{\code{reason}}{String. Required.}
+  \item{\code{status}}{String. Required.}
+  \item{\code{type}}{String. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

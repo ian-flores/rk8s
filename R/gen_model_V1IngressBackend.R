@@ -3,35 +3,23 @@
 #' V1IngressBackend
 #'
 #' IngressBackend describes all endpoints for a given service and port.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1IngressBackend$new(resource = NULL, service = NULL)
+#' x <- V1IngressBackend$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{resource}}{\link{V1TypedLocalObjectReference}.}
+#'   \item{\code{service}}{\link{V1IngressServiceBackend}.}
+#' }
 #' @name V1IngressBackend
 #' @noMd
-#' @export
-V1IngressBackend <- R6::R6Class(
-  "V1IngressBackend",
-  public = list(
-    `resource` = NULL,
-    `service` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`resource` = NULL, `service` = NULL) {
-      self$`resource` <- `resource`
-      self$`service` <- `service`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["resource"]] <- if (!is.null(self$`resource`)) self$`resource`$to_list() else NULL
-      out[["service"]] <- if (!is.null(self$`service`)) self$`service`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1IngressBackend$from_list <- function(x) {
-  V1IngressBackend$new(
-    `resource` = if (is.null(x[["resource"]])) NULL else V1TypedLocalObjectReference$from_list(x[["resource"]]),
-    `service` = if (is.null(x[["service"]])) NULL else V1IngressServiceBackend$from_list(x[["service"]])
-  )
-}
+V1IngressBackend <- NULL
 

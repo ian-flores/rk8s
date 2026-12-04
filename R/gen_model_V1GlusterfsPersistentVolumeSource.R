@@ -3,45 +3,26 @@
 #' V1GlusterfsPersistentVolumeSource
 #'
 #' Represents a Glusterfs mount that lasts the lifetime of a pod. Glusterfs volumes do not support ownership management or SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1GlusterfsPersistentVolumeSource$new(endpoints = NULL,
+#'   endpoints_namespace = NULL, path = NULL, read_only = NULL)
+#' x <- V1GlusterfsPersistentVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{endpoints}}{String. Required.}
+#'   \item{\code{endpoints_namespace}}{String.}
+#'   \item{\code{path}}{String. Required.}
+#'   \item{\code{read_only}}{Logical.}
+#' }
 #' @name V1GlusterfsPersistentVolumeSource
 #' @noMd
-#' @export
-V1GlusterfsPersistentVolumeSource <- R6::R6Class(
-  "V1GlusterfsPersistentVolumeSource",
-  public = list(
-    `endpoints` = NULL,
-    `endpoints_namespace` = NULL,
-    `path` = NULL,
-    `read_only` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`endpoints` = NULL, `endpoints_namespace` = NULL, `path` = NULL, `read_only` = NULL) {
-      self$`endpoints` <- `endpoints`
-      self$`endpoints_namespace` <- `endpoints_namespace`
-      self$`path` <- `path`
-      self$`read_only` <- `read_only`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["endpoints"]] <- self$`endpoints`
-      out[["endpointsNamespace"]] <- self$`endpoints_namespace`
-      out[["path"]] <- self$`path`
-      out[["readOnly"]] <- self$`read_only`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1GlusterfsPersistentVolumeSource$from_list <- function(x) {
-  V1GlusterfsPersistentVolumeSource$new(
-    `endpoints` = x[["endpoints"]],
-    `endpoints_namespace` = x[["endpointsNamespace"]],
-    `path` = x[["path"]],
-    `read_only` = x[["readOnly"]]
-  )
-}
-
-V1GlusterfsPersistentVolumeSource$required_fields <- c("endpoints", "path")
+V1GlusterfsPersistentVolumeSource <- NULL
 

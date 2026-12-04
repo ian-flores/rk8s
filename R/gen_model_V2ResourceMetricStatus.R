@@ -3,37 +3,23 @@
 #' V2ResourceMetricStatus
 #'
 #' ResourceMetricStatus indicates the current value of a resource metric known to Kubernetes, as specified in requests and limits, describing each pod in the current scale target (e.g. CPU or memory).  Such metrics are built in to Kubernetes, and have special scaling options on top of those available to normal per-pod metrics using the "pods" source.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V2ResourceMetricStatus$new(current = NULL, name = NULL)
+#' x <- V2ResourceMetricStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{current}}{\link{V2MetricValueStatus}. Required.}
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V2ResourceMetricStatus
 #' @noMd
-#' @export
-V2ResourceMetricStatus <- R6::R6Class(
-  "V2ResourceMetricStatus",
-  public = list(
-    `current` = NULL,
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`current` = NULL, `name` = NULL) {
-      self$`current` <- `current`
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["current"]] <- if (!is.null(self$`current`)) self$`current`$to_list() else NULL
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V2ResourceMetricStatus$from_list <- function(x) {
-  V2ResourceMetricStatus$new(
-    `current` = if (is.null(x[["current"]])) NULL else V2MetricValueStatus$from_list(x[["current"]]),
-    `name` = x[["name"]]
-  )
-}
-
-V2ResourceMetricStatus$required_fields <- c("name", "current")
+V2ResourceMetricStatus <- NULL
 

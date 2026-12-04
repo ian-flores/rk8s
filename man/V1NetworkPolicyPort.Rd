@@ -4,56 +4,24 @@
 \alias{V1NetworkPolicyPort}
 \title{V1NetworkPolicyPort}
 \description{
-V1NetworkPolicyPort
-
-V1NetworkPolicyPort
-}
-\details{
 NetworkPolicyPort describes a port to allow traffic on
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1NetworkPolicyPort-new}{\code{V1NetworkPolicyPort$new()}}
-\item \href{#method-V1NetworkPolicyPort-to_list}{\code{V1NetworkPolicyPort$to_list()}}
-\item \href{#method-V1NetworkPolicyPort-clone}{\code{V1NetworkPolicyPort$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1NetworkPolicyPort$new(end_port = NULL, port = NULL, protocol = NULL)
+x <- V1NetworkPolicyPort$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1NetworkPolicyPort-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1NetworkPolicyPort-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1NetworkPolicyPort$new(end_port = NULL, port = NULL, protocol = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1NetworkPolicyPort-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1NetworkPolicyPort-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1NetworkPolicyPort$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1NetworkPolicyPort-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1NetworkPolicyPort-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1NetworkPolicyPort$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{end_port}}{Integer.}
+  \item{\code{port}}{\link{IntOrString}.}
+  \item{\code{protocol}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

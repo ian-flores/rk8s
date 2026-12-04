@@ -3,21 +3,22 @@
 #' V1JSONSchemaPropsOrArray
 #'
 #' JSONSchemaPropsOrArray represents a value that can either be a JSONSchemaProps or an array of JSONSchemaProps. Mainly here for serialization purposes.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1JSONSchemaPropsOrArray$new(value = NULL)
+#' x <- V1JSONSchemaPropsOrArray$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{value}}{The value as sent on the wire (a string, number or list).}
+#' }
 #' @name V1JSONSchemaPropsOrArray
 #' @noMd
-#' @export
-V1JSONSchemaPropsOrArray <- R6::R6Class(
-  "V1JSONSchemaPropsOrArray",
-  public = list(
-    #' @field value Underlying scalar / unstructured value.
-    value = NULL,
-    #' @description Construct.
-    #' @param value The underlying value.
-    initialize = function(value = NULL) { self$value <- value },
-    #' @description Return the underlying value (no key wrapping).
-    to_list = function() self$value
-  )
-)
+NULL
 
-V1JSONSchemaPropsOrArray$from_list <- function(x) V1JSONSchemaPropsOrArray$new(value = x)
+V1JSONSchemaPropsOrArray <- NULL
 

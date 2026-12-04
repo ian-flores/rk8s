@@ -4,56 +4,25 @@
 \alias{V1SuccessPolicy}
 \title{V1SuccessPolicy}
 \description{
-V1SuccessPolicy
-
-V1SuccessPolicy
-}
-\details{
 SuccessPolicy describes when a Job can be declared as succeeded based on the success of some indexes.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1SuccessPolicy-new}{\code{V1SuccessPolicy$new()}}
-\item \href{#method-V1SuccessPolicy-to_list}{\code{V1SuccessPolicy$to_list()}}
-\item \href{#method-V1SuccessPolicy-clone}{\code{V1SuccessPolicy$clone()}}
+\details{
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1SuccessPolicy$new(rules = NULL)
+x <- V1SuccessPolicy$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SuccessPolicy-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SuccessPolicy-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SuccessPolicy$new(rules = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SuccessPolicy-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SuccessPolicy-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SuccessPolicy$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SuccessPolicy-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SuccessPolicy-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SuccessPolicy$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+  \item{\code{rules}}{List of \link{V1SuccessPolicyRule}. Required.}
 }
 }
-}
+

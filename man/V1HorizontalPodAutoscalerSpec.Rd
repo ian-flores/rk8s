@@ -4,61 +4,27 @@
 \alias{V1HorizontalPodAutoscalerSpec}
 \title{V1HorizontalPodAutoscalerSpec}
 \description{
-V1HorizontalPodAutoscalerSpec
-
-V1HorizontalPodAutoscalerSpec
-}
-\details{
 specification of a horizontal pod autoscaler.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1HorizontalPodAutoscalerSpec-new}{\code{V1HorizontalPodAutoscalerSpec$new()}}
-\item \href{#method-V1HorizontalPodAutoscalerSpec-to_list}{\code{V1HorizontalPodAutoscalerSpec$to_list()}}
-\item \href{#method-V1HorizontalPodAutoscalerSpec-clone}{\code{V1HorizontalPodAutoscalerSpec$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1HorizontalPodAutoscalerSpec$new(max_replicas = NULL,
+  min_replicas = NULL, scale_target_ref = NULL,
+  target_cpu_utilization_percentage = NULL)
+x <- V1HorizontalPodAutoscalerSpec$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1HorizontalPodAutoscalerSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1HorizontalPodAutoscalerSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1HorizontalPodAutoscalerSpec$new(
-  max_replicas = NULL,
-  min_replicas = NULL,
-  scale_target_ref = NULL,
-  target_cpu_utilization_percentage = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1HorizontalPodAutoscalerSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1HorizontalPodAutoscalerSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1HorizontalPodAutoscalerSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1HorizontalPodAutoscalerSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1HorizontalPodAutoscalerSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1HorizontalPodAutoscalerSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{max_replicas}}{Integer. Required.}
+  \item{\code{min_replicas}}{Integer.}
+  \item{\code{scale_target_ref}}{\link{V1CrossVersionObjectReference}. Required.}
+  \item{\code{target_cpu_utilization_percentage}}{Integer.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

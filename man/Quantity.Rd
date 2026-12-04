@@ -4,13 +4,9 @@
 \alias{Quantity}
 \title{Quantity}
 \description{
-Quantity
-
-Quantity
+Quantity is a fixed-point representation of a number. It provides convenient marshaling/unmarshaling in JSON and YAML, in addition to String() and AsInt64() accessors.
 }
 \details{
-Quantity is a fixed-point representation of a number. It provides convenient marshaling/unmarshaling in JSON and YAML, in addition to String() and AsInt64() accessors.
-
 The serialization format is:
 
 ``` <quantity>        ::= <signedNumber><suffix>
@@ -47,63 +43,20 @@ Non-canonical values will still parse as long as they are well formed, but will 
 
 This format is intended to make it difficult to use these numbers without writing some sort of special handling code in the hopes that that will cause implementors to also use a fixed point implementation.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{value}}{Underlying scalar / unstructured value.}
+\section{Constructor}{
+
+\preformatted{
+Quantity$new(value = NULL)
+x <- Quantity$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{</div>}}
-}
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-Quantity-new}{\code{Quantity$new()}}
-\item \href{#method-Quantity-to_list}{\code{Quantity$to_list()}}
-\item \href{#method-Quantity-clone}{\code{Quantity$clone()}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Quantity-new"></a>}}
-\if{latex}{\out{\hypertarget{method-Quantity-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Quantity$new(value = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
+\section{Fields}{
+
 \describe{
-\item{\code{value}}{The underlying value.}
+  \item{\code{value}}{The value as sent on the wire (a string, number or list).}
 }
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Quantity-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-Quantity-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Return the underlying value (no key wrapping).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Quantity$to_list()}\if{html}{\out{</div>}}
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Quantity-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-Quantity-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Quantity$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

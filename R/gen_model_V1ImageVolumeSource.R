@@ -3,35 +3,25 @@
 #' V1ImageVolumeSource
 #'
 #' ImageVolumeSource represents a image volume resource.
+#'
+#' Added in Kubernetes 1.31; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ImageVolumeSource$new(pull_policy = NULL, reference = NULL)
+#' x <- V1ImageVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{pull_policy}}{String.}
+#'   \item{\code{reference}}{String.}
+#' }
 #' @name V1ImageVolumeSource
 #' @noMd
-#' @export
-V1ImageVolumeSource <- R6::R6Class(
-  "V1ImageVolumeSource",
-  public = list(
-    `pull_policy` = NULL,
-    `reference` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`pull_policy` = NULL, `reference` = NULL) {
-      self$`pull_policy` <- `pull_policy`
-      self$`reference` <- `reference`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["pullPolicy"]] <- self$`pull_policy`
-      out[["reference"]] <- self$`reference`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ImageVolumeSource$from_list <- function(x) {
-  V1ImageVolumeSource$new(
-    `pull_policy` = x[["pullPolicy"]],
-    `reference` = x[["reference"]]
-  )
-}
+V1ImageVolumeSource <- NULL
 

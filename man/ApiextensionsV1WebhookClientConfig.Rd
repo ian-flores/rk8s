@@ -4,60 +4,25 @@
 \alias{ApiextensionsV1WebhookClientConfig}
 \title{ApiextensionsV1WebhookClientConfig}
 \description{
-ApiextensionsV1WebhookClientConfig
-
-ApiextensionsV1WebhookClientConfig
-}
-\details{
 WebhookClientConfig contains the information to make a TLS connection with the webhook.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-ApiextensionsV1WebhookClientConfig-new}{\code{ApiextensionsV1WebhookClientConfig$new()}}
-\item \href{#method-ApiextensionsV1WebhookClientConfig-to_list}{\code{ApiextensionsV1WebhookClientConfig$to_list()}}
-\item \href{#method-ApiextensionsV1WebhookClientConfig-clone}{\code{ApiextensionsV1WebhookClientConfig$clone()}}
+\section{Constructor}{
+
+\preformatted{
+ApiextensionsV1WebhookClientConfig$new(ca_bundle = NULL, service = NULL,
+  url = NULL)
+x <- ApiextensionsV1WebhookClientConfig$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1WebhookClientConfig-new"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1WebhookClientConfig-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1WebhookClientConfig$new(
-  ca_bundle = NULL,
-  service = NULL,
-  url = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1WebhookClientConfig-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1WebhookClientConfig-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1WebhookClientConfig$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiextensionsV1WebhookClientConfig-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiextensionsV1WebhookClientConfig-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiextensionsV1WebhookClientConfig$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{ca_bundle}}{String.}
+  \item{\code{service}}{\link{ApiextensionsV1ServiceReference}.}
+  \item{\code{url}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

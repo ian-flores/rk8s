@@ -4,60 +4,28 @@
 \alias{V1PriorityLevelConfigurationSpec}
 \title{V1PriorityLevelConfigurationSpec}
 \description{
-V1PriorityLevelConfigurationSpec
-
-V1PriorityLevelConfigurationSpec
-}
-\details{
 PriorityLevelConfigurationSpec specifies the configuration of a priority level.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1PriorityLevelConfigurationSpec-new}{\code{V1PriorityLevelConfigurationSpec$new()}}
-\item \href{#method-V1PriorityLevelConfigurationSpec-to_list}{\code{V1PriorityLevelConfigurationSpec$to_list()}}
-\item \href{#method-V1PriorityLevelConfigurationSpec-clone}{\code{V1PriorityLevelConfigurationSpec$clone()}}
+\details{
+Added in Kubernetes 1.29; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1PriorityLevelConfigurationSpec$new(exempt = NULL, limited = NULL,
+  type = NULL)
+x <- V1PriorityLevelConfigurationSpec$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PriorityLevelConfigurationSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PriorityLevelConfigurationSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PriorityLevelConfigurationSpec$new(
-  exempt = NULL,
-  limited = NULL,
-  type = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PriorityLevelConfigurationSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PriorityLevelConfigurationSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PriorityLevelConfigurationSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1PriorityLevelConfigurationSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1PriorityLevelConfigurationSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1PriorityLevelConfigurationSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{exempt}}{\link{V1ExemptPriorityLevelConfiguration}.}
+  \item{\code{limited}}{\link{V1LimitedPriorityLevelConfiguration}.}
+  \item{\code{type}}{String. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

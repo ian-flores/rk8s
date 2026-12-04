@@ -3,35 +3,24 @@
 #' V1VolumeError
 #'
 #' VolumeError captures an error encountered during a volume operation.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1VolumeError$new(error_code = NULL, message = NULL, time = NULL)
+#' x <- V1VolumeError$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{error_code}}{Integer.}
+#'   \item{\code{message}}{String.}
+#'   \item{\code{time}}{\link{V1Time}.}
+#' }
 #' @name V1VolumeError
 #' @noMd
-#' @export
-V1VolumeError <- R6::R6Class(
-  "V1VolumeError",
-  public = list(
-    `message` = NULL,
-    `time` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`message` = NULL, `time` = NULL) {
-      self$`message` <- `message`
-      self$`time` <- `time`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["message"]] <- self$`message`
-      out[["time"]] <- if (!is.null(self$`time`)) self$`time`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1VolumeError$from_list <- function(x) {
-  V1VolumeError$new(
-    `message` = x[["message"]],
-    `time` = if (is.null(x[["time"]])) NULL else V1Time$from_list(x[["time"]])
-  )
-}
+V1VolumeError <- NULL
 

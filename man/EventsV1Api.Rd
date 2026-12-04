@@ -4,551 +4,124 @@
 \alias{EventsV1Api}
 \title{EventsV1Api}
 \description{
-EventsV1Api
+Typed client for the \code{EventsV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-EventsV1Api
+\preformatted{
+api <- EventsV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `EventsV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-EventsV1Api-new}{\code{EventsV1Api$new()}}
-\item \href{#method-EventsV1Api-get_api_resources}{\code{EventsV1Api$get_api_resources()}}
-\item \href{#method-EventsV1Api-list_event_for_all_namespaces}{\code{EventsV1Api$list_event_for_all_namespaces()}}
-\item \href{#method-EventsV1Api-list_namespaced_event}{\code{EventsV1Api$list_namespaced_event()}}
-\item \href{#method-EventsV1Api-create_namespaced_event}{\code{EventsV1Api$create_namespaced_event()}}
-\item \href{#method-EventsV1Api-delete_collection_namespaced_event}{\code{EventsV1Api$delete_collection_namespaced_event()}}
-\item \href{#method-EventsV1Api-read_namespaced_event}{\code{EventsV1Api$read_namespaced_event()}}
-\item \href{#method-EventsV1Api-replace_namespaced_event}{\code{EventsV1Api$replace_namespaced_event()}}
-\item \href{#method-EventsV1Api-patch_namespaced_event}{\code{EventsV1Api$patch_namespaced_event()}}
-\item \href{#method-EventsV1Api-delete_namespaced_event}{\code{EventsV1Api$delete_namespaced_event()}}
-\item \href{#method-EventsV1Api-watch_event_list_for_all_namespaces}{\code{EventsV1Api$watch_event_list_for_all_namespaces()}}
-\item \href{#method-EventsV1Api-watch_namespaced_event_list}{\code{EventsV1Api$watch_namespaced_event_list()}}
-\item \href{#method-EventsV1Api-watch_namespaced_event}{\code{EventsV1Api$watch_namespaced_event()}}
-\item \href{#method-EventsV1Api-clone}{\code{EventsV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getEventsV1APIResources
-get available resources
-listEventsV1EventForAllNamespaces
-list or watch objects of kind Event}
-}
-\if{html}{\out{</div>}}
+\subsection{list_event_for_all_namespaces()}{
+List or watch objects of kind Event
+\preformatted{
+api$list_event_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-list_event_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-list_event_for_all_namespaces}{}}}
-\subsection{Method \code{list_event_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$list_event_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-listEventsV1NamespacedEvent
-list or watch objects of kind Event}
-}
-\if{html}{\out{</div>}}
+\subsection{list_namespaced_event()}{
+List or watch objects of kind Event
+\preformatted{
+api$list_namespaced_event(namespace, pretty = NULL,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-list_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-list_namespaced_event}{}}}
-\subsection{Method \code{list_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$list_namespaced_event(
-  namespace,
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createEventsV1NamespacedEvent
-create an Event}
-}
-\if{html}{\out{</div>}}
+\subsection{create_namespaced_event()}{
+Create an Event
+\preformatted{
+api$create_namespaced_event(namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-create_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-create_namespaced_event}{}}}
-\subsection{Method \code{create_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$create_namespaced_event(
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteEventsV1CollectionNamespacedEvent
-delete collection of Event}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-delete_collection_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-delete_collection_namespaced_event}{}}}
-\subsection{Method \code{delete_collection_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$delete_collection_namespaced_event(
-  namespace,
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{delete_collection_namespaced_event()}{
+Delete collection of Event
+\preformatted{
+api$delete_collection_namespaced_event(namespace, pretty = NULL,
+  continue = NULL, dry_run = NULL, field_selector = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readEventsV1NamespacedEvent
-read the specified Event}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-read_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-read_namespaced_event}{}}}
-\subsection{Method \code{read_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$read_namespaced_event(name, namespace, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceEventsV1NamespacedEvent
-replace the specified Event}
-}
-\if{html}{\out{</div>}}
+\subsection{read_namespaced_event()}{
+Read the specified Event
+\preformatted{
+api$read_namespaced_event(name, namespace, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-replace_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-replace_namespaced_event}{}}}
-\subsection{Method \code{replace_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$replace_namespaced_event(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchEventsV1NamespacedEvent
-partially update the specified Event}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_namespaced_event()}{
+Replace the specified Event
+\preformatted{
+api$replace_namespaced_event(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-patch_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-patch_namespaced_event}{}}}
-\subsection{Method \code{patch_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$patch_namespaced_event(
-  name,
-  namespace,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteEventsV1NamespacedEvent
-delete an Event}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_namespaced_event()}{
+Partially update the specified Event
+\preformatted{
+api$patch_namespaced_event(name, namespace, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL,
+  force = NULL, content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-delete_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-delete_namespaced_event}{}}}
-\subsection{Method \code{delete_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$delete_namespaced_event(
-  name,
-  namespace,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-watchEventsV1EventListForAllNamespaces
-watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_namespaced_event()}{
+Delete an Event
+\preformatted{
+api$delete_namespaced_event(name, namespace, pretty = NULL,
+  dry_run = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-watch_event_list_for_all_namespaces"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-watch_event_list_for_all_namespaces}{}}}
-\subsection{Method \code{watch_event_list_for_all_namespaces()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$watch_event_list_for_all_namespaces(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchEventsV1NamespacedEventList
-watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_event_list_for_all_namespaces()}{
+Watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_event_list_for_all_namespaces(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-watch_namespaced_event_list"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-watch_namespaced_event_list}{}}}
-\subsection{Method \code{watch_namespaced_event_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$watch_namespaced_event_list(
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchEventsV1NamespacedEvent
-watch changes to an object of kind Event. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_namespaced_event_list()}{
+Watch individual changes to a list of Event. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_namespaced_event_list(namespace, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-watch_namespaced_event"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-watch_namespaced_event}{}}}
-\subsection{Method \code{watch_namespaced_event()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$watch_namespaced_event(
-  name,
-  namespace,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-EventsV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-EventsV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{EventsV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_namespaced_event()}{
+Watch changes to an object of kind Event. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_namespaced_event(name, namespace,
+  allow_watch_bookmarks = NULL, continue = NULL, field_selector = NULL,
+  label_selector = NULL, limit = NULL, pretty = NULL,
+  resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
 }
+

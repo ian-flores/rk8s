@@ -3,31 +3,24 @@
 #' V1PriorityLevelConfigurationStatus
 #'
 #' PriorityLevelConfigurationStatus represents the current state of a "request-priority".
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PriorityLevelConfigurationStatus$new(conditions = NULL)
+#' x <- V1PriorityLevelConfigurationStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{conditions}}{List of \link{V1PriorityLevelConfigurationCondition}.}
+#' }
 #' @name V1PriorityLevelConfigurationStatus
 #' @noMd
-#' @export
-V1PriorityLevelConfigurationStatus <- R6::R6Class(
-  "V1PriorityLevelConfigurationStatus",
-  public = list(
-    `conditions` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`conditions` = NULL) {
-      self$`conditions` <- `conditions`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PriorityLevelConfigurationStatus$from_list <- function(x) {
-  V1PriorityLevelConfigurationStatus$new(
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1PriorityLevelConfigurationCondition$from_list)
-  )
-}
+V1PriorityLevelConfigurationStatus <- NULL
 

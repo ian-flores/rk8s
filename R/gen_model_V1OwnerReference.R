@@ -3,53 +3,28 @@
 #' V1OwnerReference
 #'
 #' OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be cluster-scoped, so there is no namespace field.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1OwnerReference$new(api_version = NULL, block_owner_deletion = NULL,
+#'   controller = NULL, kind = NULL, name = NULL, uid = NULL)
+#' x <- V1OwnerReference$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String. Required.}
+#'   \item{\code{block_owner_deletion}}{Logical.}
+#'   \item{\code{controller}}{Logical.}
+#'   \item{\code{kind}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{uid}}{String. Required.}
+#' }
 #' @name V1OwnerReference
 #' @noMd
-#' @export
-V1OwnerReference <- R6::R6Class(
-  "V1OwnerReference",
-  public = list(
-    `api_version` = NULL,
-    `block_owner_deletion` = NULL,
-    `controller` = NULL,
-    `kind` = NULL,
-    `name` = NULL,
-    `uid` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `block_owner_deletion` = NULL, `controller` = NULL, `kind` = NULL, `name` = NULL, `uid` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`block_owner_deletion` <- `block_owner_deletion`
-      self$`controller` <- `controller`
-      self$`kind` <- `kind`
-      self$`name` <- `name`
-      self$`uid` <- `uid`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["blockOwnerDeletion"]] <- self$`block_owner_deletion`
-      out[["controller"]] <- self$`controller`
-      out[["kind"]] <- self$`kind`
-      out[["name"]] <- self$`name`
-      out[["uid"]] <- self$`uid`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1OwnerReference$from_list <- function(x) {
-  V1OwnerReference$new(
-    `api_version` = x[["apiVersion"]],
-    `block_owner_deletion` = x[["blockOwnerDeletion"]],
-    `controller` = x[["controller"]],
-    `kind` = x[["kind"]],
-    `name` = x[["name"]],
-    `uid` = x[["uid"]]
-  )
-}
-
-V1OwnerReference$required_fields <- c("apiVersion", "kind", "name", "uid")
+V1OwnerReference <- NULL
 

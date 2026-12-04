@@ -3,43 +3,26 @@
 #' V1BoundObjectReference
 #'
 #' BoundObjectReference is a reference to an object that a token is bound to.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1BoundObjectReference$new(api_version = NULL, kind = NULL, name = NULL,
+#'   uid = NULL)
+#' x <- V1BoundObjectReference$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{name}}{String.}
+#'   \item{\code{uid}}{String.}
+#' }
 #' @name V1BoundObjectReference
 #' @noMd
-#' @export
-V1BoundObjectReference <- R6::R6Class(
-  "V1BoundObjectReference",
-  public = list(
-    `api_version` = NULL,
-    `kind` = NULL,
-    `name` = NULL,
-    `uid` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `kind` = NULL, `name` = NULL, `uid` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`kind` <- `kind`
-      self$`name` <- `name`
-      self$`uid` <- `uid`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["kind"]] <- self$`kind`
-      out[["name"]] <- self$`name`
-      out[["uid"]] <- self$`uid`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1BoundObjectReference$from_list <- function(x) {
-  V1BoundObjectReference$new(
-    `api_version` = x[["apiVersion"]],
-    `kind` = x[["kind"]],
-    `name` = x[["name"]],
-    `uid` = x[["uid"]]
-  )
-}
+V1BoundObjectReference <- NULL
 

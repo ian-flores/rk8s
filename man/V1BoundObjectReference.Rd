@@ -4,61 +4,26 @@
 \alias{V1BoundObjectReference}
 \title{V1BoundObjectReference}
 \description{
-V1BoundObjectReference
-
-V1BoundObjectReference
-}
-\details{
 BoundObjectReference is a reference to an object that a token is bound to.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1BoundObjectReference-new}{\code{V1BoundObjectReference$new()}}
-\item \href{#method-V1BoundObjectReference-to_list}{\code{V1BoundObjectReference$to_list()}}
-\item \href{#method-V1BoundObjectReference-clone}{\code{V1BoundObjectReference$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1BoundObjectReference$new(api_version = NULL, kind = NULL, name = NULL,
+  uid = NULL)
+x <- V1BoundObjectReference$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1BoundObjectReference-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1BoundObjectReference-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1BoundObjectReference$new(
-  api_version = NULL,
-  kind = NULL,
-  name = NULL,
-  uid = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1BoundObjectReference-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1BoundObjectReference-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1BoundObjectReference$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1BoundObjectReference-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1BoundObjectReference-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1BoundObjectReference$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{api_version}}{String.}
+  \item{\code{kind}}{String.}
+  \item{\code{name}}{String.}
+  \item{\code{uid}}{String.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

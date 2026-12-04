@@ -3,35 +3,23 @@
 #' V1SecretReference
 #'
 #' SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1SecretReference$new(name = NULL, namespace = NULL)
+#' x <- V1SecretReference$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String.}
+#'   \item{\code{namespace}}{String.}
+#' }
 #' @name V1SecretReference
 #' @noMd
-#' @export
-V1SecretReference <- R6::R6Class(
-  "V1SecretReference",
-  public = list(
-    `name` = NULL,
-    `namespace` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `namespace` = NULL) {
-      self$`name` <- `name`
-      self$`namespace` <- `namespace`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["namespace"]] <- self$`namespace`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1SecretReference$from_list <- function(x) {
-  V1SecretReference$new(
-    `name` = x[["name"]],
-    `namespace` = x[["namespace"]]
-  )
-}
+V1SecretReference <- NULL
 

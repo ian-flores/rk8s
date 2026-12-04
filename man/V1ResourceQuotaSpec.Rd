@@ -4,56 +4,25 @@
 \alias{V1ResourceQuotaSpec}
 \title{V1ResourceQuotaSpec}
 \description{
-V1ResourceQuotaSpec
-
-V1ResourceQuotaSpec
-}
-\details{
 ResourceQuotaSpec defines the desired hard limits to enforce for Quota.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ResourceQuotaSpec-new}{\code{V1ResourceQuotaSpec$new()}}
-\item \href{#method-V1ResourceQuotaSpec-to_list}{\code{V1ResourceQuotaSpec$to_list()}}
-\item \href{#method-V1ResourceQuotaSpec-clone}{\code{V1ResourceQuotaSpec$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1ResourceQuotaSpec$new(hard = NULL, scope_selector = NULL,
+  scopes = NULL)
+x <- V1ResourceQuotaSpec$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ResourceQuotaSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ResourceQuotaSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ResourceQuotaSpec$new(hard = NULL, scope_selector = NULL, scopes = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ResourceQuotaSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ResourceQuotaSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ResourceQuotaSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ResourceQuotaSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ResourceQuotaSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ResourceQuotaSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{hard}}{Named list of \link{Quantity}.}
+  \item{\code{scope_selector}}{\link{V1ScopeSelector}.}
+  \item{\code{scopes}}{List of strings.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

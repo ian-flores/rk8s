@@ -3,41 +3,24 @@
 #' V1NFSVolumeSource
 #'
 #' Represents an NFS mount that lasts the lifetime of a pod. NFS volumes do not support ownership management or SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1NFSVolumeSource$new(path = NULL, read_only = NULL, server = NULL)
+#' x <- V1NFSVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{path}}{String. Required.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{server}}{String. Required.}
+#' }
 #' @name V1NFSVolumeSource
 #' @noMd
-#' @export
-V1NFSVolumeSource <- R6::R6Class(
-  "V1NFSVolumeSource",
-  public = list(
-    `path` = NULL,
-    `read_only` = NULL,
-    `server` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`path` = NULL, `read_only` = NULL, `server` = NULL) {
-      self$`path` <- `path`
-      self$`read_only` <- `read_only`
-      self$`server` <- `server`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["path"]] <- self$`path`
-      out[["readOnly"]] <- self$`read_only`
-      out[["server"]] <- self$`server`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1NFSVolumeSource$from_list <- function(x) {
-  V1NFSVolumeSource$new(
-    `path` = x[["path"]],
-    `read_only` = x[["readOnly"]],
-    `server` = x[["server"]]
-  )
-}
-
-V1NFSVolumeSource$required_fields <- c("server", "path")
+V1NFSVolumeSource <- NULL
 

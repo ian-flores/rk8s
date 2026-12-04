@@ -3,33 +3,24 @@
 #' V1PriorityLevelConfigurationReference
 #'
 #' PriorityLevelConfigurationReference contains information that points to the "request-priority" being used.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1PriorityLevelConfigurationReference$new(name = NULL)
+#' x <- V1PriorityLevelConfigurationReference$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#' }
 #' @name V1PriorityLevelConfigurationReference
 #' @noMd
-#' @export
-V1PriorityLevelConfigurationReference <- R6::R6Class(
-  "V1PriorityLevelConfigurationReference",
-  public = list(
-    `name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL) {
-      self$`name` <- `name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1PriorityLevelConfigurationReference$from_list <- function(x) {
-  V1PriorityLevelConfigurationReference$new(
-    `name` = x[["name"]]
-  )
-}
-
-V1PriorityLevelConfigurationReference$required_fields <- c("name")
+V1PriorityLevelConfigurationReference <- NULL
 

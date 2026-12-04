@@ -2,36 +2,24 @@
 
 #' CertificatesApi
 #'
-#' Typed Kubernetes API client for the `Certificates` surface. See generated methods for available operations.
+#' Typed client for the \code{Certificates} operations of the Kubernetes API.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' api <- CertificatesApi$new(api_client = ApiClient$new())
+#' }
+#' See \link{rk8s_api_classes} for the arguments the methods share.
+#'
+#' @section Methods:
+#' \subsection{get_api_group()}{
+#' Get information of a group
+#' \preformatted{
+#' api$get_api_group()
+#' }
+#' }
 #' @name CertificatesApi
 #' @noMd
-#' @export
-CertificatesApi <- R6::R6Class(
-  "CertificatesApi",
-  public = list(
-    #' @field api_client The backing [ApiClient].
-    api_client = NULL,
-    #' @description
-    #' @param api_client An [ApiClient].
-    initialize = function(api_client = ApiClient$new()) {
-      self$api_client <- api_client
-    }
-    ,
-    #' getCertificatesAPIGroup
-    #' get information of a group
-    get_api_group = function() {
-      self$api_client$call_api(
-        resource_path = "/apis/certificates.k8s.io/",
-        method = "GET",
-        path_params = list(),
-        query_params = list(),
-        header_params = list(),
-        body = NULL,
-        response_type = "V1APIGroup",
-        content_type = "application/json",
-        accept = "application/json"
-      )
-    }
-  )
-)
+NULL
+
+CertificatesApi <- NULL
 

@@ -3,51 +3,28 @@
 #' V1StatusDetails
 #'
 #' StatusDetails is a set of additional properties that MAY be set by the server to provide additional information about a response. The Reason field of a Status object defines what attributes will be set. Clients must ignore fields that do not match the defined type of each attribute, and should assume that any attribute may be empty, invalid, or under defined.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1StatusDetails$new(causes = NULL, group = NULL, kind = NULL,
+#'   name = NULL, retry_after_seconds = NULL, uid = NULL)
+#' x <- V1StatusDetails$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{causes}}{List of \link{V1StatusCause}.}
+#'   \item{\code{group}}{String.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{name}}{String.}
+#'   \item{\code{retry_after_seconds}}{Integer.}
+#'   \item{\code{uid}}{String.}
+#' }
 #' @name V1StatusDetails
 #' @noMd
-#' @export
-V1StatusDetails <- R6::R6Class(
-  "V1StatusDetails",
-  public = list(
-    `causes` = NULL,
-    `group` = NULL,
-    `kind` = NULL,
-    `name` = NULL,
-    `retry_after_seconds` = NULL,
-    `uid` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`causes` = NULL, `group` = NULL, `kind` = NULL, `name` = NULL, `retry_after_seconds` = NULL, `uid` = NULL) {
-      self$`causes` <- `causes`
-      self$`group` <- `group`
-      self$`kind` <- `kind`
-      self$`name` <- `name`
-      self$`retry_after_seconds` <- `retry_after_seconds`
-      self$`uid` <- `uid`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["causes"]] <- if (!is.null(self$`causes`)) lapply(self$`causes`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      out[["group"]] <- self$`group`
-      out[["kind"]] <- self$`kind`
-      out[["name"]] <- self$`name`
-      out[["retryAfterSeconds"]] <- self$`retry_after_seconds`
-      out[["uid"]] <- self$`uid`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1StatusDetails$from_list <- function(x) {
-  V1StatusDetails$new(
-    `causes` = if (is.null(x[["causes"]])) NULL else lapply(x[["causes"]], V1StatusCause$from_list),
-    `group` = x[["group"]],
-    `kind` = x[["kind"]],
-    `name` = x[["name"]],
-    `retry_after_seconds` = x[["retryAfterSeconds"]],
-    `uid` = x[["uid"]]
-  )
-}
+V1StatusDetails <- NULL
 

@@ -3,37 +3,23 @@
 #' V1Sysctl
 #'
 #' Sysctl defines a kernel parameter to be set
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1Sysctl$new(name = NULL, value = NULL)
+#' x <- V1Sysctl$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{value}}{String. Required.}
+#' }
 #' @name V1Sysctl
 #' @noMd
-#' @export
-V1Sysctl <- R6::R6Class(
-  "V1Sysctl",
-  public = list(
-    `name` = NULL,
-    `value` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `value` = NULL) {
-      self$`name` <- `name`
-      self$`value` <- `value`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["value"]] <- self$`value`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1Sysctl$from_list <- function(x) {
-  V1Sysctl$new(
-    `name` = x[["name"]],
-    `value` = x[["value"]]
-  )
-}
-
-V1Sysctl$required_fields <- c("name", "value")
+V1Sysctl <- NULL
 

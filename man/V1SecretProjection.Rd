@@ -4,58 +4,27 @@
 \alias{V1SecretProjection}
 \title{V1SecretProjection}
 \description{
-V1SecretProjection
-
-V1SecretProjection
+Adapts a secret into a projected volume.
 }
 \details{
-Adapts a secret into a projected volume.
-
 The contents of the target Secret's Data field will be presented in a projected volume as files using the keys in the Data field as the file names. Note that this is identical to a secret volume source without the default mode.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1SecretProjection-new}{\code{V1SecretProjection$new()}}
-\item \href{#method-V1SecretProjection-to_list}{\code{V1SecretProjection$to_list()}}
-\item \href{#method-V1SecretProjection-clone}{\code{V1SecretProjection$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1SecretProjection$new(items = NULL, name = NULL, optional = NULL)
+x <- V1SecretProjection$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SecretProjection-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SecretProjection-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SecretProjection$new(items = NULL, name = NULL, optional = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SecretProjection-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SecretProjection-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SecretProjection$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1SecretProjection-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1SecretProjection-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1SecretProjection$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{items}}{List of \link{V1KeyToPath}.}
+  \item{\code{name}}{String.}
+  \item{\code{optional}}{Logical.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

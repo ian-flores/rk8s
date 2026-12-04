@@ -3,35 +3,23 @@
 #' V1DeploymentStrategy
 #'
 #' DeploymentStrategy describes how to replace existing pods with new ones.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1DeploymentStrategy$new(rolling_update = NULL, type = NULL)
+#' x <- V1DeploymentStrategy$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{rolling_update}}{\link{V1RollingUpdateDeployment}.}
+#'   \item{\code{type}}{String.}
+#' }
 #' @name V1DeploymentStrategy
 #' @noMd
-#' @export
-V1DeploymentStrategy <- R6::R6Class(
-  "V1DeploymentStrategy",
-  public = list(
-    `rolling_update` = NULL,
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`rolling_update` = NULL, `type` = NULL) {
-      self$`rolling_update` <- `rolling_update`
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["rollingUpdate"]] <- if (!is.null(self$`rolling_update`)) self$`rolling_update`$to_list() else NULL
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1DeploymentStrategy$from_list <- function(x) {
-  V1DeploymentStrategy$new(
-    `rolling_update` = if (is.null(x[["rollingUpdate"]])) NULL else V1RollingUpdateDeployment$from_list(x[["rollingUpdate"]]),
-    `type` = x[["type"]]
-  )
-}
+V1DeploymentStrategy <- NULL
 

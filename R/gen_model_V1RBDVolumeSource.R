@@ -3,61 +3,31 @@
 #' V1RBDVolumeSource
 #'
 #' Represents a Rados Block Device mount that lasts the lifetime of a pod. RBD volumes support ownership management and SELinux relabeling.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1RBDVolumeSource$new(fs_type = NULL, image = NULL, keyring = NULL,
+#'   monitors = NULL, pool = NULL, read_only = NULL, secret_ref = NULL,
+#'   user = NULL)
+#' x <- V1RBDVolumeSource$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{fs_type}}{String.}
+#'   \item{\code{image}}{String. Required.}
+#'   \item{\code{keyring}}{String.}
+#'   \item{\code{monitors}}{List of strings. Required.}
+#'   \item{\code{pool}}{String.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{secret_ref}}{\link{V1LocalObjectReference}.}
+#'   \item{\code{user}}{String.}
+#' }
 #' @name V1RBDVolumeSource
 #' @noMd
-#' @export
-V1RBDVolumeSource <- R6::R6Class(
-  "V1RBDVolumeSource",
-  public = list(
-    `fs_type` = NULL,
-    `image` = NULL,
-    `keyring` = NULL,
-    `monitors` = NULL,
-    `pool` = NULL,
-    `read_only` = NULL,
-    `secret_ref` = NULL,
-    `user` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`fs_type` = NULL, `image` = NULL, `keyring` = NULL, `monitors` = NULL, `pool` = NULL, `read_only` = NULL, `secret_ref` = NULL, `user` = NULL) {
-      self$`fs_type` <- `fs_type`
-      self$`image` <- `image`
-      self$`keyring` <- `keyring`
-      self$`monitors` <- `monitors`
-      self$`pool` <- `pool`
-      self$`read_only` <- `read_only`
-      self$`secret_ref` <- `secret_ref`
-      self$`user` <- `user`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["fsType"]] <- self$`fs_type`
-      out[["image"]] <- self$`image`
-      out[["keyring"]] <- self$`keyring`
-      out[["monitors"]] <- self$`monitors`
-      out[["pool"]] <- self$`pool`
-      out[["readOnly"]] <- self$`read_only`
-      out[["secretRef"]] <- if (!is.null(self$`secret_ref`)) self$`secret_ref`$to_list() else NULL
-      out[["user"]] <- self$`user`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1RBDVolumeSource$from_list <- function(x) {
-  V1RBDVolumeSource$new(
-    `fs_type` = x[["fsType"]],
-    `image` = x[["image"]],
-    `keyring` = x[["keyring"]],
-    `monitors` = x[["monitors"]],
-    `pool` = x[["pool"]],
-    `read_only` = x[["readOnly"]],
-    `secret_ref` = if (is.null(x[["secretRef"]])) NULL else V1LocalObjectReference$from_list(x[["secretRef"]]),
-    `user` = x[["user"]]
-  )
-}
-
-V1RBDVolumeSource$required_fields <- c("monitors", "image")
+V1RBDVolumeSource <- NULL
 

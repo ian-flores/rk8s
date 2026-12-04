@@ -4,70 +4,22 @@
 \alias{V1JSONSchemaPropsOrArray}
 \title{V1JSONSchemaPropsOrArray}
 \description{
-V1JSONSchemaPropsOrArray
-
-V1JSONSchemaPropsOrArray
-}
-\details{
 JSONSchemaPropsOrArray represents a value that can either be a JSONSchemaProps or an array of JSONSchemaProps. Mainly here for serialization purposes.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{value}}{Underlying scalar / unstructured value.}
+\section{Constructor}{
+
+\preformatted{
+V1JSONSchemaPropsOrArray$new(value = NULL)
+x <- V1JSONSchemaPropsOrArray$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{</div>}}
-}
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1JSONSchemaPropsOrArray-new}{\code{V1JSONSchemaPropsOrArray$new()}}
-\item \href{#method-V1JSONSchemaPropsOrArray-to_list}{\code{V1JSONSchemaPropsOrArray$to_list()}}
-\item \href{#method-V1JSONSchemaPropsOrArray-clone}{\code{V1JSONSchemaPropsOrArray$clone()}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1JSONSchemaPropsOrArray-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1JSONSchemaPropsOrArray-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1JSONSchemaPropsOrArray$new(value = NULL)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
+\section{Fields}{
+
 \describe{
-\item{\code{value}}{The underlying value.}
+  \item{\code{value}}{The value as sent on the wire (a string, number or list).}
 }
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1JSONSchemaPropsOrArray-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1JSONSchemaPropsOrArray-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Return the underlying value (no key wrapping).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1JSONSchemaPropsOrArray$to_list()}\if{html}{\out{</div>}}
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1JSONSchemaPropsOrArray-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1JSONSchemaPropsOrArray-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1JSONSchemaPropsOrArray$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
-}

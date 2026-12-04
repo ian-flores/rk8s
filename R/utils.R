@@ -14,6 +14,43 @@ split_yaml_docs <- function(text) {
   out
 }
 
+# A name or namespace as one URL path segment, percent-encoded. Kubernetes
+# names never contain "/" and are never "." or "..", so those (and "") are
+# rejected: otherwise a name taken from user input could make a request
+# reach a different endpoint ("../../kube-system/secrets/x") or add query
+# parameters ("x?dryRun=All").
+path_segment <- function(x, what = "name") {
+  ok <- is.character(x) && length(x) == 1L && !is.na(x) && nzchar(x) &&
+    !x %in% c(".", "..") && !grepl("/", x, fixed = TRUE)
+  if (!ok) {
+    stop(sprintf(paste0(
+      "Invalid %s %s: a Kubernetes %s is a non-empty string other than ",
+      "\".\" or \"..\" and cannot contain \"/\"."),
+      what, paste(deparse(x), collapse = " "), what), call. = FALSE)
+  }
+  utils::URLencode(x, reserved = TRUE)
+}
+
+# Path parameters of the generated API classes whose values are paths
+# themselves: the target of a proxy operation and a node log file.
+MULTI_SEGMENT_PATH_PARAMS <- c("path", "logpath")
+
+# A relative path as several URL path segments: each "/"-separated segment
+# is percent-encoded and may not be "." or "..", and the slashes are kept.
+path_segments <- function(x, what = "path") {
+  ok <- is.character(x) && length(x) == 1L && !is.na(x) && nzchar(x)
+  segs <- if (ok) strsplit(x, "/", fixed = TRUE)[[1]] else character()
+  if (!ok || any(segs %in% c(".", ".."))) {
+    stop(sprintf(paste0(
+      "Invalid %s %s: it must be a non-empty string, and no segment between ",
+      "\"/\" may be \".\" or \"..\"."),
+      what, paste(deparse(x), collapse = " ")), call. = FALSE)
+  }
+  enc <- vapply(segs, utils::URLencode, "", reserved = TRUE, USE.NAMES = FALSE)
+  out <- paste(enc, collapse = "/")
+  if (endsWith(x, "/")) paste0(out, "/") else out
+}
+
 # Used by generated to_list() methods to strip NULL entries recursively so
 # JSON-serialized output matches the wire format exactly (no "field": null
 # noise except where the API actually uses nullables).
@@ -91,4 +128,12 @@ parse_quantity <- function(x) {
             else stop("Unknown quantity suffix: ", suf)
     num * mult
   }, numeric(1), USE.NAMES = FALSE)
+}
+
+# The entries of `x` whose names aren't in `known`, or NULL. Generated
+# models keep these so fields from a newer Kubernetes survive a round trip.
+unknown_fields <- function(x, known) {
+  if (!is.list(x) || is.null(names(x))) return(NULL)
+  extra <- x[!(names(x) %in% known)]
+  if (length(extra)) extra else NULL
 }

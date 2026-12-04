@@ -3,51 +3,28 @@
 #' V1ConfigMap
 #'
 #' ConfigMap holds configuration data for pods to consume.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ConfigMap$new(api_version = NULL, binary_data = NULL, data = NULL,
+#'   immutable = NULL, kind = NULL, metadata = NULL)
+#' x <- V1ConfigMap$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{api_version}}{String.}
+#'   \item{\code{binary_data}}{Named list of strings.}
+#'   \item{\code{data}}{Named list of strings.}
+#'   \item{\code{immutable}}{Logical.}
+#'   \item{\code{kind}}{String.}
+#'   \item{\code{metadata}}{\link{V1ObjectMeta}.}
+#' }
 #' @name V1ConfigMap
 #' @noMd
-#' @export
-V1ConfigMap <- R6::R6Class(
-  "V1ConfigMap",
-  public = list(
-    `api_version` = NULL,
-    `binary_data` = NULL,
-    `data` = NULL,
-    `immutable` = NULL,
-    `kind` = NULL,
-    `metadata` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`api_version` = NULL, `binary_data` = NULL, `data` = NULL, `immutable` = NULL, `kind` = NULL, `metadata` = NULL) {
-      self$`api_version` <- `api_version`
-      self$`binary_data` <- `binary_data`
-      self$`data` <- `data`
-      self$`immutable` <- `immutable`
-      self$`kind` <- `kind`
-      self$`metadata` <- `metadata`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["apiVersion"]] <- self$`api_version`
-      out[["binaryData"]] <- self$`binary_data`
-      out[["data"]] <- self$`data`
-      out[["immutable"]] <- self$`immutable`
-      out[["kind"]] <- self$`kind`
-      out[["metadata"]] <- if (!is.null(self$`metadata`)) self$`metadata`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ConfigMap$from_list <- function(x) {
-  V1ConfigMap$new(
-    `api_version` = x[["apiVersion"]],
-    `binary_data` = x[["binaryData"]],
-    `data` = x[["data"]],
-    `immutable` = x[["immutable"]],
-    `kind` = x[["kind"]],
-    `metadata` = if (is.null(x[["metadata"]])) NULL else V1ObjectMeta$from_list(x[["metadata"]])
-  )
-}
+V1ConfigMap <- NULL
 

@@ -3,37 +3,23 @@
 #' V1IngressServiceBackend
 #'
 #' IngressServiceBackend references a Kubernetes Service as a Backend.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1IngressServiceBackend$new(name = NULL, port = NULL)
+#' x <- V1IngressServiceBackend$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{port}}{\link{V1ServiceBackendPort}.}
+#' }
 #' @name V1IngressServiceBackend
 #' @noMd
-#' @export
-V1IngressServiceBackend <- R6::R6Class(
-  "V1IngressServiceBackend",
-  public = list(
-    `name` = NULL,
-    `port` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`name` = NULL, `port` = NULL) {
-      self$`name` <- `name`
-      self$`port` <- `port`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["name"]] <- self$`name`
-      out[["port"]] <- if (!is.null(self$`port`)) self$`port`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1IngressServiceBackend$from_list <- function(x) {
-  V1IngressServiceBackend$new(
-    `name` = x[["name"]],
-    `port` = if (is.null(x[["port"]])) NULL else V1ServiceBackendPort$from_list(x[["port"]])
-  )
-}
-
-V1IngressServiceBackend$required_fields <- c("name")
+V1IngressServiceBackend <- NULL
 

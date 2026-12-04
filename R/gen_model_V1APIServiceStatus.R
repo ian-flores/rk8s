@@ -3,31 +3,22 @@
 #' V1APIServiceStatus
 #'
 #' APIServiceStatus contains derived information about an API server
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1APIServiceStatus$new(conditions = NULL)
+#' x <- V1APIServiceStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{conditions}}{List of \link{V1APIServiceCondition}.}
+#' }
 #' @name V1APIServiceStatus
 #' @noMd
-#' @export
-V1APIServiceStatus <- R6::R6Class(
-  "V1APIServiceStatus",
-  public = list(
-    `conditions` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`conditions` = NULL) {
-      self$`conditions` <- `conditions`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["conditions"]] <- if (!is.null(self$`conditions`)) lapply(self$`conditions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1APIServiceStatus$from_list <- function(x) {
-  V1APIServiceStatus$new(
-    `conditions` = if (is.null(x[["conditions"]])) NULL else lapply(x[["conditions"]], V1APIServiceCondition$from_list)
-  )
-}
+V1APIServiceStatus <- NULL
 

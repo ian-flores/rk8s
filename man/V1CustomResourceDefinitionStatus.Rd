@@ -4,60 +4,26 @@
 \alias{V1CustomResourceDefinitionStatus}
 \title{V1CustomResourceDefinitionStatus}
 \description{
-V1CustomResourceDefinitionStatus
-
-V1CustomResourceDefinitionStatus
-}
-\details{
 CustomResourceDefinitionStatus indicates the state of the CustomResourceDefinition
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1CustomResourceDefinitionStatus-new}{\code{V1CustomResourceDefinitionStatus$new()}}
-\item \href{#method-V1CustomResourceDefinitionStatus-to_list}{\code{V1CustomResourceDefinitionStatus$to_list()}}
-\item \href{#method-V1CustomResourceDefinitionStatus-clone}{\code{V1CustomResourceDefinitionStatus$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1CustomResourceDefinitionStatus$new(accepted_names = NULL,
+  conditions = NULL, observed_generation = NULL, stored_versions = NULL)
+x <- V1CustomResourceDefinitionStatus$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceDefinitionStatus-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceDefinitionStatus-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceDefinitionStatus$new(
-  accepted_names = NULL,
-  conditions = NULL,
-  stored_versions = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceDefinitionStatus-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceDefinitionStatus-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceDefinitionStatus$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceDefinitionStatus-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceDefinitionStatus-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceDefinitionStatus$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{accepted_names}}{\link{V1CustomResourceDefinitionNames}.}
+  \item{\code{conditions}}{List of \link{V1CustomResourceDefinitionCondition}.}
+  \item{\code{observed_generation}}{Integer.}
+  \item{\code{stored_versions}}{List of strings.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

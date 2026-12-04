@@ -3,53 +3,29 @@
 #' V1CustomResourceDefinitionSpec
 #'
 #' CustomResourceDefinitionSpec describes how a user wants their resource to appear
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1CustomResourceDefinitionSpec$new(conversion = NULL, group = NULL,
+#'   names = NULL, preserve_unknown_fields = NULL, scope = NULL,
+#'   versions = NULL)
+#' x <- V1CustomResourceDefinitionSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{conversion}}{\link{V1CustomResourceConversion}.}
+#'   \item{\code{group}}{String. Required.}
+#'   \item{\code{names}}{\link{V1CustomResourceDefinitionNames}. Required.}
+#'   \item{\code{preserve_unknown_fields}}{Logical.}
+#'   \item{\code{scope}}{String. Required.}
+#'   \item{\code{versions}}{List of \link{V1CustomResourceDefinitionVersion}. Required.}
+#' }
 #' @name V1CustomResourceDefinitionSpec
 #' @noMd
-#' @export
-V1CustomResourceDefinitionSpec <- R6::R6Class(
-  "V1CustomResourceDefinitionSpec",
-  public = list(
-    `conversion` = NULL,
-    `group` = NULL,
-    `names` = NULL,
-    `preserve_unknown_fields` = NULL,
-    `scope` = NULL,
-    `versions` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`conversion` = NULL, `group` = NULL, `names` = NULL, `preserve_unknown_fields` = NULL, `scope` = NULL, `versions` = NULL) {
-      self$`conversion` <- `conversion`
-      self$`group` <- `group`
-      self$`names` <- `names`
-      self$`preserve_unknown_fields` <- `preserve_unknown_fields`
-      self$`scope` <- `scope`
-      self$`versions` <- `versions`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["conversion"]] <- if (!is.null(self$`conversion`)) self$`conversion`$to_list() else NULL
-      out[["group"]] <- self$`group`
-      out[["names"]] <- if (!is.null(self$`names`)) self$`names`$to_list() else NULL
-      out[["preserveUnknownFields"]] <- self$`preserve_unknown_fields`
-      out[["scope"]] <- self$`scope`
-      out[["versions"]] <- if (!is.null(self$`versions`)) lapply(self$`versions`, function(.x) if (is.null(.x)) NULL else .x$to_list()) else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1CustomResourceDefinitionSpec$from_list <- function(x) {
-  V1CustomResourceDefinitionSpec$new(
-    `conversion` = if (is.null(x[["conversion"]])) NULL else V1CustomResourceConversion$from_list(x[["conversion"]]),
-    `group` = x[["group"]],
-    `names` = if (is.null(x[["names"]])) NULL else V1CustomResourceDefinitionNames$from_list(x[["names"]]),
-    `preserve_unknown_fields` = x[["preserveUnknownFields"]],
-    `scope` = x[["scope"]],
-    `versions` = if (is.null(x[["versions"]])) NULL else lapply(x[["versions"]], V1CustomResourceDefinitionVersion$from_list)
-  )
-}
-
-V1CustomResourceDefinitionSpec$required_fields <- c("group", "names", "scope", "versions")
+V1CustomResourceDefinitionSpec <- NULL
 

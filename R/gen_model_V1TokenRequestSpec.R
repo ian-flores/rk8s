@@ -3,41 +3,26 @@
 #' V1TokenRequestSpec
 #'
 #' TokenRequestSpec contains client provided parameters of a token request.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1TokenRequestSpec$new(attestations = NULL, audiences = NULL,
+#'   bound_object_ref = NULL, expiration_seconds = NULL)
+#' x <- V1TokenRequestSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{attestations}}{Named list of list of stringss.}
+#'   \item{\code{audiences}}{List of strings.}
+#'   \item{\code{bound_object_ref}}{\link{V1BoundObjectReference}.}
+#'   \item{\code{expiration_seconds}}{Integer.}
+#' }
 #' @name V1TokenRequestSpec
 #' @noMd
-#' @export
-V1TokenRequestSpec <- R6::R6Class(
-  "V1TokenRequestSpec",
-  public = list(
-    `audiences` = NULL,
-    `bound_object_ref` = NULL,
-    `expiration_seconds` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`audiences` = NULL, `bound_object_ref` = NULL, `expiration_seconds` = NULL) {
-      self$`audiences` <- `audiences`
-      self$`bound_object_ref` <- `bound_object_ref`
-      self$`expiration_seconds` <- `expiration_seconds`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["audiences"]] <- self$`audiences`
-      out[["boundObjectRef"]] <- if (!is.null(self$`bound_object_ref`)) self$`bound_object_ref`$to_list() else NULL
-      out[["expirationSeconds"]] <- self$`expiration_seconds`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1TokenRequestSpec$from_list <- function(x) {
-  V1TokenRequestSpec$new(
-    `audiences` = x[["audiences"]],
-    `bound_object_ref` = if (is.null(x[["boundObjectRef"]])) NULL else V1BoundObjectReference$from_list(x[["boundObjectRef"]]),
-    `expiration_seconds` = x[["expirationSeconds"]]
-  )
-}
-
-V1TokenRequestSpec$required_fields <- c("audiences")
+V1TokenRequestSpec <- NULL
 

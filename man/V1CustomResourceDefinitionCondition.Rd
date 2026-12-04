@@ -4,62 +4,29 @@
 \alias{V1CustomResourceDefinitionCondition}
 \title{V1CustomResourceDefinitionCondition}
 \description{
-V1CustomResourceDefinitionCondition
-
-V1CustomResourceDefinitionCondition
-}
-\details{
 CustomResourceDefinitionCondition contains details for the current condition of this pod.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1CustomResourceDefinitionCondition-new}{\code{V1CustomResourceDefinitionCondition$new()}}
-\item \href{#method-V1CustomResourceDefinitionCondition-to_list}{\code{V1CustomResourceDefinitionCondition$to_list()}}
-\item \href{#method-V1CustomResourceDefinitionCondition-clone}{\code{V1CustomResourceDefinitionCondition$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1CustomResourceDefinitionCondition$new(last_transition_time = NULL,
+  message = NULL, observed_generation = NULL, reason = NULL,
+  status = NULL, type = NULL)
+x <- V1CustomResourceDefinitionCondition$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceDefinitionCondition-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceDefinitionCondition-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceDefinitionCondition$new(
-  last_transition_time = NULL,
-  message = NULL,
-  reason = NULL,
-  status = NULL,
-  type = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceDefinitionCondition-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceDefinitionCondition-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceDefinitionCondition$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CustomResourceDefinitionCondition-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CustomResourceDefinitionCondition-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CustomResourceDefinitionCondition$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{last_transition_time}}{\link{V1Time}.}
+  \item{\code{message}}{String.}
+  \item{\code{observed_generation}}{Integer.}
+  \item{\code{reason}}{String.}
+  \item{\code{status}}{String. Required.}
+  \item{\code{type}}{String. Required.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

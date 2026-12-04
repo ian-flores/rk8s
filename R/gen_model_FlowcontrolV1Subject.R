@@ -3,45 +3,28 @@
 #' FlowcontrolV1Subject
 #'
 #' Subject matches the originator of a request, as identified by the request authentication system. There are three ways of matching an originator; by user, group, or service account.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' FlowcontrolV1Subject$new(group = NULL, kind = NULL,
+#'   service_account = NULL, user = NULL)
+#' x <- FlowcontrolV1Subject$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{group}}{\link{V1GroupSubject}.}
+#'   \item{\code{kind}}{String. Required.}
+#'   \item{\code{service_account}}{\link{V1ServiceAccountSubject}.}
+#'   \item{\code{user}}{\link{V1UserSubject}.}
+#' }
 #' @name FlowcontrolV1Subject
 #' @noMd
-#' @export
-FlowcontrolV1Subject <- R6::R6Class(
-  "FlowcontrolV1Subject",
-  public = list(
-    `group` = NULL,
-    `kind` = NULL,
-    `service_account` = NULL,
-    `user` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`group` = NULL, `kind` = NULL, `service_account` = NULL, `user` = NULL) {
-      self$`group` <- `group`
-      self$`kind` <- `kind`
-      self$`service_account` <- `service_account`
-      self$`user` <- `user`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["group"]] <- if (!is.null(self$`group`)) self$`group`$to_list() else NULL
-      out[["kind"]] <- self$`kind`
-      out[["serviceAccount"]] <- if (!is.null(self$`service_account`)) self$`service_account`$to_list() else NULL
-      out[["user"]] <- if (!is.null(self$`user`)) self$`user`$to_list() else NULL
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-FlowcontrolV1Subject$from_list <- function(x) {
-  FlowcontrolV1Subject$new(
-    `group` = if (is.null(x[["group"]])) NULL else V1GroupSubject$from_list(x[["group"]]),
-    `kind` = x[["kind"]],
-    `service_account` = if (is.null(x[["serviceAccount"]])) NULL else V1ServiceAccountSubject$from_list(x[["serviceAccount"]]),
-    `user` = if (is.null(x[["user"]])) NULL else V1UserSubject$from_list(x[["user"]])
-  )
-}
-
-FlowcontrolV1Subject$required_fields <- c("kind")
+FlowcontrolV1Subject <- NULL
 

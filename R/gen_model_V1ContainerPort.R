@@ -3,49 +3,27 @@
 #' V1ContainerPort
 #'
 #' ContainerPort represents a network port in a single container.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1ContainerPort$new(container_port = NULL, host_ip = NULL,
+#'   host_port = NULL, name = NULL, protocol = NULL)
+#' x <- V1ContainerPort$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{container_port}}{Integer. Required.}
+#'   \item{\code{host_ip}}{String.}
+#'   \item{\code{host_port}}{Integer.}
+#'   \item{\code{name}}{String.}
+#'   \item{\code{protocol}}{String.}
+#' }
 #' @name V1ContainerPort
 #' @noMd
-#' @export
-V1ContainerPort <- R6::R6Class(
-  "V1ContainerPort",
-  public = list(
-    `container_port` = NULL,
-    `host_ip` = NULL,
-    `host_port` = NULL,
-    `name` = NULL,
-    `protocol` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`container_port` = NULL, `host_ip` = NULL, `host_port` = NULL, `name` = NULL, `protocol` = NULL) {
-      self$`container_port` <- `container_port`
-      self$`host_ip` <- `host_ip`
-      self$`host_port` <- `host_port`
-      self$`name` <- `name`
-      self$`protocol` <- `protocol`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["containerPort"]] <- self$`container_port`
-      out[["hostIP"]] <- self$`host_ip`
-      out[["hostPort"]] <- self$`host_port`
-      out[["name"]] <- self$`name`
-      out[["protocol"]] <- self$`protocol`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1ContainerPort$from_list <- function(x) {
-  V1ContainerPort$new(
-    `container_port` = x[["containerPort"]],
-    `host_ip` = x[["hostIP"]],
-    `host_port` = x[["hostPort"]],
-    `name` = x[["name"]],
-    `protocol` = x[["protocol"]]
-  )
-}
-
-V1ContainerPort$required_fields <- c("containerPort")
+V1ContainerPort <- NULL
 

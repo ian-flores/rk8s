@@ -3,57 +3,30 @@
 #' V1APIServiceSpec
 #'
 #' APIServiceSpec contains information for locating and communicating with a server. Only https is supported, though you are able to disable certificate verification.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1APIServiceSpec$new(ca_bundle = NULL, group = NULL,
+#'   group_priority_minimum = NULL, insecure_skip_tls_verify = NULL,
+#'   service = NULL, version = NULL, version_priority = NULL)
+#' x <- V1APIServiceSpec$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{ca_bundle}}{String.}
+#'   \item{\code{group}}{String.}
+#'   \item{\code{group_priority_minimum}}{Integer. Required.}
+#'   \item{\code{insecure_skip_tls_verify}}{Logical.}
+#'   \item{\code{service}}{\link{ApiregistrationV1ServiceReference}.}
+#'   \item{\code{version}}{String.}
+#'   \item{\code{version_priority}}{Integer. Required.}
+#' }
 #' @name V1APIServiceSpec
 #' @noMd
-#' @export
-V1APIServiceSpec <- R6::R6Class(
-  "V1APIServiceSpec",
-  public = list(
-    `ca_bundle` = NULL,
-    `group` = NULL,
-    `group_priority_minimum` = NULL,
-    `insecure_skip_tls_verify` = NULL,
-    `service` = NULL,
-    `version` = NULL,
-    `version_priority` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`ca_bundle` = NULL, `group` = NULL, `group_priority_minimum` = NULL, `insecure_skip_tls_verify` = NULL, `service` = NULL, `version` = NULL, `version_priority` = NULL) {
-      self$`ca_bundle` <- `ca_bundle`
-      self$`group` <- `group`
-      self$`group_priority_minimum` <- `group_priority_minimum`
-      self$`insecure_skip_tls_verify` <- `insecure_skip_tls_verify`
-      self$`service` <- `service`
-      self$`version` <- `version`
-      self$`version_priority` <- `version_priority`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["caBundle"]] <- self$`ca_bundle`
-      out[["group"]] <- self$`group`
-      out[["groupPriorityMinimum"]] <- self$`group_priority_minimum`
-      out[["insecureSkipTLSVerify"]] <- self$`insecure_skip_tls_verify`
-      out[["service"]] <- if (!is.null(self$`service`)) self$`service`$to_list() else NULL
-      out[["version"]] <- self$`version`
-      out[["versionPriority"]] <- self$`version_priority`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1APIServiceSpec$from_list <- function(x) {
-  V1APIServiceSpec$new(
-    `ca_bundle` = x[["caBundle"]],
-    `group` = x[["group"]],
-    `group_priority_minimum` = x[["groupPriorityMinimum"]],
-    `insecure_skip_tls_verify` = x[["insecureSkipTLSVerify"]],
-    `service` = if (is.null(x[["service"]])) NULL else ApiregistrationV1ServiceReference$from_list(x[["service"]]),
-    `version` = x[["version"]],
-    `version_priority` = x[["versionPriority"]]
-  )
-}
-
-V1APIServiceSpec$required_fields <- c("groupPriorityMinimum", "versionPriority")
+V1APIServiceSpec <- NULL
 

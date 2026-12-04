@@ -4,530 +4,123 @@
 \alias{ApiregistrationV1Api}
 \title{ApiregistrationV1Api}
 \description{
-ApiregistrationV1Api
+Typed client for the \code{ApiregistrationV1} operations of the Kubernetes API.
+}
+\section{Constructor}{
 
-ApiregistrationV1Api
+\preformatted{
+api <- ApiregistrationV1Api$new(api_client = ApiClient$new())
 }
-\details{
-Typed Kubernetes API client for the `ApiregistrationV1` surface. See generated methods for available operations.
+See \link{rk8s_api_classes} for the arguments the methods share.
 }
-\section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{api_client}}{The backing [ApiClient].}
-}
-\if{html}{\out{</div>}}
-}
+
 \section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-ApiregistrationV1Api-new}{\code{ApiregistrationV1Api$new()}}
-\item \href{#method-ApiregistrationV1Api-get_api_resources}{\code{ApiregistrationV1Api$get_api_resources()}}
-\item \href{#method-ApiregistrationV1Api-list_api_service}{\code{ApiregistrationV1Api$list_api_service()}}
-\item \href{#method-ApiregistrationV1Api-create_api_service}{\code{ApiregistrationV1Api$create_api_service()}}
-\item \href{#method-ApiregistrationV1Api-delete_collection_api_service}{\code{ApiregistrationV1Api$delete_collection_api_service()}}
-\item \href{#method-ApiregistrationV1Api-read_api_service}{\code{ApiregistrationV1Api$read_api_service()}}
-\item \href{#method-ApiregistrationV1Api-replace_api_service}{\code{ApiregistrationV1Api$replace_api_service()}}
-\item \href{#method-ApiregistrationV1Api-patch_api_service}{\code{ApiregistrationV1Api$patch_api_service()}}
-\item \href{#method-ApiregistrationV1Api-delete_api_service}{\code{ApiregistrationV1Api$delete_api_service()}}
-\item \href{#method-ApiregistrationV1Api-read_api_service_status}{\code{ApiregistrationV1Api$read_api_service_status()}}
-\item \href{#method-ApiregistrationV1Api-replace_api_service_status}{\code{ApiregistrationV1Api$replace_api_service_status()}}
-\item \href{#method-ApiregistrationV1Api-patch_api_service_status}{\code{ApiregistrationV1Api$patch_api_service_status()}}
-\item \href{#method-ApiregistrationV1Api-watch_api_service_list}{\code{ApiregistrationV1Api$watch_api_service_list()}}
-\item \href{#method-ApiregistrationV1Api-watch_api_service}{\code{ApiregistrationV1Api$watch_api_service()}}
-\item \href{#method-ApiregistrationV1Api-clone}{\code{ApiregistrationV1Api$clone()}}
+
+\subsection{get_api_resources()}{
+Get available resources
+\preformatted{
+api$get_api_resources()
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-new"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$new(api_client = ApiClient$new())}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{api_client}}{An [ApiClient].
-getApiregistrationV1APIResources
-get available resources
-listApiregistrationV1APIService
-list or watch objects of kind APIService}
-}
-\if{html}{\out{</div>}}
+\subsection{list_api_service()}{
+List or watch objects of kind APIService
+\preformatted{
+api$list_api_service(pretty = NULL, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, resource_version = NULL, resource_version_match = NULL,
+  send_initial_events = NULL, shard_selector = NULL,
+  timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-get_api_resources"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-get_api_resources}{}}}
-\subsection{Method \code{get_api_resources()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$get_api_resources()}\if{html}{\out{</div>}}
-}
-
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-list_api_service"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-list_api_service}{}}}
-\subsection{Method \code{list_api_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$list_api_service(
-  pretty = NULL,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-createApiregistrationV1APIService
-create an APIService}
-}
-\if{html}{\out{</div>}}
+\subsection{create_api_service()}{
+Create an APIService
+\preformatted{
+api$create_api_service(body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-create_api_service"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-create_api_service}{}}}
-\subsection{Method \code{create_api_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$create_api_service(
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-deleteApiregistrationV1CollectionAPIService
-delete collection of APIService}
-}
-\if{html}{\out{</div>}}
+\subsection{delete_collection_api_service()}{
+Delete collection of APIService
+\preformatted{
+api$delete_collection_api_service(pretty = NULL, continue = NULL,
+  dry_run = NULL, field_selector = NULL, grace_period_seconds = NULL,
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  label_selector = NULL, limit = NULL, orphan_dependents = NULL,
+  propagation_policy = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-delete_collection_api_service"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-delete_collection_api_service}{}}}
-\subsection{Method \code{delete_collection_api_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$delete_collection_api_service(
-  pretty = NULL,
-  continue = NULL,
-  dry_run = NULL,
-  field_selector = NULL,
+\subsection{read_api_service()}{
+Read the specified APIService
+\preformatted{
+api$read_api_service(name, pretty = NULL)
+}
+}
+\subsection{replace_api_service()}{
+Replace the specified APIService
+\preformatted{
+api$replace_api_service(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL)
+}
+}
+\subsection{patch_api_service()}{
+Partially update the specified APIService
+\preformatted{
+api$patch_api_service(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
+}
+}
+\subsection{delete_api_service()}{
+Delete an APIService
+\preformatted{
+api$delete_api_service(name, pretty = NULL, dry_run = NULL,
   grace_period_seconds = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{body}}{= NULL
-readApiregistrationV1APIService
-read the specified APIService}
-}
-\if{html}{\out{</div>}}
+  ignore_store_read_error_with_cluster_breaking_potential = NULL,
+  orphan_dependents = NULL, propagation_policy = NULL, body = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-read_api_service"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-read_api_service}{}}}
-\subsection{Method \code{read_api_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$read_api_service(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceApiregistrationV1APIService
-replace the specified APIService}
-}
-\if{html}{\out{</div>}}
+\subsection{read_api_service_status()}{
+Read status of the specified APIService
+\preformatted{
+api$read_api_service_status(name, pretty = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-replace_api_service"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-replace_api_service}{}}}
-\subsection{Method \code{replace_api_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$replace_api_service(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchApiregistrationV1APIService
-partially update the specified APIService}
-}
-\if{html}{\out{</div>}}
+\subsection{replace_api_service_status()}{
+Replace status of the specified APIService
+\preformatted{
+api$replace_api_service_status(name, body, pretty = NULL,
+  dry_run = NULL, field_manager = NULL, field_validation = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-patch_api_service"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-patch_api_service}{}}}
-\subsection{Method \code{patch_api_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$patch_api_service(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-deleteApiregistrationV1APIService
-delete an APIService}
-}
-\if{html}{\out{</div>}}
+\subsection{patch_api_service_status()}{
+Partially update status of the specified APIService
+\preformatted{
+api$patch_api_service_status(name, body, pretty = NULL, dry_run = NULL,
+  field_manager = NULL, field_validation = NULL, force = NULL,
+  content_type = "application/json-patch+json")
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-delete_api_service"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-delete_api_service}{}}}
-\subsection{Method \code{delete_api_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$delete_api_service(
-  name,
-  pretty = NULL,
-  dry_run = NULL,
-  grace_period_seconds = NULL,
-  orphan_dependents = NULL,
-  propagation_policy = NULL,
-  body = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{grace_period_seconds}}{= NULL}
-
-\item{\code{orphan_dependents}}{= NULL}
-
-\item{\code{propagation_policy}}{= NULL}
-
-\item{\code{body}}{= NULL
-readApiregistrationV1APIServiceStatus
-read status of the specified APIService}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_api_service_list()}{
+Watch individual changes to a list of APIService. deprecated: use the 'watch' parameter with a list operation instead
+\preformatted{
+api$watch_api_service_list(allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-read_api_service_status"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-read_api_service_status}{}}}
-\subsection{Method \code{read_api_service_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$read_api_service_status(name, pretty = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL
-replaceApiregistrationV1APIServiceStatus
-replace status of the specified APIService}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-replace_api_service_status"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-replace_api_service_status}{}}}
-\subsection{Method \code{replace_api_service_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$replace_api_service_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL
-patchApiregistrationV1APIServiceStatus
-partially update status of the specified APIService}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-patch_api_service_status"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-patch_api_service_status}{}}}
-\subsection{Method \code{patch_api_service_status()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$patch_api_service_status(
-  name,
-  body,
-  pretty = NULL,
-  dry_run = NULL,
-  field_manager = NULL,
-  field_validation = NULL,
-  force = NULL,
-  content_type = "application/json-patch+json"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pretty}}{= NULL}
-
-\item{\code{dry_run}}{= NULL}
-
-\item{\code{field_manager}}{= NULL}
-
-\item{\code{field_validation}}{= NULL}
-
-\item{\code{force}}{= NULL}
-
-\item{\code{content_type}}{= "application/json-patch+json"
-watchApiregistrationV1APIServiceList
-watch individual changes to a list of APIService. deprecated: use the 'watch' parameter with a list operation instead.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-watch_api_service_list"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-watch_api_service_list}{}}}
-\subsection{Method \code{watch_api_service_list()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$watch_api_service_list(
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL
-watchApiregistrationV1APIService
-watch changes to an object of kind APIService. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-watch_api_service"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-watch_api_service}{}}}
-\subsection{Method \code{watch_api_service()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$watch_api_service(
-  name,
-  allow_watch_bookmarks = NULL,
-  continue = NULL,
-  field_selector = NULL,
-  label_selector = NULL,
-  limit = NULL,
-  pretty = NULL,
-  resource_version = NULL,
-  resource_version_match = NULL,
-  send_initial_events = NULL,
-  timeout_seconds = NULL,
-  watch = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{allow_watch_bookmarks}}{= NULL}
-
-\item{\code{continue}}{= NULL}
-
-\item{\code{field_selector}}{= NULL}
-
-\item{\code{label_selector}}{= NULL}
-
-\item{\code{limit}}{= NULL}
-
-\item{\code{pretty}}{= NULL}
-
-\item{\code{resource_version}}{= NULL}
-
-\item{\code{resource_version_match}}{= NULL}
-
-\item{\code{send_initial_events}}{= NULL}
-
-\item{\code{timeout_seconds}}{= NULL}
-
-\item{\code{watch}}{= NULL}
-}
-\if{html}{\out{</div>}}
-}
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ApiregistrationV1Api-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-ApiregistrationV1Api-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ApiregistrationV1Api$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
+\subsection{watch_api_service()}{
+Watch changes to an object of kind APIService. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter
+\preformatted{
+api$watch_api_service(name, allow_watch_bookmarks = NULL,
+  continue = NULL, field_selector = NULL, label_selector = NULL,
+  limit = NULL, pretty = NULL, resource_version = NULL,
+  resource_version_match = NULL, send_initial_events = NULL,
+  shard_selector = NULL, timeout_seconds = NULL, watch = NULL)
 }
 }
 }
+

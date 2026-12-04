@@ -3,33 +3,24 @@
 #' V1FlowDistinguisherMethod
 #'
 #' FlowDistinguisherMethod specifies the method of a flow distinguisher.
+#'
+#' Added in Kubernetes 1.29; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1FlowDistinguisherMethod$new(type = NULL)
+#' x <- V1FlowDistinguisherMethod$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{type}}{String. Required.}
+#' }
 #' @name V1FlowDistinguisherMethod
 #' @noMd
-#' @export
-V1FlowDistinguisherMethod <- R6::R6Class(
-  "V1FlowDistinguisherMethod",
-  public = list(
-    `type` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`type` = NULL) {
-      self$`type` <- `type`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["type"]] <- self$`type`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1FlowDistinguisherMethod$from_list <- function(x) {
-  V1FlowDistinguisherMethod$new(
-    `type` = x[["type"]]
-  )
-}
-
-V1FlowDistinguisherMethod$required_fields <- c("type")
+V1FlowDistinguisherMethod <- NULL
 

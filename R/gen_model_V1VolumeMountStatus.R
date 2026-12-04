@@ -3,45 +3,29 @@
 #' V1VolumeMountStatus
 #'
 #' VolumeMountStatus shows status of volume mounts.
+#'
+#' Added in Kubernetes 1.30; clusters on older releases don't serve it.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1VolumeMountStatus$new(mount_path = NULL, name = NULL,
+#'   read_only = NULL, recursive_read_only = NULL, volume_status = NULL)
+#' x <- V1VolumeMountStatus$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{mount_path}}{String. Required.}
+#'   \item{\code{name}}{String. Required.}
+#'   \item{\code{read_only}}{Logical.}
+#'   \item{\code{recursive_read_only}}{String.}
+#'   \item{\code{volume_status}}{\link{V1VolumeStatus}.}
+#' }
 #' @name V1VolumeMountStatus
 #' @noMd
-#' @export
-V1VolumeMountStatus <- R6::R6Class(
-  "V1VolumeMountStatus",
-  public = list(
-    `mount_path` = NULL,
-    `name` = NULL,
-    `read_only` = NULL,
-    `recursive_read_only` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`mount_path` = NULL, `name` = NULL, `read_only` = NULL, `recursive_read_only` = NULL) {
-      self$`mount_path` <- `mount_path`
-      self$`name` <- `name`
-      self$`read_only` <- `read_only`
-      self$`recursive_read_only` <- `recursive_read_only`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["mountPath"]] <- self$`mount_path`
-      out[["name"]] <- self$`name`
-      out[["readOnly"]] <- self$`read_only`
-      out[["recursiveReadOnly"]] <- self$`recursive_read_only`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1VolumeMountStatus$from_list <- function(x) {
-  V1VolumeMountStatus$new(
-    `mount_path` = x[["mountPath"]],
-    `name` = x[["name"]],
-    `read_only` = x[["readOnly"]],
-    `recursive_read_only` = x[["recursiveReadOnly"]]
-  )
-}
-
-V1VolumeMountStatus$required_fields <- c("name", "mountPath")
+V1VolumeMountStatus <- NULL
 

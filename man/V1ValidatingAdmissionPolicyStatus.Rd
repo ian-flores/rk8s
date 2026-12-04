@@ -4,60 +4,28 @@
 \alias{V1ValidatingAdmissionPolicyStatus}
 \title{V1ValidatingAdmissionPolicyStatus}
 \description{
-V1ValidatingAdmissionPolicyStatus
-
-V1ValidatingAdmissionPolicyStatus
-}
-\details{
 ValidatingAdmissionPolicyStatus represents the status of an admission validation policy.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1ValidatingAdmissionPolicyStatus-new}{\code{V1ValidatingAdmissionPolicyStatus$new()}}
-\item \href{#method-V1ValidatingAdmissionPolicyStatus-to_list}{\code{V1ValidatingAdmissionPolicyStatus$to_list()}}
-\item \href{#method-V1ValidatingAdmissionPolicyStatus-clone}{\code{V1ValidatingAdmissionPolicyStatus$clone()}}
+\details{
+Added in Kubernetes 1.30; clusters on older releases don't serve it.
 }
+\section{Constructor}{
+
+\preformatted{
+V1ValidatingAdmissionPolicyStatus$new(conditions = NULL,
+  observed_generation = NULL, type_checking = NULL)
+x <- V1ValidatingAdmissionPolicyStatus$from_list(list(...))
+x$to_list()
 }
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicyStatus-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicyStatus-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicyStatus$new(
-  conditions = NULL,
-  observed_generation = NULL,
-  type_checking = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicyStatus-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicyStatus-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicyStatus$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1ValidatingAdmissionPolicyStatus-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1ValidatingAdmissionPolicyStatus-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1ValidatingAdmissionPolicyStatus$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{conditions}}{List of \link{V1Condition}.}
+  \item{\code{observed_generation}}{Integer.}
+  \item{\code{type_checking}}{\link{V1TypeChecking}.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

@@ -4,65 +4,37 @@
 \alias{V1CSIDriverSpec}
 \title{V1CSIDriverSpec}
 \description{
-V1CSIDriverSpec
-
-V1CSIDriverSpec
-}
-\details{
 CSIDriverSpec is the specification of a CSIDriver.
 }
-\section{Methods}{
-\subsection{Public methods}{
-\itemize{
-\item \href{#method-V1CSIDriverSpec-new}{\code{V1CSIDriverSpec$new()}}
-\item \href{#method-V1CSIDriverSpec-to_list}{\code{V1CSIDriverSpec$to_list()}}
-\item \href{#method-V1CSIDriverSpec-clone}{\code{V1CSIDriverSpec$clone()}}
+\section{Constructor}{
+
+\preformatted{
+V1CSIDriverSpec$new(attach_required = NULL, fs_group_policy = NULL,
+  node_allocatable_update_period_seconds = NULL,
+  pod_info_on_mount = NULL, prevent_pod_scheduling_if_missing = NULL,
+  requires_republish = NULL, se_linux_mount = NULL,
+  service_account_token_in_secrets = NULL, storage_capacity = NULL,
+  token_requests = NULL, volume_lifecycle_modes = NULL)
+x <- V1CSIDriverSpec$from_list(list(...))
+x$to_list()
 }
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CSIDriverSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CSIDriverSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Construct.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CSIDriverSpec$new(
-  attach_required = NULL,
-  fs_group_policy = NULL,
-  pod_info_on_mount = NULL,
-  requires_republish = NULL,
-  se_linux_mount = NULL,
-  storage_capacity = NULL,
-  token_requests = NULL,
-  volume_lifecycle_modes = NULL
-)}\if{html}{\out{</div>}}
+See \link{rk8s_models} for how model classes work.
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CSIDriverSpec-to_list"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CSIDriverSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Convert to a plain named list (JSON keys).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CSIDriverSpec$to_list()}\if{html}{\out{</div>}}
-}
+\section{Fields}{
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-V1CSIDriverSpec-clone"></a>}}
-\if{latex}{\out{\hypertarget{method-V1CSIDriverSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{V1CSIDriverSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{deep}}{Whether to make a deep clone.}
+  \item{\code{attach_required}}{Logical.}
+  \item{\code{fs_group_policy}}{String.}
+  \item{\code{node_allocatable_update_period_seconds}}{Integer.}
+  \item{\code{pod_info_on_mount}}{Logical.}
+  \item{\code{prevent_pod_scheduling_if_missing}}{Logical.}
+  \item{\code{requires_republish}}{Logical.}
+  \item{\code{se_linux_mount}}{Logical.}
+  \item{\code{service_account_token_in_secrets}}{Logical.}
+  \item{\code{storage_capacity}}{Logical.}
+  \item{\code{token_requests}}{List of \link{StorageV1TokenRequest}.}
+  \item{\code{volume_lifecycle_modes}}{List of strings.}
 }
-\if{html}{\out{</div>}}
 }
-}
-}
+

@@ -3,35 +3,23 @@
 #' V1IngressTLS
 #'
 #' IngressTLS describes the transport layer security associated with an ingress.
+#'
+#' @section Constructor:
+#' \preformatted{
+#' V1IngressTLS$new(hosts = NULL, secret_name = NULL)
+#' x <- V1IngressTLS$from_list(list(...))
+#' x$to_list()
+#' }
+#' See \link{rk8s_models} for how model classes work.
+#'
+#' @section Fields:
+#' \describe{
+#'   \item{\code{hosts}}{List of strings.}
+#'   \item{\code{secret_name}}{String.}
+#' }
 #' @name V1IngressTLS
 #' @noMd
-#' @export
-V1IngressTLS <- R6::R6Class(
-  "V1IngressTLS",
-  public = list(
-    `hosts` = NULL,
-    `secret_name` = NULL
-    ,
-    #' @description Construct.
-    initialize = function(`hosts` = NULL, `secret_name` = NULL) {
-      self$`hosts` <- `hosts`
-      self$`secret_name` <- `secret_name`
-    },
+NULL
 
-    #' @description Convert to a plain named list (JSON keys).
-    to_list = function() {
-      out <- list()
-      out[["hosts"]] <- self$`hosts`
-      out[["secretName"]] <- self$`secret_name`
-      drop_nulls_deep(out)
-    }
-  )
-)
-
-V1IngressTLS$from_list <- function(x) {
-  V1IngressTLS$new(
-    `hosts` = x[["hosts"]],
-    `secret_name` = x[["secretName"]]
-  )
-}
+V1IngressTLS <- NULL
 
