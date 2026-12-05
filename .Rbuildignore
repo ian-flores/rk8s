@@ -18,3 +18,5 @@
 ^pkgdown$
 ^\.impeccable$
 ^\.claude$
+^cran-comments\.md$
+^CRAN-SUBMISSION$
