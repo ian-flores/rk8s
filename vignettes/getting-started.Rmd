@@ -27,7 +27,7 @@ remotes::install_github("ian-flores/rk8s")
 
 ## Connecting
 
-```{r}
+```{r, eval = FALSE}
 library(rk8s)
 k <- kube()                                   # $KUBECONFIG or ~/.kube/config
 k                                             # context, server, namespace, user
@@ -38,7 +38,7 @@ k                                             # context, server, namespace, user
 
 From a pod running as a ServiceAccount:
 
-```{r}
+```{r, eval = FALSE}
 k <- kube(client = ApiClient$new(load_incluster_config()))
 ```
 
@@ -64,7 +64,7 @@ are never retried, since a retry could apply them twice. Change the
 limits with `kube()`, and turn on `options(rk8s.verbose = TRUE)` to see
 each retry:
 
-```{r}
+```{r, eval = FALSE}
 k <- kube(timeout = 120, max_retries = 5)
 ```
 
@@ -90,7 +90,7 @@ API discovery. `kube_resources()` shows what the cluster serves, like
 `kubectl api-resources`. A typo raises an `rk8s_unknown_resource` error
 that suggests close matches.
 
-```{r}
+```{r, eval = FALSE}
 r <- kube_resources(k)
 r[r$group == "apps", c("name", "short_names", "kind", "namespaced")]
 ```
@@ -101,7 +101,7 @@ namespaces.
 
 ### Getting and listing
 
-```{r}
+```{r, eval = FALSE}
 kube_get(k, "pods", namespace = "default")              # list
 kube_get(k, "pod", "nginx-abc")                          # single
 kube_get(k, "deployment/nginx")                          # alt syntax
@@ -119,7 +119,7 @@ pass it straight to functions such as `kube_patch_status()`. Printing an
 object leaves out `metadata$managedFields`. To look at a list as a
 table, use `as.data.frame()`:
 
-```{r}
+```{r, eval = FALSE}
 pods <- kube_get(k, "pods")
 head(as.data.frame(pods))
 #>     namespace                    name kind     age   status
@@ -134,7 +134,7 @@ head(as.data.frame(pods))
 string, an R list, or one of the generated model objects. A YAML string
 can hold several documents, and each goes to the right endpoint:
 
-```{r}
+```{r, eval = FALSE}
 # From a file
 kube_apply(k, "deployment.yaml")
 
@@ -172,7 +172,7 @@ controller) owns a field you set, the apply fails with an
 In a manifest built in R, a length-one vector is sent as a single value.
 Fields that Kubernetes expects to be arrays need `list()` or `I()`:
 
-```{r}
+```{r, eval = FALSE}
 kube_apply(k, list(
   apiVersion = "v1", kind = "Pod",
   metadata = list(name = "sleeper"),
@@ -193,7 +193,7 @@ before sending (`TRUE` becomes `"true"`), and an `NA` value is an error.
 error if the object already exists. `kube_patch()` changes part of an
 object without sending all of it:
 
-```{r}
+```{r, eval = FALSE}
 kube_create(k, list(
   apiVersion = "v1", kind = "ConfigMap",
   metadata = list(name = "settings"), data = list(mode = "fast")
@@ -215,7 +215,7 @@ kube_patch(k, "deployment/nginx", type = "json",
 
 ### Scaling, logs, watching and deleting
 
-```{r}
+```{r, eval = FALSE}
 kube_scale(k, "deployment/nginx", 5)
 kube_scale(k, "statefulset", replicas = 3, name = "postgres")
 
@@ -251,7 +251,7 @@ Custom resources need no setup. Once the CRD is installed, the verbs
 take its plural, singular or short name, or `"group/version:Kind"`. A
 small loop over a made-up `Foo` resource looks like this:
 
-```{r}
+```{r, eval = FALSE}
 foos <- kube_list(k, "foos", namespace = "default")
 for (f in foos$items) {
   if (!isTRUE(f$status$ready)) {
@@ -275,7 +275,7 @@ things change. If the watch falls too far behind, the API server answers
 410 Gone; the informer then lists again, works out what changed while it
 was away, and fires `on_delete` for anything that disappeared.
 
-```{r}
+```{r, eval = FALSE}
 inf <- kube_informer(k, "pods", namespace = "default")
 inf$add_event_handler(
   on_add    = function(obj) message("add: ", obj$metadata$name),
@@ -304,7 +304,7 @@ them together for you.
 
 `kube_exec()` runs a command and gives you its output and exit code:
 
-```{r}
+```{r, eval = FALSE}
 r <- kube_exec(k, "nginx-abc", c("ls", "-la", "/"))
 cat(r$stdout)
 r$exit_code
@@ -329,7 +329,7 @@ Output only arrives while `wait()` or `pump()` is running.
 
 `kube_port_forward()` works like `kubectl port-forward`:
 
-```{r}
+```{r, eval = FALSE}
 fwd <- kube_port_forward(k, "nginx-abc", "8080:80")   # or just 80 for a random local port
 httr2::request("http://127.0.0.1:8080") |> httr2::req_perform()
 fwd$log()     # what the bridge has logged
@@ -367,7 +367,7 @@ Kind, minikube and kubeadm give their default user a client certificate.
 With those, mint a token for a ServiceAccount and use the session
 `kube_token()` returns:
 
-```{r}
+```{r, eval = FALSE}
 # once:
 #   kubectl create serviceaccount rk8s-dev
 #   kubectl create rolebinding rk8s-dev --clusterrole=edit \
@@ -387,7 +387,7 @@ started from such a session stops working at that point too.
 When you run more than one replica of a controller, you want only one of
 them doing the work:
 
-```{r}
+```{r, eval = FALSE}
 run_as_leader(
   k,
   lease_name = "my-controller",
@@ -420,7 +420,7 @@ A `Manager` combines the parts above. It keeps an informer per resource,
 queues each object that changes, and calls your reconcile function with
 its name. The function reads the object and makes the cluster match it:
 
-```{r}
+```{r, eval = FALSE}
 reconcile <- function(req, k) {
   site <- kube_get(k, "example.com/v1:Site", req$name,
                    namespace = req$namespace, missing_ok = TRUE)
@@ -482,7 +482,7 @@ Each also has the class `rk8s_http_<code>` (for example `rk8s_http_404`)
 and `rk8s_api_error`. The condition carries `status`, `reason` (such as
 `"NotFound"`), `body` (the parsed `Status`) and `path`.
 
-```{r}
+```{r, eval = FALSE}
 pod <- tryCatch(kube_get(k, "pod", "nope"), rk8s_not_found = function(e) NULL)
 
 e <- tryCatch(kube_get(k, "pod", "nope"), rk8s_api_error = function(e) e)
@@ -538,7 +538,7 @@ generated classes, one per API group and version, with methods named
 after the official Python client's. They all take the session's
 `ApiClient`:
 
-```{r}
+```{r, eval = FALSE}
 # Typed:
 core <- CoreV1Api$new(k$client)
 pods <- V1PodList$from_list(core$list_pod_for_all_namespaces())
@@ -562,7 +562,7 @@ Between the verbs and the typed classes sits `DynamicClient`, which the
 verbs use themselves (`k$dynamic`). It reaches any resource, custom ones
 included, without generated classes:
 
-```{r}
+```{r, eval = FALSE}
 foos <- k$dynamic$resource("example.com/v1", "Foo")
 foos$list(namespace = "default")
 foos$get("my-foo", namespace = "default")
@@ -570,7 +570,7 @@ foos$get("my-foo", namespace = "default")
 
 A few smaller helpers:
 
-```{r}
+```{r, eval = FALSE}
 parse_quantity(c("100m", "256Mi", "1.5Gi"))   # 0.1, 268435456, 1610612736
 client <- new_client_from_config(context = "my-dev")   # an ApiClient
 create_from_yaml(client, yaml_file = "manifest.yaml")  # create each document

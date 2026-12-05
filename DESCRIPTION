@@ -1,8 +1,9 @@
 Package: rk8s
 Type: Package
 Title: Client for the 'Kubernetes' API
-Version: 0.2.1.9000
-Authors@R: person("Ian", "Flores Siaca", email = "iflores.siaca@gmail.com", role = c("aut", "cre"))
+Version: 0.3.0
+Authors@R: person("Ian", "Flores Siaca", email = "iflores.siaca@gmail.com",
+    role = c("aut", "cre", "cph"))
 Description: A client for the 'Kubernetes' API
     <https://kubernetes.io/docs/reference/kubernetes-api/>. Verbs such as
     kube_get(), kube_apply(), kube_patch(), kube_logs(), kube_watch() and
