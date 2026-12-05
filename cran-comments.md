@@ -18,9 +18,11 @@ This is a new submission.
 
 ## Notes for the reviewer
 
-* Examples that talk to a cluster are wrapped in `\dontrun{}`: they need a
-  running 'Kubernetes' cluster and credentials, which are not available on
-  the check machines. The vignettes are not evaluated for the same reason.
+* Examples run as far as they can without a cluster, using a sample
+  kubeconfig in inst/extdata. Only the calls that send a request are
+  wrapped in `\dontrun{}`: they need a running 'Kubernetes' cluster and
+  credentials, which are not available on the check machines. The vignettes
+  are not evaluated for the same reason.
   The test suite runs against a local fake API server ('webfakes'), so it
   needs neither a cluster nor internet access.
 * Most of the help pages document R6 classes generated from the 'Kubernetes'

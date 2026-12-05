@@ -64,8 +64,10 @@ NULL
 #' everyday work with less ceremony.
 #'
 #' @examples
+#' sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+#' api <- CoreV1Api$new(ApiClient$new(load_kube_config(sample)))
 #' \dontrun{
-#' api <- CoreV1Api$new(ApiClient$new(load_kube_config()))
+#' # Needs a cluster to talk to:
 #' pods <- api$list_namespaced_pod("default", label_selector = "app=web")
 #' }
 #' @name rk8s_api_classes

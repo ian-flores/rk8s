@@ -41,10 +41,11 @@ cluster's \code{proxy-url}, \code{tls-server-name} and \code{insecure-skip-tls-v
 and the context's \code{namespace} are honoured.
 }
 \examples{
-\dontrun{
-cfg <- load_kube_config()                        # ~/.kube/config
-cfg <- load_kube_config(context = "my-dev")      # pick a context
-cfg <- load_kube_config("~/configs/prod.yaml")   # alternate file
+# A sample kubeconfig shipped with the package. With no file given,
+# load_kube_config() reads $KUBECONFIG or ~/.kube/config.
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+cfg <- load_kube_config(sample)
+cfg
+cfg <- load_kube_config(sample, context = "prod")   # pick a context
 client <- ApiClient$new(cfg)
-}
 }

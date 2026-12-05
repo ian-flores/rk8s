@@ -43,7 +43,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Ian Flores Siaca \email{iflores.siaca@gmail.com}
+\strong{Maintainer}: Ian Flores Siaca \email{iflores.siaca@gmail.com} [copyright holder]
 
 }
 \keyword{internal}

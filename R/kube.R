@@ -54,9 +54,14 @@
 #' @return A `Kube` object. Printing it shows the context, server,
 #'   namespace and user.
 #' @examples
-#' \dontrun{
-#' k <- kube()
+#' # A sample kubeconfig shipped with the package. With no arguments,
+#' # kube() reads $KUBECONFIG or ~/.kube/config.
+#' sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+#' k <- kube(config_file = sample)
 #' k
+#' kube(config_file = sample, context = "prod")
+#' \dontrun{
+#' # Needs a cluster to talk to:
 #' kube_get(k, "pods")
 #' }
 #' @rdname Kube
