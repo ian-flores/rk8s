@@ -24,8 +24,7 @@ This is a new submission.
   The test suite runs against a local fake API server ('webfakes'), so it
   needs neither a cluster nor internet access.
 * Most of the help pages document R6 classes generated from the 'Kubernetes'
-  'OpenAPI' specification (Apache License 2.0). Their descriptions come from
-  that specification, so "The Kubernetes Authors" are listed as a copyright
-  holder in Authors@R.
+  'OpenAPI' specification (Apache License 2.0), which is where their
+  descriptions come from.
 * Tests that start several R processes or open WebSocket connections are
   skipped on CRAN.

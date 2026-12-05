@@ -38,7 +38,7 @@ the function fails, it's retried with backoff.
 
 `use_operator()` writes a working operator to start from:
 
-```{r}
+```{r, eval = FALSE}
 library(rk8s)
 use_operator("site-operator", name = "site-operator",
              group = "example.com", kind = "Site")
@@ -66,7 +66,7 @@ of the machinery, and you replace it with your own logic.
 
 Here is `operator.R`, a little shortened:
 
-```{r}
+```{r, eval = FALSE}
 library(rk8s)
 
 k <- if (nzchar(Sys.getenv("KUBERNETES_SERVICE_HOST"))) {
@@ -184,7 +184,7 @@ Delete the site and the ConfigMap goes with it.
 You can also drive the manager step by step from an R session, which is
 handy for debugging a reconcile:
 
-```{r}
+```{r, eval = FALSE}
 mgr$start()    # optional: step() starts the manager if needed
 mgr$step(1)    # one pass: handle what has changed, run reconciles
 mgr$close()
@@ -250,7 +250,7 @@ it, such as a DNS record or a bucket, add a finalizer. Kubernetes then
 keeps a deleted object around, with `metadata$deletionTimestamp` set,
 until your operator removes the finalizer:
 
-```{r}
+```{r, eval = FALSE}
 reconcile <- function(req, k) {
   site <- kube_get(k, "example.com/v1:Site", req$name,
                    namespace = req$namespace, missing_ok = TRUE)
@@ -292,7 +292,7 @@ since you read it, and the manager simply retries with fresh data.
 If each reconcile spends time waiting, on an API outside the cluster for
 example, let several run at once:
 
-```{r}
+```{r, eval = FALSE}
 mgr$controller("example.com/v1:Site", owns = "configmaps",
                reconcile = reconcile, workers = 4)
 ```
