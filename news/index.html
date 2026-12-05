@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rk8s</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,9 +38,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="rk8s-development-version">rk8s (development version)<a class="anchor" aria-label="anchor" href="#rk8s-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.3.0" id="rk8s-030">rk8s 0.3.0<a class="anchor" aria-label="anchor" href="#rk8s-030"></a></h2>
 <div class="section level3">
-<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<h3 id="breaking-changes-0-3-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-3-0"></a></h3>
 <ul><li>
 <code><a href="../reference/kube_scale.html">kube_scale()</a></code> now takes <code>(k, ref, replicas, name = NULL)</code>, so <code>kube_scale(k, "deployment/web", 3)</code> works. The old order, <code>kube_scale(k, "deployment", "web", replicas = 3)</code>, is an error; write <code>kube_scale(k, "deployment/web", 3)</code> or <code>kube_scale(k, "deployment", replicas = 3, name = "web")</code>. A resource without a <code>scale</code> subresource gets a clear error.</li>
 <li>
@@ -62,7 +62,7 @@
 <code><a href="../reference/set_owner.html">set_owner()</a></code> errors when the object is in a different namespace from its owner, or is cluster-scoped with a namespaced owner. Kubernetes would have garbage-collected such an object.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="kubernetes-versions-development-version">Kubernetes versions<a class="anchor" aria-label="anchor" href="#kubernetes-versions-development-version"></a></h3>
+<h3 id="kubernetes-versions-0-3-0">Kubernetes versions<a class="anchor" aria-label="anchor" href="#kubernetes-versions-0-3-0"></a></h3>
 <ul><li>Generated models write back the fields they don’t know exactly as read, including explicit <code>null</code>s.</li>
 <li>rk8s supports the Kubernetes releases upstream still maintains (1.35, 1.36 and 1.37 today), and the integration tests run on each.</li>
 <li>The generated classes now come from Kubernetes 1.37 (were 1.31). This adds the classes of APIs added since, such as <code>resource.k8s.io/v1</code> (<code>ResourceV1Api</code>), and removes 117 classes of nine alpha and beta API versions that Kubernetes itself has dropped, such as <code>flowcontrol.apiserver.k8s.io/v1beta3</code> and <code>networking.k8s.io/v1beta1</code>. No stable class was removed or renamed.</li>
@@ -75,13 +75,13 @@
 <li>The help pages of generated classes and methods added after Kubernetes 1.27 say which release added them, so you can tell what an older cluster serves.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="windows-development-version">Windows<a class="anchor" aria-label="anchor" href="#windows-development-version"></a></h3>
+<h3 id="windows-0-3-0">Windows<a class="anchor" aria-label="anchor" href="#windows-0-3-0"></a></h3>
 <ul><li>On Windows, R’s curl uses Schannel, which ignores the cluster CA from the kubeconfig and trusts only the Windows certificate store, so clusters with their own CA (kind, minikube, most self-managed clusters) were refused with “issued by an authority that is not trusted”. rk8s cannot switch curl’s TLS backend once curl is loaded, so the connection error now explains the two fixes: set <code>CURL_SSL_BACKEND=openssl</code> in <code>.Renviron</code>, or import the CA into the Windows store. CI now runs on Windows with both backends.</li>
 <li>On Windows with Schannel, a kubeconfig user with a client certificate now gets an <code>rk8s_config_error</code> explaining that Schannel cannot use it and how to switch curl to OpenSSL, instead of curl’s “Problem with the local SSL certificate”.</li>
 <li>On Schannel, rk8s asks curl to check certificate revocation on a best-effort basis: cluster certificates carry no CRL or OCSP endpoints, and kubectl does no revocation checks at all.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="errors-development-version">Errors<a class="anchor" aria-label="anchor" href="#errors-development-version"></a></h3>
+<h3 id="errors-0-3-0">Errors<a class="anchor" aria-label="anchor" href="#errors-0-3-0"></a></h3>
 <ul><li>Errors are classed conditions that inherit from <code>rk8s_error</code>. HTTP errors have a class per status: <code>rk8s_unauthorized</code> (401), <code>rk8s_forbidden</code> (403), <code>rk8s_not_found</code> (404), <code>rk8s_conflict</code> (409), <code>rk8s_gone</code> (410), <code>rk8s_invalid</code> (422), <code>rk8s_too_many_requests</code>
 <ol start="429" style="list-style-type: decimal"><li>and <code>rk8s_server_error</code> (5xx), plus <code>rk8s_http_&lt;code&gt;</code> and <code>rk8s_api_error</code> as before. The condition carries <code>status</code>, <code>reason</code>, <code>body</code>, <code>path</code> and <code>method</code>; <code>exception</code> is kept.</li>
 </ol></li>
@@ -93,7 +93,7 @@
 <code>options(rk8s.verbose = TRUE)</code> logs each retry. <code><a href="../reference/Kube.html">kube()</a></code> gains <code>timeout</code> and <code>max_retries</code>.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="verbs-development-version">Verbs<a class="anchor" aria-label="anchor" href="#verbs-development-version"></a></h3>
+<h3 id="verbs-0-3-0">Verbs<a class="anchor" aria-label="anchor" href="#verbs-0-3-0"></a></h3>
 <ul><li>An object read with <code><a href="../reference/kube_get.html">kube_get()</a></code> can be changed and passed to <code><a href="../reference/kube_apply.html">kube_apply()</a></code> or <code><a href="../reference/kube_create.html">kube_create()</a></code>: its <code>metadata$managedFields</code>, which server-side apply refuses, are dropped (and for <code><a href="../reference/kube_create.html">kube_create()</a></code> also its <code>resourceVersion</code> and <code>uid</code>). <code><a href="../reference/kube_apply.html">kube_apply()</a></code> keeps the <code>resourceVersion</code>, so it fails with a conflict if the object changed since it was read.</li>
 <li>In ConfigMap and Secret YAML, <code>data</code> and <code>stringData</code> values that look like numbers keep their text: <code>version: 1.10</code> is sent as <code>"1.10"</code> and <code>mode: 0755</code> as <code>"0755"</code>. They were read as numbers and sent as <code>"1.1"</code> and <code>"493"</code>.</li>
 <li>A <code>DELETE</code> whose connection dropped after the request was sent and whose retry then gets 404 is reported as done (a <code>Status</code> of <code>"Success"</code>), since the first attempt deleted the object, instead of raising <code>rk8s_not_found</code>.</li>
@@ -113,7 +113,7 @@
 <code><a href="../reference/kube_apply.html">kube_apply()</a></code> mentions <code>force = TRUE</code> when it fails with a field manager conflict.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="exec-and-port-forward-development-version">Exec and port-forward<a class="anchor" aria-label="anchor" href="#exec-and-port-forward-development-version"></a></h3>
+<h3 id="exec-and-port-forward-0-3-0">Exec and port-forward<a class="anchor" aria-label="anchor" href="#exec-and-port-forward-0-3-0"></a></h3>
 <ul><li>Port-forward serves its local connections at the same time, each over its own WebSocket, so a browser’s parallel requests and clients that reconnect at once work. Before, connections were served one at a time. A connection stays open until the local client closes it (or the pod side fails), however long it is idle; it was closed after 1.5 seconds without traffic, which cut database sessions and slow responses.</li>
 <li>
 <code><a href="../reference/kube_token.html">kube_token()</a></code> sessions keep the original <code>connect_timeout</code>.</li>
@@ -128,7 +128,7 @@
 <code>PodPortForwardSession</code> gains <code>on_error()</code>.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="controllers-development-version">Controllers<a class="anchor" aria-label="anchor" href="#controllers-development-version"></a></h3>
+<h3 id="controllers-0-3-0">Controllers<a class="anchor" aria-label="anchor" href="#controllers-0-3-0"></a></h3>
 <ul><li>The lease renewer bounds each renewal by the retry period and does its own retrying, so a renewal request that hangs no longer outlasts the renew deadline and gives up leadership although the server was only briefly slow.</li>
 <li>The health server no longer blocks the manager loop on a client that connects and sends nothing (it used to stall for about 4 seconds per such connection): requests are read without blocking, and a request whose head has not arrived within 2 seconds is dropped. It now uses the package’s own socket code, because base R’s <code><a href="https://rdrr.io/r/base/socketSelect.html" class="external-link">socketSelect()</a></code> waits at least 0.2 seconds on Windows even with <code>timeout = 0</code>, which slowed every turn of the loop there.</li>
 <li>Watches, informers and <code>Manager</code> survive an API server that restarts or is briefly unreachable: connection errors, and HTTP 429 and 5xx when a watch (re)connects, are retried with jittered backoff capped at 30 seconds. Before, one such failure ended <code><a href="../reference/kube_watch.html">kube_watch()</a></code>, <code>Informer$run()</code> and <code>Manager$run()</code> with an error. <code>Watch$open()</code> gains <code>max_retries</code> (default 10); <code>Informer$new()</code> gains <code>max_retries</code> (default <code>Inf</code>, as in client-go), which also covers re-listing after 410 Gone. Once retries run out, a failed watch connection raises <code>rk8s_connection_error</code> instead of a plain error.</li>
@@ -153,14 +153,14 @@
 <code><a href="../reference/requeue.html">requeue_after()</a></code> validates <code>seconds</code>.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="other-changes-development-version">Other changes<a class="anchor" aria-label="anchor" href="#other-changes-development-version"></a></h3>
+<h3 id="other-changes-0-3-0">Other changes<a class="anchor" aria-label="anchor" href="#other-changes-0-3-0"></a></h3>
 <ul><li>The default User-Agent is <code>rk8s/&lt;installed version&gt;</code>.</li>
 <li>
 <code>Configuration$new()</code> gains <code>connect_timeout</code>, <code>max_retries</code>, <code>namespace</code> and <code>tls_server_name</code> arguments.</li>
 <li>Generated model docs no longer have unescaped braces from the OpenAPI descriptions.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="controller-building-blocks-development-version">Controller building blocks<a class="anchor" aria-label="anchor" href="#controller-building-blocks-development-version"></a></h3>
+<h3 id="controller-building-blocks-0-3-0">Controller building blocks<a class="anchor" aria-label="anchor" href="#controller-building-blocks-0-3-0"></a></h3>
 <ul><li>
 <code>Watch</code> gains <code><a href="https://rdrr.io/r/base/connections.html" class="external-link">open()</a></code>, <code>poll(max_wait)</code> and <code><a href="https://rdrr.io/r/base/connections.html" class="external-link">close()</a></code>: <code>poll()</code> returns the events that have arrived without blocking for longer than <code>max_wait</code>, and reconnects from the last resourceVersion when the server ends a connection. <code>stream()</code> is now built on them. Events record their own resourceVersion, so a watch stopped part-way through a batch resumes after the last event delivered.</li>
 <li>
@@ -176,7 +176,7 @@
 <li>New <code><a href="../reference/use_operator.html">use_operator()</a></code> writes a starting point for an operator in R: an <code>operator.R</code> that runs a <code>Manager</code> (in-cluster or locally), a Dockerfile on <code>rocker/r-ver</code> with <code>tini</code> as PID 1 (so SIGTERM stops R promptly and leader failover takes about one lease period instead of waiting out the termination grace period), and a CRD, RBAC and Deployment with probes. An opt-in integration test builds the scaffolded image, runs two replicas in kind, and checks reconciling and failover.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="security-development-version">Security<a class="anchor" aria-label="anchor" href="#security-development-version"></a></h3>
+<h3 id="security-0-3-0">Security<a class="anchor" aria-label="anchor" href="#security-0-3-0"></a></h3>
 <ul><li>The typed API classes (<code>CoreV1Api</code> and the rest) refuse a path parameter that is empty, <code>"."</code> or <code>".."</code> or contains <code>"/"</code>, as the verbs do, instead of percent-encoding it: the API server decodes <code>%2F</code> before routing, so such a name could reach a different endpoint or subresource. The <code>path</code> of proxy operations and the <code>logpath</code> of node logs may contain <code>"/"</code>, but none of their segments may be <code>"."</code> or <code>".."</code>; their slashes are no longer encoded.</li>
 <li>Client certificates, keys and CAs written from inline kubeconfig data (<code>*-data</code> fields, and the OIDC issuer CA) are now readable by the owner only (mode 0600), like exec plugin credentials already were.</li>
 <li>
@@ -189,7 +189,7 @@
 <li>Sessions gain <code>pump(timeout)</code> to dispatch incoming frames without blocking for long; <code>PodPortForwardSession</code> gains <code>is_closed()</code>. Frames are dispatched only while <code>wait()</code> or <code>pump()</code> runs (as before, when the <code>later</code> event loop had to be run).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="correctness-fixes-development-version">Correctness fixes<a class="anchor" aria-label="anchor" href="#correctness-fixes-development-version"></a></h3>
+<h3 id="correctness-fixes-0-3-0">Correctness fixes<a class="anchor" aria-label="anchor" href="#correctness-fixes-0-3-0"></a></h3>
 <ul><li>Typed create/replace calls (<code>AppsV1Api$create_namespaced_deployment()</code> and the other generated write operations) failed with 415 Unsupported Media Type: they sent the spec’s <code>Content-Type: */*</code> literally. Wildcards are now sent as <code>application/json</code>.</li>
 <li>
 <code><a href="../reference/kube_logs.html">kube_logs()</a></code> and <code>CoreV1Api$read_namespaced_pod_log()</code> failed with 406 Not Acceptable (a bare <code>Accept: text/plain</code> is refused by the API server); <code>*/*</code> is now offered as a fallback. Untyped generated operations (logs, proxy, …) return text bodies as strings instead of failing to parse them as JSON.</li>
@@ -207,7 +207,7 @@
 <li>A kubeconfig user with <code>tokenFile:</code> sent the file <em>path</em> as its bearer token (<code>$</code> partial matching read <code>tokenFile</code> as <code>token</code>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-0-3-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-3-0"></a></h3>
 <ul><li>
 <code>KUBECONFIG</code> with several files is merged like kubectl does (first definition wins, relative paths resolve per file).</li>
 <li>The context’s <code>namespace</code> is read into <code>Configuration$namespace</code> and used as the default by <code><a href="../reference/Kube.html">kube()</a></code> (whose <code>namespace</code> argument now defaults to <code>NULL</code>). In-cluster config reads the service account namespace.</li>

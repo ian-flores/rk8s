@@ -1,6 +1,6 @@
 # Changelog
 
-## rk8s (development version)
+## rk8s 0.3.0
 
 ### Breaking changes
 
