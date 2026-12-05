@@ -51,9 +51,13 @@
 #' and API group match the primary resource.
 #'
 #' @examples
-#' \dontrun{
-#' k <- kube()
+#' sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+#' k <- kube(config_file = sample)
 #' mgr <- Manager$new(k)
+#' mgr
+#'
+#' \dontrun{
+#' # Adding a controller looks its resource up in the cluster:
 #' mgr$controller(
 #'   "example.com/v1:Site",
 #'   owns = "apps/v1:Deployment",

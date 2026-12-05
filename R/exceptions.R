@@ -10,7 +10,16 @@
 #' `ApiException`. See [rk8s-conditions] for every class and its fields.
 #'
 #' @examples
+#' # What a failed request carries:
+#' e <- ApiException$new(
+#'   status = 404L, reason = "Not Found",
+#'   body = '{"kind": "Status", "reason": "NotFound", "message": "pod web not found"}'
+#' )
+#' e$status
+#' e$status_obj$message
+#'
 #' \dontrun{
+#' # Needs a cluster to talk to:
 #' tryCatch(
 #'   CoreV1Api$new(new_client_from_config())$read_namespaced_pod(
 #'     name = "does-not-exist", namespace = "default"),
@@ -156,7 +165,18 @@ ApiException <- R6::R6Class(
 #'   rk8s_too_many_requests rk8s_server_error rk8s_connection_error
 #'   rk8s_config_error rk8s_exec_error rk8s_unknown_resource
 #' @examples
+#' # Catch one kind of error by its class:
+#' tryCatch(
+#'   load_kube_config("no-such-kubeconfig"),
+#'   rk8s_config_error = function(e) message("config: ", conditionMessage(e))
+#' )
+#'
+#' # Every rk8s error also has class rk8s_error:
+#' e <- tryCatch(load_kube_config("no-such-kubeconfig"), rk8s_error = function(e) e)
+#' class(e)
+#'
 #' \dontrun{
+#' # Needs a cluster to talk to:
 #' k <- kube()
 #' pod <- tryCatch(kube_get(k, "pod/web"), rk8s_not_found = function(e) NULL)
 #'

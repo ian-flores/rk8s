@@ -89,9 +89,14 @@ Usually you don't call \code{Kube} methods directly; use the \verb{kube_*} verbs
 which dispatch into here.
 }
 \examples{
-\dontrun{
-k <- kube()
+# A sample kubeconfig shipped with the package. With no arguments,
+# kube() reads $KUBECONFIG or ~/.kube/config.
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+k <- kube(config_file = sample)
 k
+kube(config_file = sample, context = "prod")
+\dontrun{
+# Needs a cluster to talk to:
 kube_get(k, "pods")
 }
 }

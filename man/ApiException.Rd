@@ -19,7 +19,16 @@ conditions with a more specific class per status (\code{rk8s_not_found},
 \code{ApiException}. See \link{rk8s-conditions} for every class and its fields.
 }
 \examples{
+# What a failed request carries:
+e <- ApiException$new(
+  status = 404L, reason = "Not Found",
+  body = '{"kind": "Status", "reason": "NotFound", "message": "pod web not found"}'
+)
+e$status
+e$status_obj$message
+
 \dontrun{
+# Needs a cluster to talk to:
 tryCatch(
   CoreV1Api$new(new_client_from_config())$read_namespaced_pod(
     name = "does-not-exist", namespace = "default"),
