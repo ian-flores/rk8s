@@ -111,7 +111,18 @@ The objects of this class are cloneable with this method.
 ## Examples
 
 ``` r
+# What a failed request carries:
+e <- ApiException$new(
+  status = 404L, reason = "Not Found",
+  body = '{"kind": "Status", "reason": "NotFound", "message": "pod web not found"}'
+)
+e$status
+#> [1] 404
+e$status_obj$message
+#> [1] "pod web not found"
+
 if (FALSE) { # \dontrun{
+# Needs a cluster to talk to:
 tryCatch(
   CoreV1Api$new(new_client_from_config())$read_namespaced_pod(
     name = "does-not-exist", namespace = "default"),

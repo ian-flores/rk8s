@@ -380,9 +380,14 @@ The objects of this class are cloneable with this method.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-k <- kube()
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+k <- kube(config_file = sample)
 mgr <- Manager$new(k)
+mgr
+#> <rk8s Manager> new, 0 controllers
+
+if (FALSE) { # \dontrun{
+# Adding a controller looks its resource up in the cluster:
 mgr$controller(
   "example.com/v1:Site",
   owns = "apps/v1:Deployment",

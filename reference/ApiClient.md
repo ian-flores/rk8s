@@ -182,9 +182,13 @@ The objects of this class are cloneable with this method.
 ## Examples
 
 ``` r
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+client <- ApiClient$new(load_kube_config(sample))
+client$configuration$host
+#> [1] "https://127.0.0.1:6443"
+core <- CoreV1Api$new(client)
 if (FALSE) { # \dontrun{
-client <- new_client_from_config()
-core   <- CoreV1Api$new(client)
+# Needs a cluster to talk to:
 core$list_pod_for_all_namespaces()
 } # }
 ```

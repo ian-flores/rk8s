@@ -20,7 +20,7 @@ A
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-client <- ApiClient$new(load_incluster_config())
-} # }
+# Outside a pod there is no service account, and this is a config error:
+cfg <- tryCatch(load_incluster_config(), rk8s_config_error = function(e) NULL)
+if (!is.null(cfg)) client <- ApiClient$new(cfg)
 ```

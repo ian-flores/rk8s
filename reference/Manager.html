@@ -382,9 +382,14 @@ are kept; <code><a href="https://rdrr.io/r/stats/start.html" class="external-lin
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="Kube.html">kube</a></span><span class="op">(</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">sample</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"kubeconfig.yaml"</span>, package <span class="op">=</span> <span class="st">"rk8s"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="Kube.html">kube</a></span><span class="op">(</span>config_file <span class="op">=</span> <span class="va">sample</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">mgr</span> <span class="op">&lt;-</span> <span class="va">Manager</span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">k</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">mgr</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rk8s Manager&gt; new, 0 controllers</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+<span class="r-in"><span><span class="co"># Adding a controller looks its resource up in the cluster:</span></span></span>
 <span class="r-in"><span><span class="va">mgr</span><span class="op">$</span><span class="fu">controller</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="st">"example.com/v1:Site"</span>,</span></span>
 <span class="r-in"><span>  owns <span class="op">=</span> <span class="st">"apps/v1:Deployment"</span>,</span></span>

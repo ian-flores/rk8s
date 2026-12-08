@@ -308,8 +308,8 @@ The objects of this class are cloneable with this method.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-k <- kube()
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+k <- kube(config_file = sample)
 inf <- Informer$new(
   k,
   resource_path = "/api/v1/namespaces/default/pods",
@@ -321,6 +321,9 @@ inf$add_event_handler(
                                    message("status change on ", new$metadata$name),
   on_delete = function(obj) message("gone: ", obj$metadata$name)
 )
+
+if (FALSE) { # \dontrun{
+# Needs a cluster to watch:
 inf$run(stop_seconds = 30)
 
 # Or drive it yourself, e.g. alongside other informers:

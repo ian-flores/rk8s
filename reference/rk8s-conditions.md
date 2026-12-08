@@ -146,7 +146,21 @@ and other PATCH requests never (a retry could create a duplicate). Set
 ## Examples
 
 ``` r
+# Catch one kind of error by its class:
+tryCatch(
+  load_kube_config("no-such-kubeconfig"),
+  rk8s_config_error = function(e) message("config: ", conditionMessage(e))
+)
+#> config: kubeconfig file 'no-such-kubeconfig' does not exist.
+
+# Every rk8s error also has class rk8s_error:
+e <- tryCatch(load_kube_config("no-such-kubeconfig"), rk8s_error = function(e) e)
+class(e)
+#> [1] "rk8s_config_error" "rk8s_error"        "error"            
+#> [4] "condition"        
+
 if (FALSE) { # \dontrun{
+# Needs a cluster to talk to:
 k <- kube()
 pod <- tryCatch(kube_get(k, "pod/web"), rk8s_not_found = function(e) NULL)
 

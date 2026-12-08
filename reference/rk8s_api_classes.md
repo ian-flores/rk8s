@@ -38,8 +38,10 @@ and friends) cover most everyday work with less ceremony.
 ## Examples
 
 ``` r
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+api <- CoreV1Api$new(ApiClient$new(load_kube_config(sample)))
 if (FALSE) { # \dontrun{
-api <- CoreV1Api$new(ApiClient$new(load_kube_config()))
+# Needs a cluster to talk to:
 pods <- api$list_namespaced_pod("default", label_selector = "app=web")
 } # }
 ```

@@ -62,4 +62,5 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Ian Flores Siaca <iflores.siaca@gmail.com>
+**Maintainer**: Ian Flores Siaca <iflores.siaca@gmail.com> \[copyright
+holder\]

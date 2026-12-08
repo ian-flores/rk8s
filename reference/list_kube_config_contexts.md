@@ -24,8 +24,12 @@ A data frame with one row per context and columns `name`, `cluster`,
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-ctx <- list_kube_config_contexts()
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+ctx <- list_kube_config_contexts(sample)
+ctx
+#>   name cluster      user namespace current
+#> 1  dev     dev  dev-user   default    TRUE
+#> 2 prod    prod prod-user       web   FALSE
 ctx$name[ctx$current]
-} # }
+#> [1] "dev"
 ```

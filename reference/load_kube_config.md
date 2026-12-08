@@ -54,10 +54,23 @@ and the context's `namespace` are honoured.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-cfg <- load_kube_config()                        # ~/.kube/config
-cfg <- load_kube_config(context = "my-dev")      # pick a context
-cfg <- load_kube_config("~/configs/prod.yaml")   # alternate file
+# A sample kubeconfig shipped with the package. With no file given,
+# load_kube_config() reads $KUBECONFIG or ~/.kube/config.
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+cfg <- load_kube_config(sample)
+cfg
+#> <Configuration>
+#>   host:            https://127.0.0.1:6443
+#>   context:         dev
+#>   namespace:       default
+#>   auth:            bearer token <redacted>
+#>   verify_ssl:      TRUE
+#>   ssl_ca_cert:     -
+#>   tls_server_name: -
+#>   proxy:           -
+#>   timeout:         30 (connect 5)
+#>   max_retries:     3
+#>   user_agent:      rk8s/0.3.0
+cfg <- load_kube_config(sample, context = "prod")   # pick a context
 client <- ApiClient$new(cfg)
-} # }
 ```

@@ -172,10 +172,12 @@ The objects of this class are cloneable with this method.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-client <- new_client_from_config()
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+client <- new_client_from_config(sample)
 dc <- DynamicClient$new(client)
 
+if (FALSE) { # \dontrun{
+# Resources are looked up through API discovery, which needs a cluster.
 # Built-in:
 pods <- dc$resource("v1", "Pod")
 pods$list(namespace = "kube-system")

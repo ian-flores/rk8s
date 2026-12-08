@@ -28,8 +28,11 @@ An
 ## Examples
 
 ``` r
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+client <- new_client_from_config(sample)
+core <- CoreV1Api$new(client)
 if (FALSE) { # \dontrun{
-client <- new_client_from_config()
-CoreV1Api$new(client)$list_namespace()
+# Needs a cluster to talk to:
+core$list_namespace()
 } # }
 ```

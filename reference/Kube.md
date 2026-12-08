@@ -272,9 +272,24 @@ The objects of this class are cloneable with this method.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-k <- kube()
+# A sample kubeconfig shipped with the package. With no arguments,
+# kube() reads $KUBECONFIG or ~/.kube/config.
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+k <- kube(config_file = sample)
 k
+#> <Kube>
+#>   context:   dev
+#>   server:    https://127.0.0.1:6443
+#>   namespace: default
+#>   user:      dev-user
+kube(config_file = sample, context = "prod")
+#> <Kube>
+#>   context:   prod
+#>   server:    https://kubernetes.example.com:6443
+#>   namespace: web
+#>   user:      prod-user
+if (FALSE) { # \dontrun{
+# Needs a cluster to talk to:
 kube_get(k, "pods")
 } # }
 ```
