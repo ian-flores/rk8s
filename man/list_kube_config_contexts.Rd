@@ -19,8 +19,8 @@ A data frame with one row per context and columns \code{name},
 List contexts in a kubeconfig
 }
 \examples{
-\dontrun{
-ctx <- list_kube_config_contexts()
+sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+ctx <- list_kube_config_contexts(sample)
+ctx
 ctx$name[ctx$current]
-}
 }

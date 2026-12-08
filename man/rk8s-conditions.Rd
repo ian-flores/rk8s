@@ -110,7 +110,18 @@ Set \code{options(rk8s.verbose = TRUE)} to log each retry.
 }
 
 \examples{
+# Catch one kind of error by its class:
+tryCatch(
+  load_kube_config("no-such-kubeconfig"),
+  rk8s_config_error = function(e) message("config: ", conditionMessage(e))
+)
+
+# Every rk8s error also has class rk8s_error:
+e <- tryCatch(load_kube_config("no-such-kubeconfig"), rk8s_error = function(e) e)
+class(e)
+
 \dontrun{
+# Needs a cluster to talk to:
 k <- kube()
 pod <- tryCatch(kube_get(k, "pod/web"), rk8s_not_found = function(e) NULL)
 

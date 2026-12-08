@@ -9,9 +9,12 @@
 #' `rest.RESTClient` from client-go.
 #'
 #' @examples
+#' sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+#' client <- ApiClient$new(load_kube_config(sample))
+#' client$configuration$host
+#' core <- CoreV1Api$new(client)
 #' \dontrun{
-#' client <- new_client_from_config()
-#' core   <- CoreV1Api$new(client)
+#' # Needs a cluster to talk to:
 #' core$list_pod_for_all_namespaces()
 #' }
 #' @export

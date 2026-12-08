@@ -40,8 +40,8 @@
 #' `"pods"` or `"example.com/v1:Site"` instead of a path.
 #'
 #' @examples
-#' \dontrun{
-#' k <- kube()
+#' sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+#' k <- kube(config_file = sample)
 #' inf <- Informer$new(
 #'   k,
 #'   resource_path = "/api/v1/namespaces/default/pods",
@@ -53,6 +53,9 @@
 #'                                    message("status change on ", new$metadata$name),
 #'   on_delete = function(obj) message("gone: ", obj$metadata$name)
 #' )
+#'
+#' \dontrun{
+#' # Needs a cluster to watch:
 #' inf$run(stop_seconds = 30)
 #'
 #' # Or drive it yourself, e.g. alongside other informers:

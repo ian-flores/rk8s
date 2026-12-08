@@ -28,12 +28,13 @@
 #'   malformed YAML, unknown context, missing cluster or user entry) raise an
 #'   `rk8s_config_error` condition; see [rk8s-conditions].
 #' @examples
-#' \dontrun{
-#' cfg <- load_kube_config()                        # ~/.kube/config
-#' cfg <- load_kube_config(context = "my-dev")      # pick a context
-#' cfg <- load_kube_config("~/configs/prod.yaml")   # alternate file
+#' # A sample kubeconfig shipped with the package. With no file given,
+#' # load_kube_config() reads $KUBECONFIG or ~/.kube/config.
+#' sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+#' cfg <- load_kube_config(sample)
+#' cfg
+#' cfg <- load_kube_config(sample, context = "prod")   # pick a context
 #' client <- ApiClient$new(cfg)
-#' }
 #' @export
 load_kube_config <- function(config_file = NULL, context = NULL,
                              persist_config = FALSE) {
@@ -49,10 +50,10 @@ load_kube_config <- function(config_file = NULL, context = NULL,
 #'   `cluster`, `user`, `namespace` (character, `NA` when unset) and
 #'   `current` (logical, `TRUE` for the kubeconfig's `current-context`).
 #' @examples
-#' \dontrun{
-#' ctx <- list_kube_config_contexts()
+#' sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+#' ctx <- list_kube_config_contexts(sample)
+#' ctx
 #' ctx$name[ctx$current]
-#' }
 #' @export
 list_kube_config_contexts <- function(config_file = NULL) {
   kc <- read_kubeconfig(resolve_kubeconfig_paths(config_file))
@@ -76,9 +77,12 @@ list_kube_config_contexts <- function(config_file = NULL) {
 #' @inheritParams load_kube_config
 #' @return An [ApiClient].
 #' @examples
+#' sample <- system.file("extdata", "kubeconfig.yaml", package = "rk8s")
+#' client <- new_client_from_config(sample)
+#' core <- CoreV1Api$new(client)
 #' \dontrun{
-#' client <- new_client_from_config()
-#' CoreV1Api$new(client)$list_namespace()
+#' # Needs a cluster to talk to:
+#' core$list_namespace()
 #' }
 #' @export
 new_client_from_config <- function(config_file = NULL, context = NULL) {
@@ -95,9 +99,9 @@ new_client_from_config <- function(config_file = NULL, context = NULL) {
 #'
 #' @return A [Configuration].
 #' @examples
-#' \dontrun{
-#' client <- ApiClient$new(load_incluster_config())
-#' }
+#' # Outside a pod there is no service account, and this is a config error:
+#' cfg <- tryCatch(load_incluster_config(), rk8s_config_error = function(e) NULL)
+#' if (!is.null(cfg)) client <- ApiClient$new(cfg)
 #' @export
 load_incluster_config <- function() {
   host <- Sys.getenv("KUBERNETES_SERVICE_HOST", unset = "")
